@@ -1,0 +1,11 @@
+# 教材の配置
+
+最初の科目IDは`math-statistics-upper-elementary`、初期教材版は`v1`とします。`courses/math-statistics-upper-elementary/v1/course.json`にカリキュラム・科目・Introduction〜Unit 8の公開教材をまとめ、画面とAIで共有しています。個別ユニットの詳細な教材は今後拡充します。
+
+- `courses/math-statistics-upper-elementary/v1/`：科目のメタデータとIntroduction・Unit 1〜8。各フォルダに教材本文、目標、reading materials、公開問題データを配置する予定です。
+- `server-only/assessments/math-statistics-upper-elementary/v1/`：正答、数値判定ルール、採点専用ルーブリック・回答例。
+- `server-only/evaluation-fixtures/math-statistics-upper-elementary/v1/`：架空の標準答案と人による期待評価。
+
+公開教材JSONはWeb画面とPython APIの双方が読み取ります。採点専用資料はPython APIのみが読み取る設計です。`content/`を丸ごと静的配信したり、Next.jsの`public/`にコピーしたりしません。APIが許可した公開フィールドだけをWeb画面へ返します。
+
+`server-only`はブラウザへ配信しないという意味です。Gitリポジトリを公開すればファイル自体は読めるため、評価問題を非公開にする必要がある運用ではリポジトリも非公開にするか、教材の管理場所を分離します。APIキー・実際の児童の答案や会話はここに置きません。

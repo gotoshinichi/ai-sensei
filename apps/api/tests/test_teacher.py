@@ -1,0 +1,113 @@
+import json
+from pathlib import Path
+import sys
+import unittest
+from types import SimpleNamespace
+from unittest.mock import patch, Mock
+from uuid import uuid4
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from fastapi import HTTPException, Request, Response
+from pydantic import ValidationError
+from app.ai.context import build_instructions, course_context
+from app.ai import provider
+from app.api import teacher
+from app.repositories.conversations import ConversationStore, MAX_TURNS, TTL
+
+def request(owner):
+    return Request({'type': 'http', 'headers': [(b'cookie', f'teacher_session={owner}'.encode())]})
+
+class TeacherTests(unittest.TestCase):
+    def setUp(self):
+        self.owner = str(uuid4())
+        self.store = ConversationStore()
+        self.store_patch = patch.object(teacher, 'store', self.store)
+        self.settings_patch = patch.object(teacher, 'settings', SimpleNamespace(mode='openai', api_key='test-secret', model='test-model'))
+        self.store_patch.start(); self.settings_patch.start()
+        teacher.calls.clear()
+        self.addCleanup(self.store_patch.stop); self.addCleanup(self.settings_patch.stop)
+
+    def ask(self, message='平均は何？', **kwargs):
+        return teacher.chat(teacher.Question(message=message, unit=kwargs.pop('unit', 1), **kwargs), request(self.owner), Response())
+
+    def test_full_course_and_current_context(self):
+        text = build_instructions(1, 'practice', [3,4,4,6,9], True)
+        self.assertIn('カリキュラム上の位置づけ', text)
+        self.assertIn('ヒストグラム', text)
+        self.assertIn('"mean": 5.2', text)
+        self.assertIn('"learner_context": null', text)
+        self.assertIn('"leveled_display": true', text)
+        self.assertEqual([u['id'] for u in course_context()['units']], list(range(9)))
+
+    def test_history_is_owned_and_truncated(self):
+        with patch.object(teacher, 'generate', return_value='平均はならした数です。') as generate:
+            reply = self.ask()
+            cid = reply['conversation_id']
+            for i in range(7):
+                self.ask(f'続き{i}', conversation_id=cid)
+            self.assertEqual(len(self.store.items[cid].history),12)
+            self.assertEqual(len(generate.call_args.args[1]),12)
+            self.assertEqual(generate.call_args.args[1][-1]['role'], 'assistant')
+            self.assertNotIn('test-secret', json.dumps(reply, ensure_ascii=False))
+
+    def test_foreign_owner_and_unit_cannot_read_history(self):
+        cid, _ = self.store.get(self.owner, 1, None)
+        for owner, unit in [(str(uuid4()), 1), (self.owner, 2)]:
+            with self.assertRaises(HTTPException) as error:
+                self.store.get(owner, unit, cid)
+            self.assertEqual(error.exception.status_code,404)
+
+    def test_no_browser_supplied_history_or_learner_data(self):
+        for field in ('history', 'learner_context', 'instructions', 'model'):
+            with self.assertRaises(ValidationError):
+                teacher.Question(message='質問',unit=1,**{field:'forged'})
+
+    def test_failed_response_not_saved(self):
+        with patch.object(teacher, 'generate', side_effect=RuntimeError('private-details')):
+            with self.assertRaises(HTTPException) as error: self.ask()
+        self.assertNotIn('private-details', error.exception.detail)
+        self.assertTrue(all(not c.history and c.turns == 0 for c in self.store.items.values()))
+
+    def test_expiration_and_turn_limit(self):
+        cid, c = self.store.get(self.owner, 1, None)
+        c.updated -= TTL + 1
+        with self.assertRaises(HTTPException): self.store.get(self.owner,1,cid)
+        cid, c = self.store.get(self.owner, 1, None)
+        c.turns = MAX_TURNS
+        with self.assertRaises(HTTPException) as error: self.ask(conversation_id=cid)
+        self.assertEqual(error.exception.status_code,429)
+
+    def test_reset_cannot_delete_other_browser(self):
+        foreign, _ = self.store.get(str(uuid4()),1,None)
+        own, _ = self.store.get(self.owner,1,None)
+        teacher.reset(teacher.ResetRequest(conversation_id=foreign), request(self.owner))
+        self.assertIn(foreign,self.store.items)
+        teacher.reset(teacher.ResetRequest(), request(self.owner))
+        self.assertNotIn(own,self.store.items)
+        self.assertIn(foreign,self.store.items)
+
+    def test_provider_uses_stateless_server_instructions(self):
+        fake = Mock()
+        fake.responses.create.return_value = SimpleNamespace(status='completed', output_text='返答')
+        with patch.object(provider,'client',return_value=fake), patch.object(provider,'settings',SimpleNamespace(mode='openai',api_key='test',model='test-model',max_output_tokens=1800)):
+            self.assertEqual(provider.generate('指導方針', [], '質問'),'返答')
+        params = fake.responses.create.call_args.kwargs
+        self.assertFalse(params['store'])
+        self.assertEqual(params['instructions'],'指導方針')
+        self.assertEqual(params['input'],[{'role':'user','content':'質問'}])
+
+    def test_assessment_does_not_include_live_answer(self):
+        text = build_instructions(1,'assessment',[3,4,4,6,9])
+        self.assertNotIn('"calculated"',text)
+        self.assertIn('最終解答を代筆せず',text)
+
+    def test_global_rate_limit(self):
+        for _ in range(12): teacher.check_rate()
+        with self.assertRaises(HTTPException) as error: teacher.check_rate()
+        self.assertEqual(error.exception.status_code,429)
+
+    def test_bad_question(self):
+        for data in ({'message':' ','unit':1},{'message':'a','unit':9},{'message':'a','unit':1,'values':[float('nan')]*5}):
+            with self.assertRaises(ValidationError): teacher.Question(**data)
+
+if __name__ == '__main__': unittest.main()

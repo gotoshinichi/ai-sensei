@@ -7,3 +7,13 @@
 
 .title-phrase{display:inline-block}@media(max-width:720px){.hero-copy{width:100%}.hero h2{font-size:clamp(22px,6vw,27px)}}
 .chat-context{padding:9px 16px;font-size:10px;color:#708465;background:#f8faf5;border-bottom:1px solid #e6ecdf}.chat-bottom{display:flex;align-items:center;justify-content:space-between;padding:9px 16px 0;gap:8px}.chat-bottom>span{font-size:8px;color:#96a38c}.suggestions{flex-wrap:wrap}.chat-header>div{min-width:0}.chat-header small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:240px}.chat-panel{height:min(650px,calc(100dvh - 45px))}.chat-panel .message{line-height:1.95}.chat-disclaimer{padding:0 8px}
+/* Google sign-in shares the learning interface's quiet green palette. */
+.login-screen{min-height:100vh;display:grid;place-items:center;padding:28px;background:#f5f7f1}
+.login-card{max-width:550px;width:100%;padding:48px 36px;border:1px solid #e1e8dd;border-radius:26px;background:#fff;text-align:center;box-shadow:0 20px 70px #3153430c}
+.login-mark{display:inline-grid;place-items:center;width:64px;height:64px;border-radius:20px;background:#e9f1e7;color:#397b60;font-size:42px}
+.login-card h1{font-size:34px;line-height:1.6;margin:20px 0;color:#254536}
+.login-card p{line-height:1.9}.login-card small{display:block;color:#7c867c;margin-top:28px;line-height:1.8}
+.login-link{display:inline-flex;text-decoration:none;justify-content:center;margin-top:20px;padding:15px 28px}
+.account-bar{position:sticky;top:0;z-index:60;display:flex;justify-content:flex-end;align-items:center;gap:16px;padding:9px 24px;background:#eef4ea;border-bottom:1px solid #dde7d9;font-size:12px;flex-wrap:wrap}
+.account-bar button{border:1px solid #b6cdbb;background:white;border-radius:8px;padding:6px 12px;color:#315d46;cursor:pointer}
+@media(max-width:600px){.login-card{padding:30px 20px}.login-card h1{font-size:28px}.account-bar{padding:8px 14px}}

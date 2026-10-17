@@ -1,0 +1,27 @@
+services:
+  - type: web
+    name: ai-sensei
+    runtime: docker
+    plan: starter
+    healthCheckPath: /api/ready
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: AUTH_ENABLED
+        value: "true"
+      - key: APP_URL
+        sync: false
+      - key: GOOGLE_CLIENT_ID
+        sync: false
+      - key: GOOGLE_CLIENT_SECRET
+        sync: false
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: ALLOWED_EMAILS
+        sync: false
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: AI_MODE
+        value: openai
+      - key: OPENAI_MODEL_CHAT
+        value: gpt-4.1-mini

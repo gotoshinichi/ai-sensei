@@ -1,5 +1,4 @@
-"""Local-only prototype with curriculum-aware OpenAI tutoring."""
-import os
+"""Curriculum-aware tutoring with optional local and mandatory production auth."""
 from collections import Counter
 from statistics import mean, median
 from typing import Annotated
@@ -8,18 +7,38 @@ from fastapi import FastAPI, HTTPException, Request
 from pydantic import BaseModel, Field, FiniteFloat
 from app.api.teacher import router as teacher_router
 
-if os.getenv('APP_ENV', 'local') != 'local':
-    raise RuntimeError('This unauthenticated prototype is local-only.')
+from app.api.auth import router as auth_router, current_user
+from app.core.auth_config import auth_settings
+from starlette.middleware.sessions import SessionMiddleware
+from fastapi.responses import JSONResponse
 app = FastAPI(title='AI Sensei prototype')
 app.include_router(teacher_router)
+app.include_router(auth_router)
 
 @app.middleware('http')
-async def local_origin(request: Request, call_next):
+async def access_control(request: Request, call_next):
     origin = request.headers.get('origin')
-    if origin and origin not in ('http://localhost:3000', 'http://127.0.0.1:3000'):
-        from fastapi.responses import JSONResponse
+    allowed = {auth_settings.origin} if auth_settings.enabled else {'http://localhost:3000', 'http://127.0.0.1:3000'}
+    if (origin and origin not in allowed) or (auth_settings.enabled and request.method not in ('GET', 'HEAD', 'OPTIONS') and origin != auth_settings.origin):
         return JSONResponse({'detail': 'Origin not allowed'}, status_code=403)
-    return await call_next(request)
+    public = {'/api/v1/ready', '/api/v1/auth/me', '/api/v1/auth/login', '/api/v1/auth/callback', '/api/v1/auth/logout'}
+    if auth_settings.enabled and request.url.path not in public:
+        user = current_user(request)
+        if not user:
+            return JSONResponse({'detail': 'ログインが必要です。ページを再読み込みしてください。'}, status_code=401)
+        request.state.user = user
+    response = await call_next(request)
+    response.headers['Cache-Control'] = 'no-store'
+    response.headers['Referrer-Policy'] = 'no-referrer'
+    response.headers['X-Content-Type-Options'] = 'nosniff'
+    return response
+
+app.add_middleware(SessionMiddleware, secret_key=auth_settings.secret, session_cookie='sensei_oauth',
+                   max_age=600, same_site='lax', https_only=auth_settings.secure)
+
+@app.get('/api/v1/ready')
+def ready():
+    return {'status': 'ok'}
 
 class Numbers(BaseModel):
     values: list[Annotated[FiniteFloat, Field(ge=0, le=100)]] = Field(min_length=1, max_length=30)

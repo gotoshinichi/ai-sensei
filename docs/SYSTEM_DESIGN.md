@@ -4,7 +4,9 @@
 対象：小学校高学年向け「算数：データの見方と統計の基礎」  
 状態：UIプロトタイプを実装。下記は段階的に実現する設計仕様。
 
-実装状況（2026年10月17日）：Next.jsの画面、FastAPIの統計計算・Unit 1計算採点に加え、OpenAIを使ったAI先生を実装した。教材は`content/courses/math-statistics-upper-elementary/v1/course.json`を画面とAIで共有する。科目情報・現在地・直近6往復を踏まえ、ユーザー情報は未提供として扱う。詳細は[AI先生の設計](AI_TEACHER.md)、起動方法は[README](../README.md)を参照。正式な記述採点・認証・DBは未実装。合格・修了の確定ではなく「計算クリア」を表示する。
+実装状況（2026年10月17日）：Next.jsの画面、FastAPIの統計計算・Unit 1計算採点に加え、OpenAIを使ったAI先生を実装した。教材は`content/courses/math-statistics-upper-elementary/v1/course.json`を画面とAIで共有する。科目情報・現在地・直近6往復を踏まえ、ユーザー情報は未提供として扱う。詳細は[AI先生の設計](AI_TEACHER.md)、起動方法は[README](../README.md)を参照。正式な記述採点・DBは未実装。合格・修了の確定ではなく「計算クリア」を表示する。
+
+2026年10月18日追記：Google認証・メール許可リスト・DBなしのRender限定公開用構成を実装した。現在の公開仕様と設定手順は[Render公開手順](RENDER_DEPLOY.md)を優先する。以下のローカル専用という記述は初期設計の記録。
 
 ## 1. 目的と今回の範囲
 

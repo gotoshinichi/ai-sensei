@@ -1,14 +1,16 @@
 # まなびのアトリエ / AI Sensei
 
-小学校高学年向け「データ探偵になろう」のローカルUIプロトタイプです。
+小学校高学年向け「データ探偵になろう」のプロトタイプです。Googleログインとメール許可リストを使用するRender限定公開に対応します。[公開手順](docs/RENDER_DEPLOY.md)を参照してください。
 
 ## 起動
 
-Node.js 20.9以上、Python 3.11以上が必要です。プロジェクトのルートで実行します。
+Node.js 22以上、Python 3.11以上を推奨します。プロジェクトのルートで実行します。Python依存関係は仮想環境へ導入します。
 
 ```powershell
-npm install --prefix apps/web
-python -m pip install -r apps/api/requirements.txt
+npm ci --prefix apps/web
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r apps/api/requirements.txt
+$env:PYTHON = (Resolve-Path .\.venv\Scripts\python.exe).Path
 npm run dev
 ```
 
@@ -30,8 +32,8 @@ Unit 2〜8は短い教材と練習のプレビューです。Unit 6〜8ではヒ
 - Next.js／Reactのホーム、レスポンシブ学習画面、チャット、練習、提出・結果表示。
 - FastAPIで統計計算、Unit 1の計算採点、OpenAI APIによる質問対応。
 - 記述にはデモコメントのみを返し、採点済みとは扱いません。
-- 認証・DBなし。進捗は画面のメモリのみ。AIの会話はブラウザ・Unitごとに一時保存し、無操作30分またはサーバー再起動で消えます。再読み込み後は新しい会話になります。
-- ローカル限定。架空データによる開発者の体験用です。
+- Google認証・メール許可リストに対応。DBなし。進捗は画面のメモリのみ。AIの会話はログインセッション・Unitごとに一時保存し、無操作30分またはサーバー再起動で消えます。再読み込み後は新しい会話になります。
+- ローカルの認証なしモードと、認証必須の限定公開モード。架空データによる開発者の体験用です。
 
 **AI先生は実際のOpenAI APIを使用します。** ルートの`.env`に`OPENAI_API_KEY`を設定してください。初期モデルは`gpt-4.1-mini`、`OPENAI_MODEL_CHAT`で変更できます。API利用料が発生します。キーを画面へ渡すことはありません。既存の`.env`はそのまま利用します。
 
@@ -42,11 +44,11 @@ Unit 2〜8は短い教材と練習のプレビューです。Unit 6〜8ではヒ
 ## 確認コマンド
 
 ```powershell
-npm run test:api
+.\.venv\Scripts\python.exe -m unittest discover -s apps/api/tests
 npm run build
 ```
 
-npm run buildはWebの型チェックと本番ビルドです。公開用の認証・DBは未実装です。
+npm run buildはWebの型チェックと本番ビルドです。DBは未実装です。公開用の起動はDocker経由のscripts/start.mjsを使用します。
 
 ## 資料と構成
 

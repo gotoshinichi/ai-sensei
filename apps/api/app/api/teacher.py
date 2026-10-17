@@ -40,12 +40,17 @@ class ResetRequest(BaseModel):
     conversation_id: UUID | None = None
 
 def owner_for(request: Request):
+    user = getattr(request.state, 'user', None)
+    if user:
+        return user['owner']
     try:
         return str(UUID(request.cookies.get(COOKIE, '')))
     except ValueError:
         return str(uuid4())
 
 def set_owner(response: Response, owner: str):
+    if owner.startswith('login:'):
+        return
     # Local HTTP only. Use Secure cookies when authentication/HTTPS is introduced.
     response.set_cookie(COOKIE, owner, httponly=True, samesite='strict', max_age=1800, path='/')
 

@@ -1,5 +1,2 @@
-fastapi>=0.115,<1
-uvicorn>=0.34,<1
-openai>=2.33,<3
-python-dotenv>=1.0,<2
-httpx>=0.27,<1
+# Reproducible, audited deployment versions.
+-r requirements-lock.txt

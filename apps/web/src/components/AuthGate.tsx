@@ -1,0 +1,48 @@
+'use client';
+import { useEffect, useState } from 'react';
+
+type Identity = { enabled: boolean; authenticated: boolean; email: string | null };
+export default function AuthGate({children}:{children:React.ReactNode}) {
+  const [identity, setIdentity] = useState<Identity | null>(null);
+  const [error, setError] = useState('');
+  const [busy, setBusy] = useState(false);
+  async function check() {
+    try {
+      const response = await fetch('/api/auth/me', {cache:'no-store'});
+      if (!response.ok) throw new Error();
+      const data = await response.json();
+      setIdentity(data);
+    } catch { setError('サーバーに接続できません。少し待ってから再読み込みしてください。'); }
+  }
+  useEffect(() => {
+    const reason = new URLSearchParams(window.location.search).get('auth_error');
+    if (reason) {
+      setError(reason === 'denied' ? 'このGoogleアカウントは利用対象に登録されていません。管理者に確認してください。' : 'ログインを完了できませんでした。もう一度お試しください。');
+      window.history.replaceState({}, '', '/');
+    }
+    void check();
+    const refresh = () => void check();
+    window.addEventListener('focus', refresh);
+    const timer = setInterval(refresh, 60000);
+    return () => { window.removeEventListener('focus', refresh); clearInterval(timer); };
+  }, []);
+  async function logout() {
+    setBusy(true);
+    try {
+      const response = await fetch('/api/auth/logout', {method:'POST'});
+      if (!response.ok) throw new Error();
+      window.location.replace('/');
+    } catch { setError('ログアウトできませんでした。もう一度お試しください。'); setBusy(false); }
+  }
+  if (identity && (!identity.enabled || identity.authenticated)) return <>
+    {identity.enabled && <div className="account-bar"><span>{identity.email}</span><button onClick={logout} disabled={busy}>ログアウト</button>{error && <span role="alert">{error}</span>}</div>}
+    {children}
+  </>;
+  return <main className="login-screen"><section className="login-card">
+    <span className="login-mark" aria-hidden="true">✧</span><p className="eyebrow">まなびのアトリエ</p>
+    <h1>「なるほど！」への<br/>入り口。</h1><p>身近な数のひみつを、AI先生といっしょに。<br/>登録されたGoogleアカウントでログインしてください。</p>
+    {error && <p className="error" role="alert">{error}</p>}
+    {!identity ? <><p>接続を確認しています…</p>{error && <button className="primary" onClick={()=>window.location.reload()}>再読み込み</button>}</> : <a className="primary login-link" href="/api/auth/login">Googleでログイン</a>}
+    <small>限定公開の体験版です。学習の進みぐあいはまだ保存されません。</small>
+  </section></main>;
+}

@@ -101,6 +101,17 @@ class TeacherTests(unittest.TestCase):
         self.assertNotIn('"calculated"',text)
         self.assertIn('最終解答を代筆せず',text)
 
+    def test_updated_practice_context_matches_learning_diagrams(self):
+        text = build_instructions(1, 'practice', [2,4,4,6,10])
+        self.assertIn('"visible_metrics": ["mean"]', text)
+        self.assertIn('"mean": 5.2', text)
+        text = build_instructions(3, 'practice', [9,2,6,4,4])
+        self.assertIn('"visible_metrics": ["median"]', text)
+        self.assertIn('"person": "E", "value": 4, "position": 3, "is_middle": true', text)
+        text = build_instructions(7, 'practice', [0,4,5,9,10])
+        self.assertIn('"lower_inclusive": 5, "upper_exclusive": 10, "people": 2', text)
+        self.assertIn('"lower_inclusive": 10, "upper_exclusive": 15, "people": 1', text)
+
     def test_global_rate_limit(self):
         for _ in range(12): teacher.check_rate()
         with self.assertRaises(HTTPException) as error: teacher.check_rate()

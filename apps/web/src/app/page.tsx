@@ -5,6 +5,7 @@ import {units} from '@/lib/course';
 import TeacherChat from '@/components/TeacherChat';
 import StatisticsLab, {startingValues} from '@/components/StatisticsLab';
 import LessonReading from '@/components/LessonReading';
+import MathCurriculum from '@/components/MathCurriculum';
 
 type Stats = {mean:number; median:number; modes:number[];total:number;count:number};
 type Grade = {correct:boolean;score:number;max_score:number;feedback:string;writing_feedback:string;writing_status:string};
@@ -17,7 +18,7 @@ async function api<T>(path:string,body:unknown):Promise<T> {
 }
 const fmt=(n:number)=>Number(n.toFixed(2)).toString();
 
-export default function Home(){
+function StatisticsCourse(){
  const [view,setView]=useState<'home'|'lesson'>('home');
  const [unit,setUnit]=useState(1), [step,setStep]=useState(0),[mobile,setMobile]=useState(false);
  const [values,setValues]=useState(initial),[leveled,setLeveled]=useState(false),[stats,setStats]=useState<Stats|null>(null);
@@ -45,7 +46,7 @@ export default function Home(){
   <main>
   {view==='home'?<>
    <div className="welcome"><div><p className="eyebrow">LET’S FIND SOMETHING NEW</p><h1>「なるほど！」を、見つけよう。</h1><p>身近な数をながめると、世界がちょっとおもしろくなる。</p></div><span className="welcome-note"><Sparkles size={16}/> 今日も、ひとつの発見から。</span></div>
-   <section className="hero"><div className="hero-copy"><div className="subject-pill"><BookOpen size={14}/> 算数 · 小学5〜6年生</div><h2>きみも、<br/><span className="title-phrase">データ探偵に</span><span className="title-phrase">なろう。</span></h2><p>平均、中央値、最頻値、ヒストグラム。<br/>数にかくれたひみつを、いっしょに見つけよう。</p><div className="hero-meta"><span><BookOpen size={15}/> 8つのユニット</span><span><Clock3 size={15}/> 1回 約20分</span></div><button className="primary" onClick={()=>openUnit(0)}>学びをはじめる <ArrowRight size={17}/></button></div><div className="hero-art" aria-hidden="true"><div className="orbit orbit-one"/><div className="orbit orbit-two"/><div className="art-star">✧</div><div className="art-chart"><div className="art-chart-label">A LITTLE DISCOVERY <span>↗</span></div><div className="art-bars">{[42,72,57,96,77].map((h,i)=><div key={i} style={{height:h,background:['#c9e4d5','#88bda3','#b2d6c1','#438c71','#9ac8ad'][i]}}/>)}</div><div className="art-axis">数をならべると、見えてくる。</div></div><div className="art-chip chip-one">平均 <b>5</b></div><div className="art-chip chip-two"><Sparkles size={17}/> なるほど！</div><div className="art-pencil"/><div className="art-dots">• • •<br/>• • •<br/>• • •</div></div></section>
+   <section className="hero"><div className="hero-copy"><div className="subject-pill"><BookOpen size={14}/> 算数 · 小学6年生</div><h2>きみも、<br/><span className="title-phrase">データ探偵に</span><span className="title-phrase">なろう。</span></h2><p>平均、中央値、最頻値、ヒストグラム。<br/>数にかくれたひみつを、いっしょに見つけよう。</p><div className="hero-meta"><span><BookOpen size={15}/> 8つのユニット</span><span><Clock3 size={15}/> 1回 約20分</span></div><button className="primary" onClick={()=>openUnit(0)}>学びをはじめる <ArrowRight size={17}/></button></div><div className="hero-art" aria-hidden="true"><div className="orbit orbit-one"/><div className="orbit orbit-two"/><div className="art-star">✧</div><div className="art-chart"><div className="art-chart-label">A LITTLE DISCOVERY <span>↗</span></div><div className="art-bars">{[42,72,57,96,77].map((h,i)=><div key={i} style={{height:h,background:['#c9e4d5','#88bda3','#b2d6c1','#438c71','#9ac8ad'][i]}}/>)}</div><div className="art-axis">数をならべると、見えてくる。</div></div><div className="art-chip chip-one">平均 <b>5</b></div><div className="art-chip chip-two"><Sparkles size={17}/> なるほど！</div><div className="art-pencil"/><div className="art-dots">• • •<br/>• • •<br/>• • •</div></div></section>
    <section className="goals-row">{[{icon:Target,title:'目標が見える',text:'何ができるようになるか、はっきり。'},{icon:FlaskConical,title:'さわって、発見する',text:'数やグラフを動かしながら学ぼう。'},{icon:Sparkles,title:'ひとりで悩まなくていい',text:'分からないときは、先生に聞こう。'}].map(({icon:Icon,title,text})=><div key={title}><span className="feature-icon"><Icon size={21}/></span><div><h3>{title}</h3><p>{text}</p></div></div>)}</section>
    <div className="section-heading"><div><p className="eyebrow">YOUR LEARNING PATH</p><h2>8つの発見を、ひとつずつ。</h2></div><span>まずは平均から <ArrowRight size={14}/></span></div>
    <div className="unit-grid">{units.slice(1).map((u,index)=>{const i=index+1;return <button key={i} className={'unit-card '+(i===1?'featured':'')} onClick={()=>openUnit(i)}><div className="card-top"><span className="unit-number">UNIT {String(i).padStart(2,'0')}</span><span className={'topic-tag topic-'+Math.floor(index/2)}>{u.topic}</span></div><div className="mini-chart" aria-hidden="true">{[35,56,43,72,51].map((h,j)=><span key={j} style={{height:(h+(i*j*7)%35)*.5,opacity:.35+j*.14}}/>)}</div><h3>{u.title}</h3><p>{u.goal}</p><div className="card-footer"><span><Clock3 size={13}/>{u.time}</span><span>{complete.includes(i)?'計算クリア':i===1?'学んでみる':'教材プレビュー'} <ArrowRight size={15}/></span></div></button>})}</div>
@@ -69,3 +70,5 @@ export default function Home(){
  </div>
 }
 
+
+export default function Home(){return <MathCurriculum statistics={<StatisticsCourse/>}/>;}

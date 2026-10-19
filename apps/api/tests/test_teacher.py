@@ -9,7 +9,7 @@ from uuid import uuid4
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from fastapi import HTTPException, Request, Response
 from pydantic import ValidationError
-from app.ai.context import build_instructions, course_context
+from app.ai.context import build_instructions, course_context, build_math_instructions
 from app.ai import provider
 from app.api import teacher
 from app.repositories.conversations import ConversationStore, MAX_TURNS, TTL
@@ -125,6 +125,16 @@ class TeacherTests(unittest.TestCase):
             self.assertEqual(sum(series['counts']) + series['over80'], series['knownAgeTotal'])
             self.assertEqual(sum(series['source_5year_counts'][13:]), series['over65'])
         self.assertEqual(population['series'][1]['total'] - population['series'][1]['knownAgeTotal'], 2931838)
+
+    def test_math_topic_context_and_conversation_boundary(self):
+        text = build_math_instructions('fractions', 6, 'assessment')
+        self.assertIn('逆数', text)
+        self.assertNotIn('"answer"', text)
+        self.assertNotIn('"feedback"', text)
+        self.assertNotIn('ヒストグラム', text)
+        cid, _ = self.store.get(self.owner, 1, None)
+        with self.assertRaises(HTTPException):
+            self.store.get(self.owner, 101, cid)
 
     def test_global_rate_limit(self):
         for _ in range(12): teacher.check_rate()

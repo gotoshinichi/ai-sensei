@@ -1,9 +1,10 @@
 'use client';
 import {useState, type ReactNode} from 'react';
 import Fractions from './Fractions';
+import TeacherChat from './TeacherChat';
 const groups=[['A 数と計算','分数のかけ算・わり算','分数・小数・整数の混じった計算','文字を使った式'],['B 図形','拡大図と縮図','線対称・点対称（対称な図形）','円の面積','角柱・円柱の体積','概形とおよその面積'],['C 変化と関係','比例と反比例','比'],['D データの活用','代表値と度数分布表・ヒストグラム','統計的な問題解決','起こり得る場合（確率の基礎）']];
 export default function MathCurriculum({statistics}:{statistics:ReactNode}){
- const [selected,setSelected]=useState('');
- if(selected)return <><div className="curriculum-return"><button className="secondary" onClick={()=>setSelected('')}>← 小学6年生の算数メニュー</button><span>{selected==='statistics'?'D データの活用 ／ 代表値と度数分布表・ヒストグラム':'A 数と計算 ／ 分数のかけ算・わり算'}</span></div>{selected==='statistics'?statistics:<Fractions/>}</>;
- return <main className="curriculum-page"><p className="eyebrow">小学6年生 · 算数</p><h1>学びたい単元を選ぼう</h1><p>数、図形、関係、データ。小さな発見をつなげよう。</p>{groups.map(([title,...items],g)=><section key={title}><h2>{title}</h2><div className="curriculum-items">{items.map((name,i)=>{const ready=i===0&&(g===0||g===3);return <button key={name} disabled={!ready} onClick={()=>{setSelected(g===0?'fractions':'statistics');window.scrollTo(0,0)}}><strong>{name}</strong><span>{ready?'Introduction ＋ 8ユニット →':'教材準備中'}</span></button>})}</div></section>)}</main>;
+ const [selected,setSelected]=useState('');const [chat,setChat]=useState(false);
+ if(selected)return <><div className="curriculum-return"><button className="secondary" onClick={()=>{setSelected('');window.scrollTo(0,0)}}>← 小学6年生の算数メニュー</button><span>{selected==='statistics'?'D データの活用 ／ 代表値と度数分布表・ヒストグラム':'A 数と計算 ／ 分数のかけ算・わり算'}</span></div>{selected==='statistics'?statistics:<Fractions/>}</>;
+ return <><main className="curriculum-page"><p className="eyebrow">小学6年生 · 算数</p><h1>学びたい単元を選ぼう</h1><p>数、図形、関係、データ。小さな発見をつなげよう。</p>{groups.map(([title,...items],g)=><section key={title}><h2>{title}</h2><div className="curriculum-items">{items.map((name,i)=>{const ready=i===0&&(g===0||g===3);return <button key={name} disabled={!ready} onClick={()=>{setSelected(g===0?'fractions':'statistics');window.scrollTo(0,0)}}><strong>{name}</strong><span>{ready?'Introduction ＋ 8ユニット →':'教材準備中'}</span></button>})}</div></section>)}</main><TeacherChat topic="curriculum" open={chat} onOpen={()=>setChat(true)} onClose={()=>setChat(false)} unit={0} title="小学6年生の算数" stage="overview" values={[]} leveled={false}/></>;
 }

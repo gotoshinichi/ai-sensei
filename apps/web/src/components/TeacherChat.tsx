@@ -10,10 +10,10 @@ type Reply = { answer: string; conversation_id: string; mode: string };
 type Props = {
   open: boolean; onOpen: () => void; onClose: () => void;
   unit: number; title: string; stage: 'overview' | 'reading' | 'practice' | 'assessment';
-  values: number[]; leveled: boolean;
+  values: number[]; leveled: boolean; topic?: 'statistics' | 'fractions' | 'curriculum';
 };
 
-export default function TeacherChat({ open, onOpen, onClose, unit, title, stage, values, leveled }: Props) {
+export default function TeacherChat({ open, onOpen, onClose, unit, title, stage, values, leveled, topic = 'statistics' }: Props) {
   const [conversations, setConversations] = useState<Record<number, Conversation>>({});
   const [input, setInput] = useState('');
   const [busy, setBusy] = useState(false);
@@ -49,8 +49,8 @@ export default function TeacherChat({ open, onOpen, onClose, unit, title, stage,
     try {
       const response = await fetch('/api/chat', {
         method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: abort.signal,
-        body: JSON.stringify({ message: question.trim(), unit: id, stage,
-          ...(stage === 'practice' && id !== 6 && id !== 7 ? { values, leveled } : {}),
+        body: JSON.stringify({ message: question.trim(), unit: id, stage, topic,
+          ...(topic === 'statistics' && stage === 'practice' && id !== 6 && id !== 7 ? { values, leveled } : {}),
           ...(previous.id ? { conversation_id: previous.id } : {}) }),
       });
       const data = await response.json();
@@ -80,7 +80,7 @@ export default function TeacherChat({ open, onOpen, onClose, unit, title, stage,
     setErrors(e => ({ ...e, [id]: '' })); setInput('');
   }
 
-  const suggestions = stage === 'overview' ? ['この科目で何ができるようになる？', 'Unit 1から8の流れを教えて']
+  const suggestions = topic !== 'statistics' ? ['この学習の進め方を教えて', 'わからないところを相談したい'] : stage === 'overview' ? ['この科目で何ができるようになる？', 'Unit 1から8の流れを教えて']
     : unit === 6 || unit === 7 ? ['10歳はどの区間に入る？', unit === 7 ? '人口のグラフから何がわかる？' : '度数の数え方を教えて']
     : stage === 'practice' ? ['今の数を使って説明して', '平均と中央値はどう違う？']
     : ['ヒントをください', '前後のUnitとどうつながる？'];

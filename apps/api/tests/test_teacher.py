@@ -108,9 +108,23 @@ class TeacherTests(unittest.TestCase):
         text = build_instructions(3, 'practice', [9,2,6,4,4])
         self.assertIn('"visible_metrics": ["median"]', text)
         self.assertIn('"person": "E", "value": 4, "position": 3, "is_middle": true', text)
-        text = build_instructions(7, 'practice', [0,4,5,9,10])
-        self.assertIn('"lower_inclusive": 5, "upper_exclusive": 10, "people": 2', text)
-        self.assertIn('"lower_inclusive": 10, "upper_exclusive": 15, "people": 1', text)
+        text = build_instructions(7, 'practice', None)
+        self.assertIn('"lower_inclusive": 0, "upper_exclusive": 10, "people": 5', text)
+        self.assertIn('"lower_inclusive": 10, "upper_exclusive": 20, "people": 6', text)
+
+    def test_age_datasets_preserve_totals_and_context(self):
+        town = course_context()['datasets']['town_ages']
+        self.assertEqual(len(town['values']), 40)
+        for unit in (6, 7):
+            text = build_instructions(unit, 'practice', [0, 0, 0, 0, 0])
+            location = json.loads(text.split('# 現在の画面（データ）\n')[1].split('\n\n#')[0])
+            self.assertEqual([b['people'] for b in location['practice']['frequencies']], [5,6,8,7,6,4,3,1])
+            self.assertIsNone(location['practice']['learner_answers'])
+        population = course_context()['datasets']['japan_population']
+        for series in population['series']:
+            self.assertEqual(sum(series['counts']) + series['over80'], series['knownAgeTotal'])
+            self.assertEqual(sum(series['source_5year_counts'][13:]), series['over65'])
+        self.assertEqual(population['series'][1]['total'] - population['series'][1]['knownAgeTotal'], 2931838)
 
     def test_global_rate_limit(self):
         for _ in range(12): teacher.check_rate()

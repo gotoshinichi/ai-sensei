@@ -50,7 +50,7 @@ export default function TeacherChat({ open, onOpen, onClose, unit, title, stage,
       const response = await fetch('/api/chat', {
         method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: abort.signal,
         body: JSON.stringify({ message: question.trim(), unit: id, stage,
-          ...(stage === 'practice' ? { values, leveled } : {}),
+          ...(stage === 'practice' && id !== 6 && id !== 7 ? { values, leveled } : {}),
           ...(previous.id ? { conversation_id: previous.id } : {}) }),
       });
       const data = await response.json();
@@ -81,6 +81,7 @@ export default function TeacherChat({ open, onOpen, onClose, unit, title, stage,
   }
 
   const suggestions = stage === 'overview' ? ['この科目で何ができるようになる？', 'Unit 1から8の流れを教えて']
+    : unit === 6 || unit === 7 ? ['10歳はどの区間に入る？', unit === 7 ? '人口のグラフから何がわかる？' : '度数の数え方を教えて']
     : stage === 'practice' ? ['今の数を使って説明して', '平均と中央値はどう違う？']
     : ['ヒントをください', '前後のUnitとどうつながる？'];
   const context = stage === 'overview' ? '科目全体' : unit === 0 ? 'Introduction' : `Unit ${unit} · ${title}`;

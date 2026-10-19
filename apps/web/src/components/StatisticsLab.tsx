@@ -1,9 +1,11 @@
 import {BlockChart, FrequencyView, names, formatNumber as fmt} from './LearningCharts';
+import AgeFrequency from './AgeFrequency';
 
 type Stats={mean:number;median:number;modes:number[];total:number;count:number};
 type Props={unit:number;values:number[];onValues:(v:number[])=>void;stats:Stats|null;error:string;leveled:boolean;onLevel:(v:boolean)=>void};
 export const startingValues=(unit:number)=>unit===3?[9,2,6,4,4]:[2,4,4,6,9];
 export default function StatisticsLab({unit,values,onValues,stats,error,leveled,onLevel}:Props){
+  if(unit===6||unit===7) return <AgeFrequency key={unit} exercise histogram={unit===7}/>;
   const meanOnly=unit===1||unit===2, medianOnly=unit===3, frequencyOnly=unit===6||unit===7;
   const sorted=values.map((value,index)=>({value,index})).sort((a,b)=>a.value-b.value||a.index-b.index);
   function change(next:number[]){onValues(next);onLevel(false);}

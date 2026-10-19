@@ -20,7 +20,21 @@ def build_instructions(unit: int, stage: str, values: list[float] | None, levele
     course = course_context()
     location = {'unit': unit, 'title': course['units'][unit]['title'], 'stage': stage,
                 'learner_context': learner_context()}
-    if stage == 'practice' and values:
+    if stage == 'practice' and unit in (6, 7):
+        dataset = course['datasets']['town_ages']
+        bounds = dataset['boundaries']
+        location['practice'] = {
+            'original_values': dataset['values'], 'unit': '歳',
+            'visible_metrics': ['frequency'],
+            'screen_description': course['units'][unit]['practice_description'],
+            'learner_answers': None,
+            'frequencies': [
+                {'lower_inclusive': low, 'upper_exclusive': high,
+                 'people': sum(low <= v < high for v in dataset['values'])}
+                for low, high in zip(bounds, bounds[1:])
+            ],
+        }
+    elif stage == 'practice' and values:
         counts = Counter(values)
         most = max(counts.values())
         location['practice'] = {

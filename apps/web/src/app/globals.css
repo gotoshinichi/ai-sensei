@@ -112,18 +112,22 @@
 .science-source a{color:#286790;text-decoration:underline;text-underline-offset:3px}
 .subject-card:focus-visible,.science-topic:focus-visible{outline:3px solid #39799c;outline-offset:4px}
 @media(max-width:640px){.subject-grid,.science-topic-grid{grid-template-columns:minmax(0,1fr)}.subject-home{padding-top:30px}.subject-card{padding:26px}.science-banner{flex-wrap:wrap;padding:20px}.science-banner>span{margin-left:0}.science-detail{padding:22px 18px}}
-/* A neutral entry palette; subject colors begin with the subject cards. */
-.subject-theme{min-height:100dvh;background:radial-gradient(ellipse at 85% 0%,#eee8f7 0,transparent 55%),#faf7f2;color:#423b50}
-.subject-home .eyebrow{color:#77618d}
-.subject-home h1{color:#423b50}
-.subject-intro,.subject-footnote{color:#716779}
-.subject-home .subject-card{box-shadow:0 8px 28px #51425f08}
-.subject-home .subject-math{border-top:4px solid #689573}
-.subject-home .subject-science{border-top:4px solid #598caf}
-.subject-science>strong{border-top-color:#275b7d22}
-.subject-card:focus-visible{outline-color:#80649d}
-.account-bar{background:#f4f0f7;border-color:#e2dbe9;color:#655773}
-.account-bar button{border-color:#d2c6dd;color:#655074;background:#fffcff}
+/* White entry palette with restrained subject accents. */
+.subject-theme{min-height:100dvh;background:#fff;color:#30363b}
+.subject-home .eyebrow{color:#6b7278}
+.subject-home h1{color:#30363b}
+.subject-intro,.subject-footnote{color:#666e75}
+.subject-home .subject-card{background:#fff;border:1px solid #e1e5e8;box-shadow:0 4px 18px #20283005;color:#30363b}
+.subject-home .subject-card:hover{box-shadow:0 8px 24px #2028300c;border-color:#bbc4cb}
+.subject-home .subject-math .subject-icon{background:#f0f6f1;color:#487854}
+.subject-home .subject-science .subject-icon{background:#eff5fa;color:#376f96}
+.subject-home .subject-math>small,.subject-home .subject-math>strong{color:#487854}
+.subject-home .subject-science>small,.subject-home .subject-science>strong{color:#376f96}
+.subject-home .subject-card>strong{border-top-color:#e8ebed}
+.subject-home .subject-card p,.subject-home .subject-topics{color:#666e75}
+.subject-card:focus-visible{outline-color:#687b89}
+.account-bar{background:#fff;border-color:#e5e8eb;color:#606970}
+.account-bar button{border-color:#d8dee3;color:#4b555d;background:#fff}
 /* Science uses the same Unit navigation, with its own blue palette. */
 .science-theme .course-sidebar{background:#edf4fa;border-color:#d0e0ed}
 .science-theme .course-sidebar-brand,.science-theme .course-sidebar h2{color:#315f80}

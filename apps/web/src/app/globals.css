@@ -112,3 +112,28 @@
 .science-source a{color:#286790;text-decoration:underline;text-underline-offset:3px}
 .subject-card:focus-visible,.science-topic:focus-visible{outline:3px solid #39799c;outline-offset:4px}
 @media(max-width:640px){.subject-grid,.science-topic-grid{grid-template-columns:minmax(0,1fr)}.subject-home{padding-top:30px}.subject-card{padding:26px}.science-banner{flex-wrap:wrap;padding:20px}.science-banner>span{margin-left:0}.science-detail{padding:22px 18px}}
+/* A neutral entry palette; subject colors begin with the subject cards. */
+.subject-theme{min-height:100dvh;background:radial-gradient(ellipse at 85% 0%,#eee8f7 0,transparent 55%),#faf7f2;color:#423b50}
+.subject-home .eyebrow{color:#77618d}
+.subject-home h1{color:#423b50}
+.subject-intro,.subject-footnote{color:#716779}
+.subject-home .subject-card{box-shadow:0 8px 28px #51425f08}
+.subject-home .subject-math{border-top:4px solid #689573}
+.subject-home .subject-science{border-top:4px solid #598caf}
+.subject-science>strong{border-top-color:#275b7d22}
+.subject-card:focus-visible{outline-color:#80649d}
+.account-bar{background:#f4f0f7;border-color:#e2dbe9;color:#655773}
+.account-bar button{border-color:#d2c6dd;color:#655074;background:#fffcff}
+/* Science uses the same Unit navigation, with its own blue palette. */
+.science-theme .course-sidebar{background:#edf4fa;border-color:#d0e0ed}
+.science-theme .course-sidebar-brand,.science-theme .course-sidebar h2{color:#315f80}
+.science-theme .course-sidebar-brand small,.science-theme .course-sidebar-note,.science-theme .course-unit-link small{color:#59778e}
+.science-theme .course-unit-link{color:#46677f}
+.science-theme .course-unit-link:not(:disabled):hover{background:#e0edf7}
+.science-theme .course-unit-link.is-current{background:#dcecf8;border-color:#bcd5e8;color:#234f70}
+.science-theme .course-unit-number{background:#deebf5;color:#56748a}
+.science-theme .is-current .course-unit-number{background:#3d769f;color:white}
+.science-theme .course-unit-link:focus-visible,.science-theme .course-menu-toggle:focus-visible{outline-color:#467fa7}
+.course-unit-link:disabled{cursor:default;opacity:.65}
+.course-unit-link:disabled:hover{background:transparent}
+@media(prefers-reduced-motion:reduce){.subject-card{transition:none}.subject-card:hover{transform:none}}

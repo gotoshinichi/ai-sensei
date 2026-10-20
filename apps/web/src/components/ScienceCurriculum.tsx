@@ -2,6 +2,7 @@
 
 import {useState} from 'react';
 import {ArrowRight, FlaskConical} from 'lucide-react';
+import CourseNavigation from './CourseNavigation';
 
 const source='https://ja.wikibooks.org/wiki/小学校理科/参考書6学年';
 const topics=[
@@ -23,13 +24,15 @@ export default function ScienceCurriculum({onBack}:{onBack:()=>void}){
  const select=(id:string|null)=>{setSelected(id);window.scrollTo(0,0)};
  return <div className="science-theme">
   <div className="curriculum-return"><button className="secondary" onClick={onBack}>← 科目を選ぶ</button>{current&&<button className="secondary" onClick={()=>select(null)}>← 理科の単元一覧</button>}<span>小学6年生 ／ 理科{current&&` ／ ${current.title}`}</span></div>
+  <div className={current?'course-layout':'science-overview'}>
+  {current&&<CourseNavigation key={current.id} subject="理科" title={current.title} selected={0} onSelect={()=>select(current.id)} items={[{label:'Introduction',title:'この単元で学ぶこと'},...Array.from({length:8},(_,i)=>({label:`Unit ${i+1}`,title:'教材準備中',disabled:true}))]}/>}
   <main className="curriculum-page science-page">
    {current?<section className="science-detail">
     <p className="eyebrow">{current.group} ／ 単元の案内</p><h1>{current.title}</h1>
     <p className="science-question">{current.question}</p>
     <h2>この単元で目指すこと</h2><p>{current.goal}</p>
     <h2>学びのキーワード</h2><ul className="science-keywords">{current.keywords.map(k=><li key={k}>{k}</li>)}</ul>
-    <div className="science-preparing"><strong>Introduction ＋ Unit 1〜8 は準備中です</strong><p>授業・練習問題・確認問題は、これから順に追加します。</p></div>
+    <div className="science-preparing"><strong>Unit 1〜8 の授業は準備中です</strong><p>授業・練習問題・確認問題は、これから順に追加します。</p></div>
     <button className="secondary" onClick={()=>select(null)}>ほかの単元を見てみよう</button>
    </section>:<>
     <p className="eyebrow">小学6年生 · 理科</p><h1>自然の「なぜ？」を、見つけよう。</h1>
@@ -39,6 +42,6 @@ export default function ScienceCurriculum({onBack}:{onBack:()=>void}){
    </>}
    <p className="science-teacher-note">理科のAI先生は準備中です。</p>
    <p className="science-source">単元構成の参考：<a href={source} target="_blank" rel="noreferrer">Wikibooks「小学校理科／参考書6学年」</a>。掲載項目をこのサービス向けに整理し、問いと目標は独自に作成しています。</p>
-  </main>
+  </main></div>
  </div>;
 }

@@ -10,7 +10,7 @@ export default function SubjectHome({statistics}:{statistics:ReactNode}){
  const choose=(next:typeof subject)=>{setSubject(next);window.scrollTo(0,0)};
  if(subject==='math')return <MathCurriculum statistics={statistics} onBack={()=>choose(null)}/>;
  if(subject==='science')return <ScienceCurriculum onBack={()=>choose(null)}/>;
- return <main className="curriculum-page subject-home">
+ return <div className="subject-theme"><main className="curriculum-page subject-home">
   <p className="eyebrow">まなびのアトリエ ／ 小学6年生</p>
   <h1>今日は、どんな発見をしよう？</h1>
   <p className="subject-intro">数のふしぎも、自然のふしぎも。<br/>気になる科目から、学びをはじめよう。</p>
@@ -29,5 +29,5 @@ export default function SubjectHome({statistics}:{statistics:ReactNode}){
    </button>
   </div>
   <p className="subject-footnote">算数は一部の授業を体験できます。理科は単元の案内を公開中です。</p>
- </main>;
+ </main></div>;
 }

@@ -176,3 +176,15 @@
 .fraction-unit-one .answer-fraction{width:92px}
 .fraction-unit-one select:focus-visible,.fraction-unit-one input:focus-visible{outline:3px solid #6a9265;outline-offset:3px}
 @media(max-width:540px){.editable-fraction{width:52px}.editable-fraction select{font-size:21px}.fraction-share{padding:16px 12px}.fraction-quiz{padding:16px 10px}.fraction-unit-one .steps button{font-size:10px;padding:10px 3px}.fraction-unit-one h2{font-size:19px}.fraction-editor{padding:20px 8px}}
+/* Pizza: equal thirds connect a quantity with its number of pieces. */
+.pizza-discovery{border:1px solid #e7ddcb;border-radius:16px;padding:24px;background:#fffdf8;margin:24px 0 36px}
+.pizza-discovery h2{margin-top:0}
+.pizza-workspace{display:grid;grid-template-columns:minmax(160px,240px) minmax(0,1fr);gap:24px;align-items:center;margin:24px 0}
+.pizza-workspace>svg{max-width:240px;justify-self:center}
+.pizza-count{font-weight:700;color:#70562f}
+.pizza-controls .primary:disabled{opacity:.55;cursor:default}
+.pizza-equations{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.pizza-equations>div{padding:16px;background:white;border:1px solid #e9e1d2;border-radius:12px}
+.pizza-equations h3{font-size:13px;line-height:1.8;margin:0}
+.pizza-equations p{font-size:13px}
+@media(max-width:640px){.pizza-discovery{padding:18px 14px}.pizza-workspace,.pizza-equations{grid-template-columns:minmax(0,1fr)}.pizza-workspace{gap:8px}.pizza-controls{text-align:center}}

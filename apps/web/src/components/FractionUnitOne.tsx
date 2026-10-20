@@ -1,6 +1,7 @@
 'use client';
 
 import {useState} from 'react';
+import PizzaFractions from './PizzaFractions';
 import MathFraction, {Equation,FractionResult} from './MathFraction';
 import course from '../../../../content/courses/math-grade6-fractions/v1/course.json';
 
@@ -51,6 +52,7 @@ export default function FractionUnitOne({onStage}:{onStage:(step:number)=>void})
   <div className="goal-box">目標：{u.goal}</div>
   <div className="steps">{['読んでみよう','さわってみよう','たしかめよう'].map((label,i)=><button key={label} className={step===i?'current':''} aria-current={step===i?'step':undefined} onClick={()=>go(i)}>{i+1} {label}</button>)}</div>
   {step===0?<div className="fraction-reading">
+   <PizzaFractions/>
    <h2>「3でわる」を、かけ算で表せるかな？</h2>
    <p>6 mのリボンを3人で同じ長さに分けます。1人分は、6 ÷ 3 = 2で、2 mです。</p>
    <p>「3等分した1つ分」を「<MathFraction n={1} d={3}/>倍」と表すと、同じことをかけ算でも書けます。</p>

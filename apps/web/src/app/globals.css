@@ -141,3 +141,38 @@
 .course-unit-link:disabled{cursor:default;opacity:.65}
 .course-unit-link:disabled:hover{background:transparent}
 @media(prefers-reduced-motion:reduce){.subject-card{transition:none}.subject-card:hover{transform:none}}
+/* Unit 1: readable fractions and an equation that can be edited in place. */
+.math-fraction{display:inline-flex;flex-direction:column;align-items:stretch;vertical-align:middle;text-align:center;line-height:1.2;margin:0 .15em;min-width:1.25em;font-variant-numeric:tabular-nums}
+.math-fraction>span:first-child{border-bottom:2px solid currentColor;padding:0 .18em .12em}
+.math-fraction>span:last-child{padding:.12em .18em 0}
+.fraction-equation{display:flex;align-items:center;flex-wrap:wrap;gap:.4em;font-size:clamp(20px,3vw,28px);line-height:1.8;margin:18px 0;color:#27583d}
+.fraction-unit-one p{line-height:2.15}
+.fraction-unit-one .steps{margin:24px 0}
+.fraction-unit-one h2{font-size:22px;margin:32px 0 16px;line-height:1.7}
+.fraction-unit-one .formula-panel .math-fraction{font-size:1em}
+.fraction-unit-one .formula-panel .fraction-equation{margin:12px 0}
+.fraction-share{margin:24px 0;padding:22px;border:1px solid #d8e4e7;background:#f7fafb;border-radius:14px}
+.fraction-share figcaption{font-size:16px;font-weight:700;color:#3c5969}
+.fraction-share p{font-size:13px;color:#546872}
+.share-label{display:flex;align-items:center;gap:7px;margin:16px 0 10px;font-size:14px}
+.share-grid{display:grid;gap:4px}
+.share-cell{display:block;height:34px;border-radius:4px;border:1px solid #b8cdd6}
+.share-cell.original{background:#dce9ef}.share-cell.taken{background:#589273;border-color:#427c5d}.share-cell.empty{background:transparent;border-style:dashed}
+.fraction-presets{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0}
+.fraction-presets [aria-pressed=true]{background:#e6f0e5;border-color:#709767}
+.fraction-editor{padding:24px 16px;background:#f1f6ed;border:1px solid #cddfce;border-radius:14px;margin:24px 0}
+.editable-equation{display:flex;align-items:center;justify-content:center;gap:clamp(8px,2vw,24px);font-size:clamp(24px,4vw,36px)}
+.editable-fraction{display:inline-flex;flex-direction:column;gap:8px;width:80px;flex-shrink:0;position:relative;padding:0 4px}
+.editable-fraction:after{content:'';position:absolute;top:50%;left:0;right:0;border-top:2px solid #315743;pointer-events:none}
+.editable-fraction select,.fraction-unit-one .editable-fraction input{height:48px;width:100%;min-width:0;padding:4px;text-align:center;font-size:24px;font-family:inherit;color:#315743;background:#fff;border:1px solid #a9c4ad;border-radius:6px}
+.editable-equation output{min-width:1.5em;text-align:center;color:#26593b}
+.fraction-editor>p{text-align:center;font-size:12px;color:#5a705b;margin-bottom:0}
+.fraction-quiz{border:1px solid #dce5d5;border-radius:12px;padding:20px;margin:26px 0;min-width:0}
+.fraction-quiz legend{padding:0 8px;font-weight:700;font-size:16px}
+.fraction-quiz>label{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:8px;cursor:pointer;min-height:48px}
+.fraction-quiz>label:has(input:checked){background:#edf4e9}
+.fraction-quiz input[type=radio]{accent-color:#417452;width:20px;height:20px;flex-shrink:0}
+.fraction-quiz label .fraction-equation{font-size:22px;margin:0}
+.fraction-unit-one .answer-fraction{width:92px}
+.fraction-unit-one select:focus-visible,.fraction-unit-one input:focus-visible{outline:3px solid #6a9265;outline-offset:3px}
+@media(max-width:540px){.editable-fraction{width:52px}.editable-fraction select{font-size:21px}.fraction-share{padding:16px 12px}.fraction-quiz{padding:16px 10px}.fraction-unit-one .steps button{font-size:10px;padding:10px 3px}.fraction-unit-one h2{font-size:19px}.fraction-editor{padding:20px 8px}}

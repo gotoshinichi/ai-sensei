@@ -1,0 +1,19 @@
+'use client';
+import {useState} from 'react';
+
+type Item={label:string;title:string};
+export default function CourseNavigation({title,items,selected,onSelect}:{title:string;items:Item[];selected:number;onSelect:(index:number)=>void}){
+ const [open,setOpen]=useState(false);
+ return <aside className="course-sidebar">
+   <div className="course-sidebar-brand"><span>まなびのアトリエ</span><small>小学6年生 · 算数</small></div>
+   <p className="eyebrow">YOUR LEARNING PATH</p><h2>{title}</h2>
+   <button className="secondary course-menu-toggle" aria-expanded={open} aria-controls="course-unit-links" onClick={()=>setOpen(!open)}>{open?'ユニット一覧を閉じる':'ユニット一覧を開く'}</button>
+   <nav id="course-unit-links" className={open?'is-open':''} aria-label={`${title}のユニット`}>
+    {items.map((item,i)=><button key={item.label} className={'course-unit-link '+(selected===i?'is-current':'')} aria-current={selected===i?'page':undefined} onClick={()=>{onSelect(i);setOpen(false);window.scrollTo(0,0)}}>
+      <span className="course-unit-number">{item.label==='Home'?'⌂':item.label==='Introduction'?'✧':item.label.replace('Unit ','').padStart(2,'0')}</span>
+      <span><small>{item.label}</small><strong>{item.title}</strong></span>
+    </button>)}
+   </nav>
+   <p className="course-sidebar-note">きみのペースで、少しずつ。</p>
+ </aside>;
+}

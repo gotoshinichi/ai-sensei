@@ -32,3 +32,39 @@
 .fraction-unit-grid{margin:26px 0}.fraction-unit-grid .unit-card{display:flex;flex-direction:column;min-width:0}.fraction-unit-grid .card-footer{margin-top:auto;padding-top:18px}.fraction-card-symbol{display:grid;place-items:center;width:52px;height:52px;margin:20px 0;background:#edf4ee;color:#32775d;border-radius:14px;font-size:32px}.fraction-unit-grid .unit-card h3{font-size:17px}.fraction-unit-grid .unit-card>p{font-size:13px}
 /* Keep the close control above sticky navigation and inside the viewport. */
 .chat-panel{z-index:100;bottom:16px;top:auto;height:min(650px,calc(100dvh - 32px));max-height:calc(100dvh - 32px)}.chat-header{flex-shrink:0}.chat-header .icon-button{flex-shrink:0;min-width:44px;min-height:44px}.chat-messages{min-height:0}.chat-fab{z-index:90}
+/* Shared vertical learning path for statistics and fractions. */
+.course-layout{display:grid;grid-template-columns:260px minmax(0,1fr);align-items:start;max-width:1500px;margin:0 auto}
+.course-layout>.curriculum-page{width:100%;min-width:0;padding:32px 32px 100px}
+.course-sidebar{position:sticky;top:80px;max-height:calc(100dvh - 96px);overflow-y:auto;padding:28px 18px;background:#f5f7ef;border-right:1px solid #e0e7d7;scrollbar-width:thin}
+.course-sidebar-brand{display:flex;flex-direction:column;gap:8px;padding:0 10px 24px;color:#416f50;font-weight:700;font-size:18px}
+.course-sidebar-brand small{font-size:11px;font-weight:400;color:#7d8d74}
+.course-sidebar .eyebrow{margin:0 10px 8px}
+.course-sidebar h2{font-size:15px;line-height:1.8;margin:0 10px 20px;color:#526b48}
+.course-sidebar nav{display:flex;flex-direction:column;gap:5px}
+.course-unit-link{width:100%;display:flex;align-items:center;gap:12px;padding:11px 10px;background:transparent;border:1px solid transparent;border-radius:12px;text-align:left;color:#697d5f}
+.course-unit-link:hover{background:#ecf1e5}
+.course-unit-link.is-current{background:#e4eedc;border-color:#cfdfc3;color:#305e3c}
+.course-unit-number{display:grid;place-items:center;flex-shrink:0;width:34px;height:34px;border-radius:50%;background:#e9eee1;color:#718763;font-size:12px}
+.is-current .course-unit-number{background:#537f50;color:white}
+.course-unit-link>span:last-child{min-width:0}
+.course-unit-link small{display:block;font-size:10px;letter-spacing:.06em;color:#819173;margin-bottom:3px}
+.course-unit-link strong{display:block;font-size:12px;font-weight:600;line-height:1.6;overflow-wrap:anywhere}
+.course-unit-link:focus-visible,.course-menu-toggle:focus-visible{outline:3px solid #5b8861;outline-offset:2px}
+.course-sidebar-note{margin:25px 10px 0;font-size:11px;color:#859279}
+.course-menu-toggle{display:none}
+.course-layout .unit-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.course-layout .chat-panel{margin:0}
+@media(max-width:900px){
+ .course-layout{grid-template-columns:minmax(0,1fr)}
+ .course-sidebar{position:static;max-height:none;border-right:0;border-bottom:1px solid #e0e7d7;padding:18px 24px}
+ .course-sidebar-brand,.course-sidebar>.eyebrow,.course-sidebar-note{display:none}
+ .course-sidebar h2{margin:0 0 12px;font-size:14px}
+ .course-menu-toggle{display:inline-flex}
+ .course-sidebar nav{display:none;margin-top:12px}
+ .course-sidebar nav.is-open{display:flex}
+ .course-layout>.curriculum-page{padding:24px 20px 100px}
+}
+@media(max-width:540px){
+ .course-layout .unit-grid{grid-template-columns:minmax(0,1fr)}
+ .course-layout .fraction-lesson{padding:20px 16px}
+}

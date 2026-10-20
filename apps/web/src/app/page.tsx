@@ -6,6 +6,7 @@ import TeacherChat from '@/components/TeacherChat';
 import StatisticsLab, {startingValues} from '@/components/StatisticsLab';
 import LessonReading from '@/components/LessonReading';
 import MathCurriculum from '@/components/MathCurriculum';
+import CourseNavigation from '@/components/CourseNavigation';
 
 type Stats = {mean:number; median:number; modes:number[];total:number;count:number};
 type Grade = {correct:boolean;score:number;max_score:number;feedback:string;writing_feedback:string;writing_status:string};
@@ -34,7 +35,7 @@ function StatisticsCourse(){
 
  return <div className="app-shell">
   <div className="main-shell">
-  <main className="curriculum-page"><nav className="fraction-nav" aria-label="統計のユニット"><button className="secondary" onClick={()=>setView('home')}>単元の案内</button>{units.map((u,i)=><button className="secondary" key={i} aria-pressed={view==='lesson'&&unit===i} onClick={()=>openUnit(i)}>{i===0?'Introduction':`Unit ${i}`} · {u.short}</button>)}</nav>
+  <div className="course-layout"><CourseNavigation title="代表値と度数分布表・ヒストグラム" items={[{label:'Home',title:'単元の案内'},...units.map((u,i)=>({label:i===0?'Introduction':`Unit ${i}`,title:u.short}))]} selected={view==='home'?0:unit+1} onSelect={i=>i===0?setView('home'):openUnit(i-1)}/><main className="curriculum-page">
   {view==='home'?<>
    <div className="welcome"><div><p className="eyebrow">LET’S FIND SOMETHING NEW</p><h1>「なるほど！」を、見つけよう。</h1><p>身近な数をながめると、世界がちょっとおもしろくなる。</p></div><span className="welcome-note"><Sparkles size={16}/> 今日も、ひとつの発見から。</span></div>
    <section className="hero"><div className="hero-copy"><div className="subject-pill"><BookOpen size={14}/> 算数 · 小学6年生</div><h2>きみも、<br/><span className="title-phrase">データ探偵に</span><span className="title-phrase">なろう。</span></h2><p>平均、中央値、最頻値、ヒストグラム。<br/>数にかくれたひみつを、いっしょに見つけよう。</p><div className="hero-meta"><span><BookOpen size={15}/> 8つのユニット</span><span><Clock3 size={15}/> 1回 約20分</span></div><button className="primary" onClick={()=>openUnit(0)}>学びをはじめる <ArrowRight size={17}/></button></div><div className="hero-art" aria-hidden="true"><div className="orbit orbit-one"/><div className="orbit orbit-two"/><div className="art-star">✧</div><div className="art-chart"><div className="art-chart-label">A LITTLE DISCOVERY <span>↗</span></div><div className="art-bars">{[42,72,57,96,77].map((h,i)=><div key={i} style={{height:h,background:['#c9e4d5','#88bda3','#b2d6c1','#438c71','#9ac8ad'][i]}}/>)}</div><div className="art-axis">数をならべると、見えてくる。</div></div><div className="art-chip chip-one">平均 <b>5</b></div><div className="art-chip chip-two"><Sparkles size={17}/> なるほど！</div><div className="art-pencil"/><div className="art-dots">• • •<br/>• • •<br/>• • •</div></div></section>
@@ -53,7 +54,7 @@ function StatisticsCourse(){
    </div><aside className="lesson-aside"><div className="teacher-card"><span className="teacher-symbol"><Sparkles size={25}/></span><h3>「どうして？」を<br/>いっしょに考えよう。</h3><p>つまずいたら、少しだけヒント。<br/>きみのペースで大丈夫。</p><button className="secondary" onClick={()=>setChatOpen(true)}>先生に聞いてみる <ArrowRight size={15}/></button><small>科目全体の流れを踏まえて答えます</small></div><div className="lesson-tip"><Lightbulb size={18}/><h4>学びのコツ</h4><p>間違えても大丈夫。<br/>「なぜそうなるの？」を考えることが、発見への近道だよ。</p></div></aside></div>
   </>}
   <footer><span><Leaf size={14}/> 小さな発見を、積み重ねよう。</span><span>ローカル体験版 · 再読み込みで履歴はリセットされます</span></footer>
-  </main></div>
+  </main></div></div>
   <TeacherChat key={chatEpoch} open={chatOpen} onOpen={()=>setChatOpen(true)} onClose={()=>setChatOpen(false)}
     unit={view==='home'?0:unit} title={current.topic}
     stage={view==='home'?'overview':step===0?'reading':step===1?'practice':'assessment'} values={values} leveled={leveled}/>

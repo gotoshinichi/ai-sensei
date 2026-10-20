@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
 import './globals.css';
 import AuthGate from '@/components/AuthGate';
-export const metadata: Metadata = {title:'まなびのアトリエ | データ探偵になろう',description:'小学校高学年のための、さわって学ぶ統計入門'};
+export const metadata: Metadata = {title:'まなびのアトリエ | 小学6年生の算数・理科',description:'小学6年生の算数と理科。問いと発見から学ぶ学習プラットフォーム。'};
 export default function RootLayout({children}:{children:React.ReactNode}) {return <html lang="ja"><body><AuthGate>{children}</AuthGate></body></html>}

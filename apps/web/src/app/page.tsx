@@ -5,7 +5,7 @@ import {units} from '@/lib/course';
 import TeacherChat from '@/components/TeacherChat';
 import StatisticsLab, {startingValues} from '@/components/StatisticsLab';
 import LessonReading from '@/components/LessonReading';
-import MathCurriculum from '@/components/MathCurriculum';
+import SubjectHome from '@/components/SubjectHome';
 import CourseNavigation from '@/components/CourseNavigation';
 
 type Stats = {mean:number; median:number; modes:number[];total:number;count:number};
@@ -63,4 +63,4 @@ function StatisticsCourse(){
 }
 
 
-export default function Home(){return <MathCurriculum statistics={<StatisticsCourse/>}/>;}
+export default function Home(){return <SubjectHome statistics={<StatisticsCourse/>}/>;}

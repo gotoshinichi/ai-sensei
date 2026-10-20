@@ -68,3 +68,47 @@
  .course-layout .unit-grid{grid-template-columns:minmax(0,1fr)}
  .course-layout .fraction-lesson{padding:20px 16px}
 }
+/* Subject entry and the blue science curriculum. */
+.subject-home{padding-top:64px;min-height:85dvh}
+.subject-home h1{font-size:clamp(26px,4vw,38px);line-height:1.6}
+.subject-intro{color:#667562;line-height:2}
+.subject-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;margin:36px 0}
+.subject-card{text-align:left;padding:34px;border:1px solid #d5e3ce;border-radius:22px;background:#f1f6eb;color:#315b3d;transition:transform .15s,box-shadow .15s}
+.subject-card:hover{transform:translateY(-3px);box-shadow:0 12px 28px #274d3512}
+.subject-icon{display:grid;place-items:center;width:72px;height:72px;border-radius:20px;background:#fff9;margin-bottom:24px}
+.subject-card>small{display:block;font-size:11px;letter-spacing:.16em}
+.subject-card h2{font-size:32px;margin:8px 0 14px}
+.subject-card p{font-size:15px;line-height:1.9;margin:0 0 24px}
+.subject-topics{display:block;font-size:12px;line-height:1.8;margin-bottom:28px}
+.subject-card>strong{display:flex;align-items:center;justify-content:space-between;border-top:1px solid #315b3d22;padding-top:20px;font-size:14px}
+.subject-science{background:#edf5fc;border-color:#cbdfea;color:#275b7d}
+.subject-footnote{font-size:12px;color:#657560}
+.science-theme{background:#f5f9fc;min-height:100dvh;color:#304e65;--green:#326e96;--line:#d6e3ed}
+.science-theme .curriculum-return{background:#e9f2f9;border-color:#d0e0eb}
+.science-theme .secondary{background:#fff;color:#285d80;border-color:#bed4e4}
+.science-theme .eyebrow{color:#4b799b}
+.science-page h1{font-size:clamp(25px,3.5vw,34px);line-height:1.6}
+.science-page>p{line-height:1.9}
+.science-banner{display:flex;align-items:center;gap:20px;padding:24px;background:#e4eff8;border:1px solid #cfdfec;border-radius:18px;margin:30px 0;color:#315f80}
+.science-banner>svg{flex-shrink:0}
+.science-banner p{font-size:13px;margin:4px 0 0}
+.science-banner>span{margin-left:auto;white-space:nowrap;font-size:12px}
+.science-topic-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.science-topic{text-align:left;display:flex;flex-direction:column;align-items:flex-start;padding:24px;background:white;color:#304e65;border:1px solid #d5e2ec;border-radius:16px}
+.science-topic:hover{border-color:#79a6c7;background:#fafdff}
+.science-status{font-size:10px;padding:3px 9px;border-radius:20px;background:#eaf3fa;color:#437394}
+.science-topic h3{font-size:18px;margin:16px 0 8px}
+.science-topic p{font-size:13px;line-height:1.9;margin:0 0 24px;color:#577084}
+.science-topic>strong{display:flex;gap:12px;align-items:center;font-size:12px;color:#356c93;margin-top:auto}
+.science-detail{background:white;border:1px solid #d5e2ec;border-radius:20px;padding:32px}
+.science-question{font-size:20px;line-height:1.9;color:#326e96}
+.science-detail h2{font-size:18px;margin-top:30px}
+.science-keywords{display:flex;flex-wrap:wrap;gap:10px;list-style:none;padding:0}
+.science-keywords li{padding:7px 12px;border-radius:10px;background:#eef5fb;font-size:13px}
+.science-preparing{margin:28px 0;padding:20px;border-radius:12px;background:#f1f5f8;font-size:13px}
+.science-preparing p{margin:6px 0 0}
+.science-teacher-note,.science-source{font-size:12px;color:#566f82}
+.science-source{border-top:1px solid #d5e2ec;padding-top:20px}
+.science-source a{color:#286790;text-decoration:underline;text-underline-offset:3px}
+.subject-card:focus-visible,.science-topic:focus-visible{outline:3px solid #39799c;outline-offset:4px}
+@media(max-width:640px){.subject-grid,.science-topic-grid{grid-template-columns:minmax(0,1fr)}.subject-home{padding-top:30px}.subject-card{padding:26px}.science-banner{flex-wrap:wrap;padding:20px}.science-banner>span{margin-left:0}.science-detail{padding:22px 18px}}

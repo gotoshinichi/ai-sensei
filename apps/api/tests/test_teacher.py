@@ -136,6 +136,31 @@ class TeacherTests(unittest.TestCase):
         with self.assertRaises(HTTPException):
             self.store.get(self.owner, 101, cid)
 
+    def test_fraction_v2_curriculum_and_unit_validation(self):
+        text = build_math_instructions('fractions', 6, 'assessment')
+        context = json.loads(text.split('以下はサーバーが選んだ教材です。\n')[1])
+        self.assertEqual(context['course']['version'], '2.0.0')
+        self.assertEqual(len(context['course']['units']), 6)
+        self.assertEqual(context['current_unit_id'], 'fractions-v2-challenge')
+        self.assertNotIn('wordQuestions', text)
+        self.assertNotIn('answer', context['course']['units'][5])
+        for unit in (7, 8, 99):
+            with self.assertRaises(ValidationError):
+                teacher.Question(message='質問', topic='fractions', unit=unit)
+        teacher.Question(message='質問', topic='statistics', unit=8)
+        with self.assertRaises(ValidationError):
+            teacher.Question(message='質問', topic='statistics', unit=9)
+
+    def test_fraction_v1_history_cannot_enter_v2(self):
+        old_id, _ = self.store.get(self.owner, 101, None)
+        with patch.object(teacher, 'generate', return_value='説明') as generate:
+            with self.assertRaises(HTTPException) as error:
+                self.ask(topic='fractions', unit=1, conversation_id=old_id)
+            self.assertEqual(error.exception.status_code, 404)
+            generate.assert_not_called()
+            reply = self.ask(topic='fractions', unit=1)
+            self.assertEqual(self.store.items[reply['conversation_id']].unit, 301)
+
     def test_global_rate_limit(self):
         for _ in range(12): teacher.check_rate()
         with self.assertRaises(HTTPException) as error: teacher.check_rate()

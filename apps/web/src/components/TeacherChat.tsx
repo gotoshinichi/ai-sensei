@@ -92,7 +92,7 @@ export default function TeacherChat({ open, onOpen, onClose, unit, title, stage,
       <div><b>いっしょに考えるAI先生</b><small>{health?.mode === 'mock' ? 'デモ応答' : 'OpenAI'} · {context}</small></div>
       <button className="icon-button" aria-label="チャットを閉じる" onClick={onClose}><X size={20}/></button>
     </div>
-    <div className="chat-context"><BookContext/> 科目の目標と全8ユニットを踏まえて答えます。</div>
+    <div className="chat-context"><BookContext/> 単元の目標と各ユニットの流れを踏まえて答えます。</div>
     <div className="chat-messages" aria-live="polite">
       <div className="message assistant">こんにちは！ 数のひみつをいっしょに探そう。{stage === 'overview' ? 'この科目で学ぶことも、案内できるよ。' : '今のユニットについて、どんなことが気になった？'}<small>{health?.mode === 'mock' ? '現在は接続テスト用のデモモードです。' : 'AIもまちがえることがあります。教材と比べながら考えよう。'}</small></div>
       {current.messages.map((m, i) => <div className={'message ' + m.role} key={i}>{m.text}</div>)}

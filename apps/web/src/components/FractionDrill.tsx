@@ -1,7 +1,7 @@
 'use client';
 
 import {useEffect,useRef,useState} from 'react';
-import MathFraction,{Equation,FractionResult} from './MathFraction';
+import MathFraction,{Equation,FractionResult,reduced} from './MathFraction';
 import {fractionDrill,gradeDrill,type DrillAnswer,type DrillQuestion} from '@/lib/fractionDrill';
 
 const freshAnswers=(questions:DrillQuestion[]):DrillAnswer[]=>questions.map(()=>({n:'',d:'1'}));
@@ -9,7 +9,7 @@ const statusLabels={correct:'○ 正解',incorrect:'× もう一度',blank:'未�
 function Problem({question}:{question:DrillQuestion}){
  return <><FractionResult n={question.left[0]} d={question.left[1]}/><span>{question.op}</span><FractionResult n={question.right[0]} d={question.right[1]}/></>;
 }
-export default function FractionDrill({active,questions=fractionDrill,hint='最後の2問は、ピザのように「何切れ分あるか」を考えてみよう。'}:{active:boolean;questions?:DrillQuestion[];hint?:string}){
+export default function FractionDrill({active,questions=fractionDrill,reductionHint=false,hint='最後の2問は、ピザのように「何切れ分あるか」を考えてみよう。'}:{active:boolean;questions?:DrillQuestion[];hint?:string;reductionHint?:boolean}){
  const [answers,setAnswers]=useState(()=>freshAnswers(questions));
  const [results,setResults]=useState(false);
  const title=useRef<HTMLHeadingElement>(null);
@@ -26,6 +26,7 @@ export default function FractionDrill({active,questions=fractionDrill,hint='最�
     <Equation><Problem question={q}/><span>＝</span><FractionResult n={q.answer[0]} d={q.answer[1]}/></Equation>
     <div className="drill-answer-review"><span>あなたの答え：</span>{grades[i]==='blank'?<span>未回答（空欄があります）</span>:grades[i]==='invalid'?<span>分子「{answers[i].n}」／分母「{answers[i].d}」：範囲内の整数を入力してね。</span>:<MathFraction n={answers[i].n} d={answers[i].d}/>}</div>
     <p>正解：<FractionResult n={q.answer[0]} d={q.answer[1]}/></p>
+    {reductionHint&&grades[i]==='correct'&&reduced(Number(answers[i].n),Number(answers[i].d))[1]!==Number(answers[i].d)&&<p>値は正解です。さらに約分すると <FractionResult n={Number(answers[i].n)} d={Number(answers[i].d)}/> になります。</p>}
    </li>)}</ol>
    <div className="button-row"><button className="primary" onClick={()=>setResults(false)}>答えを直してもう一度</button><button className="secondary" onClick={()=>{setAnswers(freshAnswers(questions));setResults(false)}}>空欄にして10問やり直す</button></div>
   </>:<>

@@ -1,0 +1,67 @@
+const {test}=require('node:test');
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const path=require('node:path');
+const {createRequire}=require('node:module');
+const ts=require('typescript');
+const React=require('react');
+const {renderToStaticMarkup}=require('react-dom/server');
+const root=path.resolve(__dirname,'../src');
+const cache=new Map();
+function load(filename){
+ filename=path.resolve(filename);
+ if(filename.endsWith('.json'))return JSON.parse(fs.readFileSync(filename,'utf8'));
+ if(cache.has(filename))return cache.get(filename).exports;
+ const mod={exports:{}};cache.set(filename,mod);
+ const compiled=ts.transpileModule(fs.readFileSync(filename,'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,jsx:ts.JsxEmit.ReactJSX,esModuleInterop:true}}).outputText;
+ function localRequire(name){
+  if(!name.startsWith('.')&&!name.startsWith('@/'))return createRequire(filename)(name);
+  const base=name.startsWith('@/')?path.join(root,name.slice(2)):path.resolve(path.dirname(filename),name);
+  const target=[base,base+'.tsx',base+'.ts',base+'.json'].find(f=>fs.existsSync(f)&&fs.statSync(f).isFile());
+  if(!target)throw Error('Missing module '+name);
+  return load(target);
+ }
+ new Function('require','module','exports',compiled)(localRequire,mod,mod.exports);
+ return mod.exports;
+}
+const {courseDrills,wordQuestions,gradeWordStep}=load(path.join(root,'lib/fractionsV2.ts'));
+const {gradeDrill}=load(path.join(root,'lib/fractionDrill.ts'));
+const course=load(path.resolve(__dirname,'../../../content/courses/math-grade6-fractions/v2/course.json'));
+
+test('five sets of ten calculations, with no premature fraction division',()=>{
+ assert.equal(courseDrills.length,5);
+ const expected=[[[1,1],[1,2],[1,1],[2,1],[4,1],[4,1],[3,8],[1,3],[1,2],[3,4]],[[1,6],[2,5],[3,10],[1,5],[2,7],[3,5],[1,3],[2,1],[1,1],[3,4]],[[1,6],[2,3],[1,2],[2,9],[3,4],[6,5],[1,2],[2,3],[3,2],[2,3]],[[3,8],[1,3],[2,5],[1,5],[1,6],[1,8],[1,2],[1,4],[1,6],[2,3]],[[3,1],[3,1],[4,3],[9,8],[2,1],[1,2],[5,6],[2,1],[1,3],[3,5]]];
+ courseDrills.forEach((set,i)=>{assert.equal(set.length,10);set.forEach((q,j)=>{
+  assert.equal(q.op,i<3?'×':'÷');if(i===3)assert.equal(q.right[1],1);
+  const [n,d]=expected[i][j];assert.equal(gradeDrill({n:String(n),d:String(d)},q),'correct');
+  assert.equal(gradeDrill({n:String(n*2),d:String(d*2)},q),'correct');
+ });});
+});
+test('all final exercises are word problems; both operation and value must match',()=>{
+ assert.equal(wordQuestions.length,6);
+ const expected=[[[1,2],[4,1]],[[1,2],[2,1]],[[3,5],[6,1]],[[1,4]],[[2,1]],[[2,3]]];
+ wordQuestions.forEach((q,i)=>{assert.ok(q.text.length>25);q.steps.forEach((s,j)=>{
+  const [n,d]=expected[i][j];
+  assert.equal(gradeWordStep({n:String(n*2),d:String(d*2),op:s.operation},s).correct,true);
+  assert.equal(gradeWordStep({n:String(n),d:String(d),op:s.operation==='×'?'÷':'×'},s).correct,false);
+  assert.equal(gradeWordStep({n:'',d:'1',op:''},s).status,'blank');
+  assert.equal(gradeWordStep({n:'2',d:'0',op:s.operation},s).status,'invalid');
+ });});
+});
+test('all six lessons render with diagrams and the appropriate exercise form',()=>{
+ const Lesson=load(path.join(root,'components/FractionCourseLesson.tsx')).default;
+ assert.equal(course.units.length,6);assert.equal(new Set(course.units.map(u=>u.id)).size,6);
+ course.units.forEach((u,index)=>{
+  const html=renderToStaticMarkup(React.createElement(Lesson,{index,onStage:()=>{}}));
+  assert.ok(html.includes(u.title));assert.match(html,/<figure/);
+  assert.ok(html.includes(index===5?'文章題の答え合わせ':'10問の答え合わせ'));
+  assert.ok(!html.includes('NaN'));assert.ok(!html.includes('Infinity'));
+ });
+});
+test('Introduction shows the challenge and six navigation entries, without its solution',()=>{
+ const Fractions=load(path.join(root,'components/Fractions.tsx')).default;
+ const html=renderToStaticMarkup(React.createElement(Fractions));
+ assert.ok(html.includes('ジュースを、何杯分配れるかな？'));
+ assert.ok(html.includes('Unit 6'));assert.ok(!html.includes('Unit 7'));
+ assert.ok(!html.includes('4杯分'));assert.ok(!html.includes('文章題の結果'));
+});

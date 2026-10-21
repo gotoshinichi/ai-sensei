@@ -218,3 +218,26 @@
 .area-legend i{display:inline-block;width:16px;height:16px;border:1px solid #83979e}
 .area-factor{display:flex;align-items:center;gap:clamp(8px,2vw,24px)}
 @media(max-width:540px){.fraction-area{padding:16px 12px}.fraction-unit-two .editable-equation{gap:8px}}
+/* Six-unit course: diagrams, worked examples, and word problems. */
+.course-pizza{display:block;max-width:230px;margin:16px auto}
+.division-cells{display:flex;flex-wrap:wrap;gap:3px;align-items:center;margin:12px 0}
+.division-cells>span{display:block;width:22px;height:30px;border:1px solid #496d69;background:#c9d9e4;flex-shrink:0}
+.share-people{display:flex;flex-wrap:wrap;gap:22px;justify-content:center;margin:22px 0}
+.share-people>div{text-align:center;min-width:85px}.share-people small,.share-people strong{display:block;margin:8px 0}
+.share-people>div>span{color:#557f95;font-size:28px}
+.juice-cup{height:65px;width:52px;border:3px solid #7f9ea4;border-top-width:1px;background:linear-gradient(to top,#f0c879 65%,#fff 65%);border-radius:2px 2px 14px 14px;margin:10px auto}
+.juice-bottle{height:110px;width:72px;border:3px solid #7f9ea4;background:linear-gradient(to top,#f0c879 75%,#fff 75%);border-radius:15px 15px 8px 8px;margin:10px auto}
+.challenge-flow{display:flex;align-items:center;justify-content:space-around;gap:14px;flex-wrap:wrap;text-align:center}
+.challenge-flow>div{min-width:110px}.challenge-flow>span{font-size:24px;color:#567f65}
+.challenge-intro{padding:24px;background:#f5f8ee;border:1px solid #dce6cf;border-radius:15px;margin:24px 0}
+.cancel-pairs,.inverse-pairs{display:flex;gap:16px;flex-wrap:wrap;margin:20px 0}
+.cancel-pairs>span,.inverse-pairs>div{background:#edf3e8;border:1px solid #cfdfc9;border-radius:10px;padding:16px;flex:1;min-width:180px}
+.solution-path{display:flex;flex-wrap:wrap;gap:12px;margin:24px 0}
+.solution-path>span{padding:12px 16px;border:1px solid #cbdcc9;border-radius:10px;background:#f0f6ed}
+.equal-bar{height:45px;background:#fff;border:1px solid #abc2c1;max-width:350px}.equal-bar>span{display:block;height:100%;background:#659b81}
+.word-question{border:1px solid #d7e3d3;border-radius:14px;padding:24px;background:#fff}
+.word-question h3{font-size:18px;line-height:1.8}.word-step{border-top:1px solid #e5ebdf;padding:18px 0}
+.word-expression{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:20px 0;font-size:22px}
+.word-expression select{padding:10px;font:inherit;background:#fff;border:1px solid #acc5a9;border-radius:8px;color:#315743}
+.learner-memo{white-space:pre-wrap;overflow-wrap:anywhere}
+@media(max-width:540px){.word-question,.challenge-intro{padding:18px 12px}.word-expression{font-size:19px;gap:8px}.division-cells>span{width:18px;height:26px}}

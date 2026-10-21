@@ -6,9 +6,9 @@ from uuid import UUID, uuid4
 
 from fastapi import APIRouter, HTTPException, Request, Response
 from openai import APIConnectionError, APITimeoutError, AuthenticationError, RateLimitError, APIStatusError
-from pydantic import BaseModel, ConfigDict, Field, FiniteFloat, field_validator
+from pydantic import BaseModel, ConfigDict, Field, FiniteFloat, field_validator, model_validator
 
-from app.ai.context import PROMPT_VERSION, build_instructions, course_context, build_math_instructions
+from app.ai.context import PROMPT_VERSION, build_instructions, course_context, build_math_instructions, fraction_course_context
 from app.ai.provider import generate
 from app.core.config import settings
 from app.repositories.conversations import store, MAX_TURNS
@@ -22,12 +22,21 @@ COOKIE = 'teacher_session'
 class Question(BaseModel):
     model_config = ConfigDict(extra='forbid')
     message: str = Field(min_length=1, max_length=500)
-    unit: int = Field(ge=0, le=8)
+    unit: int = Field(ge=0)
     stage: Literal['overview', 'reading', 'practice', 'assessment'] = 'reading'
     values: list[Annotated[FiniteFloat, Field(ge=0, le=12)]] | None = Field(default=None, min_length=5, max_length=5)
     topic: Literal['statistics', 'fractions', 'curriculum'] = 'statistics'
     leveled: bool = False
     conversation_id: UUID | None = None
+
+    @model_validator(mode='after')
+    def validate_topic_unit(self):
+        limit = len(fraction_course_context()['units']) if self.topic == 'fractions' else len(course_context()['units']) - 1
+        if self.unit > limit:
+            raise ValueError('この単元に存在するUnitを指定してください。')
+        if self.topic == 'curriculum' and self.unit != 0:
+            raise ValueError('算数の案内はUnit 0です。')
+        return self
 
     @field_validator('message')
     @classmethod
@@ -75,7 +84,8 @@ def chat(body: Question, request: Request, response: Response):
     if settings.mode == 'openai' and not settings.api_key:
         raise HTTPException(503, 'AI先生のAPIキーが未設定です。サーバー側の設定を確認してください。')
     owner = owner_for(request)
-    identifier, conversation = store.get(owner, body.unit + {'statistics': 0, 'fractions': 100, 'curriculum': 200}[body.topic], str(body.conversation_id) if body.conversation_id else None)
+    # Fractions v2 uses 300; v1 conversations (100) must never be reused.
+    identifier, conversation = store.get(owner, body.unit + {'statistics': 0, 'fractions': 300, 'curriculum': 200}[body.topic], str(body.conversation_id) if body.conversation_id else None)
     if not conversation.lock.acquire(blocking=False):
         raise HTTPException(409, 'この会話の回答を作っています。少し待ってください。')
     acquired = False

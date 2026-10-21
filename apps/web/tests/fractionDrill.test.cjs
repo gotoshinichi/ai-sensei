@@ -32,3 +32,15 @@ test('correcting an answer recomputes its status without changing the question',
  assert.equal(gradeDrill({n:'2',d:'1'},q),'correct');
  assert.deepEqual(q.answer,[2,1]);
 });
+const {unitTwoDrill}=loaded.exports;
+test('Unit 2 has ten multiplication problems with independently checked answers',()=>{
+ const expected=[[1,4],[3,8],[1,3],[2,5],[1,6],[1,4],[4,9],[2,5],[1,2],[3,4]];
+ assert.equal(unitTwoDrill.length,10);
+ expected.forEach(([n,d],i)=>{
+  const q=unitTwoDrill[i];
+  assert.equal(q.op,'×');
+  assert.equal(q.left[0]*q.right[0]*d,q.left[1]*q.right[1]*n);
+  assert.equal(gradeDrill({n:String(n),d:String(d)},q),'correct');
+  assert.equal(gradeDrill({n:String(n*2),d:String(d*2)},q),'correct');
+ });
+});

@@ -205,3 +205,16 @@
 .drill-answer-review{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:14px;overflow-wrap:anywhere}
 .drill-result>p{font-size:14px}
 @media(max-width:640px){.drill-list{grid-template-columns:minmax(0,1fr)}.fraction-unit-one .steps{grid-template-columns:repeat(2,minmax(0,1fr))}.drill-list>li{padding:18px 14px}}
+/* Unit 2: a fixed whole, the original quantity, and a portion of it. */
+.fraction-area{margin:24px 0;padding:22px;border:1px solid #d9e3e5;border-radius:14px;background:#f8fafb}
+.fraction-area figcaption{font-weight:700;color:#3c5969}
+.area-grid{display:grid;grid-auto-rows:1fr;aspect-ratio:3/2;width:100%;max-width:420px;margin:20px auto;border:2px solid #7b8f95;gap:2px;background:#a7b6b9}
+.area-grid>span{min-height:0}
+.area-original{background:#cbdfe9}
+.area-taken{background:#438363}
+.area-outside{background:#fff}
+.area-legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px}
+.area-legend>span{display:flex;gap:6px;align-items:center}
+.area-legend i{display:inline-block;width:16px;height:16px;border:1px solid #83979e}
+.area-factor{display:flex;align-items:center;gap:clamp(8px,2vw,24px)}
+@media(max-width:540px){.fraction-area{padding:16px 12px}.fraction-unit-two .editable-equation{gap:8px}}

@@ -188,3 +188,20 @@
 .pizza-equations h3{font-size:13px;line-height:1.8;margin:0}
 .pizza-equations p{font-size:13px}
 @media(max-width:640px){.pizza-discovery{padding:18px 14px}.pizza-workspace,.pizza-equations{grid-template-columns:minmax(0,1fr)}.pizza-workspace{gap:8px}.pizza-controls{text-align:center}}
+/* End-of-unit arithmetic practice and a separate results view. */
+.fraction-unit-one .steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.fraction-unit-one .steps button{justify-content:center;white-space:normal;min-width:0;line-height:1.6}
+.fraction-drill h2{scroll-margin-top:150px}
+.drill-list{list-style:none;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:24px 0}
+.drill-list>li{min-width:0;border:1px solid #dae5d6;border-radius:12px;padding:20px;background:#fff}
+.drill-list .fraction-equation{font-size:24px;gap:10px}
+.drill-row-heading{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.drill-status{font-size:12px;border-radius:20px;padding:4px 10px;background:#f6eedf;color:#795c2d}
+.drill-status.correct{background:#eaf4e6;color:#396137}
+.drill-status.blank,.drill-status.invalid{background:#f1f2f4;color:#555e69}
+.drill-summary{background:#edf5e9;border:1px solid #cedfc5;border-radius:14px;padding:22px}
+.drill-summary>strong{font-size:24px}
+.drill-summary p{margin:8px 0 0}
+.drill-answer-review{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:14px;overflow-wrap:anywhere}
+.drill-result>p{font-size:14px}
+@media(max-width:640px){.drill-list{grid-template-columns:minmax(0,1fr)}.fraction-unit-one .steps{grid-template-columns:repeat(2,minmax(0,1fr))}.drill-list>li{padding:18px 14px}}

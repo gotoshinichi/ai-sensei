@@ -2,6 +2,7 @@
 
 import {useState} from 'react';
 import PizzaFractions from './PizzaFractions';
+import FractionDrill from './FractionDrill';
 import MathFraction, {Equation,FractionResult} from './MathFraction';
 import course from '../../../../content/courses/math-grade6-fractions/v1/course.json';
 
@@ -50,7 +51,7 @@ export default function FractionUnitOne({onStage}:{onStage:(step:number)=>void})
  return <section className="fraction-lesson fraction-unit-one">
   <p className="eyebrow">UNIT 1</p><h1>{u.title}</h1>
   <div className="goal-box">目標：{u.goal}</div>
-  <div className="steps">{['読んでみよう','さわってみよう','たしかめよう'].map((label,i)=><button key={label} className={step===i?'current':''} aria-current={step===i?'step':undefined} onClick={()=>go(i)}>{i+1} {label}</button>)}</div>
+  <div className="steps">{['読んでみよう','さわってみよう','たしかめよう','計算練習10問'].map((label,i)=><button key={label} className={step===i?'current':''} aria-current={step===i?'step':undefined} onClick={()=>go(i)}>{i+1} {label}</button>)}</div>
   {step===0?<div className="fraction-reading">
    <PizzaFractions/>
    <h2>「3でわる」を、かけ算で表せるかな？</h2>
@@ -85,7 +86,7 @@ export default function FractionUnitOne({onStage}:{onStage:(step:number)=>void})
    <ShareDiagram values={values}/>
    <details><summary>分子・分母を使った計算も見てみよう</summary><Equation><MathFraction n={`${a} × ${c}`} d={`${b} × ${e}`}/><span>＝</span><MathFraction n={a*c} d={b*e}/><span>＝</span><FractionResult n={a*c} d={b*e}/></Equation><p>分子どうし、分母どうしをかけて、最後に約分しています。なぜこの計算になるかはUnit 3で詳しく学びます。</p></details>
    <div className="button-row"><button className="secondary" onClick={()=>go(0)}>← 説明を読み直す</button><button className="primary" onClick={()=>go(2)}>自分でたしかめよう →</button></div>
-  </>:<>
+  </>:step===2?<>
    <h2>意味と計算を、たしかめよう</h2>
    <fieldset className="fraction-quiz"><legend>① 9 ÷ 3と同じ答えになる式は？</legend>
     {[['third',<Equation key="third"><span>9 ×</span><MathFraction n={1} d={3}/></Equation>],['triple',<Equation key="triple"><span>9 × 3</span></Equation>],['subtract',<Equation key="subtract"><span>9 − 3</span></Equation>]].map(([id,label])=><label key={String(id)}><input type="radio" name="division-meaning" value={String(id)} checked={choice===id} onChange={()=>{setChoice(String(id));changeAnswer()}}/>{label}</label>)}
@@ -105,6 +106,8 @@ export default function FractionUnitOne({onStage}:{onStage:(step:number)=>void})
    <h3>自分の言葉で説明しよう</h3><label htmlFor="unit-one-reflection">「6 ÷ 3」と「6 × <MathFraction n={1} d={3}/>」が同じことを表すのはなぜ？</label><textarea id="unit-one-reflection" value={memo} onChange={event=>setMemo(event.target.value)} placeholder="「3等分」「1つ分」という言葉を使ってみよう。"/>
    <p className="source-note">この画面では選択問題と計算を答え合わせします。記述の自動採点や成績・履修状況の保存は行いません。</p>
    <div className="button-row"><button className="secondary" onClick={()=>go(1)}>← 式をもう一度動かす</button><button className="secondary" onClick={()=>{setChoice('');setSize('');setN('');setD('');setChecked(false)}}>3問をもう一度とく</button></div>
-  </>}
+   <button className="primary" onClick={()=>go(3)}>最後に、計算練習10問へ →</button>
+  </>:null}
+  <div hidden={step!==3}><FractionDrill active={step===3}/></div>
  </section>;
 }

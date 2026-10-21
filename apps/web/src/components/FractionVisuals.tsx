@@ -8,18 +8,17 @@ export function VisualBox({title,children}:{title:string;children:ReactNode}){
  return <figure className="fraction-area"><figcaption>{title}</figcaption>{children}</figure>;
 }
 export function AreaModel({a,b,c,d}:{a:number;b:number;c:number;d:number}){
- return <VisualBox title="四角いピザ1枚を基準にする">
-  <div className="area-grid" style={{gridTemplateColumns:`repeat(${b},1fr)`}} role="img" aria-label={`全体${b*d}マス、もとの量${a*d}マス、取った量${a*c}マス`}>
+ return <VisualBox title="板チョコ1枚を基準にする">
+  <div className="area-grid chocolate-grid" style={{gridTemplateColumns:`repeat(${b},1fr)`}} role="img" aria-label={`全体${b*d}マス、もとの量${a*d}マス、取った量${a*c}マス`}>
    {Array.from({length:b*d},(_,i)=><span aria-hidden="true" key={i} className={i%b<a?(Math.floor(i/b)<c?'area-taken':'area-original'):'area-outside'}/>)}</div>
-  <p className="area-legend"><span><i className="area-original"/>青＋緑：もとの量</span><span><i className="area-taken"/>緑：取った量</span><span><i className="area-outside"/>白：使わない部分</span></p>
-  <p>全体は{b}×{d}＝{b*d}マス。緑は{a}×{c}＝{a*c}マス。1マスが <MathFraction n={1} d={b*d}/> 枚なので、取った量は <MathFraction n={a*c} d={b*d}/> 枚です。</p>
+  <p className="area-legend chocolate-legend"><span><i className="area-original"/>茶色全体：もとの量</span><span><i className="area-taken"/>濃い茶色：取った量</span><span><i className="area-outside"/>薄い色：もとの量に含めない部分</span></p>
+  <p>全体は{b}×{d}＝{b*d}マス。濃い茶色は{a}×{c}＝{a*c}マス。1マスが <MathFraction n={1} d={b*d}/> 枚なので、取った量は <MathFraction n={a*c} d={b*d}/> 枚です。</p>
  </VisualBox>;
 }
-export function PizzaModel({parts,taken}:{parts:number;taken:number}){
- return <svg className="course-pizza" viewBox="0 0 220 220" role="img" aria-label={`ピザを${parts}等分して${taken}切れ取った図`}>
-  <circle cx="110" cy="110" r="96" fill="#fffdf7" stroke="#ccab79" strokeWidth="3"/>
-  {Array.from({length:parts},(_,i)=>{const start=-Math.PI/2+i*2*Math.PI/parts,end=start+2*Math.PI/parts;const x=(t:number)=>110+92*Math.cos(t),y=(t:number)=>110+92*Math.sin(t);return <path key={i} d={`M110 110 L${x(start)} ${y(start)} A92 92 0 ${parts===1?1:0} 1 ${x(end)} ${y(end)} Z`} fill={i<taken?'#edcb7d':'#fffaf1'} stroke="#b99c70" strokeWidth="2"/>;})}
- </svg>;
+export function ChocolateModel({parts,taken}:{parts:number;taken:number}){
+ return <div className="area-grid chocolate-grid" style={{gridTemplateColumns:`repeat(${parts},1fr)`}} role="img" aria-label={`板チョコ1枚を${parts}等分して${taken}つ取った図`}>
+  {Array.from({length:parts},(_,i)=><span aria-hidden="true" key={i} className={i<taken?'area-taken':'area-outside'}/>)}
+ </div>;
 }
 const gcd=(a:number,b:number):number=>b?gcd(b,a%b):a;
 export function DivisionModel({a,b,c,d}:{a:number;b:number;c:number;d:number}){

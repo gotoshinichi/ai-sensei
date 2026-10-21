@@ -220,6 +220,13 @@
 @media(max-width:540px){.fraction-area{padding:16px 12px}.fraction-unit-two .editable-equation{gap:8px}}
 /* Six-unit course: diagrams, worked examples, and word problems. */
 .course-pizza{display:block;max-width:230px;margin:16px auto}
+.chocolate-grid{border:3px solid #70462e;background:#70462e;gap:3px;border-radius:5px;overflow:hidden}
+.chocolate-grid .area-taken,.chocolate-legend .area-taken{background:#71432d}
+.chocolate-grid .area-original,.chocolate-legend .area-original{background:#c79870}
+.chocolate-grid .area-outside,.chocolate-legend .area-outside{background:#f8efe5}
+.chocolate-grid>span{box-shadow:inset 0 0 0 2px #ffffff35,inset 0 0 0 6px #ffffff12}
+.chocolate-comparison{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+@media(max-width:640px){.chocolate-comparison{grid-template-columns:minmax(0,1fr)}}
 .division-cells{display:flex;flex-wrap:wrap;gap:3px;align-items:center;margin:12px 0}
 .division-cells>span{display:block;width:22px;height:30px;border:1px solid #496d69;background:#c9d9e4;flex-shrink:0}
 .share-people{display:flex;flex-wrap:wrap;gap:22px;justify-content:center;margin:22px 0}

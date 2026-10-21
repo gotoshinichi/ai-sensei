@@ -56,7 +56,24 @@ test('all six lessons render with diagrams and the appropriate exercise form',()
   assert.ok(html.includes(u.title));assert.match(html,/<figure/);
   assert.ok(html.includes(index===5?'文章題の答え合わせ':'10問の答え合わせ'));
   assert.ok(!html.includes('NaN'));assert.ok(!html.includes('Infinity'));
+  assert.ok(!html.includes('ピザ'));
  });
+});
+test('chocolate diagrams preserve the whole and distinguish the selected portion',()=>{
+ const {ChocolateModel,AreaModel}=load(path.join(root,'components/FractionVisuals.tsx'));
+ const bar=renderToStaticMarkup(React.createElement(ChocolateModel,{parts:4,taken:3}));
+ assert.ok(bar.includes('板チョコ1枚を4等分して3つ取った図'));
+ assert.equal((bar.match(/class="area-taken"/g)||[]).length,3);
+ assert.equal((bar.match(/class="area-outside"/g)||[]).length,1);
+ for(const d of [2,3,4]){
+  const area=renderToStaticMarkup(React.createElement(AreaModel,{a:3,b:4,c:1,d}));
+  assert.ok(area.includes(`全体${4*d}マス、もとの量${3*d}マス、取った量3マス`));
+ }
+ const Lesson=load(path.join(root,'components/FractionCourseLesson.tsx')).default;
+ const html=renderToStaticMarkup(React.createElement(Lesson,{index:0,onStage:()=>{}}));
+ assert.ok(html.includes('1 ÷ 4 × 3'));
+ assert.ok(html.includes('÷4 は ×'));
+ assert.ok(html.includes('その量を2等分した1つ分を取る'));
 });
 test('Introduction shows the challenge and six navigation entries, without its solution',()=>{
  const Fractions=load(path.join(root,'components/Fractions.tsx')).default;

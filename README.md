@@ -4,7 +4,7 @@
 
 ## 起動
 
-Node.js 22以上、Python 3.11以上を推奨します。プロジェクトのルートで実行します。Python依存関係は仮想環境へ導入します。
+Node.js 22.23.4（またはそれ以降の22系修正版）とPython 3.11以上を使用します。Node.js 20系は使用できません。[セキュリティ更新・ローカル更新手順](docs/NODE_SECURITY.md)を参照してください。プロジェクトのルートで実行します。Python依存関係は仮想環境へ導入します。
 
 ```powershell
 npm ci --prefix apps/web

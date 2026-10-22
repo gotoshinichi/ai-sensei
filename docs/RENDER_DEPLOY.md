@@ -88,6 +88,8 @@ ALLOWED_EMAILS=自分のメールアドレス
 
 2026年10月18日：更新した固定依存関係で22件のAPIテスト、本番ビルド、型チェックが成功。npm auditと固定Python依存関係のpip-auditは既知の脆弱性0件。Next.js 15.5.28、PostCSS 8.5.30（override）、FastAPI／Starlette等を監査結果に合わせて更新した。
 
+2026年10月22日：Node.jsの10月21日セキュリティ更新に対応し、Dockerの両ステージを22.23.4へ固定した。既存サービスへの適用には新しいコミットの再デプロイが必要。[更新内容と確認手順](NODE_SECURITY.md)を参照。
+
 ローカルのWeb中継経由で、匿名`/api/health`の401、`/api/ready`の200を確認。Googleの公開メタデータを取得してログイン開始の302、state・nonce・PKCE S256、OAuth用Cookieの中継まで確認した。ログイン画面は[スクリーンショット](screenshots/google-login.png)に保存。
 
 認証の自動テストはGoogle応答を模擬し、許可／拒否、期限切れ、セッション偽造、Origin、ログアウト失効、会話分離、本番設定の不足、Authlibの不正state拒否を確認する。Googleクライアントの実値とRenderのサービスが未設定のため、実際のGoogleログインとRender上の動作は設定後の確認が必要。Dockerがない開発環境ではコンテナビルドの確認もRender側で行う。

@@ -1,5 +1,6 @@
 'use client';
 
+import AnswerChoices from './AnswerChoices';
 import {useEffect,useRef,useState} from 'react';
 import MathFraction,{Equation,FractionResult,reduced} from './MathFraction';
 import {fractionDrill,gradeDrill,type DrillAnswer,type DrillQuestion} from '@/lib/fractionDrill';
@@ -30,14 +31,11 @@ export default function FractionDrill({active,questions=fractionDrill,reductionH
    </li>)}</ol>
    <div className="button-row"><button className="primary" onClick={()=>setResults(false)}>答えを直してもう一度</button><button className="secondary" onClick={()=>{setAnswers(freshAnswers(questions));setResults(false)}}>空欄にして10問やり直す</button></div>
   </>:<>
-   <p>上に分子、下に分母を入力しよう。整数の答えは、下を1のままにします。同じ値なら、約分前でも正解です。</p>
-   <p>分子は0〜10000、分母は1〜10000の整数。{hint}</p>
+   <p>4つの答えから、正しいものを1つ選ぼう。</p>
+   <p>{hint}</p>
    <form noValidate onSubmit={event=>{event.preventDefault();setResults(true)}}>
     <ol className="drill-list">{questions.map((q,i)=><li key={i}>
-     <strong>問{i+1}</strong><Equation><Problem question={q}/><span>＝</span><div className="editable-fraction answer-fraction">
-      <input type="number" min="0" max="10000" step="1" aria-label={`問${i+1} 答えの分子`} value={answers[i].n} onChange={event=>setAnswer(i,'n',event.target.value)}/>
-      <input type="number" min="1" max="10000" step="1" aria-label={`問${i+1} 答えの分母`} value={answers[i].d} onChange={event=>setAnswer(i,'d',event.target.value)}/>
-     </div></Equation>
+     <strong>問{i+1}</strong><Equation><Problem question={q}/><span>＝</span><span>？</span></Equation><AnswerChoices answer={q.answer[1]===1?String(q.answer[0]):q.answer.join('/')} seed={i} name={`drill-${i}`} value={answers[i].n?(answers[i].d==='1'?answers[i].n:`${answers[i].n}/${answers[i].d}`):''} onChange={v=>{const [n,d='1']=v.split('/');setAnswers(old=>old.map((a,j)=>j===i?{n,d}:a));}}/>
     </li>)}</ol>
     <p>未回答があっても答え合わせできます。空欄は「未回答」と表示します。</p>
     <button className="primary" type="submit">10問の答え合わせ →</button>

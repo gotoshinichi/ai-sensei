@@ -96,3 +96,12 @@ test('new number courses expose four units and accept equivalent numeric answers
  assert.equal(numericAnswer('0.25'),0.25);
  for(const s of ['', '1/0','Infinity','2+3','3/4/5'])assert.equal(numericAnswer(s),null);
 });
+
+test('four choices contain one correct value and no equivalent duplicates',()=>{
+ const {answerOptions}=load(path.join(root,'components/AnswerChoices.tsx'));
+ for(const answer of ['0','1','3/4','6/15','0.25','680'])for(let seed=0;seed<4;seed++){
+  const options=answerOptions(answer,seed);assert.equal(options.length,4);
+  const values=options.map(s=>{const [n,d=1]=s.split('/').map(Number);return n/d;});
+  assert.equal(new Set(values).size,4);assert.equal(options.filter(s=>s===answer).length,1);
+ }
+});

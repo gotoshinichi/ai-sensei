@@ -1,0 +1,174 @@
+{
+  "id": "expressions",
+  "version": "1.0.0",
+  "title": "文字を使った式",
+  "grade": "小学6年生",
+  "subject": "算数",
+  "domain": "A 数と計算",
+  "introduction": {
+    "title": "変わる数に、名前をつけよう",
+    "challenge": "1冊120円のノートをx冊買い、送料80円を払います。代金y円を式にし、5冊の代金を求めよう。"
+  },
+  "units": [
+    {
+      "id": "expressions-1",
+      "title": "□から文字へ",
+      "goal": "変わる数量を文字で表す。",
+      "text": "1冊120円のノートを買います。冊数は1冊、2冊、3冊と変わります。この冊数にxという名前をつけると、代金は120×xです。xはかけ算の記号×とは違います。文字には、問題に合った数が入ります。ここでは冊数なので0以上の整数です。",
+      "formula": "120 × x = 代金",
+      "mode": "notebooks",
+      "questions": [
+        {
+          "prompt": "1冊120円。x=2の代金は何円？",
+          "answer": "240",
+          "explanation": "120×2=240円"
+        },
+        {
+          "prompt": "1冊120円。x=5の代金は何円？",
+          "answer": "600",
+          "explanation": "120×5=600円"
+        },
+        {
+          "prompt": "1冊120円。x=0の代金は何円？",
+          "answer": "0",
+          "explanation": "120×0=0円"
+        },
+        {
+          "prompt": "1個80円。x=3の代金は何円？",
+          "answer": "240",
+          "explanation": "80×3=240円"
+        },
+        {
+          "prompt": "1本50円。x=4の代金は何円？",
+          "answer": "200",
+          "explanation": "50×4=200円"
+        },
+        {
+          "prompt": "1箱6個。x=7箱で何個？",
+          "answer": "42",
+          "explanation": "6×7=42個"
+        }
+      ]
+    },
+    {
+      "id": "expressions-2",
+      "title": "文字に数を入れてみよう",
+      "goal": "式の文字を数に置き換えて計算する。",
+      "text": "x+80は、x円の買い物に送料80円を足す式です。x×3とは意味が違います。文字に数を入れるときも、かっこや計算の順番を守ります。同じ式の中の同じ文字には同じ数を入れます。",
+      "formula": "(x + 2) × 3 に x=4 → (4 + 2) × 3 = 18",
+      "mode": "substitute",
+      "questions": [
+        {
+          "prompt": "x+80。x=120のときの値",
+          "answer": "200",
+          "explanation": "120+80=200"
+        },
+        {
+          "prompt": "x×3。x=7のときの値",
+          "answer": "21",
+          "explanation": "7×3=21"
+        },
+        {
+          "prompt": "(x+2)×3。x=4のときの値",
+          "answer": "18",
+          "explanation": "(4+2)×3=6×3=18"
+        },
+        {
+          "prompt": "x÷4。x=20のときの値",
+          "answer": "5",
+          "explanation": "20÷4=5"
+        },
+        {
+          "prompt": "2×x+1。x=5のときの値",
+          "answer": "11",
+          "explanation": "2×5+1=11"
+        },
+        {
+          "prompt": "x+x。x=6のときの値",
+          "answer": "12",
+          "explanation": "6+6=12"
+        }
+      ]
+    },
+    {
+      "id": "expressions-3",
+      "title": "2つの量の関係を表そう",
+      "goal": "xとyの関係を式と表で表す。",
+      "text": "横の長さがx cm、縦が3 cmの長方形では、面積y cm²は3×xです。横が変わると面積も変わります。xとyは同じ数とは限りません。表のそれぞれの組が式に合うかを確かめましょう。",
+      "formula": "y = 3 × x",
+      "mode": "rectangle",
+      "questions": [
+        {
+          "prompt": "y=3×x。x=4のときのy",
+          "answer": "12",
+          "explanation": "3×4=12"
+        },
+        {
+          "prompt": "y=3×x。x=7のときのy",
+          "answer": "21",
+          "explanation": "3×7=21"
+        },
+        {
+          "prompt": "y=x+5。x=2のときのy",
+          "answer": "7",
+          "explanation": "2+5=7"
+        },
+        {
+          "prompt": "y=2×x+1。x=3のときのy",
+          "answer": "7",
+          "explanation": "2×3+1=7"
+        },
+        {
+          "prompt": "縦3 cm、横6 cm。面積は何cm²？",
+          "answer": "18",
+          "explanation": "3×6=18 cm²"
+        },
+        {
+          "prompt": "y=20−x。x=8のときのy",
+          "answer": "12",
+          "explanation": "20−8=12"
+        }
+      ]
+    },
+    {
+      "id": "expressions-4",
+      "title": "文章から式を作って使おう",
+      "goal": "数量の意味を確かめ、式を文章題に使う。",
+      "text": "1冊120円をx冊なら120×x円です。送料80円は買い物全体に1回だけかかるので、y=120×x+80です。(120+80)×xでは送料を冊数分払うことになります。式の各部分が何を表すか、言葉で説明しましょう。",
+      "formula": "y = 120 × x + 80。x=5 → y = 120 × 5 + 80 = 680",
+      "mode": "shipping",
+      "questions": [
+        {
+          "prompt": "ノート1冊120円、送料80円。3冊で何円？",
+          "answer": "440",
+          "explanation": "120×3+80=440円"
+        },
+        {
+          "prompt": "ノート1冊120円、送料80円。5冊で何円？",
+          "answer": "680",
+          "explanation": "120×5+80=680円"
+        },
+        {
+          "prompt": "1個90円のお菓子4個と袋代20円。何円？",
+          "answer": "380",
+          "explanation": "90×4+20=380円"
+        },
+        {
+          "prompt": "1本150円のペン2本を買い1000円払う。おつりは何円？",
+          "answer": "700",
+          "explanation": "1000−150×2=700円"
+        },
+        {
+          "prompt": "縦4 cm、横x cmの長方形。x=6なら面積は何cm²？",
+          "answer": "24",
+          "explanation": "4×6=24 cm²"
+        },
+        {
+          "prompt": "120×x+80=560。表を作って考えるとノートは何冊？",
+          "answer": "4",
+          "explanation": "送料を除くと560−80=480円。480÷120=4冊。120×4+80=560円で確かめられます。"
+        }
+      ]
+    }
+  ]
+}

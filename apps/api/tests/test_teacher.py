@@ -136,6 +136,15 @@ class TeacherTests(unittest.TestCase):
         with self.assertRaises(HTTPException):
             self.store.get(self.owner, 101, cid)
 
+    def test_new_number_courses_context_and_bounds(self):
+        for topic in ('mixed', 'expressions'):
+            text = build_math_instructions(topic, 4, 'assessment')
+            self.assertIn(f'{topic}-4', text)
+            self.assertNotIn('"questions"', text)
+            teacher.Question(message='質問', topic=topic, unit=4)
+            with self.assertRaises(ValueError):
+                teacher.Question(message='質問', topic=topic, unit=5)
+
     def test_fraction_v2_curriculum_and_unit_validation(self):
         text = build_math_instructions('fractions', 6, 'assessment')
         context = json.loads(text.split('以下はサーバーが選んだ教材です。\n')[1])

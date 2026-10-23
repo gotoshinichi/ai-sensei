@@ -82,3 +82,17 @@ test('Introduction shows the challenge and six navigation entries, without its s
  assert.ok(html.includes('Unit 6'));assert.ok(!html.includes('Unit 7'));
  assert.ok(!html.includes('4杯分'));assert.ok(!html.includes('文章題の結果'));
 });
+
+test('new number courses expose four units and accept equivalent numeric answers',()=>{
+ const {default:Course,numericAnswer}=load(path.join(root,'components/NumberCourses.tsx'));
+ for(const topic of ['mixed','expressions']){
+  const html=renderToStaticMarkup(React.createElement(Course,{topic}));
+  assert.ok(html.includes('Unit 4'));assert.ok(!html.includes('Unit 5'));
+  const data=load(path.resolve(__dirname,`../../../content/courses/math-grade6-${topic}/v1/course.json`));
+  assert.equal(data.units.length,4);
+  for(const u of data.units){assert.equal(u.questions.length,6);for(const q of u.questions){assert.notEqual(numericAnswer(q.answer),null);assert.ok(q.explanation.length>0);}}
+ }
+ assert.equal(numericAnswer('２／４'),0.5);
+ assert.equal(numericAnswer('0.25'),0.25);
+ for(const s of ['', '1/0','Infinity','2+3','3/4/5'])assert.equal(numericAnswer(s),null);
+});

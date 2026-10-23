@@ -53,6 +53,7 @@ function Practice({index}:{index:number}){
  const [pieces,setPieces]=useState(3),[portion,setPortion]=useState(0);
  const [people,setPeople]=useState(2),[amount,setAmount]=useState(0);
  const [division,setDivision]=useState(0),[cancel,setCancel]=useState(false),[worked,setWorked]=useState(0);
+ const [workedAnswer,setWorkedAnswer]=useState(''),[workedChecked,setWorkedChecked]=useState(false);
  const [a,b,c,d]=values;
  if(index===0)return <>
   <h2>4等分した板チョコから、いくつ取る？</h2><VisualBox title="外側の四角全体が1枚。取る数を変えよう"><ChocolateModel parts={4} taken={pieces}/><div className="fraction-presets">{[1,2,3,4].map(n=><button className="secondary" key={n} aria-pressed={pieces===n} onClick={()=>setPieces(n)}>{n}つ取る</button>)}</div><div aria-live="polite"><p>1枚を4でわって、{pieces}つ分を取ります。</p><Equation><span>1 ÷ 4 × {pieces} ＝ 1 ×</span><MathFraction n={1} d={4}/><span>× {pieces}</span></Equation><Equation><span>＝ 1 ×</span><MathFraction n={pieces} d={4}/><span>＝</span><FractionResult n={pieces} d={4}/><span>枚</span></Equation></div></VisualBox>
@@ -76,8 +77,19 @@ function Practice({index}:{index:number}){
  </>;}
  return <>
   <h2>例題を、順番にほどこう</h2><p><FractionText text="3/5 Lのジュースの2/3を配ります。1杯に1/10 Lずつ入れると、何杯分になるでしょう？"/></p>
-  <div className="solution-path"><span><FractionText text="もとの量：3/5 L"/></span><span><FractionText text="配る割合：2/3"/></span><span><FractionText text="1杯：1/10 L"/></span></div><button className="primary" disabled={worked===3} onClick={()=>setWorked(n=>Math.min(3,n+1))}>{worked===3?'3つの手順を確認できたね':'次の手順を開く'}</button><button className="secondary" onClick={()=>setWorked(0)}>手順を閉じる</button>
-  <div aria-live="polite">{worked>=1&&<div className="formula-panel"><span>① 配る量</span><Equation><MathFraction n={3} d={5}/><span>×</span><MathFraction n={2} d={3}/><span>＝</span><MathFraction n={2} d={5}/><span>L</span></Equation></div>}{worked>=2&&<><DivisionModel a={2} b={5} c={1} d={10}/><p><FractionText text="② 2/5 ÷ 1/10 = 4杯分"/></p></>}{worked>=3&&<div className="reading-takeaway"><strong>③ もとに戻して確認</strong><p><FractionText text="1/10 Lを4杯集めると2/5 L。配る量と一致しました。"/></p></div>}</div>
+  <div className="solution-path"><span><FractionText text="もとの量：3/5 L"/></span><span><FractionText text="配る割合：2/3"/></span><span><FractionText text="1杯：1/10 L"/></span></div>
+  <form className="fraction-editor" onSubmit={e=>{e.preventDefault();setWorkedChecked(true);if(workedAnswer.trim())setWorked(3);}}>
+   <label htmlFor="juice-worked-answer">答え：何杯分になるでしょう？</label><div><input id="juice-worked-answer" type="number" min="0" step="any" value={workedAnswer} onChange={e=>{setWorkedAnswer(e.target.value);setWorkedChecked(false);}}/><span> 杯分</span></div><button className="primary" type="submit">答え合わせと解説を見る</button>
+  </form>
+  <div aria-live="polite">{workedChecked&&<div className="reading-takeaway"><strong>{!workedAnswer.trim()?'答えを入力してね。':Number(workedAnswer)===4?'正解！ 答えは4杯分です。':'もう一度確かめよう。答えは4杯分です。'}</strong>{workedAnswer.trim()&&<p><FractionText text="2/5 Lは配るジュースの量です。求めたいのは、その中に1/10 Lが何杯分入るかです。"/></p>}</div>}</div>
+  <button className="secondary" onClick={()=>setWorked(n=>n===3?0:3)}>{worked===3?'説明を閉じる':'答えと計算の説明をすべて見る'}</button>
+  {worked===3&&<div>
+   <div className="formula-panel"><strong>① まず、配るジュースの量を求める</strong><p><FractionText text="3/5 Lのうち2/3を配るので、かけ算をします。"/></p><Equation><MathFraction n={3} d={5}/><span>×</span><MathFraction n={2} d={3}/><span>＝</span><MathFraction n="3 × 2" d="5 × 3"/><span>＝</span><MathFraction n={6} d={15}/><span>＝</span><MathFraction n={2} d={5}/><span>L</span></Equation></div>
+   <div className="formula-panel"><strong>② 配る量を、1杯の量でわる</strong><p><FractionText text="2/5 Lの中に1/10 Lがいくつ入るかを求めます。分数でわるときは、わる数の逆数をかけます。1/10の逆数は10です。"/></p><Equation><MathFraction n={2} d={5}/><span>÷</span><MathFraction n={1} d={10}/><span>＝</span><MathFraction n={2} d={5}/><span>× 10 ＝</span><MathFraction n={20} d={5}/><span>＝ 4 杯分</span></Equation></div>
+   <DivisionModel a={2} b={5} c={1} d={10}/><p><FractionText text="図でも、2/5 L = 4/10 Lです。1マスが1/10 Lなので、4マスでちょうど4杯分になります。"/></p>
+   <div className="reading-takeaway"><strong>答え：4杯分。もとに戻して確かめよう</strong><Equation><MathFraction n={1} d={10}/><span>× 4 ＝</span><MathFraction n={4} d={10}/><span>＝</span><MathFraction n={2} d={5}/><span>L</span></Equation><p>1杯の量を4杯分集めると、配る量に戻りました。余りなく4杯に分けられます。</p></div>
+  </div>}
+
  </>;
 }
 

@@ -272,3 +272,7 @@
 .notebook-challenge strong{display:block}
 .notebook-challenge .challenge-flow p{margin:6px 0}
 .fraction-lesson .proportion-intro svg{display:block;width:56px;height:56px;margin:12px auto;color:#477d68;stroke-width:1.5}
+.ratio-bar{display:flex;gap:3px;max-width:540px;margin:20px auto;min-height:48px}
+.ratio-bar>span{flex:0 0 clamp(12px,3vw,28px);min-width:0;border:1px solid #526f60;border-radius:3px}
+.ratio-terms{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:14px;font-size:26px;padding:20px;background:#edf5ee;border-radius:12px}
+.ratio-terms small{display:block;text-align:center;font-size:14px}

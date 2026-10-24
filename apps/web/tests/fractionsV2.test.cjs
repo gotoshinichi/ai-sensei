@@ -162,3 +162,19 @@ test('proportion course renders its introduction, diagrams and thirty unique fou
  const menu=renderToStaticMarkup(React.createElement(Menu,{statistics:null,onBack:()=>{}}));
  assert.ok(menu.indexOf('B 変化と関係')<menu.indexOf('C 図形'));
 });
+
+test('ratio course precedes proportion and covers equivalent ratios, reference quantities and cross products',()=>{
+ const Course=load(path.join(root,'components/NumberCourses.tsx')).default;
+ const Visuals=load(path.join(root,'components/RatioVisuals.tsx')).default;
+ const data=load(path.resolve(__dirname,'../../../content/courses/math-grade6-ratio/v1/course.json'));
+ const intro=renderToStaticMarkup(React.createElement(Course,{topic:'ratio'}));
+ assert.ok(intro.includes('Unit 6'));assert.ok(intro.includes('シロップ3つ分'));assert.ok(!intro.includes('360'));
+ const expected=[['2：4','3対5','5：3','6','100：50','左と右が何の量を表すか'],['1：2','6：10','3：2','2：3','等しくない','シロップ6杯と水12杯'],['1/2','1/3','3/4','比の値がどちらも1/2だから','3/2','何をもとにする量とするか'],['25','20','50%','1：3','150','60'],['3','6','2','20','150','10を5でわるので15も5でわる'],['4と1','4','15 × 2 = 10 × x','360','240','3×9と4×6が違うので等しくない']];
+ assert.equal(data.units.length,6);
+ data.units.forEach((u,i)=>{assert.equal(u.questions.length,6);u.questions.forEach((q,j)=>{assert.equal(q.answer,expected[i][j]);assert.equal(new Set(q.options).size,4);assert.equal(q.options.filter(v=>v===q.answer).length,1);});
+ for(const interactive of [false,true]){const html=renderToStaticMarkup(React.createElement(Visuals,{mode:u.mode,interactive}));assert.ok(!html.includes('NaN'));assert.ok(!html.includes('Infinity'));assert.equal(html.includes('type="range"'),interactive);}
+ });
+ const percent=renderToStaticMarkup(React.createElement(Visuals,{mode:'ratio-percent'}));assert.ok(percent.includes('25'));assert.ok(percent.includes('20'));assert.ok(percent.includes('水の量'));assert.ok(percent.includes('全体'));
+ const Menu=load(path.join(root,'components/MathCurriculum.tsx')).default;
+ const menu=renderToStaticMarkup(React.createElement(Menu,{statistics:null,onBack:()=>{}}));assert.ok(menu.indexOf('<strong>比</strong>')<menu.indexOf('<strong>比例と反比例</strong>'));
+});

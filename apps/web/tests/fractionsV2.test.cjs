@@ -90,7 +90,7 @@ test('new number courses expose four units and accept equivalent numeric answers
   assert.ok(html.includes('Unit 4'));assert.ok(!html.includes('Unit 5'));
   const data=load(path.resolve(__dirname,`../../../content/courses/math-grade6-${topic}/v1/course.json`));
   assert.equal(data.units.length,4);
-  for(const u of data.units){assert.equal(u.questions.length,6);for(const q of u.questions){assert.notEqual(numericAnswer(q.answer),null);assert.ok(q.explanation.length>0);}}
+  for(const u of data.units){assert.equal(u.questions.length,6);for(const q of u.questions){if(q.options){assert.equal(q.options.length,4);assert.equal(new Set(q.options).size,4);assert.equal(q.options.filter(v=>v===q.answer).length,1);}else assert.notEqual(numericAnswer(q.answer),null);assert.ok(q.explanation.length>0);}}
  }
  assert.equal(numericAnswer('２／４'),0.5);
  assert.equal(numericAnswer('0.25'),0.25);
@@ -114,4 +114,14 @@ test('calculation layout separates three conversion rows and stacks later transf
  const vertical=renderToStaticMarkup(React.createElement(Steps,{text:'0.5 + 1/3 = 1/2 + 1/3 = 5/6'}));
  assert.equal((vertical.match(/class="calculation-row"/g)||[]).length,3);
  assert.equal((vertical.match(/＝/g)||[]).length,2);
+});
+
+test('expression lessons introduce boxes and keep substitution instructions outside formulas',()=>{
+ const Example=load(path.join(root,'components/ExpressionExample.tsx')).default;
+ const boxes=renderToStaticMarkup(React.createElement(Example,{mode:'notebooks'}));
+ assert.ok(boxes.includes('120 × □'));for(const v of [120,240,360])assert.ok(boxes.includes(`${v}円`));
+ for(const n of [1,7,10]){
+  const html=renderToStaticMarkup(React.createElement(Example,{mode:'substitute',n}));
+  assert.ok(html.includes(`(${n} + 2) × 3`));assert.ok(html.includes(`全部で${(n+2)*3}個`));assert.ok(!html.includes('→'));
+ }
 });

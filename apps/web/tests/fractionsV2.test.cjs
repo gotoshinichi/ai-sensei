@@ -125,3 +125,22 @@ test('expression lessons introduce boxes and keep substitution instructions outs
   assert.ok(html.includes(`(${n} + 2) × 3`));assert.ok(html.includes(`全部で${(n+2)*3}個`));assert.ok(!html.includes('→'));
  }
 });
+
+test('shipping example keeps y on the first line and units outside equations',()=>{
+ const Example=load(path.join(root,'components/ShippingExample.tsx')).default;
+ for(const [n,total] of [[3,440],[5,680]]){
+  const html=renderToStaticMarkup(React.createElement(Example,{n}));
+  assert.ok(html.includes(`y ＝ 120 × ${n} + 80`));
+  assert.ok(html.includes(`xに${n}を代入します`));
+  assert.ok(html.includes(`答え　${total}円`));
+  assert.ok(!html.includes('→'));
+  for(const row of html.matchAll(/class="calculation-row">(.*?)<\/span><\/span>/g))assert.ok(!row[1].includes('円'));
+ }
+ const data=load(path.resolve(__dirname,'../../../content/courses/math-grade6-expressions/v1/course.json'));
+ data.units[3].questions.forEach((q,i)=>{
+  assert.equal(q.expressionOptions.length,4);assert.equal(new Set(q.expressionOptions).size,4);
+  assert.equal(q.expressionOptions.filter(x=>x===q.expression).length,1);
+  assert.equal(Number(q.answer),[440,680,380,700,24,4][i]);
+  assert.ok(q.prompt.includes('それぞれ選んでください'));assert.ok(q.unit);
+ });
+});

@@ -144,3 +144,21 @@ test('shipping example keeps y on the first line and units outside equations',()
   assert.ok(q.prompt.includes('それぞれ選んでください'));assert.ok(q.unit);
  });
 });
+
+test('proportion course renders its introduction, diagrams and thirty unique four-choice questions',()=>{
+ const Course=load(path.join(root,'components/NumberCourses.tsx')).default;
+ const Visuals=load(path.join(root,'components/ProportionVisuals.tsx')).default;
+ const data=load(path.resolve(__dirname,'../../../content/courses/math-grade6-proportion/v1/course.json'));
+ const html=renderToStaticMarkup(React.createElement(Course,{topic:'proportion'}));
+ assert.ok(html.includes('Unit 5'));assert.ok(html.includes('集まる水は？'));assert.ok(!html.includes('1人分は4'));
+ assert.equal(data.units.length,5);
+ const expected=[['6','2','y = 100 × x','0','1個80円の品物の個数と代金','3'],['2','(4, 8)','原点を通る直線になる','y = 3 × x','15','0'],['4','1/2','y = 12 ÷ x','12','3','1/3'],['4','2','x × y','原点を通らない曲線になる','8','6 cmから3 cmになる'],['12','4','比例しない','反比例','4 × 3 = 12','半分になる']];
+ data.units.forEach((u,i)=>{
+  assert.equal(u.questions.length,6);
+  u.questions.forEach((q,j)=>{assert.equal(q.answer,expected[i][j]);assert.equal(new Set(q.options).size,4);assert.equal(q.options.filter(v=>v===q.answer).length,1);});
+  for(const interactive of [false,true]){const figure=renderToStaticMarkup(React.createElement(Visuals,{mode:u.mode,interactive}));assert.ok(figure.includes('<table'));assert.ok(!figure.includes('NaN'));assert.ok(!figure.includes('Infinity'));assert.equal(figure.includes('type="range"'),interactive);}
+ });
+ const Menu=load(path.join(root,'components/MathCurriculum.tsx')).default;
+ const menu=renderToStaticMarkup(React.createElement(Menu,{statistics:null,onBack:()=>{}}));
+ assert.ok(menu.indexOf('B 変化と関係')<menu.indexOf('C 図形'));
+});

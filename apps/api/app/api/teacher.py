@@ -25,14 +25,14 @@ class Question(BaseModel):
     unit: int = Field(ge=0)
     stage: Literal['overview', 'reading', 'practice', 'assessment'] = 'reading'
     values: list[Annotated[FiniteFloat, Field(ge=0, le=12)]] | None = Field(default=None, min_length=5, max_length=5)
-    topic: Literal['statistics', 'fractions', 'curriculum', 'mixed', 'expressions'] = 'statistics'
+    topic: Literal['statistics', 'fractions', 'curriculum', 'mixed', 'expressions', 'proportion'] = 'statistics'
     leveled: bool = False
     conversation_id: UUID | None = None
 
     @model_validator(mode='after')
     def validate_topic_unit(self):
         limit = len(fraction_course_context()['units']) if self.topic == 'fractions' else len(course_context()['units']) - 1
-        if self.topic in ('mixed', 'expressions'):
+        if self.topic in ('mixed', 'expressions', 'proportion'):
             limit = len(number_course_context(self.topic)['units'])
         if self.unit > limit:
             raise ValueError('この単元に存在するUnitを指定してください。')
@@ -87,7 +87,7 @@ def chat(body: Question, request: Request, response: Response):
         raise HTTPException(503, 'AI先生のAPIキーが未設定です。サーバー側の設定を確認してください。')
     owner = owner_for(request)
     # Fractions v2 uses 300; v1 conversations (100) must never be reused.
-    identifier, conversation = store.get(owner, body.unit + {'statistics': 0, 'fractions': 300, 'curriculum': 200, 'mixed': 400, 'expressions': 500}[body.topic], str(body.conversation_id) if body.conversation_id else None)
+    identifier, conversation = store.get(owner, body.unit + {'statistics': 0, 'fractions': 300, 'curriculum': 200, 'mixed': 400, 'expressions': 500, 'proportion': 600}[body.topic], str(body.conversation_id) if body.conversation_id else None)
     if not conversation.lock.acquire(blocking=False):
         raise HTTPException(409, 'この会話の回答を作っています。少し待ってください。')
     acquired = False

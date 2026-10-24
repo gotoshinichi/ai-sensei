@@ -136,6 +136,15 @@ class TeacherTests(unittest.TestCase):
         with self.assertRaises(HTTPException):
             self.store.get(self.owner, 101, cid)
 
+    def test_proportion_context_and_unit_bounds(self):
+        text = build_math_instructions('proportion', 5, 'assessment')
+        self.assertIn('proportion-5', text)
+        self.assertIn('比例と反比例', text)
+        self.assertNotIn('"questions"', text)
+        teacher.Question(message='質問', topic='proportion', unit=5)
+        with self.assertRaises(ValueError):
+            teacher.Question(message='質問', topic='proportion', unit=6)
+
     def test_new_number_courses_context_and_bounds(self):
         for topic in ('mixed', 'expressions'):
             text = build_math_instructions(topic, 4, 'assessment')

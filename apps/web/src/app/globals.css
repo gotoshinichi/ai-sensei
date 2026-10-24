@@ -258,3 +258,11 @@
 .answer-choices label:has(input:checked){background:#e6f2eb;border:2px solid #477d68}
 .answer-choices input{width:auto;flex:none}
 @media(max-width:480px){.answer-choices{grid-template-columns:1fr}}
+/* Formula rows share the centered flex layout used by fraction lessons. */
+.calculation-steps{display:block;overflow-x:auto}
+.calculation-group{display:block;margin:14px 0}
+.calculation-row{display:flex;align-items:center;gap:.4em;font-size:clamp(20px,3vw,28px);line-height:1.8;margin:12px 0;color:#27583d;white-space:nowrap}
+.calculation-row>span:not(.math-fraction){flex:none}
+.formula-panel .calculation-row .math-fraction,.calculation-row .math-fraction{font-size:1em;line-height:1.2;margin:0 .15em;flex:none}
+.formula-panel .calculation-row .math-fraction>span:first-child,.calculation-row .math-fraction>span:first-child{padding:0 .18em .12em;border-bottom:2px solid currentColor}
+.formula-panel .calculation-row .math-fraction>span:last-child,.calculation-row .math-fraction>span:last-child{padding:.12em .18em 0}

@@ -1,0 +1,13 @@
+import MathFraction from './MathFraction';
+
+/** Each operand is a flex item so operators align with the fraction bar. */
+function FormulaRow({text}:{text:string}){
+ return <span className="calculation-row">{text.split(/(\d+\/\d+)/g).filter(part=>part.trim()).map((part,i)=>{
+  const fraction=part.match(/^(\d+)\/(\d+)$/);
+  return fraction?<MathFraction key={i} n={fraction[1]} d={fraction[2]}/>:<span key={i}>{part.trim()}</span>;
+ })}</span>;
+}
+export default function CalculationSteps({text,inlineChain=false}:{text:string;inlineChain?:boolean}){
+ const groups=text.split(/[。\n]+/).map(s=>s.trim()).filter(Boolean);
+ return <span className="calculation-steps">{groups.map((group,g)=><span className="calculation-group" key={g}>{inlineChain?<FormulaRow text={group}/>:group.split(/[=＝]/).map((part,i)=><FormulaRow key={i} text={`${i===0?'':'＝ '}${part.trim()}`}/>)}</span>)}</span>;
+}

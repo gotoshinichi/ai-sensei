@@ -105,3 +105,13 @@ test('four choices contain one correct value and no equivalent duplicates',()=>{
   assert.equal(new Set(values).size,4);assert.equal(options.filter(s=>s===answer).length,1);
  }
 });
+
+test('calculation layout separates three conversion rows and stacks later transformations',()=>{
+ const Steps=load(path.join(root,'components/CalculationSteps.tsx')).default;
+ const conversion=renderToStaticMarkup(React.createElement(Steps,{inlineChain:true,text:'1 ÷ 10 = 1/10 = 0.1。1 ÷ 100 = 1/100 = 0.01。0.75 = 75/100 = 3/4。'}));
+ assert.equal((conversion.match(/class="calculation-row"/g)||[]).length,3);
+ assert.ok(!conversion.includes('。'));assert.ok(conversion.includes('aria-label="4分の3"'));
+ const vertical=renderToStaticMarkup(React.createElement(Steps,{text:'0.5 + 1/3 = 1/2 + 1/3 = 5/6'}));
+ assert.equal((vertical.match(/class="calculation-row"/g)||[]).length,3);
+ assert.equal((vertical.match(/＝/g)||[]).length,2);
+});

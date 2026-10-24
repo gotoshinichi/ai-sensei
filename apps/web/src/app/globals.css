@@ -266,3 +266,8 @@
 .formula-panel .calculation-row .math-fraction,.calculation-row .math-fraction{font-size:1em;line-height:1.2;margin:0 .15em;flex:none}
 .formula-panel .calculation-row .math-fraction>span:first-child,.calculation-row .math-fraction>span:first-child{padding:0 .18em .12em;border-bottom:2px solid currentColor}
 .formula-panel .calculation-row .math-fraction>span:last-child,.calculation-row .math-fraction>span:last-child{padding:.12em .18em 0}
+.notebook-challenge .challenge-flow{margin:24px 0}
+.notebook-challenge .challenge-flow>div{flex:1;min-width:140px}
+.fraction-lesson .notebook-challenge svg{display:block;width:64px;height:64px;margin:0 auto 14px;color:#477d68;stroke-width:1.5}
+.notebook-challenge strong{display:block}
+.notebook-challenge .challenge-flow p{margin:6px 0}

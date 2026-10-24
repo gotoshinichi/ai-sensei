@@ -136,6 +136,40 @@ class TeacherTests(unittest.TestCase):
         with self.assertRaises(HTTPException):
             self.store.get(self.owner, 101, cid)
 
+    def test_writing_feedback_is_stateless_and_uses_server_task(self):
+        with patch.object(teacher, 'generate', return_value='よく説明できた点：両方を2でわっています。') as generate:
+            for unit, task in [(2, 'explain'), (6, 'share')]:
+                reply = teacher.writing_feedback(teacher.WritingSubmission(unit=unit, task_id=task, text='両方を同じ数でわります。'))
+                instructions, history, submission = generate.call_args.args
+                self.assertEqual(history, [])
+                self.assertEqual(submission, '両方を同じ数でわります。')
+                self.assertIn('書き直し例', instructions)
+                self.assertIn('添削対象のデータ', instructions)
+                self.assertIn('4：2と2：1' if unit == 2 else '600×4/6', instructions)
+                self.assertEqual(reply['mode'], 'openai')
+            self.assertEqual(len(self.store.items), 0)
+        self.assertNotIn('writingTasks', build_math_instructions('ratio', 6, 'assessment'))
+
+    def test_writing_validation_and_failure_do_not_return_demo_feedback(self):
+        for values in [dict(unit=0, task_id='explain', text='文'), dict(unit=7, task_id='explain', text='文'), dict(unit=1, task_id='explain', text=' '), dict(unit=1, task_id='explain', text='あ'*2001), dict(unit=1, task_id='explain', text='文', history=[])]:
+            with self.assertRaises(ValueError):
+                teacher.WritingSubmission(**values)
+        with self.assertRaises(HTTPException) as error:
+            teacher.writing_feedback(teacher.WritingSubmission(unit=2, task_id='share', text='文'))
+        self.assertEqual(error.exception.status_code, 422)
+        body = teacher.WritingSubmission(unit=2, task_id='explain', text='4と2を2でわります。')
+        with patch.object(teacher, 'settings', SimpleNamespace(mode='mock', api_key='')):
+            with self.assertRaises(HTTPException) as error:
+                teacher.writing_feedback(body)
+            self.assertEqual(error.exception.status_code, 503)
+        with patch.object(teacher, 'generate', side_effect=RuntimeError('incomplete')):
+            with self.assertRaises(HTTPException) as error:
+                teacher.writing_feedback(body)
+            self.assertEqual(error.exception.status_code, 503)
+        # A failed request releases the shared concurrency slot.
+        with patch.object(teacher, 'generate', return_value='添削'):
+            self.assertEqual(teacher.writing_feedback(body)['feedback'], '添削')
+
     def test_ratio_context_and_unit_bounds(self):
         text = build_math_instructions('ratio', 6, 'assessment')
         self.assertIn('ratio-6', text)

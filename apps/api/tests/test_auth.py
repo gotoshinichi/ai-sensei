@@ -28,7 +28,7 @@ class AuthTests(unittest.TestCase):
         self.client.cookies.set(auth.COOKIE, sid)
 
     def test_all_learning_endpoints_require_login(self):
-        for path, method in [('health','get'),('chat','post'),('chat/reset','post'),('statistics/preview','post'),('submissions','post')]:
+        for path, method in [('health','get'),('chat','post'),('chat/reset','post'),('statistics/preview','post'),('submissions','post'),('writing-feedback','post')]:
             response = getattr(self.client,method)('/api/v1/'+path,headers=self.headers)
             self.assertEqual(response.status_code,401,path)
         self.assertEqual(self.client.get('/api/v1/ready').status_code,200)

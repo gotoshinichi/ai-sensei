@@ -170,11 +170,27 @@ test('ratio course precedes proportion and covers equivalent ratios, reference q
  const intro=renderToStaticMarkup(React.createElement(Course,{topic:'ratio'}));
  assert.ok(intro.includes('Unit 6'));assert.ok(intro.includes('シロップ3つ分'));assert.ok(!intro.includes('360'));
  const expected=[['2：4','3対5','5：3','6','100：50','左と右が何の量を表すか'],['1：2','6：10','3：2','2：3','等しくない','シロップ6杯と水12杯'],['1/2','1/3','3/4','比の値がどちらも1/2だから','3/2','何をもとにする量とするか'],['25','20','50%','1：3','150','60'],['3','6','2','20','150','10を5でわるので15も5でわる'],['4と1','4','15 × 2 = 10 × x','360','240','3×9と4×6が違うので等しくない']];
+ expected[5].push('600 × 4/6','400','200','90','15','8');
  assert.equal(data.units.length,6);
- data.units.forEach((u,i)=>{assert.equal(u.questions.length,6);u.questions.forEach((q,j)=>{assert.equal(q.answer,expected[i][j]);assert.equal(new Set(q.options).size,4);assert.equal(q.options.filter(v=>v===q.answer).length,1);});
+ data.units.forEach((u,i)=>{assert.equal(u.questions.length,i===5?12:6);u.questions.forEach((q,j)=>{assert.equal(q.answer,expected[i][j]);assert.equal(new Set(q.options).size,4);assert.equal(q.options.filter(v=>v===q.answer).length,1);});
  for(const interactive of [false,true]){const html=renderToStaticMarkup(React.createElement(Visuals,{mode:u.mode,interactive}));assert.ok(!html.includes('NaN'));assert.ok(!html.includes('Infinity'));assert.equal(html.includes('type="range"'),interactive);}
  });
  const percent=renderToStaticMarkup(React.createElement(Visuals,{mode:'ratio-percent'}));assert.ok(percent.includes('25'));assert.ok(percent.includes('20'));assert.ok(percent.includes('水の量'));assert.ok(percent.includes('全体'));
  const Menu=load(path.join(root,'components/MathCurriculum.tsx')).default;
  const menu=renderToStaticMarkup(React.createElement(Menu,{statistics:null,onBack:()=>{}}));assert.ok(menu.indexOf('<strong>比</strong>')<menu.indexOf('<strong>比例と反比例</strong>'));
+});
+
+test('ratio writing prompts, illustrations and whole-share fractions are available',()=>{
+ const data=load(path.resolve(__dirname,'../../../content/courses/math-grade6-ratio/v1/course.json'));
+ const Writing=load(path.join(root,'components/WritingPractice.tsx')).default;
+ const {default:Pictures,WholeRatioPicture}=load(path.join(root,'components/RatioReadingPictures.tsx'));
+ const Visuals=load(path.join(root,'components/RatioVisuals.tsx')).default;
+ data.units.forEach((u,i)=>{
+  assert.equal(u.writingTasks.length,i===5?2:1);
+  const html=renderToStaticMarkup(React.createElement(Writing,{unit:i+1,tasks:u.writingTasks}));
+  assert.ok(html.includes('説明を送ってAI添削を見る'));assert.ok(html.includes('maxLength="2000"'));assert.ok(html.includes('disabled'));
+  if(i<5)assert.ok(renderToStaticMarkup(React.createElement(Pictures,{mode:u.mode})).includes('<svg'));
+ });
+ const cross=renderToStaticMarkup(React.createElement(Visuals,{mode:'ratio-cross'}));assert.ok(cross.includes('ratio-inner'));assert.ok(cross.includes('ratio-outer'));
+ const whole=renderToStaticMarkup(React.createElement(WholeRatioPicture));assert.ok(whole.includes('6分の4'));assert.ok(whole.includes('水400 mL'));assert.ok(whole.includes('シロップ200 mL'));
 });

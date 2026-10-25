@@ -312,6 +312,12 @@
 .proportion-table small,.proportion-table strong{display:block}
 .proportion-table small{font-size:11px;font-weight:400}
 .proportion-table strong{color:#27583d;font-size:18px}
+.symmetry-candidates{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.symmetry-candidates>div{border:1px solid #d5e6db;border-radius:10px;padding:10px;background:white}
+.symmetry-candidates h3{font-size:14px}
+.park-illustration>svg{display:block;max-width:680px;margin:auto}
+.park-illustration .reading-takeaway svg{display:block;max-width:480px;margin:auto}
+@media(max-width:600px){.symmetry-candidates{grid-template-columns:1fr}}
 .ratio-picture-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 .ratio-picture-pair>div{background:white;padding:12px;border:1px solid #ceded0;border-radius:10px}
 .ratio-whole-bar{display:flex;margin:20px 0;border:2px solid #526f60;overflow-x:auto}

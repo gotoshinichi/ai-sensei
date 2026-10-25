@@ -321,6 +321,41 @@ test('ratio course precedes proportion and covers equivalent ratios, reference q
  const menu=renderToStaticMarkup(React.createElement(Menu,{statistics:null,onBack:()=>{}}));assert.ok(menu.indexOf('<strong>比</strong>')<menu.indexOf('<strong>比例と反比例</strong>'));
 });
 
+test('symmetry transforms distinguish reflection from half-turns',()=>{
+ const {shapes,reflect,halfTurn,overlaps}=load(path.join(root,'lib/symmetry.ts'));
+ for(const [kind,s] of Object.entries(shapes)){
+  assert.equal(overlaps(s.points,s.points.map(halfTurn)),s.pointSymmetric,kind);
+  for(const p of s.points){assert.deepEqual(halfTurn(halfTurn(p)),p);}
+ }
+ for(const [kind,axis,expected] of [['rectangle','vertical',true],['rectangle','diagonal',false],['square','diagonal',true],['parallelogram','vertical',false],['triangle','vertical',true]]){
+  assert.equal(overlaps(shapes[kind].points,shapes[kind].points.map(p=>reflect(p,axis))),expected);
+ }
+ assert.deepEqual(reflect([120,110]),[240,110]);assert.deepEqual(halfTurn([120,110]),[240,170]);
+});
+
+test('symmetry lessons render diagrams and thirty unambiguous questions',()=>{
+ const data=load(path.resolve(__dirname,'../../../content/courses/math-grade6-symmetry/v1/course.json'));
+ const Lesson=load(path.join(root,'components/SymmetryLesson.tsx')).default;
+ const Course=load(path.join(root,'components/NumberCourses.tsx')).default;
+ const expected=[['線対称','対称の軸','4','2','重ならない','軸で折って重なるか調べる'],['右2マス','90','3','もとの点','同じ高さで、軸の反対側に同じ距離を取る','4'],['180','対称の中心','2本の対角線が交わる点','右下の頂点','中心のまわりに180°回す','ある'],['右2マス、下1マス','対称の中心','4','5','左3マス、下2マス','もとのO'],['線対称でも点対称でもある','2','点対称だが線対称ではない','点対称ではない','示した軸で折ると、対応する点と辺が重なる','結ぶ線が中心を通り、中心までの距離が等しい']];
+ assert.equal(data.units.length,5);
+ data.units.forEach((u,i)=>{
+  assert.equal(u.questions.length,6);
+  u.questions.forEach((q,j)=>{assert.equal(q.answer,expected[i][j]);assert.equal(new Set(q.options).size,4);assert.equal(q.options.filter(v=>v===q.answer).length,1);});
+  for(const interactive of [false,true]){const html=renderToStaticMarkup(React.createElement(Lesson,{mode:u.mode,interactive}));assert.ok(html.includes('<svg'));assert.ok(!html.includes('NaN'));assert.equal(html.includes('<button'),interactive);}
+ });
+ const intro=renderToStaticMarkup(React.createElement(Course,{topic:'symmetry'}));assert.ok(intro.includes('Unit 5'));assert.ok(intro.includes('公園のマーク'));
+});
+
+test('final writing activities are available for scaling, proportion and symmetry',()=>{
+ const Writing=load(path.join(root,'components/WritingPractice.tsx')).default;
+ for(const topic of ['scaling','proportion','symmetry']){
+  const data=load(path.resolve(__dirname,`../../../content/courses/math-grade6-${topic}/v1/course.json`));
+  const tasks=data.units[4].writingTasks;assert.equal(tasks.length,1);assert.ok(tasks[0].rubric);
+  const html=renderToStaticMarkup(React.createElement(Writing,{topic,unit:5,tasks}));assert.ok(html.includes('説明を送ってAI添削を見る'));assert.ok(html.includes('<textarea'));
+ }
+});
+
 test('ratio writing prompts, illustrations and whole-share fractions are available',()=>{
  const data=load(path.resolve(__dirname,'../../../content/courses/math-grade6-ratio/v1/course.json'));
  const Writing=load(path.join(root,'components/WritingPractice.tsx')).default;

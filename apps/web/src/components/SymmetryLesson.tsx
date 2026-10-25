@@ -1,0 +1,36 @@
+"use client";
+import {useState} from 'react';
+import {shapes,center,reflect,halfTurn,overlaps,type ShapeKind,type Axis,type Point} from '../lib/symmetry';
+
+export function SymmetryShape({kind='rectangle',operation='none',axis='vertical',guides=true,pointGuide=false}:{kind?:ShapeKind;operation?:'none'|'line'|'point';axis?:Axis;guides?:boolean;pointGuide?:boolean}){
+ const points=shapes[kind].points,next=points.map(p=>operation==='point'?halfTurn(p):reflect(p,axis));
+ return <svg viewBox="0 0 360 280" role="img" aria-label={`${shapes[kind].name}。${operation==='point'?'Oを中心に180°回転':operation==='line'?'指定した軸で折ったときの位置':'もとの図形'}。`}>
+ <polygon points={points.map(p=>p.join(',')).join(' ')} fill="#bddacb66" stroke="#387354" strokeWidth="3"/>
+ {guides&&((operation==='point'||pointGuide)?<><line x1={points[0][0]} y1={points[0][1]} x2={halfTurn(points[0])[0]} y2={halfTurn(points[0])[1]} stroke="#698eae" strokeDasharray="5 4"/><circle cx={center[0]} cy={center[1]} r="4" fill="#235c82"/><text x="188" y="155">O</text></>:<line x1={axis==='vertical'?180:axis==='horizontal'?40:60} y1={axis==='horizontal'?140:20} x2={axis==='vertical'?180:axis==='horizontal'?320:300} y2={axis==='horizontal'?140:260} stroke="#235c82" strokeWidth="2" strokeDasharray="6 4"/>)}
+ {points.map(([x,y],i)=><g key={i}><circle cx={x} cy={y} r="4" fill="#387354"/><text x={x+(x<180?-18:8)} y={y+(y<140?-10:20)}>{'ABCD'[i]}</text></g>)}
+ {operation!=='none'&&<><polygon points={next.map(p=>p.join(',')).join(' ')} fill="#e5ab5933" stroke="#9b5517" strokeWidth="3" strokeDasharray="8 4"/><circle cx={next[0][0]} cy={next[0][1]} r="6" fill="#9b5517"/><text x={next[0][0]+8} y={next[0][1]+18} fill="#9b5517">A′</text></>}
+ </svg>;
+}
+export function SymmetryIntro(){return <figure className="fraction-area"><figcaption>公園のマークの候補を比べよう</figcaption><div className="symmetry-candidates">{(['square','rectangle','parallelogram'] as const).map(kind=><div key={kind}><h3>{shapes[kind].name}</h3><SymmetryShape kind={kind} guides={false}/></div>)}</div><p>どの線で折る？ どの点を中心に回す？ 重なる点や辺を探してみよう。</p></figure>}
+
+export function SymmetryPointGrid({point=false,distance=2,height=1,reveal=true}:{point?:boolean;distance?:number;height?:number;reveal?:boolean}){
+ const a:Point=[180-distance*30,140-height*30],b=point?halfTurn(a):reflect(a);
+ return <svg viewBox="0 0 360 280" role="img" aria-label={`${point?'点対称':'線対称'}な点。Aは基準から左${distance}マス、上${height}マス。${reveal?`A′は右${distance}マス、${point?'下':'上'}${height}マス。`:'対応する点はまだ非表示。'}`}>
+ {Array.from({length:11},(_,i)=><g key={i}><line x1={30+i*30} x2={30+i*30} y1="20" y2="260" stroke="#dde7e1"/>{i<9&&<line x1="30" x2="330" y1={20+i*30} y2={20+i*30} stroke="#dde7e1"/>}</g>)}
+ <line x1="30" x2="330" y1="140" y2="140" stroke="#aabeb0"/>{!point&&<><line x1="180" x2="180" y1="15" y2="265" stroke="#235c82" strokeWidth="2"/><text x="188" y="30" fill="#235c82">対称の軸</text></>}
+ <circle cx="180" cy="140" r={point?4:2} fill="#235c82"/><text x="188" y="156">{point?'O':'基準'}</text><circle cx={a[0]} cy={a[1]} r="6" fill="#387354"/><text x={a[0]-20} y={a[1]-8}>A</text>
+ {reveal&&<><line x1={a[0]} y1={a[1]} x2={b[0]} y2={b[1]} stroke="#9b5517" strokeWidth="2" strokeDasharray="5 4"/><circle cx={b[0]} cy={b[1]} r="6" fill="#9b5517"/><text x={b[0]+8} y={b[1]+16}>A′</text>{!point&&<path d={`M180 ${a[1]-8} H188 V${a[1]}`} fill="none" stroke="#235c82"/>}</>}
+ </svg>;
+}
+
+export default function SymmetryLesson({mode,interactive=false}:{mode:string;interactive?:boolean}){
+ const drawing=mode.endsWith('-draw'),point=mode.includes('-point'),compare=mode==='symmetry-compare';
+ const [kind,setKind]=useState<ShapeKind>('rectangle'),[axis,setAxis]=useState<Axis>('vertical'),[operation,setOperation]=useState<'none'|'line'|'point'>('none'),[distance,setDistance]=useState(2),[height,setHeight]=useState(1),[reveal,setReveal]=useState(false);
+ if(drawing)return <figure className="fraction-area"><figcaption>{point?'中心をはさんで、反対の位置へ':'軸をはさんで、同じ距離へ'}</figcaption>{interactive&&<><label>基準から左に何マス？：{distance}<input type="range" min="1" max="4" value={distance} onChange={e=>{setDistance(Number(e.target.value));setReveal(false)}}/></label><label>基準から上に何マス？：{height}<input type="range" min="1" max="3" value={height} onChange={e=>{setHeight(Number(e.target.value));setReveal(false)}}/></label><p>対応する点の位置を予想してから、表示して確かめましょう。</p><button type="button" className="secondary" aria-pressed={reveal} onClick={()=>setReveal(!reveal)}>{reveal?'対応する点を隠す':'対応する点を表示する'}</button></>}
+ <SymmetryPointGrid point={point} distance={distance} height={height} reveal={!interactive||reveal}/><p>方眼1マスを1 cmと考えます。</p>{(!interactive||reveal)&&<div className="reading-takeaway"><p>A′は右{distance}マス、{point?'下':'上'}{height}マスです。</p><p>{point?'左右も上下も反対になります。AA′は中心Oを通り、AOとOA′の長さは等しくなります。':'軸の左右で高さは同じです。AA′は軸に垂直で、軸までの距離は両側とも同じです。'}</p></div>}<ol><li>{point?'Aと中心Oを結ぶ直線を引きます。':'Aから軸に垂直な線を引きます。'}</li><li>{point?'中心を越えて、AOと同じ長さの位置にA′を取ります。':'軸を越えて、軸からAまでと同じ距離の位置にA′を取ります。'}</li><li>図形を描く場合は、ほかの頂点でも同じように対応する点を取り、順番に結びます。</li></ol></figure>;
+ const active=interactive?operation:point?'point':'line',selected=shapes[kind];
+ const match=active!=='none'&&overlaps(selected.points,selected.points.map(p=>active==='point'?halfTurn(p):reflect(p,axis)));
+ return <figure className="fraction-area"><figcaption>{compare?'同じ図形を「折る」「回す」の両方で確かめよう':point?'中心Oのまわりに180°回して比べよう':'対称の軸で折ったときの位置を比べよう'}</figcaption>{interactive&&<><label>図形<select value={kind} onChange={e=>{setKind(e.target.value as ShapeKind);setOperation('none')}}>{Object.entries(shapes).map(([key,s])=><option key={key} value={key}>{s.name}</option>)}</select></label>{(!point||compare)&&<label>折る線の候補<select value={axis} onChange={e=>{setAxis(e.target.value as Axis);setOperation('none')}}><option value="vertical">縦の中心線</option><option value="horizontal">横の中心線</option><option value="diagonal">中心を通る斜め45°の線</option></select></label>}<div className="button-row">{(!point||compare)&&<button type="button" className="secondary" aria-pressed={operation==='line'} onClick={()=>setOperation('line')}>折ったときの位置を表示</button>}{(point||compare)&&<button type="button" className="secondary" aria-pressed={operation==='point'} onClick={()=>setOperation('point')}>180°回した位置を表示</button>}<button type="button" className="secondary" onClick={()=>setOperation('none')}>もとの図だけを見る</button></div></>}
+ <SymmetryShape kind={kind} operation={active} axis={axis} pointGuide={point}/><p>緑の実線がもとの図、茶色の破線が{active==='point'?'180°回した':'折ったときの'}位置です。A′は動かした後のAです。</p>{active!=='none'&&<div className="reading-takeaway" role="status">{match?'ぴったり重なります。':active==='line'?'この線では重なりません。ほかの線でも確かめましょう。':'180°では重なりません。'}<p>{active==='point'?'中心Oを通って向かい合う点の対応を見ましょう。':'軸から対応する点までの距離を比べましょう。'}</p></div>}
+ <p>表示する折り線は候補の一部です。例えば正三角形の斜めの対称軸2本は、この選択肢には含めていません。Oは長方形・正方形・平行四辺形では対角線の交点、正三角形では3本の対称の軸が交わる位置です。</p>{compare&&<><div className="proportion-table-scroll"><table className="proportion-table"><caption>折る場合と半回転する場合を別々に調べる</caption><thead><tr><th scope="col">図形</th><th scope="col">対称の軸の本数</th><th scope="col">点対称か</th></tr></thead><tbody>{Object.entries(shapes).map(([key,s])=><tr key={key}><th scope="row">{s.name}</th><td>{s.axes}本</td><td>{s.pointSymmetric?'点対称':'点対称ではない'}</td></tr>)}</tbody></table></div><p>図の平行四辺形は長方形でもひし形でもない形です。「平行四辺形はすべて線対称でない」と一般化しないようにしましょう。</p></>}</figure>;
+}

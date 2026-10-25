@@ -28,6 +28,31 @@ const {courseDrills,wordQuestions,gradeWordStep}=load(path.join(root,'lib/fracti
 const {gradeDrill}=load(path.join(root,'lib/fractionDrill.ts'));
 const course=load(path.resolve(__dirname,'../../../content/courses/math-grade6-fractions/v2/course.json'));
 
+test('balance reading boxes only explain the operations in the selected unit',()=>{
+ const Lesson=load(path.join(root,'components/BalanceLesson.tsx')).default;
+ const add=renderToStaticMarkup(React.createElement(Lesson,{mode:'balance-add'}));
+ const multiply=renderToStaticMarkup(React.createElement(Lesson,{mode:'balance-multiply'}));
+ assert.ok(add.includes('<h3>同じ数を足す</h3>'));assert.ok(add.includes('<h3>同じ数をひく</h3>'));
+ assert.ok(!add.includes('同じ数をかける'));assert.ok(!add.includes('同じ数でわる'));
+ assert.ok(multiply.includes('<h3>同じ数をかける</h3>'));assert.ok(multiply.includes('<h3>同じ数でわる</h3>'));
+ assert.ok(!multiply.includes('同じ数を足す'));assert.ok(!multiply.includes('同じ数をひく'));
+});
+
+test('inverse diagrams keep the same area and slope comparison uses fixed axes',()=>{
+ const Rectangle=load(path.join(root,'components/ConstantAreaRectangle.tsx')).default;
+ for(const width of [1,2,3,3.5,6,12]){
+  const html=renderToStaticMarkup(React.createElement(Rectangle,{width}));
+  const rect=html.match(/<rect[^>]*width="([\d.]+)" height="([\d.]+)"/);
+  assert.ok(rect);assert.ok(Math.abs(Number(rect[1])*Number(rect[2])-12*24*24)<1e-7);
+  assert.ok(html.includes('面積は12 cm²'));
+ }
+ const Visuals=load(path.join(root,'components/ProportionVisuals.tsx')).default;
+ const inverse=renderToStaticMarkup(React.createElement(Visuals,{mode:'inverse',interactive:true}));
+ assert.ok(inverse.includes('constant-area'));assert.ok(!inverse.includes('1人分'));assert.ok(inverse.includes('横の長さ（cm）'));
+ const slope=renderToStaticMarkup(React.createElement(Visuals,{mode:'direct-graph',interactive:true}));
+ assert.ok(slope.includes('1分あたりの水の量'));assert.ok(slope.includes('目盛りは固定'));assert.ok(slope.includes('max="4"'));
+});
+
 test('balance history retains added operations before simplification on both sides',()=>{
  const {initialBalance,operate}=load(path.join(root,'lib/balance.ts'));
  const {BalanceHistory,AppliedOperation}=load(path.join(root,'components/BalanceLesson.tsx'));
@@ -220,7 +245,7 @@ test('shipping example keeps y on the first line and units outside equations',()
  });
 });
 
-test('proportion course renders its introduction, diagrams and thirty unique four-choice questions',()=>{
+test('proportion course renders its introduction, diagrams and thirty-three unique four-choice questions',()=>{
  const Course=load(path.join(root,'components/NumberCourses.tsx')).default;
  const Visuals=load(path.join(root,'components/ProportionVisuals.tsx')).default;
  const data=load(path.resolve(__dirname,'../../../content/courses/math-grade6-proportion/v1/course.json'));
@@ -228,8 +253,9 @@ test('proportion course renders its introduction, diagrams and thirty unique fou
  assert.ok(html.includes('Unit 5'));assert.ok(html.includes('集まる水は？'));assert.ok(!html.includes('1人分は4'));
  assert.equal(data.units.length,5);
  const expected=[['6','2','y = 100 × x','0','1個80円の品物の個数と代金','3'],['2','(4, 8)','原点を通る直線になる','y = 3 × x','15','0'],['4','1/2','y = 12 ÷ x','12','3','1/3'],['4','2','x × y','原点を通らない曲線になる','8','6 cmから3 cmになる'],['12','4','比例しない','反比例','4 × 3 = 12','半分になる']];
+ expected[1].push('毎分4 L','3','横軸と縦軸の目盛りをそろえる');
  data.units.forEach((u,i)=>{
-  assert.equal(u.questions.length,6);
+  assert.equal(u.questions.length,i===1?9:6);
   u.questions.forEach((q,j)=>{assert.equal(q.answer,expected[i][j]);assert.equal(new Set(q.options).size,4);assert.equal(q.options.filter(v=>v===q.answer).length,1);});
   for(const interactive of [false,true]){const figure=renderToStaticMarkup(React.createElement(u.mode==='ratio-scale'?load(path.join(root,'components/RatioScaleLesson.tsx')).default:Visuals,{mode:u.mode,interactive}));assert.ok(figure.includes('<table'));assert.ok(!figure.includes('NaN'));assert.ok(!figure.includes('Infinity'));assert.equal(figure.includes('type="range"'),interactive);}
  });

@@ -138,7 +138,7 @@ class TeacherTests(unittest.TestCase):
 
     def test_writing_feedback_is_stateless_and_uses_server_task(self):
         with patch.object(teacher, 'generate', return_value='よく説明できた点：両方を2でわっています。') as generate:
-            for unit, task in [(2, 'explain'), (6, 'share')]:
+            for unit, task in [(2, 'explain'), (7, 'share')]:
                 reply = teacher.writing_feedback(teacher.WritingSubmission(unit=unit, task_id=task, text='両方を同じ数でわります。'))
                 instructions, history, submission = generate.call_args.args
                 self.assertEqual(history, [])
@@ -151,7 +151,7 @@ class TeacherTests(unittest.TestCase):
         self.assertNotIn('writingTasks', build_math_instructions('ratio', 6, 'assessment'))
 
     def test_writing_validation_and_failure_do_not_return_demo_feedback(self):
-        for values in [dict(unit=0, task_id='explain', text='文'), dict(unit=7, task_id='explain', text='文'), dict(unit=1, task_id='explain', text=' '), dict(unit=1, task_id='explain', text='あ'*2001), dict(unit=1, task_id='explain', text='文', history=[])]:
+        for values in [dict(unit=0, task_id='explain', text='文'), dict(unit=8, task_id='explain', text='文'), dict(unit=1, task_id='explain', text=' '), dict(unit=1, task_id='explain', text='あ'*2001), dict(unit=1, task_id='explain', text='文', history=[])]:
             with self.assertRaises(ValueError):
                 teacher.WritingSubmission(**values)
         with self.assertRaises(HTTPException) as error:
@@ -177,7 +177,25 @@ class TeacherTests(unittest.TestCase):
         self.assertNotIn('"questions"', text)
         teacher.Question(message='質問', topic='ratio', unit=6)
         with self.assertRaises(ValueError):
-            teacher.Question(message='質問', topic='ratio', unit=7)
+            teacher.Question(message='質問', topic='ratio', unit=8)
+
+    def test_ratio_inserted_unit_does_not_reuse_cross_product_conversation(self):
+        old_id, _ = self.store.get(self.owner, 706, None)
+        with patch.object(teacher, 'generate', return_value='説明') as generate:
+            with self.assertRaises(HTTPException) as error:
+                self.ask(topic='ratio', unit=6, conversation_id=old_id)
+            self.assertEqual(error.exception.status_code, 404)
+            generate.assert_not_called()
+            reply = self.ask(topic='ratio', unit=6)
+            self.assertEqual(self.store.items[reply['conversation_id']].unit, 707)
+            self.ask(topic='ratio', unit=7, conversation_id=old_id)
+
+    def test_inserted_ratio_writing_uses_scale_lesson(self):
+        with patch.object(teacher, 'generate', return_value='説明') as generate:
+            teacher.writing_feedback(teacher.WritingSubmission(unit=6, task_id='explain', text='同じ倍率にします。'))
+            self.assertIn('5/10', generate.call_args.args[0])
+            self.assertIn('右側のx', generate.call_args.args[0])
+            self.assertEqual(generate.call_args.args[1], [])
 
     def test_proportion_context_and_unit_bounds(self):
         text = build_math_instructions('proportion', 5, 'assessment')
@@ -189,7 +207,7 @@ class TeacherTests(unittest.TestCase):
             teacher.Question(message='質問', topic='proportion', unit=6)
 
     def test_new_number_courses_context_and_bounds(self):
-        for topic in ('mixed', 'expressions'):
+        for topic in ('mixed', 'expressions', 'equations'):
             text = build_math_instructions(topic, 4, 'assessment')
             self.assertIn(f'{topic}-4', text)
             self.assertNotIn('"questions"', text)

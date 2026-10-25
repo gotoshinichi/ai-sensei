@@ -28,6 +28,39 @@ const {courseDrills,wordQuestions,gradeWordStep}=load(path.join(root,'lib/fracti
 const {gradeDrill}=load(path.join(root,'lib/fractionDrill.ts'));
 const course=load(path.resolve(__dirname,'../../../content/courses/math-grade6-fractions/v2/course.json'));
 
+test('balance operations preserve solutions and allow addition, subtraction, multiplication and division',()=>{
+ const {initialBalance,operate,solved}=load(path.join(root,'lib/balance.ts'));
+ const value=(s,x)=>s.a.n/s.a.d*x+s.b.n/s.b.d;
+ for(const [i,x] of [4,6,4,6,4,6,6].entries()){
+  let state=initialBalance(i);
+  for(const [op,n] of [['+',3],['−',8],['×',4],['÷',3],['÷',7],['×',7]]){
+   state=operate(state,op,n);assert.ok(Math.abs(value(state.left,x)-value(state.right,x))<1e-10);
+  }
+ }
+ let state=operate(initialBalance(4),'−',3);state=operate(state,'÷',2);
+ assert.ok(solved(state));assert.deepEqual(state.right.b,{n:4,d:1});
+ assert.ok(solved(operate(initialBalance(1),'+',2)));
+ assert.ok(solved(operate(initialBalance(3),'×',2)));
+ assert.throws(()=>operate(state,'÷',0));
+});
+
+test('equations course exposes four lessons, diagrams, choices and a hidden introduction solution',()=>{
+ const data=load(path.resolve(__dirname,'../../../content/courses/math-grade6-equations/v1/course.json'));
+ const Lesson=load(path.join(root,'components/BalanceLesson.tsx')).default;
+ const Course=load(path.join(root,'components/NumberCourses.tsx')).default;
+ assert.equal(data.units.length,4);
+ const expected=[['x + 3','7','7 = x + 3','両方に2 gずつ足す','4','左辺と右辺が等しい'],['7','11','6','10','7','9'],['6','12','4','14','7/2','15'],['4','6','7','10','5','3']];
+ data.units.forEach((u,i)=>{
+  u.questions.forEach((q,j)=>{assert.equal(q.answer,expected[i][j]);assert.equal(new Set(q.options).size,4);assert.equal(q.options.filter(o=>o===q.answer).length,1);});
+  for(const interactive of [false,true]){
+   const html=renderToStaticMarkup(React.createElement(Lesson,{mode:u.mode,interactive}));
+   assert.ok(html.includes(interactive?'balance-pans':'<svg'));assert.equal(html.includes('両辺に適用する'),interactive);
+  }
+ });
+ const intro=renderToStaticMarkup(React.createElement(Course,{topic:'equations'}));
+ assert.ok(intro.includes('箱1個の重さ'));assert.ok(!intro.includes('箱1個4 g'));
+});
+
 test('five sets of ten calculations, with no premature fraction division',()=>{
  assert.equal(courseDrills.length,5);
  const expected=[[[1,1],[1,2],[1,1],[2,1],[4,1],[4,1],[3,8],[1,3],[1,2],[3,4]],[[1,6],[2,5],[3,10],[1,5],[2,7],[3,5],[1,3],[2,1],[1,1],[3,4]],[[1,6],[2,3],[1,2],[2,9],[3,4],[6,5],[1,2],[2,3],[3,2],[2,3]],[[3,8],[1,3],[2,5],[1,5],[1,6],[1,8],[1,2],[1,4],[1,6],[2,3]],[[3,1],[3,1],[4,3],[9,8],[2,1],[1,2],[5,6],[2,1],[1,3],[3,5]]];
@@ -156,7 +189,7 @@ test('proportion course renders its introduction, diagrams and thirty unique fou
  data.units.forEach((u,i)=>{
   assert.equal(u.questions.length,6);
   u.questions.forEach((q,j)=>{assert.equal(q.answer,expected[i][j]);assert.equal(new Set(q.options).size,4);assert.equal(q.options.filter(v=>v===q.answer).length,1);});
-  for(const interactive of [false,true]){const figure=renderToStaticMarkup(React.createElement(Visuals,{mode:u.mode,interactive}));assert.ok(figure.includes('<table'));assert.ok(!figure.includes('NaN'));assert.ok(!figure.includes('Infinity'));assert.equal(figure.includes('type="range"'),interactive);}
+  for(const interactive of [false,true]){const figure=renderToStaticMarkup(React.createElement(u.mode==='ratio-scale'?load(path.join(root,'components/RatioScaleLesson.tsx')).default:Visuals,{mode:u.mode,interactive}));assert.ok(figure.includes('<table'));assert.ok(!figure.includes('NaN'));assert.ok(!figure.includes('Infinity'));assert.equal(figure.includes('type="range"'),interactive);}
  });
  const Menu=load(path.join(root,'components/MathCurriculum.tsx')).default;
  const menu=renderToStaticMarkup(React.createElement(Menu,{statistics:null,onBack:()=>{}}));
@@ -171,9 +204,11 @@ test('ratio course precedes proportion and covers equivalent ratios, reference q
  assert.ok(intro.includes('Unit 6'));assert.ok(intro.includes('シロップ3つ分'));assert.ok(!intro.includes('360'));
  const expected=[['2：4','3対5','5：3','6','100：50','左と右が何の量を表すか'],['1：2','6：10','3：2','2：3','等しくない','シロップ6杯と水12杯'],['1/2','1/3','3/4','比の値がどちらも1/2だから','3/2','何をもとにする量とするか'],['25','20','50%','1：3','150','60'],['3','6','2','20','150','10を5でわるので15も5でわる'],['4と1','4','15 × 2 = 10 × x','360','240','3×9と4×6が違うので等しくない']];
  expected[5].push('600 × 4/6','400','200','90','15','8');
- assert.equal(data.units.length,6);
- data.units.forEach((u,i)=>{assert.equal(u.questions.length,i===5?12:6);u.questions.forEach((q,j)=>{assert.equal(q.answer,expected[i][j]);assert.equal(new Set(q.options).size,4);assert.equal(q.options.filter(v=>v===q.answer).length,1);});
- for(const interactive of [false,true]){const html=renderToStaticMarkup(React.createElement(Visuals,{mode:u.mode,interactive}));assert.ok(!html.includes('NaN'));assert.ok(!html.includes('Infinity'));assert.equal(html.includes('type="range"'),interactive);}
+ expected[3].push('20','25','40');
+ expected.splice(5,0,['1/2','4 × 5/10','2','6','3','20']);
+ assert.equal(data.units.length,7);
+ data.units.forEach((u,i)=>{assert.equal(u.questions.length,i===6?12:i===3?9:6);u.questions.forEach((q,j)=>{assert.equal(q.answer,expected[i][j]);assert.equal(new Set(q.options).size,4);assert.equal(q.options.filter(v=>v===q.answer).length,1);});
+ for(const interactive of [false,true]){const html=renderToStaticMarkup(React.createElement(u.mode==='ratio-scale'?load(path.join(root,'components/RatioScaleLesson.tsx')).default:Visuals,{mode:u.mode,interactive}));assert.ok(!html.includes('NaN'));assert.ok(!html.includes('Infinity'));assert.equal(html.includes('type="range"'),interactive);}
  });
  const percent=renderToStaticMarkup(React.createElement(Visuals,{mode:'ratio-percent'}));assert.ok(percent.includes('25'));assert.ok(percent.includes('20'));assert.ok(percent.includes('水の量'));assert.ok(percent.includes('全体'));
  const Menu=load(path.join(root,'components/MathCurriculum.tsx')).default;
@@ -186,7 +221,7 @@ test('ratio writing prompts, illustrations and whole-share fractions are availab
  const {default:Pictures,WholeRatioPicture}=load(path.join(root,'components/RatioReadingPictures.tsx'));
  const Visuals=load(path.join(root,'components/RatioVisuals.tsx')).default;
  data.units.forEach((u,i)=>{
-  assert.equal(u.writingTasks.length,i===5?2:1);
+  assert.equal(u.writingTasks.length,i===6?2:1);
   const html=renderToStaticMarkup(React.createElement(Writing,{unit:i+1,tasks:u.writingTasks}));
   assert.ok(html.includes('説明を送ってAI添削を見る'));assert.ok(html.includes('maxLength="2000"'));assert.ok(html.includes('disabled'));
   if(i<5)assert.ok(renderToStaticMarkup(React.createElement(Pictures,{mode:u.mode})).includes('<svg'));

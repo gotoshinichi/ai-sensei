@@ -288,6 +288,17 @@
 .ratio-amount-row.syrup .cup-fill{color:#b5273c;fill:#f5b9c2}
 .ratio-amount-row.water .cup-fill{color:#246da6;fill:#b8dcf6}
 .ratio-unknown{font-size:1.5rem;font-weight:700;color:#b5273c}
+.balance-picture svg{display:block;width:100%;max-width:620px;margin:auto}
+.balance-operation{margin:16px 0;padding:16px;background:#f5f8f5;border-radius:12px}
+.balance-pans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:20px 0 8px;text-align:center}
+.balance-pans>div{border-bottom:4px solid #477d68;border-radius:0 0 24px 24px;min-width:0;padding:8px;background:white}
+.balance-beam{height:28px;border-top:5px solid #477d68;position:relative;margin:0 10px 16px}
+.balance-beam::after{content:'';position:absolute;left:calc(50% - 20px);top:0;border-left:20px solid transparent;border-right:20px solid transparent;border-bottom:28px solid #477d68}
+.balance-weights{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-top:10px}
+.balance-weights span{background:#d5e6db;color:#315f47;border:1px solid #477d68;border-radius:4px;padding:3px}
+.balance-weights .added{background:#ffe4b6;border-color:#9d691e;color:#855515}
+.balance-weights .removed{background:transparent;border-style:dashed;color:#8a9490;opacity:.6}
+.balance-history li{padding-bottom:10px;border-bottom:1px solid #d5e6db}
 .ratio-picture-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 .ratio-picture-pair>div{background:white;padding:12px;border:1px solid #ceded0;border-radius:10px}
 .ratio-whole-bar{display:flex;margin:20px 0;border:2px solid #526f60;overflow-x:auto}

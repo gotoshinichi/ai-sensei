@@ -321,6 +321,26 @@ test('ratio course precedes proportion and covers equivalent ratios, reference q
  const menu=renderToStaticMarkup(React.createElement(Menu,{statistics:null,onBack:()=>{}}));assert.ok(menu.indexOf('<strong>比</strong>')<menu.indexOf('<strong>比例と反比例</strong>'));
 });
 
+test('circle curriculum has checked answers, diagrams and a final explanation task',()=>{
+ const data=load(path.resolve(__dirname,'../../../content/courses/math-grade6-circle/v1/course.json'));
+ const {default:Lesson,circleArea,CirclePieces}=load(path.join(root,'components/CircleLesson.tsx'));
+ const Course=load(path.join(root,'components/NumberCourses.tsx')).default;
+ const expected=[['面積','8','6','cm²','どの向きでも等しい','1辺1 cmの正方形の広さ'],['変わらない','長方形','半径','円周の半分','半径 × 半径 × 3.14','9.42'],['12.56','28.26','50.24','78.5','3 × 3 × 3.14','78.5 m²'],['4','9','1/4','9','円周は2倍、面積は4倍','1/4'],['5','50.24','28.26','56.52','15.7','大きい円の面積から花だんの面積を引く']];
+ assert.equal(data.units.length,5);
+ data.units.forEach((u,i)=>{
+  assert.equal(u.questions.length,6);
+  u.questions.forEach((q,j)=>{assert.equal(q.answer,expected[i][j]);assert.equal(new Set(q.options).size,4);assert.equal(q.options.filter(v=>v===q.answer).length,1);});
+  for(const interactive of [false,true]){const html=renderToStaticMarkup(React.createElement(Lesson,{mode:u.mode,interactive}));assert.ok(html.includes('<svg'));assert.ok(!html.includes('NaN'));assert.equal(/<input|<select/.test(html),interactive);}
+ });
+ for(const count of [8,16,32,64]){
+  const html=renderToStaticMarkup(React.createElement(CirclePieces,{count}));assert.equal((html.match(/<path /g)||[]).length,count*2);assert.ok(!html.includes('NaN'));
+ }
+ for(const r of [1,2,3,4,5,6,8,9])assert.ok(Math.abs(circleArea(r)-3.14*r*r)<1e-10);
+ assert.ok(Math.abs(circleArea(5)-circleArea(4)-28.26)<1e-10);
+ const intro=renderToStaticMarkup(React.createElement(Course,{topic:'circle'}));assert.ok(intro.includes('Unit 5'));assert.ok(intro.includes('直径8'));assert.ok(!intro.includes('28.26'));
+ assert.equal(data.units[4].writingTasks[0].id,'explain');
+});
+
 test('symmetry transforms distinguish reflection from half-turns',()=>{
  const {shapes,reflect,halfTurn,overlaps}=load(path.join(root,'lib/symmetry.ts'));
  for(const [kind,s] of Object.entries(shapes)){

@@ -315,6 +315,9 @@
 .symmetry-candidates{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .symmetry-candidates>div{border:1px solid #d5e6db;border-radius:10px;padding:10px;background:white}
 .symmetry-candidates h3{font-size:14px}
+.circle-visual>svg,.circle-pieces svg{display:block;width:100%;max-width:440px;margin:12px auto}
+.circle-visual .ratio-picture-pair svg{display:block;width:100%}
+.circle-pieces{background:#fff;border:1px solid #d5e6db;border-radius:10px;padding:16px;margin:16px 0}
 .symmetry-before-after{display:flex;flex-direction:column;gap:16px}
 .symmetry-before-after>div{background:white;border:1px solid #d5e6db;border-radius:10px;padding:12px}
 .symmetry-before-after h3{font-size:16px;margin:0 0 8px}

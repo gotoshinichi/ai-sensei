@@ -208,12 +208,13 @@ class TeacherTests(unittest.TestCase):
 
     def test_new_number_courses_context_and_bounds(self):
         for topic in ('mixed', 'expressions', 'equations'):
-            text = build_math_instructions(topic, 4, 'assessment')
-            self.assertIn(f'{topic}-4', text)
+            last_unit = 6 if topic == 'equations' else 4
+            text = build_math_instructions(topic, last_unit, 'assessment')
+            self.assertIn(f'{topic}-{last_unit}', text)
             self.assertNotIn('"questions"', text)
-            teacher.Question(message='質問', topic=topic, unit=4)
+            teacher.Question(message='質問', topic=topic, unit=last_unit)
             with self.assertRaises(ValueError):
-                teacher.Question(message='質問', topic=topic, unit=5)
+                teacher.Question(message='質問', topic=topic, unit=last_unit + 1)
 
     def test_fraction_v2_curriculum_and_unit_validation(self):
         text = build_math_instructions('fractions', 6, 'assessment')

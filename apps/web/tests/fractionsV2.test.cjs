@@ -28,6 +28,30 @@ const {courseDrills,wordQuestions,gradeWordStep}=load(path.join(root,'lib/fracti
 const {gradeDrill}=load(path.join(root,'lib/fractionDrill.ts'));
 const course=load(path.resolve(__dirname,'../../../content/courses/math-grade6-fractions/v2/course.json'));
 
+test('balance history retains added operations before simplification on both sides',()=>{
+ const {initialBalance,operate}=load(path.join(root,'lib/balance.ts'));
+ const {BalanceHistory,AppliedOperation}=load(path.join(root,'components/BalanceLesson.tsx'));
+ const before=initialBalance(0),after=operate(before,'−',8);
+ const html=renderToStaticMarkup(React.createElement(BalanceHistory,{items:[{state:before,label:'はじめの式'},{state:after,before,op:'−',n:8,label:'両辺に同じ操作：−8'}]}));
+ const plain=html.replace(/<[^>]*>/g,'').replace(/\s/g,'');
+ assert.ok(plain.includes('x+3−8＝7−8'));
+ assert.ok(plain.includes('整理するとx−5＝−1'));
+ assert.equal((html.match(/class="balance-added-operation"/g)||[]).length,2);
+ for(const op of ['×','÷']){
+  const row=renderToStaticMarkup(React.createElement(AppliedOperation,{before,op,n:2})).replace(/<[^>]*>/g,'').replace(/\s/g,'');
+  assert.ok(row.includes(`（x+3）${op}2＝（7）${op}2`));
+ }
+});
+
+test('proportion rules use a fraction and the correspondence table shows divisions in bordered cells',()=>{
+ const {default:Visuals,ProportionRules}=load(path.join(root,'components/ProportionVisuals.tsx'));
+ const rules=renderToStaticMarkup(React.createElement(ProportionRules));
+ assert.ok(rules.includes('x分のy'));assert.ok(rules.includes('反比例：かけると一定'));
+ const html=renderToStaticMarkup(React.createElement(Visuals,{mode:'direct'}));
+ assert.ok(html.includes('class="proportion-table"'));assert.equal((html.match(/scope="row"/g)||[]).length,3);
+ assert.ok(html.includes('4 ÷ 2'));assert.ok(html.includes('0ではわれない'));
+});
+
 test('equations precede balance diagrams, line breaks render as rows and variables differ from multiplication',()=>{
  const Steps=load(path.join(root,'components/CalculationSteps.tsx')).default;
  const Lesson=load(path.join(root,'components/BalanceLesson.tsx')).default;
@@ -62,17 +86,17 @@ test('balance operations preserve solutions and allow addition, subtraction, mul
  assert.throws(()=>operate(state,'÷',0));
 });
 
-test('equations course exposes four lessons, diagrams, choices and a hidden introduction solution',()=>{
+test('equations course exposes six lessons, diagrams, choices and a hidden introduction solution',()=>{
  const data=load(path.resolve(__dirname,'../../../content/courses/math-grade6-equations/v1/course.json'));
  const Lesson=load(path.join(root,'components/BalanceLesson.tsx')).default;
  const Course=load(path.join(root,'components/NumberCourses.tsx')).default;
- assert.equal(data.units.length,4);
- const expected=[['x + 3','7','7 = x + 3','両方に2 gずつ足す','4','左辺と右辺が等しい'],['7','11','6','10','7','9'],['6','12','4','14','7/2','15'],['4','6','7','10','5','3']];
+ assert.equal(data.units.length,6);
+ const expected=[['x + 3','7','7 = x + 3','両方に2 gずつ足す','4','左辺と右辺が等しい'],['7','11','6','10','7','9'],['6','12','4','14','7/2','15'],['4','6','7','10','5','3'],['x = 7 − 3','x = 4 + 2','x = 13 − 8','x = 9 + 5','x = 15 − 6','x = 12 − 4'],['x = 12 ÷ 3','x = 3 × 2','x = 20 ÷ 5','x = 6 × 4','x = (11 − 3) ÷ 2','x = (4 + 2) × 3']];
  data.units.forEach((u,i)=>{
   u.questions.forEach((q,j)=>{assert.equal(q.answer,expected[i][j]);assert.equal(new Set(q.options).size,4);assert.equal(q.options.filter(o=>o===q.answer).length,1);});
   for(const interactive of [false,true]){
    const html=renderToStaticMarkup(React.createElement(Lesson,{mode:u.mode,interactive}));
-   assert.ok(html.includes(interactive?'balance-pans':'<svg'));assert.equal(html.includes('両辺に適用する'),interactive);
+   assert.ok(html.includes(interactive?'balance-pans':i>=4?'transfer-example':'<svg'));assert.equal(html.includes('両辺に適用する'),interactive);
   }
  });
  const intro=renderToStaticMarkup(React.createElement(Course,{topic:'equations'}));

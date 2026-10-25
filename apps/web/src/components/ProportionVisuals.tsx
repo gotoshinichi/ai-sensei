@@ -1,8 +1,9 @@
 "use client";
+import MathText from './MathText';
 import {useState} from 'react';
 import {Droplets,Users,Timer} from 'lucide-react';
 import CalculationSteps from './CalculationSteps';
-export function ProportionIntro(){return <figure className="fraction-area proportion-intro"><figcaption>水を集めるときと、分けるとき。何が変わるかな？</figcaption><div className="challenge-flow"><div><Timer size={52} aria-hidden="true"/><p>入れる時間</p><strong>6分間</strong></div><span aria-hidden="true">→</span><div><Droplets size={52} aria-hidden="true"/><p>毎分2 Lずつ</p><strong>集まる水は？ L</strong></div><span aria-hidden="true">→</span><div><Users size={52} aria-hidden="true"/><p>3人で等しく分ける</p><strong>1人分は？ L</strong></div></div><p>長く入れると、水はどれくらい増える？ 同じ量を分ける人数が増えると、1人分はどうなる？ 表・式・グラフで2つのきまりを見つけよう。</p><div className="reading-takeaway"><h3>最初に知っておこう：2つの見分け方</h3><p>比例：対応するyをxでわると同じ数。反比例：対応するxとyをかけると同じ数。</p><p>例えば、毎分2 Lずつ水を入れると、2÷1＝4÷2＝6÷3＝2。12 Lを分けると、1×12＝2×6＝3×4＝12です。どの量をx、yにするかをそろえて比べましょう。0でわる計算はしません。</p></div></figure>}
+export function ProportionIntro(){return <figure className="fraction-area proportion-intro"><figcaption>水を集めるときと、分けるとき。何が変わるかな？</figcaption><div className="challenge-flow"><div><Timer size={52} aria-hidden="true"/><p>入れる時間</p><strong>6分間</strong></div><span aria-hidden="true">→</span><div><Droplets size={52} aria-hidden="true"/><p>毎分2 Lずつ</p><strong>集まる水は？ L</strong></div><span aria-hidden="true">→</span><div><Users size={52} aria-hidden="true"/><p>3人で等しく分ける</p><strong>1人分は？ L</strong></div></div><p>長く入れると、水はどれくらい増える？ 同じ量を分ける人数が増えると、1人分はどうなる？ 表・式・グラフで2つのきまりを見つけよう。</p><div className="reading-takeaway"><h3>最初に知っておこう：2つの見分け方</h3><p><MathText text={"比例：対応するyをxでわると同じ数。反比例：対応するxとyをかけると同じ数。"}/></p><p><MathText text={"例えば、毎分2 Lずつ水を入れると、2÷1＝4÷2＝6÷3＝2。12 Lを分けると、1×12＝2×6＝3×4＝12です。どの量をx、yにするかをそろえて比べましょう。0でわる計算はしません。"}/></p></div></figure>}
 export default function ProportionVisuals({mode,interactive=false}:{mode:string;interactive?:boolean}){
  const [x,setX]=useState(3),[kind,setKind]=useState(false);
  const inverse=mode.startsWith('inverse')||(mode==='compare'&&kind);

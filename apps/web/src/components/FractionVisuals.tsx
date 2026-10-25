@@ -1,8 +1,9 @@
 import type {ReactNode} from 'react';
+import MathText from './MathText';
 import MathFraction,{FractionResult} from './MathFraction';
 
 export function FractionText({text}:{text:string}){
- return <>{text.split(/(\d+\/\d+)/g).map((part,i)=>{const match=part.match(/^(\d+)\/(\d+)$/);return match?<MathFraction key={i} n={match[1]} d={match[2]}/>:part;})}</>;
+ return <>{text.split(/(\d+\/\d+)/g).map((part,i)=>{const match=part.match(/^(\d+)\/(\d+)$/);return match?<MathFraction key={i} n={match[1]} d={match[2]}/>:<MathText key={i} text={part}/>;})}</>;
 }
 export function VisualBox({title,children}:{title:string;children:ReactNode}){
  return <figure className="fraction-area"><figcaption>{title}</figcaption>{children}</figure>;

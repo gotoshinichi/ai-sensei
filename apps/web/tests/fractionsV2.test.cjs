@@ -28,6 +28,24 @@ const {courseDrills,wordQuestions,gradeWordStep}=load(path.join(root,'lib/fracti
 const {gradeDrill}=load(path.join(root,'lib/fractionDrill.ts'));
 const course=load(path.resolve(__dirname,'../../../content/courses/math-grade6-fractions/v2/course.json'));
 
+test('equations precede balance diagrams, line breaks render as rows and variables differ from multiplication',()=>{
+ const Steps=load(path.join(root,'components/CalculationSteps.tsx')).default;
+ const Lesson=load(path.join(root,'components/BalanceLesson.tsx')).default;
+ const MathText=load(path.join(root,'components/MathText.tsx')).default;
+ for(const separator of ['\n','\\n']){
+  const html=renderToStaticMarkup(React.createElement(Steps,{text:`x + 3 = 7${separator}x = 4`,inlineChain:true}));
+  assert.equal((html.match(/class="calculation-group"/g)||[]).length,2);
+  assert.ok(!html.includes('\\n'));assert.ok(html.includes('<var class="math-variable">x</var>'));
+ }
+ for(const mode of ['balance-meaning','balance-add','balance-multiply','balance-combine']){
+  const html=renderToStaticMarkup(React.createElement(Lesson,{mode}));
+  assert.ok(!html.includes('\\n'));assert.ok(html.indexOf('balance-key-equation')<html.indexOf('balance-picture'));
+ }
+ const html=renderToStaticMarkup(React.createElement(MathText,{text:'x × y / example / X'}));
+ assert.equal((html.match(/<var /g)||[]).length,3);
+ assert.ok(html.includes(' × '));assert.ok(html.includes('example'));
+});
+
 test('balance operations preserve solutions and allow addition, subtraction, multiplication and division',()=>{
  const {initialBalance,operate,solved}=load(path.join(root,'lib/balance.ts'));
  const value=(s,x)=>s.a.n/s.a.d*x+s.b.n/s.b.d;
@@ -163,7 +181,7 @@ test('shipping example keeps y on the first line and units outside equations',()
  const Example=load(path.join(root,'components/ShippingExample.tsx')).default;
  for(const [n,total] of [[3,440],[5,680]]){
   const html=renderToStaticMarkup(React.createElement(Example,{n}));
-  assert.ok(html.includes(`y ＝ 120 × ${n} + 80`));
+  assert.ok(html.replace(/<[^>]*>/g,'').includes(`y ＝ 120 × ${n} + 80`));
   assert.ok(html.includes(`xに${n}を代入します`));
   assert.ok(html.includes(`答え　${total}円`));
   assert.ok(!html.includes('→'));

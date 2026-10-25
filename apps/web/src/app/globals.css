@@ -318,6 +318,11 @@
 .circle-visual>svg,.circle-pieces svg{display:block;width:100%;max-width:440px;margin:12px auto}
 .circle-visual .ratio-picture-pair svg{display:block;width:100%}
 .circle-pieces{background:#fff;border:1px solid #d5e6db;border-radius:10px;padding:16px;margin:16px 0}
+.circle-unroll{margin-top:28px;padding:20px;background:#f5f8f4;border:1px solid #b8cebd;border-radius:12px}
+.circle-unroll>svg{display:block;width:100%;height:auto;max-width:800px;margin:16px auto;background:white;border-radius:10px}
+.circle-unroll label{display:block;margin-top:16px}
+.circle-unroll input[type=range]{display:block;width:100%;margin:10px 0}
+@media(max-width:600px){.circle-unroll{padding:12px}.circle-unroll .button-row{flex-wrap:wrap}}
 .symmetry-before-after{display:flex;flex-direction:column;gap:16px}
 .symmetry-before-after>div{background:white;border:1px solid #d5e6db;border-radius:10px;padding:12px}
 .symmetry-before-after h3{font-size:16px;margin:0 0 8px}

@@ -321,6 +321,19 @@ test('ratio course precedes proportion and covers equivalent ratios, reference q
  const menu=renderToStaticMarkup(React.createElement(Menu,{statistics:null,onBack:()=>{}}));assert.ok(menu.indexOf('<strong>比</strong>')<menu.indexOf('<strong>比例と反比例</strong>'));
 });
 
+test('unrolled ring centerlines retain circumference and end at triangle rows',()=>{
+ const {unrollPoint,ringProgress,RING_CENTER,TRIANGLE_TOP}=load(path.join(root,'lib/circleUnroll.ts'));
+ for(const radius of [1,40,88])for(const progress of [0,0.25,0.5,0.75,1]){
+  let length=0,previous=unrollPoint(radius,progress,-Math.PI);
+  for(let i=1;i<=2000;i++){const p=unrollPoint(radius,progress,-Math.PI+2*Math.PI*i/2000);length+=Math.hypot(p[0]-previous[0],p[1]-previous[1]);previous=p;}
+  assert.ok(Math.abs(length-2*Math.PI*radius)<0.001);
+  if(progress===1){assert.ok(Math.abs(previous[0]-RING_CENTER[0]-Math.PI*radius)<1e-10);assert.equal(previous[1],TRIANGLE_TOP+radius);}
+ }
+ for(const count of [16,32,64])for(let i=0;i<count;i++){assert.equal(ringProgress(0,i,count),0);assert.equal(ringProgress(1,i,count),1);}
+ const {CircleUnrollPicture}=load(path.join(root,'components/CircleUnroll.tsx'));
+ for(const progress of [0,0.5,1]){const html=renderToStaticMarkup(React.createElement(CircleUnrollPicture,{progress,count:32}));assert.ok(!html.includes('NaN'));assert.ok(html.includes('高さ：半径'));}
+});
+
 test('circle curriculum has checked answers, diagrams and a final explanation task',()=>{
  const data=load(path.resolve(__dirname,'../../../content/courses/math-grade6-circle/v1/course.json'));
  const {default:Lesson,circleArea,CirclePieces}=load(path.join(root,'components/CircleLesson.tsx'));

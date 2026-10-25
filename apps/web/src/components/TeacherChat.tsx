@@ -10,7 +10,7 @@ type Reply = { answer: string; conversation_id: string; mode: string };
 type Props = {
   open: boolean; onOpen: () => void; onClose: () => void;
   unit: number; title: string; stage: 'overview' | 'reading' | 'practice' | 'assessment';
-  values: number[]; leveled: boolean; topic?: 'statistics' | 'fractions' | 'curriculum' | 'mixed' | 'expressions' | 'proportion' | 'ratio' | 'equations';
+  values: number[]; leveled: boolean; topic?: 'statistics' | 'fractions' | 'curriculum' | 'mixed' | 'expressions' | 'proportion' | 'ratio' | 'equations' | 'scaling';
 };
 
 export default function TeacherChat({ open, onOpen, onClose, unit, title, stage, values, leveled, topic = 'statistics' }: Props) {

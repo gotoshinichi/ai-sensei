@@ -207,8 +207,8 @@ class TeacherTests(unittest.TestCase):
             teacher.Question(message='質問', topic='proportion', unit=6)
 
     def test_new_number_courses_context_and_bounds(self):
-        for topic in ('mixed', 'expressions', 'equations'):
-            last_unit = 6 if topic == 'equations' else 4
+        for topic in ('mixed', 'expressions', 'equations', 'scaling'):
+            last_unit = 6 if topic == 'equations' else 5 if topic == 'scaling' else 4
             text = build_math_instructions(topic, last_unit, 'assessment')
             self.assertIn(f'{topic}-{last_unit}', text)
             self.assertNotIn('"questions"', text)
@@ -230,6 +230,20 @@ class TeacherTests(unittest.TestCase):
         teacher.Question(message='質問', topic='statistics', unit=8)
         with self.assertRaises(ValidationError):
             teacher.Question(message='質問', topic='statistics', unit=9)
+
+    def test_scaling_uses_its_own_curriculum_and_conversation(self):
+        text = build_math_instructions('scaling', 5, 'reading')
+        self.assertIn('縮尺', text)
+        self.assertIn('scaling-5', text)
+        self.assertNotIn('"questions"', text)
+        other_id, _ = self.store.get(self.owner, 801, None)
+        with patch.object(teacher, 'generate', return_value='対応する辺を比べましょう。') as generate:
+            with self.assertRaises(HTTPException) as error:
+                self.ask(topic='scaling', unit=1, conversation_id=other_id)
+            self.assertEqual(error.exception.status_code, 404)
+            generate.assert_not_called()
+            reply = self.ask(topic='scaling', unit=1)
+            self.assertEqual(self.store.items[reply['conversation_id']].unit, 901)
 
     def test_fraction_v1_history_cannot_enter_v2(self):
         old_id, _ = self.store.get(self.owner, 101, None)

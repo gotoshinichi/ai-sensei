@@ -28,6 +28,44 @@ const {courseDrills,wordQuestions,gradeWordStep}=load(path.join(root,'lib/fracti
 const {gradeDrill}=load(path.join(root,'lib/fractionDrill.ts'));
 const course=load(path.resolve(__dirname,'../../../content/courses/math-grade6-fractions/v2/course.json'));
 
+test('scaling course contains thirty checked questions, all stages and a C geometry entry',()=>{
+ const data=load(path.resolve(__dirname,'../../../content/courses/math-grade6-scaling/v1/course.json'));
+ const {default:Lesson,ScalingIntro}=load(path.join(root,'components/ScalingLesson.tsx'));
+ const Course=load(path.join(root,'components/NumberCourses.tsx')).default;
+ const Menu=load(path.join(root,'components/MathCurriculum.tsx')).default;
+ const expected=[['辺A′B′','90','6 cm、8 cm、10 cm','拡大図ではない','対応する角の大きさ','縮図'],['3','15','4','4','1.5','3'],['8','6','横も縦も同じ倍率にする','90','1.5','10'],['100','3','5','10','図の長さ：実際の長さ','2'],['40','30','3','16','1：250','40 mを4000 cmに直し、500でわる']];
+ assert.equal(data.units.length,5);
+ data.units.forEach((u,i)=>{
+  assert.equal(u.questions.length,6);
+  u.questions.forEach((q,j)=>{assert.equal(q.answer,expected[i][j]);assert.equal(new Set(q.options).size,4);assert.equal(q.options.filter(v=>v===q.answer).length,1);});
+  for(const interactive of [false,true]){
+   const html=renderToStaticMarkup(React.createElement(Lesson,{mode:u.mode,interactive}));
+   assert.ok(html.includes('<svg'));assert.ok(!html.includes('NaN'));assert.ok(!html.includes('Infinity'));
+   assert.equal(/<button|<select|<input/.test(html),interactive);
+  }
+ });
+ const intro=renderToStaticMarkup(React.createElement(Course,{topic:'scaling'}));
+ assert.ok(intro.includes('Unit 5'));assert.ok(intro.includes('C 図形'));assert.ok(!intro.includes('横40 m'));
+ const illustration=renderToStaticMarkup(React.createElement(ScalingIntro));assert.ok(illustration.includes('1：500'));assert.ok(illustration.includes('横8 cm'));
+ const menu=renderToStaticMarkup(React.createElement(Menu,{statistics:null,onBack:()=>{}}));
+ assert.match(menu,/<button><strong>拡大図と縮図<\/strong>/);
+});
+
+test('scaling triangles share a fixed grid, preserve uniform scale and show construction stages',()=>{
+ const {ScalingTriangle}=load(path.join(root,'components/ScalingLesson.tsx'));
+ const points=(factor)=>{
+  const html=renderToStaticMarkup(React.createElement(ScalingTriangle,{sx:factor}));
+  return html.match(/<polygon points="([^"]+)"/)[1].split(' ').map(p=>p.split(',').map(Number));
+ };
+ for(const factor of [0.5,1,1.5,2,3]){
+  const [a,b,c]=points(factor);assert.equal(b[0]-a[0],60*factor);assert.equal(a[1]-c[1],45*factor);
+  assert.equal((b[0]-a[0])/(a[1]-c[1]),4/3);
+ }
+ const first=renderToStaticMarkup(React.createElement(ScalingTriangle,{stage:1,prime:true}));
+ assert.ok(!first.includes('<polygon'));assert.equal((first.match(/<circle/g)||[]).length,1);
+ const final=renderToStaticMarkup(React.createElement(ScalingTriangle,{stage:3,prime:true}));assert.ok(final.includes('<polygon'));assert.equal((final.match(/<circle/g)||[]).length,3);
+});
+
 test('balance reading boxes only explain the operations in the selected unit',()=>{
  const Lesson=load(path.join(root,'components/BalanceLesson.tsx')).default;
  const add=renderToStaticMarkup(React.createElement(Lesson,{mode:'balance-add'}));

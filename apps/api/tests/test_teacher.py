@@ -207,8 +207,8 @@ class TeacherTests(unittest.TestCase):
             teacher.Question(message='質問', topic='proportion', unit=6)
 
     def test_new_number_courses_context_and_bounds(self):
-        for topic in ('mixed', 'expressions', 'equations', 'scaling', 'symmetry', 'circle'):
-            last_unit = 6 if topic == 'equations' else 5 if topic in ('scaling', 'symmetry', 'circle') else 4
+        for topic in ('mixed', 'expressions', 'equations', 'scaling', 'symmetry', 'circle', 'volume'):
+            last_unit = 6 if topic == 'equations' else 5 if topic in ('scaling', 'symmetry', 'circle', 'volume') else 4
             text = build_math_instructions(topic, last_unit, 'assessment')
             self.assertIn(f'{topic}-{last_unit}', text)
             self.assertNotIn('"questions"', text)
@@ -246,7 +246,7 @@ class TeacherTests(unittest.TestCase):
             self.assertEqual(self.store.items[reply['conversation_id']].unit, 901)
 
     def test_final_writing_topics_use_only_the_selected_task(self):
-        for topic, keyword in [('scaling', '1500'), ('proportion', '12'), ('symmetry', '180'), ('circle', '28.26')]:
+        for topic, keyword in [('scaling', '1500'), ('proportion', '12'), ('symmetry', '180'), ('circle', '28.26'), ('volume', '6.28')]:
             with patch.object(teacher, 'generate', return_value='添削') as generate:
                 body = teacher.WritingSubmission(topic=topic, unit=5, task_id='explain', text='理由を説明します。')
                 self.assertEqual(teacher.writing_feedback(body)['feedback'], '添削')
@@ -282,6 +282,17 @@ class TeacherTests(unittest.TestCase):
             reply = self.ask(topic='circle', unit=1)
             self.assertEqual(self.store.items[reply['conversation_id']].unit, 1101)
             self.assertIn('円の面積', generate.call_args.args[0])
+
+    def test_volume_rejects_circle_teacher_history(self):
+        other_id, _ = self.store.get(self.owner, 1101, None)
+        with patch.object(teacher, 'generate', return_value='底面積を確かめましょう。') as generate:
+            with self.assertRaises(HTTPException) as error:
+                self.ask(topic='volume', unit=1, conversation_id=other_id)
+            self.assertEqual(error.exception.status_code, 404)
+            generate.assert_not_called()
+            reply = self.ask(topic='volume', unit=1)
+            self.assertEqual(self.store.items[reply['conversation_id']].unit, 1201)
+            self.assertIn('角柱・円柱の体積', generate.call_args.args[0])
 
     def test_fraction_v1_history_cannot_enter_v2(self):
         old_id, _ = self.store.get(self.owner, 101, None)

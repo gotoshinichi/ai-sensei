@@ -334,6 +334,21 @@ test('unrolled ring centerlines retain circumference and end at triangle rows',(
  for(const progress of [0,0.5,1]){const html=renderToStaticMarkup(React.createElement(CircleUnrollPicture,{progress,count:32}));assert.ok(!html.includes('NaN'));assert.ok(html.includes('高さ：半径'));}
 });
 
+test('volume lessons check base area, height, capacity and conserved water volume',()=>{
+ const data=load(path.resolve(__dirname,'../../../content/courses/math-grade6-volume/v1/course.json'));
+ const {default:Lesson,PrismPicture,CylinderPicture,volumeValue}=load(path.join(root,'components/VolumeLesson.tsx'));
+ const Course=load(path.join(root,'components/NumberCourses.tsx')).default;
+ const expected=[['1辺1 cmの立方体1個分','6','24','40','2つの底面の間の垂直な距離','底面積 × 高さ'],['三角柱','6','30','36','(4 × 3 ÷ 2) × 5','2'],['円','4','12.56','37.68','141.3','4 × 4 × 3.14 × 2'],['1','1','1.5','2000','容器の内側の寸法','1'],['942','150','6.28','6','200 cm³あふれる','水の体積']];
+ assert.equal(data.units.length,5);
+ data.units.forEach((u,i)=>{assert.equal(u.questions.length,6);u.questions.forEach((q,j)=>{assert.equal(q.answer,expected[i][j]);assert.equal(new Set(q.options).size,4);assert.equal(q.options.filter(v=>v===q.answer).length,1);});for(const interactive of [false,true]){const html=renderToStaticMarkup(React.createElement(Lesson,{mode:u.mode,interactive}));assert.ok(html.includes('<svg'));assert.ok(!html.includes('NaN'));assert.equal(/<input|<select/.test(html),interactive);}});
+ assert.equal(volumeValue(3*3*3.14,5),141.3);assert.equal(volumeValue(5*5*3.14,12),942);
+ for(const width of [10,15,20]){const depth=942/(10*width);assert.ok(depth<20);assert.ok(Math.abs(10*width*depth-942)<1e-8);const html=renderToStaticMarkup(React.createElement(PrismPicture,{width,depth:10,height:20,water:depth,capacity:true}));assert.ok(html.includes(`水の深さ${depth} cm`));}
+ const cylinder=renderToStaticMarkup(React.createElement(CylinderPicture,{radius:5,height:12,diameter:true}));assert.ok(cylinder.includes('直径10 cm'));
+ const intro=renderToStaticMarkup(React.createElement(Course,{topic:'volume'}));assert.ok(intro.includes('Unit 5'));assert.ok(!intro.includes('6.28'));assert.ok(!intro.includes('942'));
+ const Writing=load(path.join(root,'components/WritingPractice.tsx')).default;
+ const html=renderToStaticMarkup(React.createElement(Writing,{topic:'volume',unit:5,tasks:data.units[4].writingTasks}));assert.ok(html.includes('説明を送ってAI添削を見る'));assert.ok(html.includes('<textarea'));
+});
+
 test('circle curriculum has checked answers, diagrams and a final explanation task',()=>{
  const data=load(path.resolve(__dirname,'../../../content/courses/math-grade6-circle/v1/course.json'));
  const {default:Lesson,circleArea,CirclePieces}=load(path.join(root,'components/CircleLesson.tsx'));

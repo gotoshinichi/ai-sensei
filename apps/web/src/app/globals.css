@@ -317,6 +317,10 @@
 .symmetry-candidates h3{font-size:14px}
 .circle-visual>svg,.circle-pieces svg{display:block;width:100%;max-width:440px;margin:12px auto}
 .circle-visual .ratio-picture-pair svg{display:block;width:100%}
+.volume-visual>svg{display:block;width:100%;max-width:540px;margin:16px auto}
+.volume-visual .ratio-picture-pair svg{display:block;width:100%;height:auto}
+.volume-visual label{display:block;margin:16px 0}
+.volume-visual input[type=range]{display:block;width:100%;margin-top:10px}
 .circle-pieces{background:#fff;border:1px solid #d5e6db;border-radius:10px;padding:16px;margin:16px 0}
 .circle-unroll{margin-top:28px;padding:20px;background:#f5f8f4;border:1px solid #b8cebd;border-radius:12px}
 .circle-unroll>svg{display:block;width:100%;height:auto;max-width:800px;margin:16px auto;background:white;border-radius:10px}

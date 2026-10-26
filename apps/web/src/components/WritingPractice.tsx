@@ -1,7 +1,7 @@
 "use client";
 import {useEffect,useRef,useState} from 'react';
 import {FractionText} from './FractionVisuals';
-export type WritingTopic='ratio'|'scaling'|'proportion'|'symmetry'|'circle';
+export type WritingTopic='ratio'|'scaling'|'proportion'|'symmetry'|'circle'|'volume';
 type Task={id:string;title:string;prompt:string};
 function WritingTask({task,unit,topic}:{task:Task;unit:number;topic:WritingTopic}){
  const [text,setText]=useState(''),[feedback,setFeedback]=useState(''),[error,setError]=useState(''),[busy,setBusy]=useState(false);

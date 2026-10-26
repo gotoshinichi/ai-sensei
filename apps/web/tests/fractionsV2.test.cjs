@@ -457,3 +457,22 @@ test('statistical inquiry keeps bins, medians and conclusions consistent',()=>{
  const writing=renderToStaticMarkup(React.createElement(Writing,{topic:'inquiry',unit:5,tasks:data.units[4].writingTasks}));
  assert.ok(writing.includes('<textarea'));assert.ok(writing.includes('説明を送ってAI添削を見る'));
 });
+test('probability counts ordered and unordered outcomes and checks every answer',()=>{
+ const data=load(path.resolve(__dirname,'../../../content/courses/math-grade6-probability/v1/course.json'));
+ const {default:Lesson,arrangements,pairs,matchingCards}=load(path.join(root,'components/ProbabilityLesson.tsx'));
+ assert.deepEqual(arrangements(['A','B','C'],3).map(p=>p.join('')),['ABC','ACB','BAC','BCA','CAB','CBA']);
+ assert.deepEqual(pairs(['A','B','C','D']).map(p=>p.join('')),['AB','AC','AD','BC','BD','CD']);
+ assert.equal(arrangements(['A','B','C','D'],2).length,12);
+ assert.deepEqual(matchingCards('even'),[2,4,6]);assert.deepEqual(matchingCards('large'),[5,6]);assert.deepEqual(matchingCards('impossible'),[]);assert.equal(matchingCards('all').length,6);
+ const expected=[['6通り','6通り','飲み物とパンの一つの組み合わせ','順序を決めて表に書く','12通り'],['6通り','2通り','6個','別の並び方として数える','AまたはC'],['6通り','同じ組として1回だけ数える','12通り','3通り','同じ人を2人として選べないから'],['1/2','1/3','0','1','必ず1回当たるとは限らない'],['1/2','1/3','Aルール','3/10','3通り']];
+ assert.equal(data.units.length,5);
+ data.units.forEach((u,i)=>{
+  assert.equal(u.questions.length,5);
+  u.questions.forEach((q,j)=>{assert.equal(q.answer,expected[i][j]);assert.equal(new Set(q.options).size,4);assert.equal(q.options.filter(v=>v===q.answer).length,1);});
+  for(const interactive of [false,true]){const html=renderToStaticMarkup(React.createElement(Lesson,{mode:u.mode,interactive}));assert.ok(!html.includes('NaN'));assert.equal(html.includes('<select'),interactive);assert.ok(html.includes('<svg')||html.includes('<table'));}
+ });
+ const Course=load(path.join(root,'components/NumberCourses.tsx')).default;
+ const intro=renderToStaticMarkup(React.createElement(Course,{topic:'probability'}));assert.ok(intro.includes('Unit 5'));assert.ok(intro.includes('発展'));assert.ok(!intro.includes('Aルールのほうが当たりやすい'));
+ const Writing=load(path.join(root,'components/WritingPractice.tsx')).default;
+ assert.ok(renderToStaticMarkup(React.createElement(Writing,{topic:'probability',unit:5,tasks:data.units[4].writingTasks})).includes('説明を送ってAI添削を見る'));
+});

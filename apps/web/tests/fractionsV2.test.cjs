@@ -433,3 +433,27 @@ test('ratio writing prompts, illustrations and whole-share fractions are availab
  const cross=renderToStaticMarkup(React.createElement(Visuals,{mode:'ratio-cross'}));assert.ok(cross.includes('ratio-inner'));assert.ok(cross.includes('ratio-outer'));
  const whole=renderToStaticMarkup(React.createElement(WholeRatioPicture));assert.ok(whole.includes('6分の4'));assert.ok(whole.includes('水400 mL'));assert.ok(whole.includes('シロップ200 mL'));
 });
+test('statistical inquiry keeps bins, medians and conclusions consistent',()=>{
+ const data=load(path.resolve(__dirname,'../../../content/courses/math-grade6-inquiry/v1/course.json'));
+ const {default:Lesson,summarizeReading}=load(path.join(root,'components/InquiryLesson.tsx'));
+ assert.deepEqual(summarizeReading(data.dataset.A),{sum:150,mean:15,median:15,bins:[2,4,3,1,0,0,0]});
+ assert.deepEqual(summarizeReading(data.dataset.B),{sum:150,mean:15,median:10,bins:[4,3,2,0,0,0,1]});
+ assert.deepEqual(summarizeReading([60,10,0,20]).bins,[1,1,1,0,0,0,1]);
+ assert.equal(summarizeReading([20,0,10]).median,10);
+ assert.equal(data.units.length,5);
+ data.units.forEach(u=>{
+  assert.equal(u.questions.length,5);
+  u.questions.forEach(q=>{assert.equal(new Set(q.options).size,4);assert.equal(q.options.filter(v=>v===q.answer).length,1);assert.ok(q.prompt.endsWith('選んでください。'));});
+  for(const interactive of [false,true]){
+   const html=renderToStaticMarkup(React.createElement(Lesson,{mode:u.mode,interactive}));
+   assert.ok(!html.includes('NaN'));assert.equal(html.includes('<select'),interactive);
+   if(!interactive)assert.ok(html.includes('<svg')||html.includes('<table'));
+  }
+ });
+ const Course=load(path.join(root,'components/NumberCourses.tsx')).default;
+ const intro=renderToStaticMarkup(React.createElement(Course,{topic:'inquiry'}));
+ assert.ok(intro.includes('Unit 5'));assert.ok(intro.includes('架空'));assert.ok(!intro.includes('平均15分'));
+ const Writing=load(path.join(root,'components/WritingPractice.tsx')).default;
+ const writing=renderToStaticMarkup(React.createElement(Writing,{topic:'inquiry',unit:5,tasks:data.units[4].writingTasks}));
+ assert.ok(writing.includes('<textarea'));assert.ok(writing.includes('説明を送ってAI添削を見る'));
+});

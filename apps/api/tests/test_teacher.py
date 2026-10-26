@@ -207,8 +207,8 @@ class TeacherTests(unittest.TestCase):
             teacher.Question(message='質問', topic='proportion', unit=6)
 
     def test_new_number_courses_context_and_bounds(self):
-        for topic in ('mixed', 'expressions', 'equations', 'scaling', 'symmetry', 'circle', 'volume', 'estimation'):
-            last_unit = 6 if topic == 'equations' else 5 if topic in ('scaling', 'symmetry', 'circle', 'volume', 'estimation') else 4
+        for topic in ('mixed', 'expressions', 'equations', 'scaling', 'symmetry', 'circle', 'volume', 'estimation', 'inquiry'):
+            last_unit = 6 if topic == 'equations' else 5 if topic in ('scaling', 'symmetry', 'circle', 'volume', 'estimation', 'inquiry') else 4
             text = build_math_instructions(topic, last_unit, 'assessment')
             self.assertIn(f'{topic}-{last_unit}', text)
             self.assertNotIn('"questions"', text)
@@ -246,7 +246,7 @@ class TeacherTests(unittest.TestCase):
             self.assertEqual(self.store.items[reply['conversation_id']].unit, 901)
 
     def test_final_writing_topics_use_only_the_selected_task(self):
-        for topic, keyword in [('scaling', '1500'), ('proportion', '12'), ('symmetry', '180'), ('circle', '28.26'), ('volume', '6.28'), ('estimation', '約600')]:
+        for topic, keyword in [('scaling', '1500'), ('proportion', '12'), ('symmetry', '180'), ('circle', '28.26'), ('volume', '6.28'), ('estimation', '約600'), ('inquiry', '15分')]:
             with patch.object(teacher, 'generate', return_value='添削') as generate:
                 body = teacher.WritingSubmission(topic=topic, unit=5, task_id='explain', text='理由を説明します。')
                 self.assertEqual(teacher.writing_feedback(body)['feedback'], '添削')
@@ -293,6 +293,17 @@ class TeacherTests(unittest.TestCase):
             reply = self.ask(topic='volume', unit=1)
             self.assertEqual(self.store.items[reply['conversation_id']].unit, 1201)
             self.assertIn('角柱・円柱の体積', generate.call_args.args[0])
+
+    def test_inquiry_keeps_its_own_teacher_context(self):
+        other_id, _ = self.store.get(self.owner, 1301, None)
+        with patch.object(teacher, 'generate', return_value='どの数値を根拠にしますか。') as generate:
+            with self.assertRaises(HTTPException) as error:
+                self.ask(topic='inquiry', unit=1, conversation_id=other_id)
+            self.assertEqual(error.exception.status_code, 404)
+            generate.assert_not_called()
+            reply = self.ask(topic='inquiry', unit=1)
+            self.assertEqual(self.store.items[reply['conversation_id']].unit, 1401)
+            self.assertIn('統計的な問題解決', generate.call_args.args[0])
 
     def test_estimation_keeps_its_own_teacher_context(self):
         other_id, _ = self.store.get(self.owner, 1201, None)

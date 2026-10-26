@@ -345,3 +345,16 @@
 .ratio-whole-bar small{display:block}
 .water-part{background:#dceef6;color:#205070}.syrup-part{background:#f6dec5;color:#754021}
 @media(max-width:520px){.ratio-picture-pair{grid-template-columns:1fr}}
+.inquiry-visual { min-width: 0; }
+.inquiry-visual > svg, .inquiry-visual .ratio-picture-pair svg { display: block; width: 100%; height: auto; max-width: 680px; margin: 1rem auto; }
+.inquiry-visual label { display: grid; gap: .6rem; margin: 1rem 0; }
+.inquiry-visual select { width: 100%; max-width: 100%; padding: .7rem; border: 1px solid #b7c7be; border-radius: .6rem; background: white; color: #264c3f; font: inherit; }
+.inquiry-table-wrap { overflow-x: auto; margin: 1rem 0; }
+.inquiry-table { width: 100%; border-collapse: collapse; font-size: .95rem; }
+.inquiry-table caption { text-align: left; margin-bottom: .7rem; }
+.inquiry-table th, .inquiry-table td { border: 1px solid #cbd8d0; padding: .65rem; text-align: center; }
+.inquiry-table thead { background: #e9f0eb; }
+.inquiry-values { display: flex; flex-wrap: wrap; gap: .4rem; }
+.inquiry-values span { display: grid; text-align: center; padding: .6rem; border: 1px solid #d1ddd6; border-radius: .5rem; }
+.inquiry-values small { font-size: .7rem; }
+.inquiry-values .inquiry-middle { background: #e0eddf; border: 2px solid #47765a; font-weight: bold; }

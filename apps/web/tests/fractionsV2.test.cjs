@@ -334,6 +334,21 @@ test('unrolled ring centerlines retain circumference and end at triangle rows',(
  for(const progress of [0,0.5,1]){const html=renderToStaticMarkup(React.createElement(CircleUnrollPicture,{progress,count:32}));assert.ok(!html.includes('NaN'));assert.ok(html.includes('高さ：半径'));}
 });
 
+test('estimation lessons distinguish approximate shapes, rounding and area bounds',()=>{
+ const data=load(path.resolve(__dirname,'../../../content/courses/math-grade6-estimation/v1/course.json'));
+ const {default:Lesson,roundTo,pondPoints}=load(path.join(root,'components/EstimationLesson.tsx'));
+ const Course=load(path.join(root,'components/NumberCourses.tsx')).default;
+ for(const [n,p,result] of [[248,10,250],[248,100,200],[345,10,350],[149,100,100],[150,100,200],[19.6,1,20],[29.7,1,30]])assert.equal(roundTo(n,p),result);
+ const expected=[['250','200','350','100','約20 m','一の位'],['概形','約600 m²','約48 m²','池より大きい','はみ出す部分と足りない部分の広さを比べる','みなした形・式・約を付けた答えを示す'],['4','13','約52 m²','大きめになる','各マスに入る部分が平均で半分くらいか','約16 m²'],['384 m²以上','816 m²以下','約900 m²','384','816','範囲には合うが、正確だと決まったわけではない'],['約30 m','約20 m','20 × 30','約600 m²','みなした形・使った長さ・丸め方','境界や寸法を詳しく測り直す']];
+ assert.equal(data.units.length,5);
+ data.units.forEach((u,i)=>{assert.equal(u.questions.length,6);u.questions.forEach((q,j)=>{assert.equal(q.answer,expected[i][j]);assert.equal(new Set(q.options).size,4);assert.equal(q.options.filter(v=>v===q.answer).length,1);});for(const interactive of [false,true]){const html=renderToStaticMarkup(React.createElement(Lesson,{mode:u.mode,interactive}));assert.ok(html.includes('<svg'));assert.ok(!html.includes('NaN'));assert.equal(/<input|<select|<button/.test(html),interactive);}});
+ // Verify the illustrated enclosing rectangle and the whole inner rectangle.
+ const inside=(x,y)=>{let hit=false;for(let i=0,j=pondPoints.length-1;i<pondPoints.length;j=i++){const [a,b]=pondPoints[i],[c,d]=pondPoints[j];if((b>y)!==(d>y)&&x<(c-a)*(y-b)/(d-b)+a)hit=!hit;}return hit;};
+ for(const [x,y] of pondPoints){assert.ok(x>=0&&x<=34&&y>=0&&y<=24);}
+ for(let x=5;x<=29;x+=0.5)for(let y=4;y<=20;y+=0.5)assert.ok(inside(x,y));
+ const intro=renderToStaticMarkup(React.createElement(Course,{topic:'estimation'}));assert.ok(intro.includes('Unit 5'));assert.ok(!intro.includes('600'));assert.equal(data.units[4].writingTasks[0].id,'explain');
+});
+
 test('volume lessons check base area, height, capacity and conserved water volume',()=>{
  const data=load(path.resolve(__dirname,'../../../content/courses/math-grade6-volume/v1/course.json'));
  const {default:Lesson,PrismPicture,CylinderPicture,volumeValue}=load(path.join(root,'components/VolumeLesson.tsx'));

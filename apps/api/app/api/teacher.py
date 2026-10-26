@@ -26,14 +26,14 @@ class Question(BaseModel):
     unit: int = Field(ge=0)
     stage: Literal['overview', 'reading', 'practice', 'assessment'] = 'reading'
     values: list[Annotated[FiniteFloat, Field(ge=0, le=12)]] | None = Field(default=None, min_length=5, max_length=5)
-    topic: Literal['statistics', 'fractions', 'curriculum', 'mixed', 'expressions', 'proportion', 'ratio', 'equations', 'scaling', 'symmetry', 'circle', 'volume'] = 'statistics'
+    topic: Literal['statistics', 'fractions', 'curriculum', 'mixed', 'expressions', 'proportion', 'ratio', 'equations', 'scaling', 'symmetry', 'circle', 'volume', 'estimation'] = 'statistics'
     leveled: bool = False
     conversation_id: UUID | None = None
 
     @model_validator(mode='after')
     def validate_topic_unit(self):
         limit = len(fraction_course_context()['units']) if self.topic == 'fractions' else len(course_context()['units']) - 1
-        if self.topic in ('mixed', 'expressions', 'proportion', 'ratio', 'equations', 'scaling', 'symmetry', 'circle', 'volume'):
+        if self.topic in ('mixed', 'expressions', 'proportion', 'ratio', 'equations', 'scaling', 'symmetry', 'circle', 'volume', 'estimation'):
             limit = len(number_course_context(self.topic)['units'])
         if self.unit > limit:
             raise ValueError('この単元に存在するUnitを指定してください。')
@@ -89,7 +89,7 @@ def chat(body: Question, request: Request, response: Response):
     owner = owner_for(request)
     # Fractions v2 uses 300; v1 conversations (100) must never be reused.
     scope_unit = (6 if body.unit == 7 else 7 if body.unit == 6 else body.unit) if body.topic == 'ratio' else body.unit
-    identifier, conversation = store.get(owner, scope_unit + {'statistics': 0, 'fractions': 300, 'curriculum': 200, 'mixed': 400, 'expressions': 500, 'proportion': 600, 'ratio': 700, 'equations': 800, 'scaling': 900, 'symmetry': 1000, 'circle': 1100, 'volume': 1200}[body.topic], str(body.conversation_id) if body.conversation_id else None)
+    identifier, conversation = store.get(owner, scope_unit + {'statistics': 0, 'fractions': 300, 'curriculum': 200, 'mixed': 400, 'expressions': 500, 'proportion': 600, 'ratio': 700, 'equations': 800, 'scaling': 900, 'symmetry': 1000, 'circle': 1100, 'volume': 1200, 'estimation': 1300}[body.topic], str(body.conversation_id) if body.conversation_id else None)
     if not conversation.lock.acquire(blocking=False):
         raise HTTPException(409, 'この会話の回答を作っています。少し待ってください。')
     acquired = False
@@ -143,7 +143,7 @@ def reset(body: ResetRequest, request: Request):
 
 class WritingSubmission(BaseModel):
     model_config = ConfigDict(extra='forbid')
-    topic: Literal['ratio', 'scaling', 'proportion', 'symmetry', 'circle', 'volume'] = 'ratio'
+    topic: Literal['ratio', 'scaling', 'proportion', 'symmetry', 'circle', 'volume', 'estimation'] = 'ratio'
     unit: int = Field(ge=1)
     task_id: str = Field(min_length=1, max_length=40)
     text: str = Field(min_length=1, max_length=2000)

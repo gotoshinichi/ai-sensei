@@ -321,6 +321,10 @@
 .volume-visual .ratio-picture-pair svg{display:block;width:100%;height:auto}
 .volume-visual label{display:block;margin:16px 0}
 .volume-visual input[type=range]{display:block;width:100%;margin-top:10px}
+.estimation-visual>svg{display:block;width:100%;max-width:560px;margin:16px auto}
+.estimation-visual .ratio-picture-pair svg{display:block;width:100%;height:auto}
+.estimation-visual label{display:block;margin:16px 0}
+.estimation-visual input[type=range]{display:block;width:100%;margin-top:10px}
 .circle-pieces{background:#fff;border:1px solid #d5e6db;border-radius:10px;padding:16px;margin:16px 0}
 .circle-unroll{margin-top:28px;padding:20px;background:#f5f8f4;border:1px solid #b8cebd;border-radius:12px}
 .circle-unroll>svg{display:block;width:100%;height:auto;max-width:800px;margin:16px auto;background:white;border-radius:10px}

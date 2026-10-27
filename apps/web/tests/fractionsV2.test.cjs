@@ -476,3 +476,29 @@ test('probability counts ordered and unordered outcomes and checks every answer'
  const Writing=load(path.join(root,'components/WritingPractice.tsx')).default;
  assert.ok(renderToStaticMarkup(React.createElement(Writing,{topic:'probability',unit:5,tasks:data.units[4].writingTasks})).includes('説明を送ってAI添削を見る'));
 });
+test('domain reviews cover all topics, split into complete sets and retry only missed answers',()=>{
+ const {reviewDomains,reviewSets,reviewResult}=load(path.join(root,'lib/domainReview.ts'));
+ const Review=load(path.join(root,'components/DomainReview.tsx')).default;
+ const expectedTopics=[4,2,5,3];
+ for(const [i,d] of reviewDomains.entries()){
+  assert.equal(d.questions.length,40);assert.equal(new Set(d.questions.map(q=>q.id)).size,40);
+  assert.equal(new Set(d.questions.map(q=>q.topic)).size,expectedTopics[i]);
+  const sets=reviewSets(d.questions);assert.equal(sets.length,4);assert.ok(sets.every(s=>s.length===10));
+  assert.equal(new Set(sets.flat().map(q=>q.id)).size,40);
+  for(const q of d.questions){assert.equal(new Set(q.options).size,4);assert.equal(q.options.filter(v=>v===q.answer).length,1);assert.ok(q.explanation);assert.ok(q.prompt.endsWith('選んでください。'));}
+  for(const c of new Set(d.questions.map(q=>q.category))){const subset=reviewSets(d.questions,c).flat();assert.ok(subset.every(q=>q.category===c));assert.equal(subset.length,d.questions.filter(q=>q.category===c).length);}
+  const qs=sets[0],answers={[qs[0].id]:qs[0].answer,[qs[1].id]:qs[1].options.find(o=>o!==qs[1].answer)};
+  const result=reviewResult(qs,answers);assert.equal(result.correct,1);assert.equal(result.unanswered,8);assert.equal(result.retry.length,9);assert.ok(!result.retry.includes(qs[0]));
+  assert.equal(reviewResult(qs,Object.fromEntries(qs.map(q=>[q.id,q.answer]))).retry.length,0);
+  const html=renderToStaticMarkup(React.createElement(Review,{domain:d.id}));assert.ok(html.includes('全40問'));assert.ok(html.includes('セット4'));assert.ok(!html.includes('正しい答え：'));
+ }
+ const number=s=>{const [a,b='1']=s.split('/');return Number(a)/Number(b)};
+ const a=reviewDomains[0].questions;
+ for(let i=1;i<=5;i++){assert.ok(Math.abs(number(a[(i-1)*2].answer)-i/(i+1)*2/3)<1e-10);assert.equal(number(a[(i-1)*2+1].answer),i);assert.ok(Math.abs(number(a[10+(i-1)*2].answer)-(i/4+1/3))<1e-10);}
+ const c=reviewDomains[2].questions;
+ for(let i=2;i<=5;i++){assert.ok(Math.abs(number(c[16+(i-2)*2].answer)-i*i*3.14)<1e-10);assert.ok(Math.abs(number(c[24+(i-2)*2+1].answer)-12.56*i)<1e-10);}
+ const d=reviewDomains[3].questions;
+ for(let i=1;i<=4;i++){assert.equal(number(d[(i-1)*4].answer),i+2);assert.equal(number(d[(i-1)*4+1].answer),i+2.5);const q=d[(i-1)*4+3];assert.equal(number(q.answer),[2,3,2,1][i-1]);assert.equal(q.chart.bins.reduce((a,b)=>a+b,0),8);}
+ const Menu=load(path.join(root,'components/MathCurriculum.tsx')).default;
+ const menu=renderToStaticMarkup(React.createElement(Menu,{statistics:null,onBack:()=>{}}));for(const title of reviewDomains.map(d=>d.title))assert.ok(menu.includes(title+' まとめの練習問題'));
+});

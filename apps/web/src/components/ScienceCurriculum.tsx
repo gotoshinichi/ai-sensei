@@ -1,4 +1,5 @@
 'use client';
+import {scrollToPageTop} from '../lib/scrollToPageTop';
 
 import {useState} from 'react';
 import {ArrowRight, FlaskConical} from 'lucide-react';
@@ -21,7 +22,7 @@ const topics=[
 export default function ScienceCurriculum({onBack}:{onBack:()=>void}){
  const [selected,setSelected]=useState<string|null>(null);
  const current=topics.find(t=>t.id===selected);
- const select=(id:string|null)=>{setSelected(id);window.scrollTo(0,0)};
+ const select=(id:string|null)=>{setSelected(id);scrollToPageTop()};
  return <div className="science-theme">
   <div className="curriculum-return"><button className="secondary" onClick={onBack}>← 科目を選ぶ</button>{current&&<button className="secondary" onClick={()=>select(null)}>← 理科の単元一覧</button>}<span>小学6年生 ／ 理科{current&&` ／ ${current.title}`}</span></div>
   <div className={current?'course-layout':'science-overview'}>

@@ -1,4 +1,5 @@
 'use client';
+import {scrollToPageTop} from '../lib/scrollToPageTop';
 
 import {useState} from 'react';
 import MathFraction,{Equation,FractionResult} from './MathFraction';
@@ -24,7 +25,7 @@ export default function FractionUnitTwo({onStage}:{onStage:(step:number)=>void})
  const [meaning,setMeaning]=useState(''),[size,setSize]=useState(''),[checked,setChecked]=useState(false);
  const [memo,setMemo]=useState('');
  const [a,b,c,d]=values;
- const go=(next:number)=>{setStep(next);onStage(next);window.scrollTo(0,0)};
+ const go=(next:number)=>{setStep(next);onStage(next);scrollToPageTop()};
  const change=(i:number,value:number)=>setValues(old=>{const next=[...old];next[i]=value;if(i===1)next[0]=Math.min(next[0],value);if(i===3)next[2]=Math.min(next[2],value);return next;});
  return <section className="fraction-lesson fraction-unit-one fraction-unit-two">
   <p className="eyebrow">UNIT 2</p><h1>{course.units[1].title}</h1><div className="goal-box">目標：{course.units[1].goal}</div>

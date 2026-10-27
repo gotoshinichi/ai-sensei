@@ -1,4 +1,5 @@
 'use client';
+import {scrollToPageTop} from '../lib/scrollToPageTop';
 import {useState} from 'react';
 import course from '../../../../content/courses/math-grade6-fractions/v2/course.json';
 import MathFraction,{Equation,FractionResult} from './MathFraction';
@@ -95,7 +96,7 @@ function Practice({index}:{index:number}){
 
 export default function FractionCourseLesson({index,onStage}:{index:number;onStage:(stage:number)=>void}){
  const u=course.units[index];const [step,setStep]=useState(0),[choice,setChoice]=useState<number|null>(null),[checked,setChecked]=useState(false),[memo,setMemo]=useState('');
- const go=(s:number)=>{setStep(s);onStage(s);window.scrollTo(0,0)};
+ const go=(s:number)=>{setStep(s);onStage(s);scrollToPageTop()};
  const check=meaningChecks[index];
  return <section className="fraction-lesson fraction-unit-one">
   <p className="eyebrow">UNIT {index+1} ／ {course.units.length}</p><h1>{u.title}</h1><div className="goal-box">目標：{u.goal}</div>

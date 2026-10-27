@@ -1,4 +1,5 @@
 'use client';
+import {scrollToPageTop} from '../lib/scrollToPageTop';
 
 import {useState} from 'react';
 import PizzaFractions from './PizzaFractions';
@@ -42,7 +43,7 @@ export default function FractionUnitOne({onStage}:{onStage:(step:number)=>void})
  const [n,setN]=useState(''),[d,setD]=useState('');
  const [checked,setChecked]=useState(false);
  const [memo,setMemo]=useState('');
- const go=(next:number)=>{setStep(next);onStage(next);window.scrollTo(0,0)};
+ const go=(next:number)=>{setStep(next);onStage(next);scrollToPageTop()};
  const [a,b,c,e]=values;
  const valid=/^\d+$/.test(n)&&/^\d+$/.test(d)&&Number(n)<=10000&&Number(d)>=1&&Number(d)<=10000;
  const calculationCorrect=valid&&Number(n)*u.answer[1]===Number(d)*u.answer[0];

@@ -1,4 +1,5 @@
 "use client";
+import {scrollToPageTop} from '../lib/scrollToPageTop';
 import {useState} from 'react';
 import TeacherChat from './TeacherChat';
 import CourseNavigation from './CourseNavigation';
@@ -9,7 +10,7 @@ import course from '../../../../content/courses/math-grade6-fractions/v2/course.
 
 export default function Fractions(){
  const [unit,setUnitRaw]=useState(-1),[stage,setStage]=useState(0),[chat,setChat]=useState(false);
- const setUnit=(next:number)=>{setUnitRaw(next);setStage(0);window.scrollTo(0,0)};
+ const setUnit=(next:number)=>{setUnitRaw(next);setStage(0);scrollToPageTop()};
  return <div className="course-layout">
   <CourseNavigation title={course.title} items={[{label:'Introduction',title:course.introduction.title},...course.units.map((u,i)=>({label:`Unit ${i+1}`,title:u.title}))]} selected={unit+1} onSelect={i=>setUnit(i-1)}/>
   <main className="curriculum-page"><p className="eyebrow">小学6年生 ／ A 数と計算</p><h2>{course.title}</h2>

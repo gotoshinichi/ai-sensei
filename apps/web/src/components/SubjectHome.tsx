@@ -1,4 +1,5 @@
 'use client';
+import {scrollToPageTop} from '../lib/scrollToPageTop';
 
 import {useState, type ReactNode} from 'react';
 import {ArrowRight, Calculator, FlaskConical} from 'lucide-react';
@@ -7,7 +8,7 @@ import ScienceCurriculum from './ScienceCurriculum';
 
 export default function SubjectHome({statistics}:{statistics:ReactNode}){
  const [subject,setSubject]=useState<'math'|'science'|null>(null);
- const choose=(next:typeof subject)=>{setSubject(next);window.scrollTo(0,0)};
+ const choose=(next:typeof subject)=>{setSubject(next);scrollToPageTop()};
  if(subject==='math')return <MathCurriculum statistics={statistics} onBack={()=>choose(null)}/>;
  if(subject==='science')return <ScienceCurriculum onBack={()=>choose(null)}/>;
  return <div className="subject-theme"><main className="curriculum-page subject-home">

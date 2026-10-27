@@ -208,7 +208,7 @@ class TeacherTests(unittest.TestCase):
 
     def test_new_number_courses_context_and_bounds(self):
         for topic in ('mixed', 'expressions', 'equations', 'scaling', 'symmetry', 'circle', 'volume', 'estimation', 'inquiry', 'probability'):
-            last_unit = 6 if topic == 'equations' else 5 if topic in ('scaling', 'symmetry', 'circle', 'volume', 'estimation', 'inquiry', 'probability') else 4
+            last_unit = 6 if topic in ('equations', 'circle') else 5 if topic in ('scaling', 'symmetry', 'circle', 'volume', 'estimation', 'inquiry', 'probability') else 4
             text = build_math_instructions(topic, last_unit, 'assessment')
             self.assertIn(f'{topic}-{last_unit}', text)
             self.assertNotIn('"questions"', text)
@@ -248,15 +248,16 @@ class TeacherTests(unittest.TestCase):
     def test_final_writing_topics_use_only_the_selected_task(self):
         for topic, keyword in [('scaling', '1500'), ('proportion', '12'), ('symmetry', '180'), ('circle', '28.26'), ('volume', '6.28'), ('estimation', '約600'), ('inquiry', '15分'), ('probability', '1/3')]:
             with patch.object(teacher, 'generate', return_value='添削') as generate:
-                body = teacher.WritingSubmission(topic=topic, unit=5, task_id='explain', text='理由を説明します。')
+                last_unit = 6 if topic == 'circle' else 5
+                body = teacher.WritingSubmission(topic=topic, unit=last_unit, task_id='explain', text='理由を説明します。')
                 self.assertEqual(teacher.writing_feedback(body)['feedback'], '添削')
                 instructions, history, submission = generate.call_args.args
                 self.assertIn(keyword, instructions)
                 self.assertEqual(history, [])
                 self.assertEqual(submission, body.text)
-                self.assertNotIn('writingTasks', build_math_instructions(topic, 5, 'assessment'))
+                self.assertNotIn('writingTasks', build_math_instructions(topic, last_unit, 'assessment'))
             with self.assertRaises(ValueError):
-                teacher.WritingSubmission(topic=topic, unit=6, task_id='explain', text='文')
+                teacher.WritingSubmission(topic=topic, unit=last_unit + 1, task_id='explain', text='文')
             with self.assertRaises(HTTPException) as error:
                 teacher.writing_feedback(teacher.WritingSubmission(topic=topic, unit=1, task_id='explain', text='文'))
             self.assertEqual(error.exception.status_code, 422)
@@ -282,6 +283,20 @@ class TeacherTests(unittest.TestCase):
             reply = self.ask(topic='circle', unit=1)
             self.assertEqual(self.store.items[reply['conversation_id']].unit, 1101)
             self.assertIn('円の面積', generate.call_args.args[0])
+
+    def test_circle_inserted_pi_lesson_does_not_reuse_area_history(self):
+        old_id, _ = self.store.get(self.owner, 1102, None)
+        with patch.object(teacher, 'generate', return_value='内側と外側を比べましょう。') as generate:
+            with self.assertRaises(HTTPException) as error:
+                self.ask(topic='circle', unit=2, conversation_id=old_id)
+            self.assertEqual(error.exception.status_code, 404)
+            generate.assert_not_called()
+            reply = self.ask(topic='circle', unit=2)
+            self.assertEqual(self.store.items[reply['conversation_id']].unit, 1106)
+            self.assertIn('正六角形', generate.call_args.args[0])
+            for unit, scope in [(3, 1102), (4, 1103), (5, 1104), (6, 1105)]:
+                reply = self.ask(topic='circle', unit=unit)
+                self.assertEqual(self.store.items[reply['conversation_id']].unit, scope)
 
     def test_volume_rejects_circle_teacher_history(self):
         other_id, _ = self.store.get(self.owner, 1101, None)

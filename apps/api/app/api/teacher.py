@@ -89,6 +89,9 @@ def chat(body: Question, request: Request, response: Response):
     owner = owner_for(request)
     # Fractions v2 uses 300; v1 conversations (100) must never be reused.
     scope_unit = (6 if body.unit == 7 else 7 if body.unit == 6 else body.unit) if body.topic == 'ratio' else body.unit
+    # Inserted pi lesson must not inherit the former Unit 2's area conversation.
+    if body.topic == 'circle':
+        scope_unit = 6 if body.unit == 2 else body.unit - 1 if body.unit >= 3 else body.unit
     identifier, conversation = store.get(owner, scope_unit + {'statistics': 0, 'fractions': 300, 'curriculum': 200, 'mixed': 400, 'expressions': 500, 'proportion': 600, 'ratio': 700, 'equations': 800, 'scaling': 900, 'symmetry': 1000, 'circle': 1100, 'volume': 1200, 'estimation': 1300, 'inquiry': 1400, 'probability': 1500}[body.topic], str(body.conversation_id) if body.conversation_id else None)
     if not conversation.lock.acquire(blocking=False):
         raise HTTPException(409, 'この会話の回答を作っています。少し待ってください。')

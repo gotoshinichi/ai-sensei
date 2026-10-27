@@ -368,8 +368,8 @@ test('circle curriculum has checked answers, diagrams and a final explanation ta
  const data=load(path.resolve(__dirname,'../../../content/courses/math-grade6-circle/v1/course.json'));
  const {default:Lesson,circleArea,CirclePieces}=load(path.join(root,'components/CircleLesson.tsx'));
  const Course=load(path.join(root,'components/NumberCourses.tsx')).default;
- const expected=[['面積','8','6','cm²','どの向きでも等しい','1辺1 cmの正方形の広さ'],['変わらない','長方形','半径','円周の半分','半径 × 半径 × 3.14','9.42'],['12.56','28.26','50.24','78.5','3 × 3 × 3.14','78.5 m²'],['4','9','1/4','9','円周は2倍、面積は4倍','1/4'],['5','50.24','28.26','56.52','15.7','大きい円の面積から花だんの面積を引く']];
- assert.equal(data.units.length,5);
+ const expected=[['面積','8','6','cm²','どの向きでも等しい','1辺1 cmの正方形の広さ'],['4','半径','3より大きく4より小さい','せまくなる','3.14はπの近似値','10π cm'],['変わらない','長方形','半径','円周の半分','半径 × 半径 × 3.14','9.42'],['12.56','28.26','50.24','78.5','3 × 3 × 3.14','78.5 m²'],['4','9','1/4','9','円周は2倍、面積は4倍','1/4'],['5','50.24','28.26','56.52','15.7','大きい円の面積から花だんの面積を引く']];
+ assert.equal(data.units.length,6);
  data.units.forEach((u,i)=>{
   assert.equal(u.questions.length,6);
   u.questions.forEach((q,j)=>{assert.equal(q.answer,expected[i][j]);assert.equal(new Set(q.options).size,4);assert.equal(q.options.filter(v=>v===q.answer).length,1);});
@@ -380,8 +380,8 @@ test('circle curriculum has checked answers, diagrams and a final explanation ta
  }
  for(const r of [1,2,3,4,5,6,8,9])assert.ok(Math.abs(circleArea(r)-3.14*r*r)<1e-10);
  assert.ok(Math.abs(circleArea(5)-circleArea(4)-28.26)<1e-10);
- const intro=renderToStaticMarkup(React.createElement(Course,{topic:'circle'}));assert.ok(intro.includes('Unit 5'));assert.ok(intro.includes('直径8'));assert.ok(!intro.includes('28.26'));
- assert.equal(data.units[4].writingTasks[0].id,'explain');
+ const intro=renderToStaticMarkup(React.createElement(Course,{topic:'circle'}));assert.ok(intro.includes('Unit 6'));assert.ok(intro.includes('直径8'));assert.ok(!intro.includes('28.26'));
+ assert.equal(data.units[5].writingTasks[0].id,'explain');
 });
 
 test('symmetry transforms distinguish reflection from half-turns',()=>{
@@ -501,4 +501,24 @@ test('domain reviews cover all topics, split into complete sets and retry only m
  for(let i=1;i<=4;i++){assert.equal(number(d[(i-1)*4].answer),i+2);assert.equal(number(d[(i-1)*4+1].answer),i+2.5);const q=d[(i-1)*4+3];assert.equal(number(q.answer),[2,3,2,1][i-1]);assert.equal(q.chart.bins.reduce((a,b)=>a+b,0),8);}
  const Menu=load(path.join(root,'components/MathCurriculum.tsx')).default;
  const menu=renderToStaticMarkup(React.createElement(Menu,{statistics:null,onBack:()=>{}}));for(const title of reviewDomains.map(d=>d.title))assert.ok(menu.includes(title+' まとめの練習問題'));
+});
+test('polygon bounds enclose pi and Fourier waves agree with the Basel partial sums',()=>{
+ const {polygonPiBounds,regularVertices,baselSum,sawWave}=load(path.join(root,'lib/piExploration.ts'));
+ let prev={lower:0,upper:4};
+ for(const n of [6,12,24,48,96,192,384]){
+  const b=polygonPiBounds(n);assert.ok(b.lower<Math.PI&&Math.PI<b.upper);assert.ok(b.lower>prev.lower&&b.upper<prev.upper);prev=b;
+  const vertices=regularVertices(n,100,0,0);assert.equal(vertices.length,n);
+  const perimeter=vertices.reduce((s,p,i)=>s+Math.hypot(p[0]-vertices[(i+1)%n][0],p[1]-vertices[(i+1)%n][1]),0);
+  assert.ok(Math.abs(perimeter/200-b.lower)<1e-10);
+ }
+ assert.ok(Math.abs(polygonPiBounds(6).lower-3)<1e-10);
+ assert.equal(polygonPiBounds(96).lower.toFixed(2),'3.14');assert.equal(polygonPiBounds(96).upper.toFixed(2),'3.14');
+ assert.equal(baselSum(2),1.25);assert.ok(Math.sqrt(6*baselSum(1000))<Math.PI);
+ for(const n of [1,5,20,50]){
+  const count=2048;let avg=0;for(let i=0;i<count;i++)avg+=sawWave(i*2*Math.PI/count,n)**2/count;
+  assert.ok(Math.abs(avg-2*baselSum(n))<1e-10);
+  assert.ok(Math.abs(sawWave(0,n))<1e-10);assert.ok(Math.abs(sawWave(2*Math.PI,n))<1e-10);
+ }
+ const Wave=load(path.join(root,'components/PiWave.tsx')).default;
+ const html=renderToStaticMarkup(React.createElement(Wave));assert.ok(html.includes('バーゼル問題'));assert.ok(html.includes('6分のπ²'));assert.ok(html.includes('円と波を動かす'));assert.ok(!html.includes('NaN'));
 });

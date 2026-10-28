@@ -481,16 +481,16 @@ test('domain reviews cover all topics, split into complete sets and retry only m
  const Review=load(path.join(root,'components/DomainReview.tsx')).default;
  const expectedTopics=[4,2,5,3];
  for(const [i,d] of reviewDomains.entries()){
-  assert.equal(d.questions.length,40);assert.equal(new Set(d.questions.map(q=>q.id)).size,40);
+  const count=d.id==="C"?50:40;assert.equal(d.questions.length,count);assert.equal(new Set(d.questions.map(q=>q.id)).size,count);
   assert.equal(new Set(d.questions.map(q=>q.topic)).size,expectedTopics[i]);
-  const sets=reviewSets(d.questions);assert.equal(sets.length,4);assert.ok(sets.every(s=>s.length===10));
-  assert.equal(new Set(sets.flat().map(q=>q.id)).size,40);
+  const sets=reviewSets(d.questions);assert.equal(sets.length,count/10);assert.ok(sets.every(s=>s.length===10));
+  assert.equal(new Set(sets.flat().map(q=>q.id)).size,count);
   for(const q of d.questions){assert.equal(new Set(q.options).size,4);assert.equal(q.options.filter(v=>v===q.answer).length,1);assert.ok(q.explanation);assert.ok(q.prompt.endsWith('選んでください。'));}
   for(const c of new Set(d.questions.map(q=>q.category))){const subset=reviewSets(d.questions,c).flat();assert.ok(subset.every(q=>q.category===c));assert.equal(subset.length,d.questions.filter(q=>q.category===c).length);}
   const qs=sets[0],answers={[qs[0].id]:qs[0].answer,[qs[1].id]:qs[1].options.find(o=>o!==qs[1].answer)};
   const result=reviewResult(qs,answers);assert.equal(result.correct,1);assert.equal(result.unanswered,8);assert.equal(result.retry.length,9);assert.ok(!result.retry.includes(qs[0]));
   assert.equal(reviewResult(qs,Object.fromEntries(qs.map(q=>[q.id,q.answer]))).retry.length,0);
-  const html=renderToStaticMarkup(React.createElement(Review,{domain:d.id}));assert.ok(html.includes('全40問'));assert.ok(html.includes('セット4'));assert.ok(!html.includes('正しい答え：'));
+  const html=renderToStaticMarkup(React.createElement(Review,{domain:d.id}));assert.ok(html.includes('全'+count+'問'));assert.ok(html.includes('セット4'));assert.ok(!html.includes('正しい答え：'));
  }
  const number=s=>{const [a,b='1']=s.split('/');return Number(a)/Number(b)};
  const a=reviewDomains[0].questions;
@@ -521,4 +521,22 @@ test('polygon bounds enclose pi and Fourier waves agree with the Basel partial s
  }
  const Wave=load(path.join(root,'components/PiWave.tsx')).default;
  const html=renderToStaticMarkup(React.createElement(Wave));assert.ok(html.includes('バーゼル問題'));assert.ok(html.includes('6分のπ²'));assert.ok(html.includes('円と波を動かす'));assert.ok(!html.includes('NaN'));
+});
+
+
+
+test('geometry review diagrams match independently calculated areas and volumes',()=>{
+ const {reviewDomains}=load(path.join(root,'lib/domainReview.ts'));
+ const Figure=load(path.join(root,'components/GeometryReviewFigure.tsx')).default;
+ const items=reviewDomains.find(d=>d.id==='C').questions.filter(q=>q.geometry);
+ assert.equal(items.length,10);
+ for(const q of items){
+  const {kind,size:s,height:h,inner:r}=q.geometry;
+  const expected=kind==='half-cylinder'?Math.PI*s*s*h/2:kind==='quarter-cylinder'?Math.PI*s*s*h/4:kind==='three-quarter-cylinder'?Math.PI*s*s*h*3/4:kind==='hollow-cylinder'?Math.PI*(s*s-r*r)*h:kind==='lens'?s*s*(Math.PI/2-1):kind==='square-minus-circle'?s*s-Math.PI*(s/2)**2:kind==='semicircle'?Math.PI*(s/2)**2/2:s*s*(Math.PI/4-0.5);
+  // Independent geometric formula, with the exercise's stipulated pi approximation.
+  const exact314=kind==='half-cylinder'?3.14*s*s*h/2:kind==='quarter-cylinder'?3.14*s*s*h/4:kind==='three-quarter-cylinder'?3.14*s*s*h*3/4:kind==='hollow-cylinder'?3.14*(s*s-r*r)*h:kind==='lens'?s*s*(3.14/2-1):kind==='square-minus-circle'?s*s-3.14*(s/2)**2:kind==='semicircle'?3.14*(s/2)**2/2:s*s*(3.14/4-0.5);
+  assert.ok(Math.abs(Number(q.answer)-exact314)<1e-9,q.id);assert.ok(Math.abs(expected-exact314)<0.3,q.id);
+  const html=renderToStaticMarkup(React.createElement(Figure,{figure:q.geometry}));
+  assert.ok(html.includes('role="img"'));assert.ok(html.includes('色のついた部分'));assert.ok(!html.includes('NaN'));assert.ok(!html.includes(q.answer));
+ }
 });

@@ -21,7 +21,8 @@
           ],
           "explanation": "分子どうし、分母どうしをかけ、約分します。",
           "formula": "1/2 × 2/3 = 1/3",
-          "chart": null
+          "chart": null,
+          "geometry": null
         },
         {
           "id": "A-02",
@@ -39,7 +40,8 @@
           ],
           "explanation": "全体の量を1杯の量でわります。答えの単位は杯分です。",
           "formula": "1/2 ÷ 1/2 = 1",
-          "chart": null
+          "chart": null,
+          "geometry": null
         },
         {
           "id": "A-03",
@@ -57,7 +59,8 @@
           ],
           "explanation": "分子どうし、分母どうしをかけ、約分します。",
           "formula": "2/3 × 2/3 = 4/9",
-          "chart": null
+          "chart": null,
+          "geometry": null
         },
         {
           "id": "A-04",
@@ -75,7 +78,8 @@
           ],
           "explanation": "全体の量を1杯の量でわります。答えの単位は杯分です。",
           "formula": "2/3 ÷ 1/3 = 2",
-          "chart": null
+          "chart": null,
+          "geometry": null
         },
         {
           "id": "A-05",
@@ -93,7 +97,8 @@
           ],
           "explanation": "分子どうし、分母どうしをかけ、約分します。",
           "formula": "3/4 × 2/3 = 1/2",
-          "chart": null
+          "chart": null,
+          "geometry": null
         },
         {
           "id": "A-06",
@@ -111,7 +116,8 @@
           ],
           "explanation": "全体の量を1杯の量でわります。答えの単位は杯分です。",
           "formula": "3/4 ÷ 1/4 = 3",
-          "chart": null
+          "chart": null,
+          "geometry": null
         },
         {
           "id": "A-07",
@@ -129,7 +135,8 @@
           ],
           "explanation": "分子どうし、分母どうしをかけ、約分します。",
           "formula": "4/5 × 2/3 = 8/15",
-          "chart": null
+          "chart": null,
+          "geometry": null
         },
         {
           "id": "A-08",
@@ -147,7 +154,8 @@
           ],
           "explanation": "全体の量を1杯の量でわります。答えの単位は杯分です。",
           "formula": "4/5 ÷ 1/5 = 4",
-          "chart": null
+          "chart": null,
+          "geometry": null
         },
         {
           "id": "A-09",
@@ -165,7 +173,8 @@
           ],
           "explanation": "分子どうし、分母どうしをかけ、約分します。",
           "formula": "5/6 × 2/3 = 5/9",
-          "chart": null
+          "chart": null,
+          "geometry": null
         },
         {
           "id": "A-10",
@@ -183,7 +192,8 @@
           ],
           "explanation": "全体の量を1杯の量でわります。答えの単位は杯分です。",
           "formula": "5/6 ÷ 1/6 = 5",
-          "chart": null
+          "chart": null,
+          "geometry": null
         },
         {
           "id": "A-11",
@@ -201,7 +211,8 @@
           ],
           "explanation": "小数を分数に直してから、通分して足します。",
           "formula": "0.25 + 1/3 = 1/4 + 1/3 = 7/12",
-          "chart": null
+          "chart": null,
+          "geometry": null
         },
         {
           "id": "A-12",
@@ -219,7 +230,8 @@
           ],
           "explanation": "先に全体の量を求め、それを2でわります。答えの単位はLです。",
           "formula": "(1.5 + 1/2) ÷ 2 = 2 ÷ 2 = 1",
-          "chart": null
+          "chart": null,
+          "geometry": null
         },
         {
           "id": "A-13",
@@ -237,7 +249,8 @@
           ],
           "explanation": "小数を分数に直してから、通分して足します。",
           "formula": "0.5 + 1/3 = 1/2 + 1/3 = 5/6",
-          "chart": null
+          "chart": null,
+          "geometry": null
         },
         {
           "id": "A-14",
@@ -255,7 +268,8 @@
           ],
           "explanation": "先に全体の量を求め、それを2でわります。答えの単位はLです。",
           "formula": "(2.0 + 1/2) ÷ 2 = 5/2 ÷ 2 = 5/4",
-          "chart": null
+          "chart": null,
+          "geometry": null
         },
         {
           "id": "A-15",
@@ -273,7 +287,8 @@
           ],
           "explanation": "小数を分数に直してから、通分して足します。",
           "formula": "0.75 + 1/3 = 3/4 + 1/3 = 13/12",
-          "chart": null
+          "chart": null,
+          "geometry": null
         },
         {
           "id": "A-16",
@@ -291,7 +306,8 @@
           ],
           "explanation": "先に全体の量を求め、それを2でわります。答えの単位はLです。",
           "formula": "(2.5 + 1/2) ÷ 2 = 3 ÷ 2 = 3/2",
-          "chart": null
+          "chart": null,
+          "geometry": null
         },
         {
           "id": "A-17",
@@ -309,7 +325,8 @@
           ],
           "explanation": "小数を分数に直してから、通分して足します。",
           "formula": "1.0 + 1/3 = 1 + 1/3 = 4/3",
-          "chart": null
+          "chart": null,
+          "geometry": null
         },
         {
           "id": "A-18",
@@ -327,7 +344,8 @@
           ],
           "explanation": "先に全体の量を求め、それを2でわります。答えの単位はLです。",
           "formula": "(3.0 + 1/2) ÷ 2 = 7/2 ÷ 2 = 7/4",
-          "chart": null
+          "chart": null,
+          "geometry": null
         },
         {
           "id": "A-19",
@@ -345,7 +363,8 @@
           ],
           "explanation": "小数を分数に直してから、通分して足します。",
           "formula": "1.25 + 1/3 = 5/4 + 1/3 = 19/12",
-          "chart": null
+          "chart": null,
+          "geometry": null
         },
         {
           "id": "A-20",
@@ -363,7 +382,8 @@
           ],
           "explanation": "先に全体の量を求め、それを2でわります。答えの単位はLです。",
           "formula": "(3.5 + 1/2) ÷ 2 = 4 ÷ 2 = 2",
-          "chart": null
+          "chart": null,
+          "geometry": null
         },
         {
           "id": "A-21",
@@ -381,7 +401,8 @@
           ],
           "explanation": "1冊の値段に冊数をかけます。",
           "formula": "",
-          "chart": null
+          "chart": null,
+          "geometry": null
         },
         {
           "id": "A-22",
@@ -399,7 +420,8 @@
           ],
           "explanation": "xに冊数を代入して計算します。答えの単位は円です。",
           "formula": "y = 100 × 3 + 60 = 360",
-          "chart": null
+          "chart": null,
+          "geometry": null
         },
         {
           "id": "A-23",
@@ -417,7 +439,8 @@
           ],
           "explanation": "1冊の値段に冊数をかけます。",
           "formula": "",
-          "chart": null
+          "chart": null,
+          "geometry": null
         },
         {
           "id": "A-24",
@@ -435,7 +458,8 @@
           ],
           "explanation": "xに冊数を代入して計算します。答えの単位は円です。",
           "formula": "y = 120 × 4 + 60 = 540",
-          "chart": null
+          "chart": null,
+          "geometry": null
         },
         {
           "id": "A-25",
@@ -453,7 +477,8 @@
           ],
           "explanation": "1冊の値段に冊数をかけます。",
           "formula": "",
-          "chart": null
+          "chart": null,
+          "geometry": null
         },
         {
           "id": "A-26",
@@ -471,7 +496,8 @@
           ],
           "explanation": "xに冊数を代入して計算します。答えの単位は円です。",
           "formula": "y = 140 × 5 + 60 = 760",
-          "chart": null
+          "chart": null,
+          "geometry": null
         },
         {
           "id": "A-27",
@@ -489,7 +515,8 @@
           ],
           "explanation": "1冊の値段に冊数をかけます。",
           "formula": "",
-          "chart": null
+          "chart": null,
+          "geometry": null
         },
         {
           "id": "A-28",
@@ -507,7 +534,8 @@
           ],
           "explanation": "xに冊数を代入して計算します。答えの単位は円です。",
           "formula": "y = 160 × 6 + 60 = 1020",
-          "chart": null
+          "chart": null,
+          "geometry": null
         },
         {
           "id": "A-29",
@@ -525,7 +553,8 @@
           ],
           "explanation": "1冊の値段に冊数をかけます。",
           "formula": "",
-          "chart": null
+          "chart": null,
+          "geometry": null
         },
         {
           "id": "A-30",
@@ -543,7 +572,8 @@
           ],
           "explanation": "xに冊数を代入して計算します。答えの単位は円です。",
           "formula": "y = 180 × 7 + 60 = 1320",
-          "chart": null
+          "chart": null,
+          "geometry": null
         },
         {
           "id": "A-31",
@@ -561,7 +591,8 @@
           ],
           "explanation": "両辺から同じ数をひきます。",
           "formula": "x = 7 − 3 = 4",
-          "chart": null
+          "chart": null,
+          "geometry": null
         },
         {
           "id": "A-32",
@@ -579,7 +610,8 @@
           ],
           "explanation": "両辺から60をひいて、両辺を本数でわります。答えは40円です。",
           "formula": "3 × x = 180 − 60 = 120\nx = 120 ÷ 3 = 40",
-          "chart": null
+          "chart": null,
+          "geometry": null
         },
         {
           "id": "A-33",
@@ -597,7 +629,8 @@
           ],
           "explanation": "両辺から同じ数をひきます。",
           "formula": "x = 9 − 4 = 5",
-          "chart": null
+          "chart": null,
+          "geometry": null
         },
         {
           "id": "A-34",
@@ -615,7 +648,8 @@
           ],
           "explanation": "両辺から60をひいて、両辺を本数でわります。答えは40円です。",
           "formula": "4 × x = 220 − 60 = 160\nx = 160 ÷ 4 = 40",
-          "chart": null
+          "chart": null,
+          "geometry": null
         },
         {
           "id": "A-35",
@@ -633,7 +667,8 @@
           ],
           "explanation": "両辺から同じ数をひきます。",
           "formula": "x = 11 − 5 = 6",
-          "chart": null
+          "chart": null,
+          "geometry": null
         },
         {
           "id": "A-36",
@@ -651,7 +686,8 @@
           ],
           "explanation": "両辺から60をひいて、両辺を本数でわります。答えは40円です。",
           "formula": "5 × x = 260 − 60 = 200\nx = 200 ÷ 5 = 40",
-          "chart": null
+          "chart": null,
+          "geometry": null
         },
         {
           "id": "A-37",
@@ -669,7 +705,8 @@
           ],
           "explanation": "両辺から同じ数をひきます。",
           "formula": "x = 13 − 6 = 7",
-          "chart": null
+          "chart": null,
+          "geometry": null
         },
         {
           "id": "A-38",
@@ -687,7 +724,8 @@
           ],
           "explanation": "両辺から60をひいて、両辺を本数でわります。答えは40円です。",
           "formula": "6 × x = 300 − 60 = 240\nx = 240 ÷ 6 = 40",
-          "chart": null
+          "chart": null,
+          "geometry": null
         },
         {
           "id": "A-39",
@@ -705,7 +743,8 @@
           ],
           "explanation": "両辺から同じ数をひきます。",
           "formula": "x = 15 − 7 = 8",
-          "chart": null
+          "chart": null,
+          "geometry": null
         },
         {
           "id": "A-40",
@@ -723,7 +762,8 @@
           ],
           "explanation": "両辺から60をひいて、両辺を本数でわります。答えは40円です。",
           "formula": "7 × x = 340 − 60 = 280\nx = 280 ÷ 7 = 40",
-          "chart": null
+          "chart": null,
+          "geometry": null
         }
       ]
     },
@@ -747,7 +787,8 @@
           ],
           "explanation": "両方の数を共通の約数3でわります。",
           "formula": "",
-          "chart": null
+          "chart": null,
+          "geometry": null
         },
         {
           "id": "B-02",
@@ -765,7 +806,8 @@
           ],
           "explanation": "全体の比の和を分母、水の比を分子にした分数を全体にかけます。",
           "formula": "500 × 2/5 = 200",
-          "chart": null
+          "chart": null,
+          "geometry": null
         },
         {
           "id": "B-03",
@@ -783,7 +825,8 @@
           ],
           "explanation": "10から2へは1/5倍です。もう一方にも同じ倍率をかけます。",
           "formula": "x = 10 × 2/10 = 2",
-          "chart": null
+          "chart": null,
+          "geometry": null
         },
         {
           "id": "B-04",
@@ -801,7 +844,8 @@
           ],
           "explanation": "もとにする量は水だけではなく、全体です。全体の比の和でわり、100をかけます。",
           "formula": "1/5 × 100 = 20",
-          "chart": null
+          "chart": null,
+          "geometry": null
         },
         {
           "id": "B-05",
@@ -819,7 +863,8 @@
           ],
           "explanation": "両方の数を共通の約数3でわります。",
           "formula": "",
-          "chart": null
+          "chart": null,
+          "geometry": null
         },
         {
           "id": "B-06",
@@ -837,7 +882,8 @@
           ],
           "explanation": "全体の比の和を分母、水の比を分子にした分数を全体にかけます。",
           "formula": "700 × 3/7 = 300",
-          "chart": null
+          "chart": null,
+          "geometry": null
         },
         {
           "id": "B-07",
@@ -855,7 +901,8 @@
           ],
           "explanation": "10から2へは1/5倍です。もう一方にも同じ倍率をかけます。",
           "formula": "x = 15 × 2/10 = 3",
-          "chart": null
+          "chart": null,
+          "geometry": null
         },
         {
           "id": "B-08",
@@ -873,7 +920,8 @@
           ],
           "explanation": "もとにする量は水だけではなく、全体です。全体の比の和でわり、100をかけます。",
           "formula": "2/5 × 100 = 40",
-          "chart": null
+          "chart": null,
+          "geometry": null
         },
         {
           "id": "B-09",
@@ -891,7 +939,8 @@
           ],
           "explanation": "両方の数を共通の約数3でわります。",
           "formula": "",
-          "chart": null
+          "chart": null,
+          "geometry": null
         },
         {
           "id": "B-10",
@@ -909,7 +958,8 @@
           ],
           "explanation": "全体の比の和を分母、水の比を分子にした分数を全体にかけます。",
           "formula": "900 × 4/9 = 400",
-          "chart": null
+          "chart": null,
+          "geometry": null
         },
         {
           "id": "B-11",
@@ -927,7 +977,8 @@
           ],
           "explanation": "10から2へは1/5倍です。もう一方にも同じ倍率をかけます。",
           "formula": "x = 20 × 2/10 = 4",
-          "chart": null
+          "chart": null,
+          "geometry": null
         },
         {
           "id": "B-12",
@@ -945,7 +996,8 @@
           ],
           "explanation": "もとにする量は水だけではなく、全体です。全体の比の和でわり、100をかけます。",
           "formula": "3/5 × 100 = 60",
-          "chart": null
+          "chart": null,
+          "geometry": null
         },
         {
           "id": "B-13",
@@ -963,7 +1015,8 @@
           ],
           "explanation": "両方の数を共通の約数3でわります。",
           "formula": "",
-          "chart": null
+          "chart": null,
+          "geometry": null
         },
         {
           "id": "B-14",
@@ -981,7 +1034,8 @@
           ],
           "explanation": "全体の比の和を分母、水の比を分子にした分数を全体にかけます。",
           "formula": "1100 × 5/11 = 500",
-          "chart": null
+          "chart": null,
+          "geometry": null
         },
         {
           "id": "B-15",
@@ -999,7 +1053,8 @@
           ],
           "explanation": "10から2へは1/5倍です。もう一方にも同じ倍率をかけます。",
           "formula": "x = 25 × 2/10 = 5",
-          "chart": null
+          "chart": null,
+          "geometry": null
         },
         {
           "id": "B-16",
@@ -1017,7 +1072,8 @@
           ],
           "explanation": "もとにする量は水だけではなく、全体です。全体の比の和でわり、100をかけます。",
           "formula": "4/5 × 100 = 80",
-          "chart": null
+          "chart": null,
+          "geometry": null
         },
         {
           "id": "B-17",
@@ -1035,7 +1091,8 @@
           ],
           "explanation": "両方の数を共通の約数3でわります。",
           "formula": "",
-          "chart": null
+          "chart": null,
+          "geometry": null
         },
         {
           "id": "B-18",
@@ -1053,7 +1110,8 @@
           ],
           "explanation": "全体の比の和を分母、水の比を分子にした分数を全体にかけます。",
           "formula": "1300 × 6/13 = 600",
-          "chart": null
+          "chart": null,
+          "geometry": null
         },
         {
           "id": "B-19",
@@ -1071,7 +1129,8 @@
           ],
           "explanation": "10から2へは1/5倍です。もう一方にも同じ倍率をかけます。",
           "formula": "x = 30 × 2/10 = 6",
-          "chart": null
+          "chart": null,
+          "geometry": null
         },
         {
           "id": "B-20",
@@ -1089,7 +1148,8 @@
           ],
           "explanation": "もとにする量は水だけではなく、全体です。全体の比の和でわり、100をかけます。",
           "formula": "1/4 × 100 = 25",
-          "chart": null
+          "chart": null,
+          "geometry": null
         },
         {
           "id": "B-21",
@@ -1107,7 +1167,8 @@
           ],
           "explanation": "yをxでわると、いつも毎分の量になります。",
           "formula": "",
-          "chart": null
+          "chart": null,
+          "geometry": null
         },
         {
           "id": "B-22",
@@ -1125,7 +1186,8 @@
           ],
           "explanation": "時間に1分あたりの量をかけます。答えの単位はLです。",
           "formula": "2 × 4 = 8",
-          "chart": null
+          "chart": null,
+          "geometry": null
         },
         {
           "id": "B-23",
@@ -1143,7 +1205,8 @@
           ],
           "explanation": "たてと横の積は面積で一定です。面積をたてでわります。",
           "formula": "36 ÷ 3 = 12",
-          "chart": null
+          "chart": null,
+          "geometry": null
         },
         {
           "id": "B-24",
@@ -1161,7 +1224,8 @@
           ],
           "explanation": "積を一定に保つため、たてが2倍なら横は半分になります。",
           "formula": "",
-          "chart": null
+          "chart": null,
+          "geometry": null
         },
         {
           "id": "B-25",
@@ -1179,7 +1243,8 @@
           ],
           "explanation": "yをxでわると、いつも毎分の量になります。",
           "formula": "",
-          "chart": null
+          "chart": null,
+          "geometry": null
         },
         {
           "id": "B-26",
@@ -1197,7 +1262,8 @@
           ],
           "explanation": "時間に1分あたりの量をかけます。答えの単位はLです。",
           "formula": "3 × 5 = 15",
-          "chart": null
+          "chart": null,
+          "geometry": null
         },
         {
           "id": "B-27",
@@ -1215,7 +1281,8 @@
           ],
           "explanation": "たてと横の積は面積で一定です。面積をたてでわります。",
           "formula": "48 ÷ 4 = 12",
-          "chart": null
+          "chart": null,
+          "geometry": null
         },
         {
           "id": "B-28",
@@ -1233,7 +1300,8 @@
           ],
           "explanation": "積を一定に保つため、たてが2倍なら横は半分になります。",
           "formula": "",
-          "chart": null
+          "chart": null,
+          "geometry": null
         },
         {
           "id": "B-29",
@@ -1251,7 +1319,8 @@
           ],
           "explanation": "yをxでわると、いつも毎分の量になります。",
           "formula": "",
-          "chart": null
+          "chart": null,
+          "geometry": null
         },
         {
           "id": "B-30",
@@ -1269,7 +1338,8 @@
           ],
           "explanation": "時間に1分あたりの量をかけます。答えの単位はLです。",
           "formula": "4 × 6 = 24",
-          "chart": null
+          "chart": null,
+          "geometry": null
         },
         {
           "id": "B-31",
@@ -1287,7 +1357,8 @@
           ],
           "explanation": "たてと横の積は面積で一定です。面積をたてでわります。",
           "formula": "60 ÷ 5 = 12",
-          "chart": null
+          "chart": null,
+          "geometry": null
         },
         {
           "id": "B-32",
@@ -1305,7 +1376,8 @@
           ],
           "explanation": "積を一定に保つため、たてが2倍なら横は半分になります。",
           "formula": "",
-          "chart": null
+          "chart": null,
+          "geometry": null
         },
         {
           "id": "B-33",
@@ -1323,7 +1395,8 @@
           ],
           "explanation": "yをxでわると、いつも毎分の量になります。",
           "formula": "",
-          "chart": null
+          "chart": null,
+          "geometry": null
         },
         {
           "id": "B-34",
@@ -1341,7 +1414,8 @@
           ],
           "explanation": "時間に1分あたりの量をかけます。答えの単位はLです。",
           "formula": "5 × 7 = 35",
-          "chart": null
+          "chart": null,
+          "geometry": null
         },
         {
           "id": "B-35",
@@ -1359,7 +1433,8 @@
           ],
           "explanation": "たてと横の積は面積で一定です。面積をたてでわります。",
           "formula": "72 ÷ 6 = 12",
-          "chart": null
+          "chart": null,
+          "geometry": null
         },
         {
           "id": "B-36",
@@ -1377,7 +1452,8 @@
           ],
           "explanation": "積を一定に保つため、たてが2倍なら横は半分になります。",
           "formula": "",
-          "chart": null
+          "chart": null,
+          "geometry": null
         },
         {
           "id": "B-37",
@@ -1395,7 +1471,8 @@
           ],
           "explanation": "yをxでわると、いつも毎分の量になります。",
           "formula": "",
-          "chart": null
+          "chart": null,
+          "geometry": null
         },
         {
           "id": "B-38",
@@ -1413,7 +1490,8 @@
           ],
           "explanation": "時間に1分あたりの量をかけます。答えの単位はLです。",
           "formula": "6 × 8 = 48",
-          "chart": null
+          "chart": null,
+          "geometry": null
         },
         {
           "id": "B-39",
@@ -1431,7 +1509,8 @@
           ],
           "explanation": "たてと横の積は面積で一定です。面積をたてでわります。",
           "formula": "84 ÷ 7 = 12",
-          "chart": null
+          "chart": null,
+          "geometry": null
         },
         {
           "id": "B-40",
@@ -1449,7 +1528,8 @@
           ],
           "explanation": "積を一定に保つため、たてが2倍なら横は半分になります。",
           "formula": "",
-          "chart": null
+          "chart": null,
+          "geometry": null
         }
       ]
     },
@@ -1473,7 +1553,8 @@
           ],
           "explanation": "対応する辺の長さに拡大する倍率をかけます。",
           "formula": "3 × 2 = 6",
-          "chart": null
+          "chart": null,
+          "geometry": null
         },
         {
           "id": "C-02",
@@ -1491,7 +1572,8 @@
           ],
           "explanation": "図の長さに縮尺の後ろの数をかけてcmを求め、100でわってmに直します。",
           "formula": "3 × 100 ÷ 100 = 3",
-          "chart": null
+          "chart": null,
+          "geometry": null
         },
         {
           "id": "C-03",
@@ -1509,7 +1591,8 @@
           ],
           "explanation": "対応する辺の長さに拡大する倍率をかけます。",
           "formula": "4 × 3 = 12",
-          "chart": null
+          "chart": null,
+          "geometry": null
         },
         {
           "id": "C-04",
@@ -1527,7 +1610,8 @@
           ],
           "explanation": "図の長さに縮尺の後ろの数をかけてcmを求め、100でわってmに直します。",
           "formula": "4 × 200 ÷ 100 = 8",
-          "chart": null
+          "chart": null,
+          "geometry": null
         },
         {
           "id": "C-05",
@@ -1545,7 +1629,8 @@
           ],
           "explanation": "対応する辺の長さに拡大する倍率をかけます。",
           "formula": "5 × 4 = 20",
-          "chart": null
+          "chart": null,
+          "geometry": null
         },
         {
           "id": "C-06",
@@ -1563,7 +1648,8 @@
           ],
           "explanation": "図の長さに縮尺の後ろの数をかけてcmを求め、100でわってmに直します。",
           "formula": "5 × 300 ÷ 100 = 15",
-          "chart": null
+          "chart": null,
+          "geometry": null
         },
         {
           "id": "C-07",
@@ -1581,7 +1667,8 @@
           ],
           "explanation": "対応する辺の長さに拡大する倍率をかけます。",
           "formula": "6 × 5 = 30",
-          "chart": null
+          "chart": null,
+          "geometry": null
         },
         {
           "id": "C-08",
@@ -1599,7 +1686,8 @@
           ],
           "explanation": "図の長さに縮尺の後ろの数をかけてcmを求め、100でわってmに直します。",
           "formula": "6 × 400 ÷ 100 = 24",
-          "chart": null
+          "chart": null,
+          "geometry": null
         },
         {
           "id": "C-09",
@@ -1617,7 +1705,8 @@
           ],
           "explanation": "辺の中点を結ぶ2本と対角線2本です。",
           "formula": "",
-          "chart": null
+          "chart": null,
+          "geometry": null
         },
         {
           "id": "C-10",
@@ -1635,7 +1724,8 @@
           ],
           "explanation": "向かい合う辺の中点を結ぶ2本です。",
           "formula": "",
-          "chart": null
+          "chart": null,
+          "geometry": null
         },
         {
           "id": "C-11",
@@ -1653,7 +1743,8 @@
           ],
           "explanation": "半回転の180度で重なることが点対称の条件です。",
           "formula": "",
-          "chart": null
+          "chart": null,
+          "geometry": null
         },
         {
           "id": "C-12",
@@ -1671,7 +1762,8 @@
           ],
           "explanation": "軸をはさんで垂直な方向に同じ距離を取ります。",
           "formula": "",
-          "chart": null
+          "chart": null,
+          "geometry": null
         },
         {
           "id": "C-13",
@@ -1689,7 +1781,8 @@
           ],
           "explanation": "中心をはさんで反対方向に同じ距離を取ります。",
           "formula": "",
-          "chart": null
+          "chart": null,
+          "geometry": null
         },
         {
           "id": "C-14",
@@ -1707,7 +1800,8 @@
           ],
           "explanation": "各頂点と向かい側の辺の中点を結ぶ3本です。",
           "formula": "",
-          "chart": null
+          "chart": null,
+          "geometry": null
         },
         {
           "id": "C-15",
@@ -1725,7 +1819,8 @@
           ],
           "explanation": "対角線の交点のまわりに180度回すと重なります。",
           "formula": "",
-          "chart": null
+          "chart": null,
+          "geometry": null
         },
         {
           "id": "C-16",
@@ -1743,7 +1838,8 @@
           ],
           "explanation": "対応する点は中心をはさんで同じ距離にあります。",
           "formula": "",
-          "chart": null
+          "chart": null,
+          "geometry": null
         },
         {
           "id": "C-17",
@@ -1761,7 +1857,8 @@
           ],
           "explanation": "半径×半径×円周率で計算します。",
           "formula": "2 × 2 × 3.14 = 12.56",
-          "chart": null
+          "chart": null,
+          "geometry": null
         },
         {
           "id": "C-18",
@@ -1779,7 +1876,8 @@
           ],
           "explanation": "直径を2でわって半径を求めてから計算します。",
           "formula": "8 ÷ 2 = 4\n4 × 4 × 3.14 = 50.24",
-          "chart": null
+          "chart": null,
+          "geometry": null
         },
         {
           "id": "C-19",
@@ -1797,7 +1895,8 @@
           ],
           "explanation": "半径×半径×円周率で計算します。",
           "formula": "3 × 3 × 3.14 = 28.26",
-          "chart": null
+          "chart": null,
+          "geometry": null
         },
         {
           "id": "C-20",
@@ -1815,7 +1914,8 @@
           ],
           "explanation": "直径を2でわって半径を求めてから計算します。",
           "formula": "12 ÷ 2 = 6\n6 × 6 × 3.14 = 113.04",
-          "chart": null
+          "chart": null,
+          "geometry": null
         },
         {
           "id": "C-21",
@@ -1833,7 +1933,8 @@
           ],
           "explanation": "半径×半径×円周率で計算します。",
           "formula": "4 × 4 × 3.14 = 50.24",
-          "chart": null
+          "chart": null,
+          "geometry": null
         },
         {
           "id": "C-22",
@@ -1851,7 +1952,8 @@
           ],
           "explanation": "直径を2でわって半径を求めてから計算します。",
           "formula": "16 ÷ 2 = 8\n8 × 8 × 3.14 = 200.96",
-          "chart": null
+          "chart": null,
+          "geometry": null
         },
         {
           "id": "C-23",
@@ -1869,7 +1971,8 @@
           ],
           "explanation": "半径×半径×円周率で計算します。",
           "formula": "5 × 5 × 3.14 = 78.5",
-          "chart": null
+          "chart": null,
+          "geometry": null
         },
         {
           "id": "C-24",
@@ -1887,7 +1990,8 @@
           ],
           "explanation": "直径を2でわって半径を求めてから計算します。",
           "formula": "20 ÷ 2 = 10\n10 × 10 × 3.14 = 314",
-          "chart": null
+          "chart": null,
+          "geometry": null
         },
         {
           "id": "C-25",
@@ -1905,7 +2009,8 @@
           ],
           "explanation": "底面積は三角形の公式で求めます。その底面積に柱の高さをかけます。",
           "formula": "6 × 4 ÷ 2 = 12\n12 × 2 = 24",
-          "chart": null
+          "chart": null,
+          "geometry": null
         },
         {
           "id": "C-26",
@@ -1923,7 +2028,8 @@
           ],
           "explanation": "円の面積を求め、高さをかけます。",
           "formula": "2 × 2 × 3.14 × 2 = 25.12",
-          "chart": null
+          "chart": null,
+          "geometry": null
         },
         {
           "id": "C-27",
@@ -1941,7 +2047,8 @@
           ],
           "explanation": "底面積は三角形の公式で求めます。その底面積に柱の高さをかけます。",
           "formula": "6 × 4 ÷ 2 = 12\n12 × 3 = 36",
-          "chart": null
+          "chart": null,
+          "geometry": null
         },
         {
           "id": "C-28",
@@ -1959,7 +2066,8 @@
           ],
           "explanation": "円の面積を求め、高さをかけます。",
           "formula": "2 × 2 × 3.14 × 3 = 37.68",
-          "chart": null
+          "chart": null,
+          "geometry": null
         },
         {
           "id": "C-29",
@@ -1977,7 +2085,8 @@
           ],
           "explanation": "底面積は三角形の公式で求めます。その底面積に柱の高さをかけます。",
           "formula": "6 × 4 ÷ 2 = 12\n12 × 4 = 48",
-          "chart": null
+          "chart": null,
+          "geometry": null
         },
         {
           "id": "C-30",
@@ -1995,7 +2104,8 @@
           ],
           "explanation": "円の面積を求め、高さをかけます。",
           "formula": "2 × 2 × 3.14 × 4 = 50.24",
-          "chart": null
+          "chart": null,
+          "geometry": null
         },
         {
           "id": "C-31",
@@ -2013,7 +2123,8 @@
           ],
           "explanation": "底面積は三角形の公式で求めます。その底面積に柱の高さをかけます。",
           "formula": "6 × 4 ÷ 2 = 12\n12 × 5 = 60",
-          "chart": null
+          "chart": null,
+          "geometry": null
         },
         {
           "id": "C-32",
@@ -2031,7 +2142,8 @@
           ],
           "explanation": "円の面積を求め、高さをかけます。",
           "formula": "2 × 2 × 3.14 × 5 = 62.8",
-          "chart": null
+          "chart": null,
+          "geometry": null
         },
         {
           "id": "C-33",
@@ -2049,7 +2161,8 @@
           ],
           "explanation": "一の位が6なので十の位を切り上げます。",
           "formula": "",
-          "chart": null
+          "chart": null,
+          "geometry": null
         },
         {
           "id": "C-34",
@@ -2067,7 +2180,8 @@
           ],
           "explanation": "長方形の面積を計算します。形も長さも見積もりなので、答えには「約」を付けます。",
           "formula": "20 × 5 = 100",
-          "chart": null
+          "chart": null,
+          "geometry": null
         },
         {
           "id": "C-35",
@@ -2085,7 +2199,8 @@
           ],
           "explanation": "一の位が6なので十の位を切り上げます。",
           "formula": "",
-          "chart": null
+          "chart": null,
+          "geometry": null
         },
         {
           "id": "C-36",
@@ -2103,7 +2218,8 @@
           ],
           "explanation": "長方形の面積を計算します。形も長さも見積もりなので、答えには「約」を付けます。",
           "formula": "30 × 6 = 180",
-          "chart": null
+          "chart": null,
+          "geometry": null
         },
         {
           "id": "C-37",
@@ -2121,7 +2237,8 @@
           ],
           "explanation": "一の位が6なので十の位を切り上げます。",
           "formula": "",
-          "chart": null
+          "chart": null,
+          "geometry": null
         },
         {
           "id": "C-38",
@@ -2139,7 +2256,8 @@
           ],
           "explanation": "長方形の面積を計算します。形も長さも見積もりなので、答えには「約」を付けます。",
           "formula": "40 × 7 = 280",
-          "chart": null
+          "chart": null,
+          "geometry": null
         },
         {
           "id": "C-39",
@@ -2157,7 +2275,8 @@
           ],
           "explanation": "一の位が6なので十の位を切り上げます。",
           "formula": "",
-          "chart": null
+          "chart": null,
+          "geometry": null
         },
         {
           "id": "C-40",
@@ -2175,7 +2294,248 @@
           ],
           "explanation": "長方形の面積を計算します。形も長さも見積もりなので、答えには「約」を付けます。",
           "formula": "50 × 8 = 400",
-          "chart": null
+          "chart": null,
+          "geometry": null
+        },
+        {
+          "id": "C-41",
+          "topic": "volume",
+          "unit": 3,
+          "category": "角柱・円柱の体積",
+          "kind": "図形の応用",
+          "prompt": "半径4 cm、高さ5 cmの円柱を、中心を通る縦の面で半分に切りました。図の色のついた半円柱の体積は何cm³ですか？ 円周率を3.14として、正しい答えを選んでください。",
+          "answer": "125.6",
+          "options": [
+            "62.8",
+            "125.6",
+            "251.2",
+            "40"
+          ],
+          "explanation": "底面は半円です。円の面積を2でわり、高さをかけます。",
+          "formula": "4 × 4 × 3.14 ÷ 2 × 5\n= 125.6",
+          "chart": null,
+          "geometry": {
+            "kind": "half-cylinder",
+            "size": 4,
+            "height": 5,
+            "inner": 0
+          }
+        },
+        {
+          "id": "C-42",
+          "topic": "volume",
+          "unit": 3,
+          "category": "角柱・円柱の体積",
+          "kind": "図形の応用",
+          "prompt": "半径6 cm、高さ4 cmの円柱を、中心を通る垂直な2つの面で4等分しました。図の色のついた1つ分の体積は何cm³ですか？ 円周率を3.14として、正しい答えを選んでください。",
+          "answer": "113.04",
+          "options": [
+            "452.16",
+            "226.08",
+            "113.04",
+            "36"
+          ],
+          "explanation": "底面は円の4分の1です。底面積に高さをかけます。",
+          "formula": "6 × 6 × 3.14 ÷ 4 × 4\n= 113.04",
+          "chart": null,
+          "geometry": {
+            "kind": "quarter-cylinder",
+            "size": 6,
+            "height": 4,
+            "inner": 0
+          }
+        },
+        {
+          "id": "C-43",
+          "topic": "volume",
+          "unit": 3,
+          "category": "角柱・円柱の体積",
+          "kind": "図形の応用",
+          "prompt": "半径4 cm、高さ10 cmの円柱から、縦に4分の1を取り除きました。図の色のついた残りの体積は何cm³ですか？ 円周率を3.14として、正しい答えを選んでください。",
+          "answer": "376.8",
+          "options": [
+            "125.6",
+            "502.4",
+            "251.2",
+            "376.8"
+          ],
+          "explanation": "全体の体積から4分の1を引くと、4分の3が残ります。",
+          "formula": "4 × 4 × 3.14 × 10 × 3/4\n= 376.8",
+          "chart": null,
+          "geometry": {
+            "kind": "three-quarter-cylinder",
+            "size": 4,
+            "height": 10,
+            "inner": 0
+          }
+        },
+        {
+          "id": "C-44",
+          "topic": "volume",
+          "unit": 3,
+          "category": "角柱・円柱の体積",
+          "kind": "図形の応用",
+          "prompt": "半径5 cm、高さ6 cmの円柱の中心に、半径3 cmの円柱形の穴を上から下まで開けました。残った部分の体積は何cm³ですか？ 円周率を3.14として、正しい答えを選んでください。",
+          "answer": "301.44",
+          "options": [
+            "471",
+            "169.56",
+            "301.44",
+            "75.36"
+          ],
+          "explanation": "外側の円柱から穴の円柱の体積を引きます。高さは同じなので、輪の底面積に高さをかけても求められます。",
+          "formula": "(5 × 5 − 3 × 3) × 3.14 × 6\n= 301.44",
+          "chart": null,
+          "geometry": {
+            "kind": "hollow-cylinder",
+            "size": 5,
+            "height": 6,
+            "inner": 3
+          }
+        },
+        {
+          "id": "C-45",
+          "topic": "circle",
+          "unit": 6,
+          "category": "円の面積",
+          "kind": "図形の応用",
+          "prompt": "1辺10 cmの正方形があります。左上のAと右下のCを中心に、半径10 cmの円を描きました。正方形の中にある2つの四分円が重なる、葉の形の部分の面積は何cm²ですか？ 円周率を3.14として、正しい答えを選んでください。",
+          "answer": "57",
+          "options": [
+            "57",
+            "157",
+            "100",
+            "28.5"
+          ],
+          "explanation": "2つの四分円を合わせると正方形全体を覆い、重なる部分だけ2回数えます。四分円2つの面積から正方形の面積を引くと、重なる部分が残ります。",
+          "formula": "10 × 10 × 3.14 ÷ 4 × 2 − 10 × 10\n= 57",
+          "chart": null,
+          "geometry": {
+            "kind": "lens",
+            "size": 10,
+            "height": 0,
+            "inner": 0
+          }
+        },
+        {
+          "id": "C-46",
+          "topic": "circle",
+          "unit": 6,
+          "category": "円の面積",
+          "kind": "図形の応用",
+          "prompt": "1辺6 cmの正方形があります。左上のAと右下のCを中心に、半径6 cmの円を描きました。正方形の中にある2つの四分円が重なる、葉の形の部分の面積は何cm²ですか？ 円周率を3.14として、正しい答えを選んでください。",
+          "answer": "20.52",
+          "options": [
+            "56.52",
+            "36",
+            "20.52",
+            "10.26"
+          ],
+          "explanation": "2つの四分円を合わせると正方形全体を覆い、重なる部分だけ2回数えます。四分円2つの面積から正方形の面積を引くと、重なる部分が残ります。",
+          "formula": "6 × 6 × 3.14 ÷ 4 × 2 − 6 × 6\n= 20.52",
+          "chart": null,
+          "geometry": {
+            "kind": "lens",
+            "size": 6,
+            "height": 0,
+            "inner": 0
+          }
+        },
+        {
+          "id": "C-47",
+          "topic": "circle",
+          "unit": 6,
+          "category": "円の面積",
+          "kind": "図形の応用",
+          "prompt": "1辺8 cmの正方形の中に、4つの辺にぴったり接する円があります。図の色のついた、正方形の内側で円の外側にある部分の面積の合計は何cm²ですか？ 円周率を3.14として、正しい答えを選んでください。",
+          "answer": "13.76",
+          "options": [
+            "50.24",
+            "13.76",
+            "64",
+            "6.88"
+          ],
+          "explanation": "円の直径は正方形の1辺と等しいので、半径はその半分です。正方形の面積から円の面積を引きます。",
+          "formula": "8 × 8 − 4 × 4 × 3.14\n= 13.76",
+          "chart": null,
+          "geometry": {
+            "kind": "square-minus-circle",
+            "size": 8,
+            "height": 0,
+            "inner": 0
+          }
+        },
+        {
+          "id": "C-48",
+          "topic": "circle",
+          "unit": 6,
+          "category": "円の面積",
+          "kind": "図形の応用",
+          "prompt": "1辺10 cmの正方形の中に、4つの辺にぴったり接する円があります。図の色のついた、正方形の内側で円の外側にある部分の面積の合計は何cm²ですか？ 円周率を3.14として、正しい答えを選んでください。",
+          "answer": "21.5",
+          "options": [
+            "100",
+            "78.5",
+            "21.5",
+            "43"
+          ],
+          "explanation": "円の直径は正方形の1辺と等しいので、半径はその半分です。正方形の面積から円の面積を引きます。",
+          "formula": "10 × 10 − 5 × 5 × 3.14\n= 21.5",
+          "chart": null,
+          "geometry": {
+            "kind": "square-minus-circle",
+            "size": 10,
+            "height": 0,
+            "inner": 0
+          }
+        },
+        {
+          "id": "C-49",
+          "topic": "circle",
+          "unit": 6,
+          "category": "円の面積",
+          "kind": "図形の応用",
+          "prompt": "横12 cm、縦6 cmの長方形と、下の辺を直径とする円があります。図の色のついた、長方形と円が重なる部分の面積は何cm²ですか？ 円周率を3.14として、正しい答えを選んでください。",
+          "answer": "56.52",
+          "options": [
+            "113.04",
+            "72",
+            "56.52",
+            "15.48"
+          ],
+          "explanation": "長方形の中に入る円の部分は半円です。直径12 cmから半径6 cmを求め、円の面積を2でわります。",
+          "formula": "12 ÷ 2 = 6\n6 × 6 × 3.14 ÷ 2\n= 56.52",
+          "chart": null,
+          "geometry": {
+            "kind": "semicircle",
+            "size": 12,
+            "height": 6,
+            "inner": 0
+          }
+        },
+        {
+          "id": "C-50",
+          "topic": "circle",
+          "unit": 6,
+          "category": "円の面積",
+          "kind": "図形の応用",
+          "prompt": "Oを中心とする半径8 cmの四分円があります。半径の端AとBを直線で結びました。図の色のついた、弧ABと直線ABの間の面積は何cm²ですか？ 円周率を3.14として、正しい答えを選んでください。",
+          "answer": "18.24",
+          "options": [
+            "50.24",
+            "32",
+            "18.24",
+            "36.48"
+          ],
+          "explanation": "四分円の面積から直角三角形OABの面積を引きます。三角形の底辺と高さはどちらも半径8 cmです。",
+          "formula": "8 × 8 × 3.14 ÷ 4 − 8 × 8 ÷ 2\n= 18.24",
+          "chart": null,
+          "geometry": {
+            "kind": "segment",
+            "size": 8,
+            "height": 0,
+            "inner": 0
+          }
         }
       ]
     },
@@ -2199,7 +2559,8 @@
           ],
           "explanation": "合計を人数5人でわります。",
           "formula": "15 ÷ 5 = 3",
-          "chart": null
+          "chart": null,
+          "geometry": null
         },
         {
           "id": "D-02",
@@ -2217,7 +2578,8 @@
           ],
           "explanation": "6人なので中央の3番目と4番目の平均を求めます。",
           "formula": "(2 + 5) ÷ 2 = 7/2",
-          "chart": null
+          "chart": null,
+          "geometry": null
         },
         {
           "id": "D-03",
@@ -2235,7 +2597,8 @@
           ],
           "explanation": "最も多く現れる値を選びます。人数や出現回数そのものを答えるのではありません。",
           "formula": "",
-          "chart": null
+          "chart": null,
+          "geometry": null
         },
         {
           "id": "D-04",
@@ -2261,7 +2624,8 @@
               1
             ],
             "width": 10
-          }
+          },
+          "geometry": null
         },
         {
           "id": "D-05",
@@ -2279,7 +2643,8 @@
           ],
           "explanation": "合計を人数5人でわります。",
           "formula": "20 ÷ 5 = 4",
-          "chart": null
+          "chart": null,
+          "geometry": null
         },
         {
           "id": "D-06",
@@ -2297,7 +2662,8 @@
           ],
           "explanation": "6人なので中央の3番目と4番目の平均を求めます。",
           "formula": "(3 + 6) ÷ 2 = 9/2",
-          "chart": null
+          "chart": null,
+          "geometry": null
         },
         {
           "id": "D-07",
@@ -2315,7 +2681,8 @@
           ],
           "explanation": "最も多く現れる値を選びます。人数や出現回数そのものを答えるのではありません。",
           "formula": "",
-          "chart": null
+          "chart": null,
+          "geometry": null
         },
         {
           "id": "D-08",
@@ -2341,7 +2708,8 @@
               1
             ],
             "width": 10
-          }
+          },
+          "geometry": null
         },
         {
           "id": "D-09",
@@ -2359,7 +2727,8 @@
           ],
           "explanation": "合計を人数5人でわります。",
           "formula": "25 ÷ 5 = 5",
-          "chart": null
+          "chart": null,
+          "geometry": null
         },
         {
           "id": "D-10",
@@ -2377,7 +2746,8 @@
           ],
           "explanation": "6人なので中央の3番目と4番目の平均を求めます。",
           "formula": "(4 + 7) ÷ 2 = 11/2",
-          "chart": null
+          "chart": null,
+          "geometry": null
         },
         {
           "id": "D-11",
@@ -2395,7 +2765,8 @@
           ],
           "explanation": "最も多く現れる値を選びます。人数や出現回数そのものを答えるのではありません。",
           "formula": "",
-          "chart": null
+          "chart": null,
+          "geometry": null
         },
         {
           "id": "D-12",
@@ -2421,7 +2792,8 @@
               1
             ],
             "width": 10
-          }
+          },
+          "geometry": null
         },
         {
           "id": "D-13",
@@ -2439,7 +2811,8 @@
           ],
           "explanation": "合計を人数5人でわります。",
           "formula": "30 ÷ 5 = 6",
-          "chart": null
+          "chart": null,
+          "geometry": null
         },
         {
           "id": "D-14",
@@ -2457,7 +2830,8 @@
           ],
           "explanation": "6人なので中央の3番目と4番目の平均を求めます。",
           "formula": "(5 + 8) ÷ 2 = 13/2",
-          "chart": null
+          "chart": null,
+          "geometry": null
         },
         {
           "id": "D-15",
@@ -2475,7 +2849,8 @@
           ],
           "explanation": "最も多く現れる値を選びます。人数や出現回数そのものを答えるのではありません。",
           "formula": "",
-          "chart": null
+          "chart": null,
+          "geometry": null
         },
         {
           "id": "D-16",
@@ -2501,7 +2876,8 @@
               1
             ],
             "width": 10
-          }
+          },
+          "geometry": null
         },
         {
           "id": "D-17",
@@ -2519,7 +2895,8 @@
           ],
           "explanation": "時間を測り、分布を比べられる問いにします。",
           "formula": "",
-          "chart": null
+          "chart": null,
+          "geometry": null
         },
         {
           "id": "D-18",
@@ -2537,7 +2914,8 @@
           ],
           "explanation": "対象と期間がそろっていないと比べにくくなります。",
           "formula": "",
-          "chart": null
+          "chart": null,
+          "geometry": null
         },
         {
           "id": "D-19",
@@ -2555,7 +2933,8 @@
           ],
           "explanation": "期間が違えば、数の違いの理由がわかりません。",
           "formula": "",
-          "chart": null
+          "chart": null,
+          "geometry": null
         },
         {
           "id": "D-20",
@@ -2573,7 +2952,8 @@
           ],
           "explanation": "予想は出発点です。結論はデータをもとに考えます。",
           "formula": "",
-          "chart": null
+          "chart": null,
+          "geometry": null
         },
         {
           "id": "D-21",
@@ -2591,7 +2971,8 @@
           ],
           "explanation": "一部の特徴のある人だけでは全体の様子と違うことがあります。",
           "formula": "",
-          "chart": null
+          "chart": null,
+          "geometry": null
         },
         {
           "id": "D-22",
@@ -2609,7 +2990,8 @@
           ],
           "explanation": "読まなかったという情報があるので0分です。",
           "formula": "",
-          "chart": null
+          "chart": null,
+          "geometry": null
         },
         {
           "id": "D-23",
@@ -2627,7 +3009,8 @@
           ],
           "explanation": "わからない時間を勝手に決めません。",
           "formula": "",
-          "chart": null
+          "chart": null,
+          "geometry": null
         },
         {
           "id": "D-24",
@@ -2645,7 +3028,8 @@
           ],
           "explanation": "全体の様子を知り、工夫を考えるための調査です。",
           "formula": "",
-          "chart": null
+          "chart": null,
+          "geometry": null
         },
         {
           "id": "D-25",
@@ -2663,7 +3047,8 @@
           ],
           "explanation": "今回の対象と期間の範囲で、数値を使って述べます。",
           "formula": "",
-          "chart": null
+          "chart": null,
+          "geometry": null
         },
         {
           "id": "D-26",
@@ -2681,7 +3066,8 @@
           ],
           "explanation": "日によって用事や読む本が違うかもしれません。",
           "formula": "",
-          "chart": null
+          "chart": null,
+          "geometry": null
         },
         {
           "id": "D-27",
@@ -2699,7 +3085,8 @@
           ],
           "explanation": "時間のデータだけでは理由はわかりません。",
           "formula": "",
-          "chart": null
+          "chart": null,
+          "geometry": null
         },
         {
           "id": "D-28",
@@ -2717,7 +3104,8 @@
           ],
           "explanation": "どう調べ、何がわかり、何がまだわからないかを説明します。",
           "formula": "",
-          "chart": null
+          "chart": null,
+          "geometry": null
         },
         {
           "id": "D-29",
@@ -2735,7 +3123,8 @@
           ],
           "explanation": "飲み物1種類ごとにパンが3通りあります。",
           "formula": "2 × 3 = 6",
-          "chart": null
+          "chart": null,
+          "geometry": null
         },
         {
           "id": "D-30",
@@ -2753,7 +3142,8 @@
           ],
           "explanation": "全10通りのうち、当たりの枚数を分子にします。約分して表します。",
           "formula": "2/10 = 1/5",
-          "chart": null
+          "chart": null,
+          "geometry": null
         },
         {
           "id": "D-31",
@@ -2771,7 +3161,8 @@
           ],
           "explanation": "飲み物1種類ごとにパンが3通りあります。",
           "formula": "3 × 3 = 9",
-          "chart": null
+          "chart": null,
+          "geometry": null
         },
         {
           "id": "D-32",
@@ -2789,7 +3180,8 @@
           ],
           "explanation": "全10通りのうち、当たりの枚数を分子にします。約分して表します。",
           "formula": "3/10 = 3/10",
-          "chart": null
+          "chart": null,
+          "geometry": null
         },
         {
           "id": "D-33",
@@ -2807,7 +3199,8 @@
           ],
           "explanation": "飲み物1種類ごとにパンが3通りあります。",
           "formula": "4 × 3 = 12",
-          "chart": null
+          "chart": null,
+          "geometry": null
         },
         {
           "id": "D-34",
@@ -2825,7 +3218,8 @@
           ],
           "explanation": "全10通りのうち、当たりの枚数を分子にします。約分して表します。",
           "formula": "4/10 = 2/5",
-          "chart": null
+          "chart": null,
+          "geometry": null
         },
         {
           "id": "D-35",
@@ -2843,7 +3237,8 @@
           ],
           "explanation": "飲み物1種類ごとにパンが3通りあります。",
           "formula": "5 × 3 = 15",
-          "chart": null
+          "chart": null,
+          "geometry": null
         },
         {
           "id": "D-36",
@@ -2861,7 +3256,8 @@
           ],
           "explanation": "全10通りのうち、当たりの枚数を分子にします。約分して表します。",
           "formula": "5/10 = 1/2",
-          "chart": null
+          "chart": null,
+          "geometry": null
         },
         {
           "id": "D-37",
@@ -2879,7 +3275,8 @@
           ],
           "explanation": "先頭3通りそれぞれに残り2通り、最後は1通りです。",
           "formula": "",
-          "chart": null
+          "chart": null,
+          "geometry": null
         },
         {
           "id": "D-38",
@@ -2897,7 +3294,8 @@
           ],
           "explanation": "AB・AC・AD・BC・BD・CDの6通りです。",
           "formula": "",
-          "chart": null
+          "chart": null,
+          "geometry": null
         },
         {
           "id": "D-39",
@@ -2915,7 +3313,8 @@
           ],
           "explanation": "代表4通り、副代表は残り3通りで、4 × 3 = 12です。",
           "formula": "",
-          "chart": null
+          "chart": null,
+          "geometry": null
         },
         {
           "id": "D-40",
@@ -2933,7 +3332,8 @@
           ],
           "explanation": "確率は起こりやすさで、少ない回数の結果を約束しません。",
           "formula": "",
-          "chart": null
+          "chart": null,
+          "geometry": null
         }
       ]
     }

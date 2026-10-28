@@ -368,10 +368,10 @@ test('circle curriculum has checked answers, diagrams and a final explanation ta
  const data=load(path.resolve(__dirname,'../../../content/courses/math-grade6-circle/v1/course.json'));
  const {default:Lesson,circleArea,CirclePieces}=load(path.join(root,'components/CircleLesson.tsx'));
  const Course=load(path.join(root,'components/NumberCourses.tsx')).default;
- const expected=[['面積','8','6','cm²','どの向きでも等しい','1辺1 cmの正方形の広さ'],['4','半径','3より大きく4より小さい','せまくなる','3.14はπの近似値','10π cm'],['変わらない','長方形','半径','円周の半分','半径 × 半径 × 3.14','9.42'],['12.56','28.26','50.24','78.5','3 × 3 × 3.14','78.5 m²'],['4','9','1/4','9','円周は2倍、面積は4倍','1/4'],['5','50.24','28.26','56.52','15.7','大きい円の面積から花だんの面積を引く']];
+ const expected=[['面積','8','6','cm²','どの向きでも等しい','1辺1 cmの正方形の広さ'],['4','半径','3より大きく4より小さい','せまくなる','3.14はπの近似値','10π cm'],['3.14','12.56','28.26','50.24','78.5','113.04','153.86','200.96','78.5','153.86','254.34','314'],['12.56','28.26','50.24','78.5','3 × 3 × 3.14','78.5 m²'],['4','9','1/4','9','円周は2倍、面積は4倍','1/4'],['5','50.24','28.26','56.52','15.7','大きい円の面積から花だんの面積を引く','57','13.76','56.52','18.24']];
  assert.equal(data.units.length,6);
  data.units.forEach((u,i)=>{
-  assert.equal(u.questions.length,6);
+  assert.equal(u.questions.length,expected[i].length);
   u.questions.forEach((q,j)=>{assert.equal(q.answer,expected[i][j]);assert.equal(new Set(q.options).size,4);assert.equal(q.options.filter(v=>v===q.answer).length,1);});
   for(const interactive of [false,true]){const html=renderToStaticMarkup(React.createElement(Lesson,{mode:u.mode,interactive}));assert.ok(html.includes('<svg'));assert.ok(!html.includes('NaN'));assert.equal(/<input|<select/.test(html),interactive);}
  });

@@ -28,6 +28,16 @@ with sync_playwright() as p:
     page.screenshot(path='.local/combustion-introduction.png',full_page=True)
     page.get_by_role('button',name='Unit 1から学ぶ').click()
     for unit in range(1,6):
+        if unit in (3,4):
+            reference=page.locator('.combustion-reference')
+            reference.locator('summary').click()
+            expect(reference.get_by_text('気体になったろう ＋ 酸素 → 二酸化炭素 ＋ 水（主な生成物）' if unit==3 else '水酸化カルシウム ＋ 二酸化炭素 → 炭酸カルシウム（白い固体）＋ 水',exact=True)).to_be_visible()
+            assert reference.locator('.combustion-process li').count()==(5 if unit==3 else 4)
+            page.set_viewport_size({'width':390,'height':844})
+            assert page.evaluate('document.documentElement.scrollWidth<=window.innerWidth')
+            page.screenshot(path=f'.local/combustion-reference-{unit}.png',full_page=True)
+            page.set_viewport_size({'width':1280,'height':900})
+            reference.locator('summary').click()
         page.get_by_role('button',name='さわってみよう →',exact=True).click()
         page.wait_for_function('window.scrollY < 50')
         if unit in (1,3):

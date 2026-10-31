@@ -57,7 +57,7 @@ with sync_playwright() as p:
         if unit==4:
             page.get_by_role('button',name='燃えた後',exact=True).click()
             expect(page.locator('.cloudy')).to_be_visible()
-        page.get_by_role('button',name='練習と答え合わせへ →',exact=True).click()
+        page.get_by_role('button',name='練習問題へ →',exact=True).click()
         page.get_by_role('button',name='答え合わせ',exact=True).click()
         assert page.get_by_text('未回答',exact=True).count()==len(course['units'][unit-1]['questions'])
         for q,field in zip(course['units'][unit-1]['questions'],page.locator('fieldset').all()):field.get_by_role('radio').nth(q['answer']).check()

@@ -108,7 +108,7 @@ with sync_playwright() as p:
         assert page.evaluate('document.documentElement.scrollWidth<=window.innerWidth')
         if n in (2,3,5):page.screenshot(path=f'.local/solutions-mobile-{n}.png',full_page=True)
         page.set_viewport_size({'width':1280,'height':900})
-        page.get_by_role('button',name='練習と答え合わせへ →',exact=True).click()
+        page.get_by_role('button',name='練習問題へ →',exact=True).click()
         page.get_by_role('button',name='答え合わせ',exact=True).click()
         assert page.get_by_text('未回答',exact=True).count()==len(unit['questions'])
         for q,field in zip(unit['questions'],page.locator('fieldset').all()):

@@ -1,3 +1,4 @@
+import type {ReactNode} from 'react';
 import course from '../../../../content/courses/science-grade6-solutions/v1/course.json';
 
 export function DissolvedDiagram() {
@@ -11,8 +12,8 @@ export function DissolvedDiagram() {
  <p>{course.definitionNote}</p><p className="source-note">目には見えない小さな単位を、記号で大きく表しています。実際は動いており、図のように整列していません。色・個数・大きさ・水との比率は実物どおりではありません。食塩水は、見た目には透明です。</p></figure>;
 }
 
-export function GasThroughLiquid({progress=100,running=false,sourceLabel='炭酸水から集めた気体',liquidLabel='石灰水'}:{progress?:number;running?:boolean;sourceLabel?:string;liquidLabel?:string}) {
- const cloudy=progress>=65,passing=progress>0;
+export function GasThroughLiquid({progress=100,running=false,sourceLabel='炭酸水から集めた気体',liquidLabel='石灰水',cloudyResult=true}:{progress?:number;running?:boolean;sourceLabel?:string;liquidLabel?:string;cloudyResult?:boolean}) {
+ const cloudy=cloudyResult&&progress>=65,passing=progress>0;
  // The route ends below the liquid surface; only then do bubbles rise through the liquid.
  const path=[[240,80],[325,80],[325,205],[170,205],[170,345]];
  const lengths=[85,125,155,140];
@@ -31,13 +32,13 @@ export function GasThroughLiquid({progress=100,running=false,sourceLabel='炭酸
  <text x="275" y="185" fontSize="15" fill="#254e62">管を通る</text><text x="20" y="253" fontSize="15" fill="#254e62">液面 →</text>
  {progress>=30&&[0,1,2,3].map(i=><circle key={i} cx={175+(i%2)*20} cy={335-i*23-((running?progress:0)%10)} r={5+i%2} fill="white" stroke="#16869b" strokeWidth="2"/>)}
  <path d="M250 345 V285 l-8 10 M250 285 l8 10" fill="none" stroke="#16869b" strokeWidth="3"/>
- <text x="195" y="428" textAnchor="middle" fontSize="17" fill="#254e62">{liquidLabel}：{cloudy?'白くにごる':'まだ透明'}</text><text x="185" y="452" textAnchor="middle" fontSize="15" fill="#254e62">管の先から、液の中へ気体が出る</text>
+ <text x="195" y="428" textAnchor="middle" fontSize="17" fill="#254e62">{liquidLabel}：{cloudy?'白くにごる':progress===100?'透明のまま':'まだ透明'}</text><text x="185" y="452" textAnchor="middle" fontSize="15" fill="#254e62">管の先から、液の中へ気体が出る</text>
  </svg><p className="source-note">気体の経路を示す模式図です。管の先は液面より下にあります。あわは気体、白いにごりは反応でできた固体の粒です。</p></div>;
 }
 
-export function MetalReaction({progress=100}:{progress?:number}) {
+export function MetalReaction({progress=100,controls}:{progress?:number;controls?:ReactNode}) {
  const dissolved=Math.floor(progress*6/100),reacting=progress>0&&progress<100;
- return <figure className="combustion-visual solutions-reaction"><figcaption>金属片は小さくなる。でも、成分は液の中に残る</figcaption><div className="solutions-reaction-equation"><strong>{course.reaction.words}</strong><p>{course.reaction.explanation}</p></div>
+ return <figure className="combustion-visual solutions-reaction"><figcaption>金属片はどこへ行った？</figcaption><div className="solutions-reaction-equation"><strong>{course.reaction.words}</strong><p>{course.reaction.explanation}</p></div>
  <p>アルミニウム全部と反応できるより多くの塩酸を使った例です。</p>
  <div className="combustion-pair"><div><h3>目に見える様子</h3><svg viewBox="0 0 300 290" role="img" aria-label={`金属片が小さくなる観察図。進みぐあい${progress}。液は透明。`}>
  <rect x="40" y="90" width="220" height="150" fill="#dceff5"/><path d="M35 60 V235 Q35 250 50 250 H250 Q265 250 265 235 V60" fill="none" stroke="#668e9f" strokeWidth="4"/>
@@ -48,10 +49,20 @@ export function MetalReaction({progress=100}:{progress?:number}) {
  <rect x="20" y="45" width="260" height="205" rx="12" fill="#e4f2f7" stroke="#668e9f" strokeDasharray="5 5"/>
  {Array.from({length:6},(_,i)=>{const ion=i<dissolved,x=ion?65+(i%3)*85:100+(i%3)*50,y=ion?95+Math.floor(i/3)*70:205+Math.floor(i/3)*23;return <g key={i} className={ion?'solutions-al-ion':'solutions-al-metal'}><circle cx={x} cy={y} r={ion?24:11} fill={ion?'#fff1d5':'#83949e'}/><text x={x} y={y+5} textAnchor="middle" fontSize={ion?17:11} fill="#473a29">{ion?'Al³⁺':'Al'}</text></g>})}
  <text x="150" y="278" textAnchor="middle" fontSize="16" fill="#254e62">{dissolved===0?'金属としてまとまっている':dissolved===6?'液の中に広がって残っている':'金属から、液中のイオンへ'}</text></svg><p>灰色のAl：金属の中のアルミニウム<br/>橙色のAl³⁺：水に溶けたアルミニウムイオン</p></div></div>
- <p className="reading-takeaway">{progress===0?'これから化学反応で、物質の性質と存在のしかたが変わります。':'液には塩化アルミニウムの成分と、未反応の塩酸があります。酸性のままでも、液の中身は反応前と同じではありません。'}</p>
- <details><summary>参考：化学反応式</summary><p className="solutions-chemical-formula">{course.reaction.formula}</p><p>(s)は固体、(aq)は水に溶けた状態、(g)は気体です。AlCl₃(aq)は、固体の塩化アルミニウムのかたまりを表すものではありません。水中ではアルミニウムイオンと塩化物イオンとして存在します。</p></details><p className="source-note">{course.reaction.note}</p></figure>;
+ {controls}<p className="reading-takeaway">{progress===0?'これから化学反応で、物質の性質と存在のしかたが変わります。':'反応前の水よう液は塩酸がはいっています。反応後の水よう液には塩化アルミニウムと未反応の塩酸が残ります。'}</p>
+ <details><summary>参考：化学反応式</summary><p className="solutions-chemical-formula">{course.reaction.formula}</p><p>(s)は固体、(aq)は水に溶けた状態、(g)は気体です。</p></details><p className="source-note">{course.reaction.note}</p></figure>;
 }
 
 export function PHGuide() {
  return <figure className="combustion-visual solutions-ph"><figcaption>約25℃でのpHと分類</figcaption><div className="solutions-ph-bands"><div><strong>酸性</strong><p>pH &lt; 7</p><small>水素イオンのほうが多い</small></div><div><strong>中性</strong><p>pH = 7</p><small>二つのイオンの濃度が等しい</small></div><div><strong>アルカリ性</strong><p>pH &gt; 7</p><small>水酸化物イオンのほうが多い</small></div></div><p>← 水素イオンが多いほど、pHは小さい</p><p className="source-note">この帯は分類の図で、リトマス紙の色見本ではありません。リトマス紙だけで正確なpHは読み取れません。</p></figure>;
+}
+
+export function SaltEvaporation({progress}:{progress:number}) {
+ const fraction=progress/100;
+ return <div className="solutions-salt-evaporation"><svg viewBox="0 0 300 290" role="img" aria-label={`食塩水の水が減る模式図。進みぐあい${progress}。食塩の成分は残る。`}>
+ <rect className="solutions-water-level" x="40" y={85+150*fraction} width="220" height={150*(1-fraction)} fill="#dceff5"/>
+ <path d="M35 55 V235 Q35 245 45 245 H255 Q265 245 265 235 V55" fill="none" stroke="#668e9f" strokeWidth="4"/>
+ {Array.from({length:12},(_,i)=>{const x=65+i%4*56,y=(105+Math.floor(i/4)*44)*(1-fraction)+(230-Math.floor(i/4)*8)*fraction;return <rect className="solutions-salt-marker" key={i} x={x-4} y={y-4} width="8" height="8" fill="white" stroke="#668e9f"/>})}
+ <text x="150" y="275" textAnchor="middle" fontSize="16" fill="#254e62">{progress===100?'水がなくなり、底に食塩が残る':'食塩の成分は、液の全体にある'}</text>
+ </svg><p className="source-note">四角は食塩の成分を表す記号です。溶けている間は実際には見えず、水が減っても液全体に広がっています。最後は底に残る固体を表します。沈んでいく砂のような粒ではありません。</p></div>;
 }

@@ -14,8 +14,12 @@ from app.repositories.conversations import ConversationStore
 class ScienceTests(unittest.TestCase):
     def test_solutions_catalog_and_public_context(self):
         course = science_course_context('solutions')
-        self.assertEqual(len({u['id'] for u in course['units']}), 6)
-        for unit in range(7):
+        self.assertEqual(len({u['id'] for u in course['units']}), 5)
+        self.assertEqual(course['units'][-1]['id'], 'identify')
+        self.assertNotIn('new-substance', [u['id'] for u in course['units']])
+        for evidence in course['evidence']:
+            self.assertEqual(set(evidence['results']), {m['id'] for m in course['evidenceMethods']})
+        for unit in range(6):
             request = ScopeRequest(subject_id='science', topic='solutions', unit=unit)
             self.assertEqual(request.scope()[:4], ('grade6', 'science', 'solutions', 'v1'))
             instructions = build_science_instructions(unit, 'assessment', 'solutions')
@@ -25,10 +29,11 @@ class ScienceTests(unittest.TestCase):
             self.assertNotIn('"example"', instructions)
             self.assertNotIn('"sampleId"', instructions)
             self.assertNotIn('science-grade6-combustion', instructions)
-        for changes in ({'unit':7}, {'subject_id':'math'}, {'grade_id':'grade5'}, {'topic':'lever'}):
+        for changes in ({'unit':6}, {'subject_id':'math'}, {'grade_id':'grade5'}, {'topic':'lever'}):
             with self.assertRaises(ValidationError):
                 ScopeRequest(**({'subject_id':'science','topic':'solutions','unit':1} | changes))
         for unit in course['units']:
+            self.assertEqual(len(unit['questions']), 4)
             for question in unit['questions']:
                 self.assertEqual(len(set(question['choices'])), 4)
                 self.assertIn(question['answer'], range(4))
@@ -61,6 +66,7 @@ class ScienceTests(unittest.TestCase):
             expected = course['units'][unit-1]['id'] if unit else 'introduction'
             self.assertIn(expected, instructions)
         for unit in course['units']:
+            self.assertEqual(len(unit['questions']), 4)
             for question in unit['questions']:
                 self.assertEqual(len(set(question['choices'])), 4)
                 self.assertIn(question['answer'], range(4))

@@ -82,8 +82,8 @@ Python依存に `websockets` を追加したため、既存環境でも `pip ins
 
 ## 理科：物の燃え方と空気
 
-科目選択 → 理科 → 物の燃え方と空気から、Introduction＋5 Unitsを学べます。炎と空気の流れのアニメーション、空気の100マス図、燃焼前後の測定例・石灰水の図、10問の練習、最後の説明問題を用意しています。理科のAI先生は算数とは別の会話範囲です。[教材の設計](docs/curriculum/grade6/science/README.md)を参照してください。
+科目選択 → 理科 → 物の燃え方と空気から、Introduction＋5 Unitsを学べます。炎と空気の流れのアニメーション、空気の100マス図、燃焼前後の測定例・石灰水の図、20問の練習、最後の説明問題を用意しています。理科のAI先生は算数とは別の会話範囲です。[教材の設計](docs/curriculum/grade6/science/README.md)を参照してください。
 
 ## 理科：水よう液の性質
 
-科目選択 → 理科 → 水よう液の性質から、Introduction＋6 Unitsを学べます。蒸発、炭酸水、リトマス紙、金属との反応、取り出した固体の比較、観察結果からの説明を扱います。12問の練習と参考欄、理科AIを利用できます。[教材の設計](docs/curriculum/grade6/science/SOLUTIONS_COURSE.md)を参照してください。
+科目選択 → 理科 → 水よう液の性質から、Introduction＋5 Unitsを学べます。蒸発、炭酸水、リトマス紙、金属との反応、A・B・Cに共通する4種類の実験と結果一覧からの説明を扱います。20問の練習と参考欄、理科AIを利用できます。[教材の設計](docs/curriculum/grade6/science/SOLUTIONS_COURSE.md)を参照してください。

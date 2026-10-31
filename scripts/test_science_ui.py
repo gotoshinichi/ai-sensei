@@ -1,6 +1,8 @@
 """Run with Web on 3100; APIs are mocked, no external AI requests."""
 import json
 import os
+from pathlib import Path
+course=json.loads(Path("content/courses/science-grade6-combustion/v1/course.json").read_text(encoding="utf-8"))
 from playwright.sync_api import sync_playwright, expect
 
 with sync_playwright() as p:
@@ -23,7 +25,7 @@ with sync_playwright() as p:
     page.route('**/api/**',api)
     page.goto(os.environ.get('SCIENCE_TEST_URL', 'http://127.0.0.1:3100'))
     page.get_by_role('button',name='理科の単元を選ぶ',exact=False).click()
-    page.get_by_role('button',name='授業公開中 · 5 Units',exact=False).click()
+    page.locator('.science-topic').filter(has_text='物の燃え方と空気').click()
     expect(page.get_by_role('heading',name='同じ火なのに、どうして？')).to_be_visible()
     page.screenshot(path='.local/combustion-introduction.png',full_page=True)
     page.get_by_role('button',name='Unit 1から学ぶ').click()
@@ -57,10 +59,10 @@ with sync_playwright() as p:
             expect(page.locator('.cloudy')).to_be_visible()
         page.get_by_role('button',name='練習と答え合わせへ →',exact=True).click()
         page.get_by_role('button',name='答え合わせ',exact=True).click()
-        assert page.get_by_text('未回答',exact=True).count()==2
-        for field in page.locator('fieldset').all():field.get_by_role('radio').first.check()
+        assert page.get_by_text('未回答',exact=True).count()==len(course['units'][unit-1]['questions'])
+        for q,field in zip(course['units'][unit-1]['questions'],page.locator('fieldset').all()):field.get_by_role('radio').nth(q['answer']).check()
         page.get_by_role('button',name='答え合わせ',exact=True).click()
-        assert page.get_by_text('未回答',exact=True).count()==0
+        assert page.get_by_text('正解です',exact=True).count()==len(course['units'][unit-1]['questions'])
         page.get_by_role('button',name='もう一度解く',exact=True).click()
         assert page.locator('input[type=radio]:checked').count()==0
         if unit<5:page.get_by_role('button',name='次のUnitへ →',exact=True).click()

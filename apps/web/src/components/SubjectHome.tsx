@@ -29,6 +29,6 @@ export default function SubjectHome({statistics}:{statistics:ReactNode}){
     <strong>理科の単元を選ぶ <ArrowRight size={18} aria-hidden="true"/></strong>
    </button>
   </div>
-  <p className="subject-footnote">算数は一部の授業を体験できます。理科は「物の燃え方と空気」の授業を公開中です。</p>
+  <p className="subject-footnote">算数は一部の授業を体験できます。理科は「物の燃え方と空気」「水よう液の性質」の授業を公開中です。</p>
  </main></div>;
 }

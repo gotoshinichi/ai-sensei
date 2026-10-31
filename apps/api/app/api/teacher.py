@@ -25,14 +25,14 @@ PUBLIC_TEACHERS = {('grade6', 'math'): frozenset({
     'statistics', 'fractions', 'curriculum', 'mixed', 'expressions', 'proportion',
     'ratio', 'equations', 'scaling', 'symmetry', 'circle', 'volume', 'estimation',
     'inquiry', 'probability',
-}), ('grade6', 'science'): frozenset({'combustion'})}
+}), ('grade6', 'science'): frozenset({'combustion', 'solutions'})}
 
 class ScopeRequest(BaseModel):
     model_config = ConfigDict(extra='forbid')
     grade_id: str = 'grade6'
     subject_id: str = 'math'
     unit: int = Field(ge=0)
-    topic: Literal['statistics', 'fractions', 'curriculum', 'mixed', 'expressions', 'proportion', 'ratio', 'equations', 'scaling', 'symmetry', 'circle', 'volume', 'estimation', 'inquiry', 'probability', 'combustion'] = 'statistics'
+    topic: Literal['statistics', 'fractions', 'curriculum', 'mixed', 'expressions', 'proportion', 'ratio', 'equations', 'scaling', 'symmetry', 'circle', 'volume', 'estimation', 'inquiry', 'probability', 'combustion', 'solutions'] = 'statistics'
     conversation_id: UUID | None = None
 
     @model_validator(mode='after')
@@ -42,8 +42,8 @@ class ScopeRequest(BaseModel):
         limit = len(fraction_course_context()['units']) if self.topic == 'fractions' else len(course_context()['units']) - 1
         if self.topic in ('mixed', 'expressions', 'proportion', 'ratio', 'equations', 'scaling', 'symmetry', 'circle', 'volume', 'estimation', 'inquiry', 'probability'):
             limit = len(number_course_context(self.topic)['units'])
-        if self.topic == 'combustion':
-            limit = len(science_course_context()['units'])
+        if self.topic in ('combustion', 'solutions'):
+            limit = len(science_course_context(self.topic)['units'])
         if self.unit > limit:
             raise ValueError('この単元に存在するUnitを指定してください。')
         if self.topic == 'curriculum' and self.unit != 0:
@@ -51,7 +51,7 @@ class ScopeRequest(BaseModel):
         return self
 
     def scope(self):
-        course = science_course_context() if self.topic == 'combustion' else course_context() if self.topic == 'statistics' else fraction_course_context() if self.topic in ('fractions', 'curriculum') else number_course_context(self.topic)
+        course = science_course_context(self.topic) if self.topic in ('combustion', 'solutions') else course_context() if self.topic == 'statistics' else fraction_course_context() if self.topic in ('fractions', 'curriculum') else number_course_context(self.topic)
         unit_id = course['units'][self.unit]['id'] if self.topic == 'statistics' else course['units'][self.unit-1]['id'] if self.unit else 'introduction'
         return (self.grade_id, self.subject_id, self.topic, course['version'], str(unit_id))
 
@@ -61,7 +61,7 @@ class ScopeRequest(BaseModel):
             unit = 6 if unit == 7 else 7 if unit == 6 else unit
         if self.topic == 'circle':
             unit = 6 if unit == 2 else unit - 1 if unit >= 3 else unit
-        return unit + {'statistics': 0, 'fractions': 300, 'curriculum': 200, 'mixed': 400, 'expressions': 500, 'proportion': 600, 'ratio': 700, 'equations': 800, 'scaling': 900, 'symmetry': 1000, 'circle': 1100, 'volume': 1200, 'estimation': 1300, 'inquiry': 1400, 'probability': 1500, 'combustion': 1600}[self.topic]
+        return unit + {'statistics': 0, 'fractions': 300, 'curriculum': 200, 'mixed': 400, 'expressions': 500, 'proportion': 600, 'ratio': 700, 'equations': 800, 'scaling': 900, 'symmetry': 1000, 'circle': 1100, 'volume': 1200, 'estimation': 1300, 'inquiry': 1400, 'probability': 1500, 'combustion': 1600, 'solutions': 1700}[self.topic]
 
 class Question(ScopeRequest):
     message: str = Field(min_length=1, max_length=500)
@@ -158,7 +158,7 @@ def chat(body: Question, request: Request, response: Response):
                 if len(conversation.operations) >= 128:
                     raise HTTPException(429, '会話を新しくしてください。')
                 conversation.operations.add(operation)
-        instructions = build_instructions(body.unit, body.stage, body.values, body.leveled) if body.topic == 'statistics' else build_science_instructions(body.unit, body.stage) if body.topic == 'combustion' else build_math_instructions(body.topic, body.unit, body.stage)
+        instructions = build_instructions(body.unit, body.stage, body.values, body.leveled) if body.topic == 'statistics' else build_science_instructions(body.unit, body.stage, body.topic) if body.topic in ('combustion', 'solutions') else build_math_instructions(body.topic, body.unit, body.stage)
         answer = generate(instructions, conversation.history[-12:], body.message)
         ensure_owner_active(request, owner)
         with store.lock:

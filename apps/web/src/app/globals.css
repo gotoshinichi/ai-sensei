@@ -417,3 +417,21 @@
 .combustion-process li>span {display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#dcecf2;color:#285a73;font-weight:700}
 .combustion-process li>p {margin:0;padding:10px 16px;border-radius:10px;background:white;border:1px solid #d6e6e9;width:100%;max-width:360px}
 .combustion-process li>b {color:#39758b;font-size:22px}
+
+/* Solutions: labelled diagrams and observations; color is never the only cue. */
+.solutions-beaker {display:block;width:100%;max-width:300px;margin:14px auto}
+.solutions-intro-jars {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.solutions-gas-path {display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:12px}
+.solutions-transfer {font-size:14px;color:#356b80;text-align:center}
+.solutions-process {display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px;margin:24px 0}
+.solutions-process span {padding:14px;border:1px solid #bad7e3;border-radius:12px;background:#eff7fb}
+.solutions-table-wrap {max-width:100%;overflow-x:auto;margin:24px 0}
+.solutions-table {border-collapse:collapse;width:100%;font-size:14px;line-height:1.8;background:#fff}
+.solutions-table caption {text-align:left;font-weight:700;margin-bottom:12px}
+.solutions-table th,.solutions-table td {padding:14px 12px;text-align:left;border:1px solid #c8dce4;vertical-align:top;min-width:70px}
+.solutions-table th {background:#eef6fa}
+.solutions-paper-pair {display:flex;gap:12px;align-items:center;justify-content:center}
+.solutions-paper {display:grid;place-items:center;width:52px;height:100px;border-radius:4px;font-weight:700;border:1px solid #607785}
+.solutions-paper.red {background:#f5b1bb;color:#711e36}.solutions-paper.blue {background:#a3c7f4;color:#153e74}
+.solutions-litmus-result {margin-top:24px;text-align:center}
+@media(max-width:600px) {.solutions-gas-path {grid-template-columns:1fr}.solutions-transfer {transform:none}.solutions-intro-jars {grid-template-columns:1fr}.solutions-table th,.solutions-table td {padding:10px 8px}}

@@ -23,7 +23,7 @@ with sync_playwright() as p:
     page.route('**/api/**',api)
     page.goto(os.environ.get('SCIENCE_TEST_URL', 'http://127.0.0.1:3100'))
     page.get_by_role('button',name='理科の単元を選ぶ',exact=False).click()
-    page.get_by_role('button',name='授業公開中',exact=False).click()
+    page.get_by_role('button',name='授業公開中 · 5 Units',exact=False).click()
     expect(page.get_by_role('heading',name='同じ火なのに、どうして？')).to_be_visible()
     page.screenshot(path='.local/combustion-introduction.png',full_page=True)
     page.get_by_role('button',name='Unit 1から学ぶ').click()

@@ -1,0 +1,51 @@
+from pathlib import Path
+import sys
+import unittest
+from uuid import uuid4
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from fastapi import HTTPException
+from pydantic import ValidationError
+from app.ai.context import science_course_context, build_science_instructions
+from app.api.teacher import ScopeRequest
+from app.repositories.conversations import ConversationStore
+
+
+class ScienceTests(unittest.TestCase):
+    def test_catalog_and_bounds(self):
+        for unit in range(6):
+            scope = ScopeRequest(subject_id='science', topic='combustion', unit=unit)
+            self.assertEqual(scope.scope()[:4], ('grade6', 'science', 'combustion', 'v1'))
+        for changes in ({'unit':6}, {'subject_id':'math'}, {'grade_id':'grade5'}, {'topic':'ratio'}):
+            with self.assertRaises(ValidationError):
+                ScopeRequest(**({'subject_id':'science','topic':'combustion','unit':1} | changes))
+
+    def test_context_excludes_answers_and_has_stable_ids(self):
+        course = science_course_context()
+        self.assertEqual(len({u['id'] for u in course['units']}), 5)
+        for unit in range(6):
+            instructions = build_science_instructions(unit, 'assessment')
+            self.assertIn('理科のAI先生', instructions)
+            self.assertNotIn('"questions"', instructions)
+            self.assertNotIn('"answer"', instructions)
+            expected = course['units'][unit-1]['id'] if unit else 'introduction'
+            self.assertIn(expected, instructions)
+        for unit in course['units']:
+            for question in unit['questions']:
+                self.assertEqual(len(set(question['choices'])), 4)
+                self.assertIn(question['answer'], range(4))
+                self.assertTrue(question['explanation'])
+
+    def test_science_conversation_rejects_math_and_foreign_owner(self):
+        store = ConversationStore()
+        owner = str(uuid4())
+        science = ScopeRequest(subject_id='science', topic='combustion', unit=1)
+        cid, _ = store.get(owner, science.legacy_unit(), None, scope=science.scope())
+        math = ScopeRequest(topic='ratio', unit=1)
+        for who, scope in ((owner, math), (str(uuid4()), science)):
+            with self.assertRaises(HTTPException):
+                store.get(who, scope.legacy_unit(), cid, scope=scope.scope())
+
+
+if __name__ == '__main__':
+    unittest.main()

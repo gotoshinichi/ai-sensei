@@ -31,6 +31,8 @@ docs/
 - [プロトタイプ検証記録](verification/PROTOTYPE_STATUS.md)、[AI評価記録](verification/teacher-evaluation.json)。検証日・対象版の記録であり、現在の品質保証ではない。
 - [廃止済みの旧計画](history/PROJECT_PLAN_2026-10-17.md)：現行要件として使用しない。
 
+- [小学6年生理科の構成と燃焼の教材](curriculum/grade6/science/README.md)：導入＋5 Units、図・アニメーション、AIの公開範囲。
+
 ## 新しい資料の置き方
 
 全科目に適用するルールは `common/`、学年・科目固有の資料は `curriculum/gradeN/<subject>/` に置く。例えば小学6年生理科は `curriculum/grade6/science/` に作る。資料が必要になった時点でフォルダと案内を追加する。

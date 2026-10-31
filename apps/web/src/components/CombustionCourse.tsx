@@ -1,0 +1,75 @@
+'use client';
+
+import {useEffect, useState} from 'react';
+import course from '../../../../content/courses/science-grade6-combustion/v1/course.json';
+import CourseNavigation from './CourseNavigation';
+import TeacherChat from './TeacherChat';
+import {scrollToPageTop} from '../lib/scrollToPageTop';
+
+function Candle({closed=false, flame=1, flow=false, moving=false, label}:{closed?:boolean;flame?:number;flow?:boolean;moving?:boolean;label:string}) {
+ return <svg viewBox="0 0 320 270" role="img" aria-label={label} className="combustion-jar">
+  <title>{label}</title><rect x="55" y="32" width="210" height="208" rx="24" fill="#eff8fa"/>
+  <path d="M80 38 V220 Q80 230 90 230 H230 Q240 230 240 220 V38" fill="none" stroke="#79a9b3" strokeWidth="5"/>
+  {closed?<rect x="70" y="30" width="180" height="12" rx="5" fill="#647b83"/>:<><path d="M80 230 H107 M213 230 H240" stroke="white" strokeWidth="12"/><text x="160" y="26" textAnchor="middle" fontSize="15">上の口</text></>}
+  <rect x="144" y="164" width="32" height="66" rx="5" fill="#f3cf91"/><path d="M160 164 V150" stroke="#47555b" strokeWidth="3"/>
+  {flame>0&&<g style={{transformOrigin:'160px 155px',transform:`scale(${flame})`}}><g className={moving?'combustion-flame':''}><path d="M160 155 C120 144 145 111 160 91 C163 116 192 139 160 155" fill="#ee9041"/><path d="M160 153 C142 145 155 127 161 120 C164 135 177 145 160 153" fill="#ffdc78"/></g></g>}
+  {flame===0&&<text x="160" y="133" textAnchor="middle" fill="#53676c" fontSize="17">火が消えた</text>}
+  {flow&&<g stroke="#208a99" fill="none" strokeWidth="4" className={moving?'combustion-flow':''}><path d="M20 210 H110 L100 200 M110 210 L100 220 M210 100 V55 L200 65 M210 55 L220 65"/><text x="42" y="187" fill="#176b78" stroke="none" fontSize="14">入る</text><text x="228" y="85" fill="#176b78" stroke="none" fontSize="14">出る</text></g>}
+  <text x="160" y="260" textAnchor="middle" fontSize="16" fill="#334b52">{label}</text>
+ </svg>;
+}
+
+function AirDiagram({interactive=false}:{interactive?:boolean}) {
+ const [selected,setSelected]=useState('all');
+ const labels=['窒素 約78%','酸素 約21%','その他 約1%'];
+ return <figure className="combustion-visual"><figcaption>空気100マス図 · 1マスは体積の約1%</figcaption>
+ {interactive&&<label>注目する気体 <select value={selected} onChange={e=>setSelected(e.target.value)}><option value="all">すべて</option>{labels.map((v,i)=><option key={v} value={i}>{v}</option>)}</select></label>}
+ <div className="combustion-air-grid" role="img" aria-label="100マスのうち窒素78マス、酸素21マス、その他1マス">{Array.from({length:100},(_,i)=>{const n=i<78?0:i<99?1:2;return <span key={i} className={`gas-${n}`} style={{opacity:selected==='all'||selected===String(n)?1:.18}}>{n===0?'窒':n===1?'酸':'他'}</span>})}</div>
+ <div className="combustion-legend">{labels.map((v,i)=><span className={`gas-${i}`} key={v}>{v}</span>)}</div><p>乾いた空気のおよその割合です。二酸化炭素は「その他」の一部（約0.04%）なので、この図の1マスよりずっと少ない量です。</p></figure>;
+}
+
+function Changes({interactive=false}:{interactive?:boolean}) {
+ const [after,setAfter]=useState(false);
+ const panels=interactive?[after]:[false,true];
+ return <figure className="combustion-visual"><figcaption>測定と石灰水で、前と後を比べる</figcaption>{interactive&&<div className="button-row">{[false,true].map(v=><button type="button" className={after===v?'primary':'secondary'} aria-pressed={after===v} onClick={()=>setAfter(v)} key={String(v)}>{v?'燃えた後':'燃える前'}</button>)}</div>}
+ <div className="combustion-pair">{panels.map(v=><div key={String(v)}><h3>{v?'燃えた後':'燃える前'}</h3><p>酸素 <b>{v?'17':'21'}%</b></p><div className="combustion-meter"><span style={{width:`${(v?17:21)/25*100}%`,background:'#df8b46'}}/></div><p>二酸化炭素 <b>{v?'3':'約0.04'}%</b></p><div className="combustion-meter"><span style={{width:`${(v?3:.04)/25*100}%`,background:'#577bb0'}}/></div><small>棒の右端は25%（両方同じ目盛り）</small><div className={'combustion-beaker '+(v?'cloudy':'')} aria-label={v?'石灰水が白くにごる':'石灰水はほぼ透明'}><span>{v?'白くにごる':'ほぼ透明'}</span></div><p>同じ量の空気・石灰水で比較</p></div>)}</div><p className="source-note">学習用の測定例です。割合やにごり方は実験条件で変わります。石灰水の図は反応を模式的に表しています。棒は空気全体の内訳ではありません。</p></figure>;
+}
+
+function BurnLab({gasMode=false}:{gasMode?:boolean}) {
+ const [condition,setCondition]=useState(gasMode?'air':'closed');
+ const [time,setTime]=useState(0),[running,setRunning]=useState(false);
+ useEffect(()=>{if(!running)return;const timer=setInterval(()=>setTime(t=>Math.min(100,t+5)),180);return()=>clearInterval(timer)},[running]);
+ useEffect(()=>{if(time===100)setRunning(false)},[time]);
+ const goesOut=condition==='closed'||condition==='nitrogen'||condition==='co2';
+ const flame=time===0?1:goesOut?Math.max(0,1-time/75):condition==='oxygen'?1+time/160:1;
+ const options=gasMode?[['air','空気'],['oxygen','酸素'],['nitrogen','窒素'],['co2','二酸化炭素']]:[['closed','A：ふたで閉じる'],['open','B：上下に空気の通り道']];
+ return <figure className="combustion-visual"><figcaption>{gasMode?'気体を変えて、燃え方を比べよう':'空気の通り道を変えてみよう'}</figcaption><div className="button-row">{options.map(([id,label])=><button type="button" key={id} className={condition===id?'primary':'secondary'} aria-pressed={condition===id} onClick={()=>{setCondition(id);setTime(0);setRunning(false)}}>{label}</button>)}</div>
+ <Candle closed={condition==='closed'} flame={flame} flow={!gasMode&&condition==='open'} moving={running} label={options.find(v=>v[0]===condition)![1]}/>
+ <label className="combustion-time">観察の進みぐあい <input aria-label="観察の進みぐあい" type="range" min="0" max="100" value={time} onChange={e=>{setRunning(false);setTime(Number(e.target.value))}}/></label>
+ <div className="button-row"><button type="button" className="primary" disabled={time===100} onClick={()=>setRunning(!running)}>{running?'一時停止':'観察を再生'}</button><button type="button" className="secondary" onClick={()=>{setRunning(false);setTime(0)}}>最初にもどす</button></div>
+ <p role="status">{time===0?'燃え方を予想してから再生しましょう。':time<100?'炎の大きさと、空気の通り道に注目しましょう。':goesOut?'観察：火が消えました。':condition==='oxygen'?'観察：空気中より激しく燃えました。':'観察：燃え続けました。'}</p><p className="source-note">しくみを考える模式アニメーションです。実際の燃焼時間や炎の大きさを計算するものではありません。スライダーで止めて観察できます。</p></figure>;
+}
+
+function Evidence() {
+ const [card,setCard]=useState(0);
+ return <div className="combustion-visual"><h3>説明に使う観察カード</h3><div className="button-row">{['燃え方','気体の測定','石灰水'].map((v,i)=><button type="button" className={card===i?'primary':'secondary'} aria-pressed={card===i} onClick={()=>setCard(i)} key={v}>{v}</button>)}</div><p>{['閉じたびん：火が消えた。上下に通り道があるびん：燃え続けた。','測定例：酸素は21%→17%、二酸化炭素は約0.04%→3%。','同じ量の空気で比較：燃焼後の空気では石灰水が白くにごった。'][card]}</p>{card===0?<div className="combustion-pair"><Candle closed flame={0} label="閉じたびん"/><Candle flow label="上下に通り道"/></div>:<Changes/>}</div>;
+}
+
+function Practice({unit}:{unit:typeof course.units[number]}) {
+ const [answers,setAnswers]=useState<Record<string,number>>({}),[checked,setChecked]=useState(false),[writing,setWriting]=useState(''),[example,setExample]=useState(false);
+ return <section><h2>練習と答え合わせ</h2>{unit.questions.map((q,i)=><fieldset className="combustion-question" key={q.id}><legend>{i+1}. {q.prompt}</legend>{q.choices.map((c,j)=><label key={c}><input type="radio" name={q.id} checked={answers[q.id]===j} onChange={()=>{setAnswers(a=>({...a,[q.id]:j}));setChecked(false)}}/>{c}</label>)}{checked&&<div className="reading-takeaway" role="status"><b>{answers[q.id]===undefined?'未回答':answers[q.id]===q.answer?'正解です':'もう一度考えてみよう'}</b><p>正解：{q.choices[q.answer]}</p><p>{q.explanation}</p></div>}</fieldset>)}<div className="button-row"><button type="button" className="primary" onClick={()=>setChecked(true)}>答え合わせ</button><button type="button" className="secondary" onClick={()=>{setAnswers({});setChecked(false)}}>もう一度解く</button></div>
+ {unit.id==='evidence'&&<div className="combustion-writing"><h3>最初の問いに、自分の言葉で答えよう</h3><p>{course.introduction.question}</p><label htmlFor="combustion-writing">観察した違いと、その理由を書いてください。</label><textarea id="combustion-writing" rows={5} maxLength={2000} value={writing} onChange={e=>setWriting(e.target.value)} placeholder="Aでは…。Bでは…。この違いは、酸素が…だからです。"/><p>自動採点・送信・保存はしません。観察したことと理由を分けて書けたか、例と比べましょう。</p><button type="button" className="secondary" onClick={()=>setExample(!example)}>{example?'説明例を閉じる':'説明例と見直すポイントを見る'}</button>{example&&<div className="reading-takeaway"><p>Aではしばらくすると火が消え、Bでは燃え続けました。酸素には物を燃やすはたらきがあります。Aでは酸素の一部が使われ、燃え続けられなくなりました。Bでは酸素を含む新しい空気が入ってきたので、燃え続けたと考えられます。燃えた後に二酸化炭素が増えることは、測定結果と石灰水の反応が根拠になります。</p><ul><li>観察した違いを書いた？</li><li>酸素のはたらきと空気の出入りを結び付けた？</li><li>「酸素が全部なくなった」としていない？</li></ul></div>}</div>}
+ </section>;
+}
+
+export default function CombustionCourse({onBack,onSubjects}:{onBack:()=>void;onSubjects:()=>void}) {
+ const [unit,setUnit]=useState(0),[step,setStep]=useState(0),[chat,setChat]=useState(false);
+ const current=course.units[unit-1];
+ const go=(n:number)=>{setUnit(n);setStep(0);scrollToPageTop()};
+ const changeStep=(n:number)=>{setStep(n);scrollToPageTop()};
+ return <div className="science-theme"><div className="curriculum-return"><button type="button" className="secondary" onClick={onSubjects}>← 科目を選ぶ</button><button type="button" className="secondary" onClick={onBack}>← 理科の単元一覧</button></div><div className="course-layout"><CourseNavigation subject="理科" title={course.title} selected={unit} onSelect={go} items={[{label:'Introduction',title:'この単元で学ぶこと'},...course.units.map((u,i)=>({label:`Unit ${i+1}`,title:u.title}))]}/><main className="curriculum-page fraction-lesson combustion-course"><p className="eyebrow">小学6年生 · 理科 ／ {course.domain}</p><h1>{unit===0?course.title:current.title}</h1><div className="goal-box"><div><small>{unit===0?'この単元の目標':`Unit ${unit} の目標`}</small><p>{unit===0?course.goal:current.goal}</p></div></div>
+ {unit===0?<><section className="lesson-card"><p className="eyebrow">INTRODUCTION</p><h2>同じ火なのに、どうして？</h2><p>{course.introduction.question}</p><div className="combustion-pair"><Candle closed label="A：ふたで閉じたびん"/><Candle label="B：上下に通り道があるびん"/></div><p>{course.introduction.message}</p><p className="combustion-safety">{course.safety}</p><button type="button" className="primary" onClick={()=>go(1)}>Unit 1から学ぶ →</button></section><div className="unit-grid">{course.units.map((u,i)=><button type="button" className="unit-card" key={u.id} onClick={()=>go(i+1)}><span className="unit-number">UNIT {i+1}</span><h3>{u.title}</h3><p>{u.goal}</p><strong>学んでみる →</strong></button>)}</div></>:<><div className="steps">{['読んでみよう','さわってみよう','練習と答え合わせ'].map((s,i)=><button type="button" className={step===i?'current':''} aria-current={step===i?'step':undefined} onClick={()=>changeStep(i)} key={s}><span>{i+1}</span>{s}</button>)}</div><section className="lesson-card" key={`${unit}:${step}`}>
+ {step===0?<><h2>読んでみよう</h2>{current.text.map(p=><p key={p}>{p}</p>)}{unit===1?<div className="combustion-pair"><Candle closed flame={0} label="閉じると、やがて消える"/><Candle flow label="空気が入れかわると燃え続ける"/></div>:unit===2?<AirDiagram/>:unit===3?<div className="combustion-pair"><Candle flame={1.5} label="酸素：激しく燃える"/><Candle flame={0} label="窒素・二酸化炭素：消える"/></div>:unit===4?<Changes/>:<div className="reading-takeaway"><p>観察・測定した事実 → 酸素のはたらき → 理由の説明</p></div>}<button type="button" className="primary" onClick={()=>changeStep(1)}>さわってみよう →</button></>:step===1?<><h2>予想して、観察しよう</h2><p>{current.activity}</p>{unit===1?<BurnLab/>:unit===2?<AirDiagram interactive/>:unit===3?<BurnLab gasMode/>:unit===4?<Changes interactive/>:<Evidence/>}<button type="button" className="primary" onClick={()=>changeStep(2)}>練習と答え合わせへ →</button></>:<Practice unit={current}/>}
+ </section><div className="button-row"><button type="button" className="secondary" onClick={()=>go(unit-1)}>← {unit===1?'Introduction':'前のUnit'}</button><button type="button" className="primary" onClick={()=>go(unit===5?0:unit+1)}>{unit===5?'単元の案内へ':'次のUnitへ →'}</button></div><p className="combustion-safety">{course.safety}</p></>}
+ <p className="source-note">回答・メモは画面内だけの一時状態です。ステップやUnitを離れると消えます。履修・成績は保存しません。</p></main></div><TeacherChat open={chat} onOpen={()=>setChat(true)} onClose={()=>setChat(false)} gradeId="grade6" subjectId="science" topic="combustion" unit={unit} title={current?.title||course.title} stage={unit===0?'overview':step===0?'reading':step===1?'practice':'assessment'} values={[]} leveled={false}/></div>;
+}

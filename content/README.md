@@ -11,3 +11,5 @@
 公開教材JSONはWeb画面とPython APIの双方が読み取ります。採点専用資料はPython APIのみが読み取る設計です。`content/`を丸ごと静的配信したり、Next.jsの`public/`にコピーしたりしません。APIが許可した公開フィールドだけをWeb画面へ返します。
 
 `server-only`はブラウザへ配信しないという意味です。Gitリポジトリを公開すればファイル自体は読めるため、評価問題を非公開にする必要がある運用ではリポジトリも非公開にするか、教材の管理場所を分離します。APIキー・実際の児童の答案や会話はここに置きません。
+
+小学6年生理科「物の燃え方と空気」は `courses/science-grade6-combustion/v1/course.json` に配置。画面と理科AIが同じ本文を参照します。公開の練習問題は画面で答え合わせし、AI文脈からquestionsを除外します。[教材設計](../docs/curriculum/grade6/science/README.md)を参照してください。

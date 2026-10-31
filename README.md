@@ -79,3 +79,7 @@ npm run buildはWebの型チェックと本番ビルドです。DBは未実装�
 Python依存に `websockets` を追加したため、既存環境でも `pip install -r apps/api/requirements.txt` を実行してください。音声は `mock` モードでは無効です。マイクはHTTPSまたはlocalhost上で利用し、ブラウザの許可が必要です。読み上げは最新の回答が対象で、音声ファイルは保存しません。API側のモデル利用権限・料金・保持条件は運用環境で確認してください。
 
 ブラウザ回帰テストは、Webを `127.0.0.1:3100` で起動し、PlaywrightとChromiumが導入されたPythonで `python scripts/test_voice_ui.py` を実行します。架空マイクとモックAPIだけを使い、実際の音声を外部へ送りません。実端末のマイク・日本語認識品質・実API接続は別途確認が必要です。
+
+## 理科：物の燃え方と空気
+
+科目選択 → 理科 → 物の燃え方と空気から、Introduction＋5 Unitsを学べます。炎と空気の流れのアニメーション、空気の100マス図、燃焼前後の測定例・石灰水の図、10問の練習、最後の説明問題を用意しています。理科のAI先生は算数とは別の会話範囲です。[教材の設計](docs/curriculum/grade6/science/README.md)を参照してください。

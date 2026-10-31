@@ -48,6 +48,16 @@ with sync_playwright() as p:
             page.set_viewport_size({'width':1280,'height':900})
         page.get_by_role('button',name='さわってみよう →',exact=True).click()
         page.wait_for_function('window.scrollY < 50')
+        if n==4:
+            for progress,ions in [('0',0),('50',3),('100',6)]:
+                page.get_by_role('slider').fill(progress)
+                expect(page.locator('.solutions-al-ion')).to_have_count(ions)
+                expect(page.locator('.solutions-al-metal')).to_have_count(6-ions)
+                expect(page.locator('.solutions-hydrogen')).to_have_count(1 if progress=='50' else 0)
+            page.get_by_role('slider').fill('0')
+        if n==5:
+            expect(page.locator('.solutions-recovery-stages section')).to_have_count(3)
+            expect(page.locator('.solutions-recovery-stages')).to_contain_text('別の操作：水を取り除く')
         if n in (1,2,4):
             page.get_by_role('button',name='観察を再生',exact=True).click()
             page.get_by_role('button',name='一時停止',exact=True).click()

@@ -36,15 +36,20 @@ export function GasThroughLiquid({progress=100,running=false,sourceLabel='炭酸
 }
 
 export function MetalReaction({progress=100}:{progress?:number}) {
- return <figure className="combustion-visual solutions-reaction"><figcaption>金属が減ると、その成分はどこへ？</figcaption><div className="solutions-reaction-equation"><strong>{course.reaction.words}</strong><p>{course.reaction.explanation}</p></div>
- <svg viewBox="0 0 470 340" role="img" aria-label={`アルミニウムと塩酸の反応。金属が小さくなり、水素が気体として出て、アルミニウムの成分は塩化アルミニウムを含む水よう液の中に残る。観察の進みぐあい${progress}。`}>
- <title>気体として出る水素と、水よう液に残る成分</title>
- <rect x="70" y="130" width="260" height="160" fill="#dceff5"/><path d="M65 85 V285 Q65 300 80 300 H320 Q335 300 335 285 V85" fill="none" stroke="#668e9f" strokeWidth="4"/>
- {progress<100&&<rect x={200-65*(1-progress/100)} y="265" width={130*(1-progress/100)} height="18" rx="4" fill="#83949e" stroke="#536975"/>}
- {progress>0&&<><text x="90" y="175" fill="#95621e" fontSize="20">Al³⁺</text><text x="240" y="210" fill="#65558a" fontSize="20">Cl⁻</text><text x="120" y="235" fill="#95621e" fontSize="20">Al³⁺</text><text x="245" y="150" fill="#65558a" fontSize="20">Cl⁻</text>{[0,1,2,3].map(i=><circle key={i} cx={185+(i%2)*20} cy={245-i*45} r="8" stroke="#16869b" fill="white" strokeWidth="2"/>)}</>}
- <path d="M205 90 V45 l-8 10 M205 45 l8 10" stroke="#16869b" strokeWidth="3" fill="none"/><text x="225" y="48" fontSize="18" fill="#254e62">水素（H₂）</text><text x="225" y="74" fontSize="15" fill="#254e62">気体として外へ</text>
- <text x="200" y="326" textAnchor="middle" fontSize="17" fill="#254e62">{progress===0?'反応前：塩酸とアルミニウム片':'塩化アルミニウムを含む水よう液'}</text>
- </svg><p>液の中のAl³⁺はアルミニウムイオン、Cl⁻は塩化物イオンの記号です。水分子に囲まれて存在し、肉眼では見えません。金属の形が消えても、アルミニウムの成分は液の中にあります。</p><details><summary>参考：化学反応式</summary><p className="solutions-chemical-formula">{course.reaction.formula}</p><p>Alはアルミニウム、HClは塩酸中の塩化水素、AlCl₃は塩化アルミニウム、H₂は水素を表します。</p></details><p className="source-note">{course.reaction.note}</p></figure>;
+ const dissolved=Math.floor(progress*6/100),reacting=progress>0&&progress<100;
+ return <figure className="combustion-visual solutions-reaction"><figcaption>金属片は小さくなる。でも、成分は液の中に残る</figcaption><div className="solutions-reaction-equation"><strong>{course.reaction.words}</strong><p>{course.reaction.explanation}</p></div>
+ <p>アルミニウム全部と反応できるより多くの塩酸を使った例です。</p>
+ <div className="combustion-pair"><div><h3>目に見える様子</h3><svg viewBox="0 0 300 290" role="img" aria-label={`金属片が小さくなる観察図。進みぐあい${progress}。液は透明。`}>
+ <rect x="40" y="90" width="220" height="150" fill="#dceff5"/><path d="M35 60 V235 Q35 250 50 250 H250 Q265 250 265 235 V60" fill="none" stroke="#668e9f" strokeWidth="4"/>
+ {progress<100&&<rect x={150-60*(1-progress/100)} y="220" width={120*(1-progress/100)} height="16" rx="3" fill="#83949e"/>}
+ {reacting&&<g className="solutions-hydrogen">{[0,1,2,3].map(i=><circle key={i} cx={135+i%2*25} cy={200-i*44} r="6" fill="white" stroke="#16869b" strokeWidth="2"/>)}<text x="150" y="25" textAnchor="middle" fontSize="17" fill="#254e62">水素のあわが外へ ↑</text></g>}
+ <text x="150" y="278" textAnchor="middle" fontSize="16" fill="#254e62">{progress===0?'反応前：塩酸と金属片':progress===100?'反応後：金属片は見えない':'反応中：金属片が小さくなる'}</text></svg><p>液は透明です。溶けた成分は肉眼では見えません。</p></div>
+ <div><h3>成分を拡大したイメージ</h3><svg viewBox="0 0 300 290" role="img" aria-label={`アルミニウムを表す6個の記号のうち${dissolved}個が液中のイオン、${6-dissolved}個が金属。成分は消えない。`}>
+ <rect x="20" y="45" width="260" height="205" rx="12" fill="#e4f2f7" stroke="#668e9f" strokeDasharray="5 5"/>
+ {Array.from({length:6},(_,i)=>{const ion=i<dissolved,x=ion?65+(i%3)*85:100+(i%3)*50,y=ion?95+Math.floor(i/3)*70:205+Math.floor(i/3)*23;return <g key={i} className={ion?'solutions-al-ion':'solutions-al-metal'}><circle cx={x} cy={y} r={ion?24:11} fill={ion?'#fff1d5':'#83949e'}/><text x={x} y={y+5} textAnchor="middle" fontSize={ion?17:11} fill="#473a29">{ion?'Al³⁺':'Al'}</text></g>})}
+ <text x="150" y="278" textAnchor="middle" fontSize="16" fill="#254e62">{dissolved===0?'金属としてまとまっている':dissolved===6?'液の中に広がって残っている':'金属から、液中のイオンへ'}</text></svg><p>灰色のAl：金属の中のアルミニウム<br/>橙色のAl³⁺：水に溶けたアルミニウムイオン</p></div></div>
+ <p className="reading-takeaway">{progress===0?'これから化学反応で、物質の性質と存在のしかたが変わります。':'液には塩化アルミニウムの成分と、未反応の塩酸があります。酸性のままでも、液の中身は反応前と同じではありません。'}</p>
+ <details><summary>参考：化学反応式</summary><p className="solutions-chemical-formula">{course.reaction.formula}</p><p>(s)は固体、(aq)は水に溶けた状態、(g)は気体です。AlCl₃(aq)は、固体の塩化アルミニウムのかたまりを表すものではありません。水中ではアルミニウムイオンと塩化物イオンとして存在します。</p></details><p className="source-note">{course.reaction.note}</p></figure>;
 }
 
 export function PHGuide() {

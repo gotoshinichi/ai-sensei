@@ -454,3 +454,8 @@
 .solutions-gas-moving {animation:solutions-gas-travel .8s linear infinite}
 @media(prefers-reduced-motion:reduce) {.solutions-gas-moving {animation:none}}
 @media(max-width:600px) {.solutions-ph-bands {grid-template-columns:1fr}.solutions-definition {padding:18px}.solutions-course .solutions-table th,.solutions-course .solutions-table td {min-width:0;word-break:normal;overflow-wrap:anywhere}.solutions-course .solutions-table {font-size:12px}.solutions-reaction {padding:12px}}
+
+.solutions-recovery-stages { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+.solutions-recovery-stages section { background: #f2f7f9; padding: 1rem; border-radius: 12px; }
+.solutions-recovery-stages h3 { font-size: 1rem; }
+@media (max-width: 700px) { .solutions-recovery-stages { grid-template-columns: 1fr; } }

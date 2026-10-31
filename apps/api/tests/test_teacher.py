@@ -72,7 +72,7 @@ class TeacherTests(unittest.TestCase):
         cid, c = self.store.get(self.owner, 1, None)
         c.updated -= TTL + 1
         with self.assertRaises(HTTPException): self.store.get(self.owner,1,cid)
-        cid, c = self.store.get(self.owner, 1, None)
+        cid, c = self.store.get(self.owner, 1, None, scope=teacher.ScopeRequest(unit=1).scope())
         c.turns = MAX_TURNS
         with self.assertRaises(HTTPException) as error: self.ask(conversation_id=cid)
         self.assertEqual(error.exception.status_code,429)
@@ -80,7 +80,8 @@ class TeacherTests(unittest.TestCase):
     def test_reset_cannot_delete_other_browser(self):
         foreign, _ = self.store.get(str(uuid4()),1,None)
         own, _ = self.store.get(self.owner,1,None)
-        teacher.reset(teacher.ResetRequest(conversation_id=foreign), request(self.owner))
+        with self.assertRaises(HTTPException):
+            teacher.reset(teacher.ResetRequest(conversation_id=foreign, context=teacher.ScopeRequest(unit=1)), request(self.owner))
         self.assertIn(foreign,self.store.items)
         teacher.reset(teacher.ResetRequest(), request(self.owner))
         self.assertNotIn(own,self.store.items)
@@ -188,7 +189,11 @@ class TeacherTests(unittest.TestCase):
             generate.assert_not_called()
             reply = self.ask(topic='ratio', unit=6)
             self.assertEqual(self.store.items[reply['conversation_id']].unit, 707)
-            self.ask(topic='ratio', unit=7, conversation_id=old_id)
+            # Scope-less pre-upgrade conversations must not be adopted.
+            with self.assertRaises(HTTPException):
+                self.ask(topic='ratio', unit=7, conversation_id=old_id)
+            fresh = self.ask(topic='ratio', unit=7)
+            self.ask(topic='ratio', unit=7, conversation_id=fresh['conversation_id'])
 
     def test_inserted_ratio_writing_uses_scale_lesson(self):
         with patch.object(teacher, 'generate', return_value='説明') as generate:

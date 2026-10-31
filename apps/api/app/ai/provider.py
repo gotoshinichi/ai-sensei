@@ -7,8 +7,10 @@ from app.core.config import settings
 @lru_cache(maxsize=1)
 def client():
     # Use system trust (including Windows trusted roots), never disable TLS verification.
+    tls = ssl.SSLContext(ssl.PROTOCOL_TLS_CLIENT)
+    tls.load_default_certs()
     return OpenAI(api_key=settings.api_key, timeout=settings.timeout, max_retries=0,
-                  http_client=httpx.Client(verify=ssl.create_default_context(), timeout=settings.timeout))
+                  http_client=httpx.Client(verify=tls, timeout=settings.timeout))
 
 def generate(instructions: str, history: list[dict], question: str):
     if settings.mode == 'mock':

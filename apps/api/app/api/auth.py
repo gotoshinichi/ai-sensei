@@ -56,7 +56,7 @@ def revoke(request):
 def me(request: Request):
     user = current_user(request) if config.enabled else None
     return {'enabled': config.enabled, 'authenticated': bool(user),
-            'email': user['email'] if user else None}
+            'email': user['email'] if user else None, 'expires_at': user['expires'] if user else None}
 
 
 @router.get('/login')

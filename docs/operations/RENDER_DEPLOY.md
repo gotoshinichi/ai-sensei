@@ -1,5 +1,7 @@
 # Googleログイン付きRender限定公開
 
+> 2026年10月31日：認証情報のみを最小限管理し、履修・成績・プロフィールDBは導入しない。科目担当の学年・科目境界と音声APIは[AI先生の設計](../common/AI_TEACHER.md)に従い実装済み。音声経路にも認証・Origin・容量制限・no-storeを適用し、外部送信・保持条件を確認する。音声はサーバーからOpenAIへのHTTPS（文字起こし）・WSS（読み上げ）接続を使う。ブラウザと自サービス間は通常のHTTP APIを使う。音声のRender上の公開検証は未実施。
+
 更新日：2026年10月18日
 
 ## 実装済みの構成
@@ -90,7 +92,7 @@ ALLOWED_EMAILS=自分のメールアドレス
 
 2026年10月22日：Node.jsの10月21日セキュリティ更新に対応し、Dockerの両ステージを22.23.4へ固定した。既存サービスへの適用には新しいコミットの再デプロイが必要。[更新内容と確認手順](NODE_SECURITY.md)を参照。
 
-ローカルのWeb中継経由で、匿名`/api/health`の401、`/api/ready`の200を確認。Googleの公開メタデータを取得してログイン開始の302、state・nonce・PKCE S256、OAuth用Cookieの中継まで確認した。ログイン画面は[スクリーンショット](screenshots/google-login.png)に保存。
+ローカルのWeb中継経由で、匿名`/api/health`の401、`/api/ready`の200を確認。Googleの公開メタデータを取得してログイン開始の302、state・nonce・PKCE S256、OAuth用Cookieの中継まで確認した。ログイン画面は[スクリーンショット](../verification/screenshots/google-login.png)に保存。
 
 認証の自動テストはGoogle応答を模擬し、許可／拒否、期限切れ、セッション偽造、Origin、ログアウト失効、会話分離、本番設定の不足、Authlibの不正state拒否を確認する。Googleクライアントの実値とRenderのサービスが未設定のため、実際のGoogleログインとRender上の動作は設定後の確認が必要。Dockerがない開発環境ではコンテナビルドの確認もRender側で行う。
 
@@ -101,3 +103,5 @@ ALLOWED_EMAILS=自分のメールアドレス
 - [Authlib Web Clients](https://docs.authlib.org/en/latest/oauth2/client/web/)
 - [Render Docker](https://render.com/docs/docker)
 - [Render環境変数](https://render.com/docs/configure-environment-variables)
+
+音声モデル・声の環境変数は[READMEの音声会話](../../README.md#音声会話)を参照する。`websockets` を含む更新後の依存でビルドし、HTTPS下のマイク許可、音声送受信、ログアウト時の停止を確認する。

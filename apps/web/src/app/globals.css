@@ -367,3 +367,14 @@
 .pi-wave svg { max-width: 720px; }
 .pi-wave { margin-top: 2rem; border-top: 1px solid var(--line); padding-top: 1rem; }
 .pi-equation { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; font-size: 1.3rem; padding: 1rem 0; }
+
+/* Voice input remains usable without horizontal scrolling on small screens. */
+.chat-form textarea { flex: 1; min-width: 0; resize: vertical; max-height: 120px; font: inherit; border: 1px solid #b8c9bf; border-radius: 8px; padding: 8px; }
+.voice-controls { padding: 8px 14px; border-top: 1px solid #dce5df; font-size: 12px; }
+.voice-buttons { display: flex; flex-wrap: wrap; gap: 6px; }
+.voice-buttons button { padding: 6px 9px; border: 1px solid #9ab3a4; border-radius: 7px; background: #f4f8f5; color: #254b38; }
+.voice-buttons button:disabled { opacity: .5; }
+.voice-controls p { margin: 5px 0; }
+.voice-count { padding: 0 14px 6px; display: block; }
+.chat-panel { max-height: min(900px, 94dvh); }
+.chat-messages { min-height: 70px; }

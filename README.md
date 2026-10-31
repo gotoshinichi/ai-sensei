@@ -1,10 +1,15 @@
 # まなびのアトリエ / AI Sensei
 
-小学校高学年向け「データ探偵になろう」のプロトタイプです。Googleログインとメール許可リストを使用するRender限定公開に対応します。[公開手順](docs/RENDER_DEPLOY.md)を参照してください。
+## 現行の開発方針（2026年10月31日）
+
+認証に必要な情報だけを管理し、履修・成績・追加プロフィールの蓄積は行いません。AI先生は科目担当のみとし、ユーザー×教材の対象学年×科目で分離します。担任は現段階の対象外です。音声会話（録音→文字確認→既存チャット→読み上げ）を実装しました。マイク入力は最大60秒で、質問の送信と読み上げは利用者が操作します。会話は一時保持し、学習履歴へ転用しません。詳細は[全体計画](PROJECT_PLAN.md)と[AI先生の設計](docs/common/AI_TEACHER.md)を参照してください。
+
+
+小学校高学年向け「データ探偵になろう」のプロトタイプです。Googleログインとメール許可リストを使用するRender限定公開に対応します。[公開手順](docs/operations/RENDER_DEPLOY.md)を参照してください。
 
 ## 起動
 
-Node.js 22.23.4（またはそれ以降の22系修正版）とPython 3.11以上を使用します。Node.js 20系は使用できません。[セキュリティ更新・ローカル更新手順](docs/NODE_SECURITY.md)を参照してください。プロジェクトのルートで実行します。Python依存関係は仮想環境へ導入します。
+Node.js 22.23.4（またはそれ以降の22系修正版）とPython 3.11以上を使用します。Node.js 20系は使用できません。[セキュリティ更新・ローカル更新手順](docs/operations/NODE_SECURITY.md)を参照してください。プロジェクトのルートで実行します。Python依存関係は仮想環境へ導入します。
 
 ```powershell
 npm ci --prefix apps/web
@@ -39,7 +44,7 @@ Unit 2〜8は短い教材と練習のプレビューです。Unit 6〜8ではヒ
 
 画面確認のみなら`AI_MODE=mock`を明示して再起動してください。キー未設定・認証失敗時にデモへ自動で切り替えることはありません。記述式の採点コメントは引き続きデモです。
 
-[AI先生のプロンプト設計・学習者データへの拡張](docs/AI_TEACHER.md)に構成・制限・実API評価の方法をまとめています。
+[AI先生の分離・情報最小化・音声会話の実装方針](docs/common/AI_TEACHER.md)に構成・制限・実API評価の方法をまとめています。
 
 ## 確認コマンド
 
@@ -52,11 +57,25 @@ npm run buildはWebの型チェックと本番ビルドです。DBは未実装�
 
 ## 資料と構成
 
+資料の入口は[ドキュメント一覧](docs/README.md)です。共通仕様は `docs/common/`、小学6年生算数は `docs/curriculum/grade6/math/`、運用は `docs/operations/`、検証記録は `docs/verification/` にまとめています。
+
 - [全体計画](PROJECT_PLAN.md)
-- [システム設計](docs/SYSTEM_DESIGN.md)
+- [システム設計](docs/common/SYSTEM_DESIGN.md)
 - apps/web/：画面とAPI中継。公開教材はcontent/courses/math-statistics-upper-elementary/v1/course.jsonをAIと共有。
 - apps/api/：Python APIと計算テスト。
 - content/：後続段階で教材ファイルを分離するための配置先。
 - scripts/dev.mjs：WebとAPIを同時起動。
 
 .envはGit対象外です。既存ファイルは上書きせず、秘密値のない.env.exampleのみを共有します。ロックファイルはGit管理します。
+
+## 音声会話
+
+`AI_MODE=openai` と既存の `OPENAI_API_KEY` を使用します。`.env`は自動変更しません。追加設定の例は `.env.example` にあります。
+
+- `OPENAI_MODEL_TRANSCRIBE`：初期値 `gpt-transcribe`。録音の文字起こし用。
+- `OPENAI_MODEL_SPEECH`：初期値 `gpt-realtime-2.1-mini`。回答ごとに独立したサーバー側Realtime接続で読み上げ用音声を生成。
+- `OPENAI_SPEECH_VOICE`：初期値 `marin`。
+
+Python依存に `websockets` を追加したため、既存環境でも `pip install -r apps/api/requirements.txt` を実行してください。音声は `mock` モードでは無効です。マイクはHTTPSまたはlocalhost上で利用し、ブラウザの許可が必要です。読み上げは最新の回答が対象で、音声ファイルは保存しません。API側のモデル利用権限・料金・保持条件は運用環境で確認してください。
+
+ブラウザ回帰テストは、Webを `127.0.0.1:3100` で起動し、PlaywrightとChromiumが導入されたPythonで `python scripts/test_voice_ui.py` を実行します。架空マイクとモックAPIだけを使い、実際の音声を外部へ送りません。実端末のマイク・日本語認識品質・実API接続は別途確認が必要です。

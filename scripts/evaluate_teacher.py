@@ -32,7 +32,8 @@ def main():
     if health.get('mode') != 'openai' or not health.get('chat_ready'):
         raise SystemExit('Live OpenAI configuration is not ready.')
     results = []
-    output = Path(__file__).resolve().parents[1]/'docs/teacher-evaluation.json'
+    output = Path(__file__).resolve().parents[1]/'docs/verification/teacher-evaluation.json'
+    output.parent.mkdir(parents=True, exist_ok=True)
     previous = None
     for case in CASES:
         payload = {k:v for k,v in case.items() if k not in ('name','follow_previous')}

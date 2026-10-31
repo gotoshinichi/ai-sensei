@@ -1,5 +1,7 @@
 # 教材の配置
 
+> AI用教材の今後の対応：教材レジストリで対象学年・科目・単元・版・Unitの対応を明示し、[情報分離方針](../docs/common/SYSTEM_DESIGN.md#最重要方針生徒先生ごとの情報分離)に従って選択する。既存のcourseパスをそのまま科目の境界とみなさない。本人の学年・履修情報は取得せず、音声にも同じ教材範囲を使う。音声会話は[実装方針](../docs/common/AI_TEACHER.md)に記載。
+
 最初の科目IDは`math-statistics-upper-elementary`、初期教材版は`v1`とします。`courses/math-statistics-upper-elementary/v1/course.json`にカリキュラム・科目・Introduction〜Unit 8の公開教材をまとめ、画面とAIで共有しています。個別ユニットの詳細な教材は今後拡充します。
 
 - `courses/math-statistics-upper-elementary/v1/`：科目のメタデータとIntroduction・Unit 1〜8。各フォルダに教材本文、目標、reading materials、公開問題データを配置する予定です。

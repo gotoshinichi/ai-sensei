@@ -19,19 +19,26 @@ slots = BoundedSemaphore(2)
 rate_lock = Lock()
 calls: deque = deque()
 COOKIE = 'teacher_session'
+# Public teacher catalog: adding a grade/subject is an explicit publication change.
+# These are curriculum attributes, never the learner's enrolled grade or history.
+PUBLIC_TEACHERS = {('grade6', 'math'): frozenset({
+    'statistics', 'fractions', 'curriculum', 'mixed', 'expressions', 'proportion',
+    'ratio', 'equations', 'scaling', 'symmetry', 'circle', 'volume', 'estimation',
+    'inquiry', 'probability',
+})}
 
-class Question(BaseModel):
+class ScopeRequest(BaseModel):
     model_config = ConfigDict(extra='forbid')
-    message: str = Field(min_length=1, max_length=500)
+    grade_id: str = 'grade6'
+    subject_id: str = 'math'
     unit: int = Field(ge=0)
-    stage: Literal['overview', 'reading', 'practice', 'assessment'] = 'reading'
-    values: list[Annotated[FiniteFloat, Field(ge=0, le=12)]] | None = Field(default=None, min_length=5, max_length=5)
     topic: Literal['statistics', 'fractions', 'curriculum', 'mixed', 'expressions', 'proportion', 'ratio', 'equations', 'scaling', 'symmetry', 'circle', 'volume', 'estimation', 'inquiry', 'probability'] = 'statistics'
-    leveled: bool = False
     conversation_id: UUID | None = None
 
     @model_validator(mode='after')
     def validate_topic_unit(self):
+        if self.topic not in PUBLIC_TEACHERS.get((self.grade_id, self.subject_id), frozenset()):
+            raise ValueError('この学年・科目のAI先生は公開されていません。')
         limit = len(fraction_course_context()['units']) if self.topic == 'fractions' else len(course_context()['units']) - 1
         if self.topic in ('mixed', 'expressions', 'proportion', 'ratio', 'equations', 'scaling', 'symmetry', 'circle', 'volume', 'estimation', 'inquiry', 'probability'):
             limit = len(number_course_context(self.topic)['units'])
@@ -40,6 +47,26 @@ class Question(BaseModel):
         if self.topic == 'curriculum' and self.unit != 0:
             raise ValueError('算数の案内はUnit 0です。')
         return self
+
+    def scope(self):
+        course = course_context() if self.topic == 'statistics' else fraction_course_context() if self.topic in ('fractions', 'curriculum') else number_course_context(self.topic)
+        unit_id = course['units'][self.unit]['id'] if self.topic == 'statistics' else course['units'][self.unit-1]['id'] if self.unit else 'introduction'
+        return (self.grade_id, self.subject_id, self.topic, course['version'], str(unit_id))
+
+    def legacy_unit(self):
+        unit = self.unit
+        if self.topic == 'ratio':
+            unit = 6 if unit == 7 else 7 if unit == 6 else unit
+        if self.topic == 'circle':
+            unit = 6 if unit == 2 else unit - 1 if unit >= 3 else unit
+        return unit + {'statistics': 0, 'fractions': 300, 'curriculum': 200, 'mixed': 400, 'expressions': 500, 'proportion': 600, 'ratio': 700, 'equations': 800, 'scaling': 900, 'symmetry': 1000, 'circle': 1100, 'volume': 1200, 'estimation': 1300, 'inquiry': 1400, 'probability': 1500}[self.topic]
+
+class Question(ScopeRequest):
+    message: str = Field(min_length=1, max_length=500)
+    stage: Literal['overview', 'reading', 'practice', 'assessment'] = 'reading'
+    values: list[Annotated[FiniteFloat, Field(ge=0, le=12)]] | None = Field(default=None, min_length=5, max_length=5)
+    leveled: bool = False
+    request_id: UUID | None = None
 
     @field_validator('message')
     @classmethod
@@ -51,6 +78,13 @@ class Question(BaseModel):
 class ResetRequest(BaseModel):
     model_config = ConfigDict(extra='forbid')
     conversation_id: UUID | None = None
+    context: ScopeRequest | None = None
+
+    @model_validator(mode='after')
+    def require_scope(self):
+        if self.conversation_id and self.context is None:
+            raise ValueError('会話の教材範囲が必要です。')
+        return self
 
 def owner_for(request: Request):
     user = getattr(request.state, 'user', None)
@@ -80,19 +114,29 @@ def check_rate():
 def health(response: Response, request: Request):
     set_owner(response, owner_for(request))
     return {'status': 'ok', 'mode': settings.mode, 'model': settings.model if settings.mode == 'openai' else None,
+            'audio_ready': settings.mode == 'openai' and bool(settings.api_key),
             'chat_ready': settings.mode == 'mock' or bool(settings.api_key), 'prompt_version': PROMPT_VERSION}
+
+def ensure_owner_active(request, owner):
+    if owner.startswith('login:'):
+        from app.api.auth import current_user
+        user = current_user(request)
+        if not user or user['owner'] != owner:
+            raise HTTPException(401, 'ログインし直してください。')
+
+@router.post('/chat/open')
+def open_conversation(body: ScopeRequest, request: Request, response: Response):
+    owner = owner_for(request)
+    identifier, _ = store.get(owner, body.legacy_unit(), str(body.conversation_id) if body.conversation_id else None, scope=body.scope())
+    set_owner(response, owner)
+    return {'conversation_id': identifier}
 
 @router.post('/chat')
 def chat(body: Question, request: Request, response: Response):
     if settings.mode == 'openai' and not settings.api_key:
         raise HTTPException(503, 'AI先生のAPIキーが未設定です。サーバー側の設定を確認してください。')
     owner = owner_for(request)
-    # Fractions v2 uses 300; v1 conversations (100) must never be reused.
-    scope_unit = (6 if body.unit == 7 else 7 if body.unit == 6 else body.unit) if body.topic == 'ratio' else body.unit
-    # Inserted pi lesson must not inherit the former Unit 2's area conversation.
-    if body.topic == 'circle':
-        scope_unit = 6 if body.unit == 2 else body.unit - 1 if body.unit >= 3 else body.unit
-    identifier, conversation = store.get(owner, scope_unit + {'statistics': 0, 'fractions': 300, 'curriculum': 200, 'mixed': 400, 'expressions': 500, 'proportion': 600, 'ratio': 700, 'equations': 800, 'scaling': 900, 'symmetry': 1000, 'circle': 1100, 'volume': 1200, 'estimation': 1300, 'inquiry': 1400, 'probability': 1500}[body.topic], str(body.conversation_id) if body.conversation_id else None)
+    identifier, conversation = store.get(owner, body.legacy_unit(), str(body.conversation_id) if body.conversation_id else None, scope=body.scope())
     if not conversation.lock.acquire(blocking=False):
         raise HTTPException(409, 'この会話の回答を作っています。少し待ってください。')
     acquired = False
@@ -103,11 +147,27 @@ def chat(body: Question, request: Request, response: Response):
         if not acquired:
             raise HTTPException(429, '先生がほかの質問に答えています。少し待ってください。')
         check_rate()
+        with store.lock:
+            store.assert_live(identifier, conversation)
+            if body.request_id:
+                operation = ('chat', str(body.request_id))
+                if operation in conversation.operations:
+                    raise HTTPException(409, 'この送信は受付済みです。')
+                if len(conversation.operations) >= 128:
+                    raise HTTPException(429, '会話を新しくしてください。')
+                conversation.operations.add(operation)
         instructions = build_instructions(body.unit, body.stage, body.values, body.leveled) if body.topic == 'statistics' else build_math_instructions(body.topic, body.unit, body.stage)
         answer = generate(instructions, conversation.history[-12:], body.message)
-        conversation.history = [*conversation.history[-10:], {'role': 'user', 'content': body.message}, {'role': 'assistant', 'content': answer}]
-        conversation.turns += 1
-        conversation.updated = monotonic()
+        ensure_owner_active(request, owner)
+        with store.lock:
+            store.assert_live(identifier, conversation)
+            response_id = str(uuid4())
+            conversation.history = [*conversation.history[-10:], {'role': 'user', 'content': body.message}, {'role': 'assistant', 'content': answer}]
+            conversation.answers[response_id] = answer
+            while len(conversation.answers) > 6:
+                del conversation.answers[next(iter(conversation.answers))]
+            conversation.turns += 1
+            conversation.updated = monotonic()
     except APITimeoutError:
         raise HTTPException(504, '回答に時間がかかっています。質問は保持されています。少し待って、もう一度送ってください。') from None
     except AuthenticationError:
@@ -125,9 +185,9 @@ def chat(body: Question, request: Request, response: Response):
             slots.release()
         conversation.lock.release()
     set_owner(response, owner)
-    return {'answer': answer, 'conversation_id': identifier, 'mode': settings.mode,
+    return {'answer': answer, 'response_id': response_id, 'conversation_id': identifier, 'mode': settings.mode,
             'model': settings.model if settings.mode == 'openai' else None,
-            'prompt_version': PROMPT_VERSION, 'course_version': course_context()['version'],
+            'prompt_version': PROMPT_VERSION, 'course_version': body.scope()[3],
             'context_label': '科目全体' if body.stage == 'overview' else ('Introduction' if body.unit == 0 else f'Unit {body.unit}'),
             'turns': conversation.turns}
 
@@ -137,7 +197,10 @@ def reset(body: ResetRequest, request: Request):
     if body.conversation_id:
         with store.lock:
             item = store.items.get(str(body.conversation_id))
-            if item and item.owner == owner:
+            if item and (item.owner != owner or item.scope != body.context.scope()):
+                raise HTTPException(404, '会話が見つかりません。')
+            if item:
+                item.revoked.set()
                 del store.items[str(body.conversation_id)]
     else:
         store.reset(owner)

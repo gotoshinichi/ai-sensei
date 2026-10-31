@@ -1,114 +1,134 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Send, Sparkles, X, RotateCcw } from 'lucide-react';
+import VoiceControls from './VoiceControls';
 
-type Message = { role: 'user' | 'assistant'; text: string };
+type Message = { role: 'user' | 'assistant'; text: string; responseId?: string };
 type Conversation = { id?: string; messages: Message[] };
-type Health = { mode: 'openai' | 'mock'; chat_ready: boolean; model: string | null };
-type Reply = { answer: string; conversation_id: string; mode: string };
+type Health = { mode: 'openai' | 'mock'; chat_ready: boolean; audio_ready: boolean };
 type Props = {
   open: boolean; onOpen: () => void; onClose: () => void;
   unit: number; title: string; stage: 'overview' | 'reading' | 'practice' | 'assessment';
-  values: number[]; leveled: boolean; topic?: 'statistics' | 'fractions' | 'curriculum' | 'mixed' | 'expressions' | 'proportion' | 'ratio' | 'equations' | 'scaling' | 'symmetry' | 'circle' | 'volume' | 'estimation' | 'inquiry' | 'probability';
+  values: number[]; leveled: boolean; gradeId?: string; subjectId?: string;
+  topic?: 'statistics' | 'fractions' | 'curriculum' | 'mixed' | 'expressions' | 'proportion' | 'ratio' | 'equations' | 'scaling' | 'symmetry' | 'circle' | 'volume' | 'estimation' | 'inquiry' | 'probability';
 };
 
-export default function TeacherChat({ open, onOpen, onClose, unit, title, stage, values, leveled, topic = 'statistics' }: Props) {
-  const [conversations, setConversations] = useState<Record<number, Conversation>>({});
-  const [input, setInput] = useState('');
-  const [busy, setBusy] = useState(false);
-  const [errors, setErrors] = useState<Record<number, string>>({});
-  const [health, setHealth] = useState<Health | null>(null);
-  const [connectionError, setConnectionError] = useState('');
-  const [pendingUnit, setPendingUnit] = useState<number | null>(null);
-  const end = useRef<HTMLDivElement>(null);
-  const controller = useRef<AbortController | null>(null);
-  const current = conversations[unit] || { messages: [] };
-
-  async function checkConnection() {
-    try {
-      const r = await fetch('/api/health', { cache: 'no-store' });
-      if (!r.ok) throw new Error();
-      const data: Health = await r.json();
-      setHealth(data);
-      setConnectionError(data.chat_ready ? '' : 'AI先生の設定がまだ完了していません。');
-    } catch { setConnectionError('先生に接続できません。サーバーの起動を確認してください。'); setHealth(null); }
-  }
-  useEffect(() => { void checkConnection(); return () => controller.current?.abort(); }, []);
-  useEffect(() => { end.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }, [conversations, busy, open]);
-
-  async function ask(question = input) {
-    if (!question.trim() || busy || !health?.chat_ready) return;
-    const id = unit;
-    const previous = conversations[id] || { messages: [] };
-    const abort = new AbortController();
-    controller.current = abort;
-    const timeout = setTimeout(() => abort.abort(), 70000);
-    setInput(''); setBusy(true); setPendingUnit(id); setErrors(e => ({ ...e, [id]: '' }));
-    setConversations(c => ({ ...c, [id]: { ...previous, messages: [...previous.messages, { role: 'user', text: question }] } }));
-    try {
-      const response = await fetch('/api/chat', {
-        method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: abort.signal,
-        body: JSON.stringify({ message: question.trim(), unit: id, stage, topic,
-          ...(topic === 'statistics' && stage === 'practice' && id !== 6 && id !== 7 ? { values, leveled } : {}),
-          ...(previous.id ? { conversation_id: previous.id } : {}) }),
-      });
-      const data = await response.json();
-      if (!response.ok) throw new Error(typeof data.detail === 'string' ? data.detail : '質問の内容を確認して、もう一度送ってください。');
-      const reply = data as Reply;
-      setConversations(c => ({ ...c, [id]: { id: reply.conversation_id,
-        messages: [...previous.messages, { role: 'user', text: question }, { role: 'assistant', text: reply.answer }] } }));
-    } catch (error) {
-      setConversations(c => ({ ...c, [id]: previous }));
-      setInput(question);
-      setErrors(e => ({ ...e, [id]: abort.signal.aborted ? '回答に時間がかかっています。少し待ってからもう一度送ってください。' : (error as Error).message }));
-    } finally { clearTimeout(timeout); setBusy(false); setPendingUnit(null); }
-  }
-
-  async function newConversation() {
-    if (busy) return;
-    const id = unit;
-    const conversationId = conversations[id]?.id;
-    if (conversationId) {
-      try {
-        const response = await fetch('/api/chat/reset', { method: 'POST', headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ conversation_id: conversationId }) });
-        if (!response.ok) throw new Error();
-      } catch { setErrors(e => ({ ...e, [id]: '会話をリセットできませんでした。もう一度試してください。' })); return; }
-    }
-    setConversations(c => ({ ...c, [id]: { messages: [] } }));
-    setErrors(e => ({ ...e, [id]: '' })); setInput('');
-  }
-
-  const suggestions = topic !== 'statistics' ? ['この学習の進め方を教えて', 'わからないところを相談したい'] : stage === 'overview' ? ['この科目で何ができるようになる？', 'Unit 1から8の流れを教えて']
-    : unit === 6 || unit === 7 ? ['10歳はどの区間に入る？', unit === 7 ? '人口のグラフから何がわかる？' : '度数の数え方を教えて']
-    : stage === 'practice' ? ['今の数を使って説明して', '平均と中央値はどう違う？']
-    : ['ヒントをください', '前後のUnitとどうつながる？'];
-  const context = stage === 'overview' ? '科目全体' : unit === 0 ? 'Introduction' : `Unit ${unit} · ${title}`;
-
-  if (!open) return <button className="chat-fab" onClick={onOpen}><Sparkles size={19}/> 先生に聞く <span>{health?.mode === 'mock' ? 'DEMO' : 'AI'}</span></button>;
-  return <section className="chat-panel" aria-label="先生とのチャット">
-    <div className="chat-header"><span className="teacher-symbol"><Sparkles size={20}/></span>
-      <div><b>いっしょに考えるAI先生</b><small>{health?.mode === 'mock' ? 'デモ応答' : 'OpenAI'} · {context}</small></div>
-      <button className="icon-button" aria-label="チャットを閉じる" onClick={onClose}><X size={20}/></button>
-    </div>
-    <div className="chat-context"><BookContext/> 単元の目標と各ユニットの流れを踏まえて答えます。</div>
-    <div className="chat-messages" aria-live="polite">
-      <div className="message assistant">こんにちは！ 数のひみつをいっしょに探そう。{stage === 'overview' ? 'この科目で学ぶことも、案内できるよ。' : '今のユニットについて、どんなことが気になった？'}<small>{health?.mode === 'mock' ? '現在は接続テスト用のデモモードです。' : 'AIもまちがえることがあります。教材と比べながら考えよう。'}</small></div>
-      {current.messages.map((m, i) => <div className={'message ' + m.role} key={i}>{m.text}</div>)}
-      {busy && pendingUnit === unit && <div className="message assistant">教材と質問を見ながら考えています…</div>}
-      {errors[unit] && <p className="error" role="alert">{errors[unit]}</p>}
-      {connectionError && <div className="error" role="alert">{connectionError}<button className="text-button" onClick={checkConnection}>接続を確認</button></div>}
-      <div ref={end}/>
-    </div>
-    <div className="suggestions">{suggestions.map(q => <button disabled={busy || !health?.chat_ready} key={q} onClick={() => ask(q)}>{q}</button>)}</div>
-    <form className="chat-form" onSubmit={e => { e.preventDefault(); void ask(); }}>
-      <input aria-label="先生への質問" maxLength={500} value={input} onChange={e => setInput(e.target.value)} placeholder="気になることを聞いてみよう"/>
-      <button aria-label="質問を送る" disabled={busy || !input.trim() || !health?.chat_ready}><Send size={18}/></button>
-    </form>
-    <div className="chat-bottom"><button className="text-button" onClick={newConversation} disabled={busy}><RotateCcw size={11}/> 会話を新しくする</button><span>直近6往復を参考にします</span></div>
-    <p className="chat-disclaimer">名前や学校名は入力しないでね。現在は開発者向けの試用です。</p>
-  </section>;
+export default function TeacherChat(props: Props) {
+  return <Chat key={`${props.gradeId || 'grade6'}:${props.subjectId || 'math'}:${props.topic || 'statistics'}`} {...props}/>;
 }
 
-function BookContext() { return <span aria-hidden="true">✧</span>; }
+function Chat({open, onOpen, onClose, unit, title, stage, values, leveled, topic = 'statistics', gradeId = 'grade6', subjectId = 'math'}: Props) {
+  const [conversations, setConversations] = useState<Record<number, Conversation>>({});
+  const conversationsRef = useRef(conversations); conversationsRef.current = conversations;
+  const [input, setInput] = useState('');
+  const [busy, setBusy] = useState(false);
+  const [voiceBusy, setVoiceBusy] = useState(false);
+  const [epoch, setEpoch] = useState(0);
+  const [error, setError] = useState('');
+  const [health, setHealth] = useState<Health | null>(null);
+  const generation = useRef(0);
+  const pending = useRef(false);
+  const controller = useRef<AbortController | null>(null);
+  const end = useRef<HTMLDivElement>(null);
+  const current = conversations[unit] || {messages: []};
+  const scope = {grade_id:gradeId, subject_id:subjectId, topic, unit};
+
+  function invalidate() { generation.current++; controller.current?.abort(); pending.current = false; }
+  useLayoutEffect(() => {
+    invalidate(); setInput(''); setError(''); setBusy(false); setVoiceBusy(false);
+    return invalidate;
+  }, [unit, open]);
+  useEffect(() => {
+    const clear = () => { invalidate(); setConversations({}); setInput(''); setBusy(false); setVoiceBusy(false); setEpoch(e => e + 1); setHealth(null); };
+    window.addEventListener('sensei-auth-ended', clear);
+    return () => window.removeEventListener('sensei-auth-ended', clear);
+  }, []);
+  async function checkConnection() {
+    const n = generation.current;
+    try {
+      const response = await fetch('/api/health', {cache:'no-store'});
+      if (response.status === 401) window.dispatchEvent(new Event('sensei-auth-ended'));
+      if (!response.ok) throw new Error();
+      const data = await response.json();
+      if (n === generation.current) { setHealth(data); setError(data.chat_ready ? '' : 'AI先生の設定がまだ完了していません。'); }
+    } catch { if (n === generation.current) { setHealth(null); setError('先生に接続できません。'); } }
+  }
+  useEffect(() => { void checkConnection(); }, [open]);
+  useEffect(() => { end.current?.scrollIntoView({behavior:'smooth', block:'nearest'}); }, [current.messages, busy]);
+
+  async function post(path: string, body: object, signal?: AbortSignal) {
+    const response = await fetch('/api/' + path, {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(body), signal});
+    if (response.status === 401) window.dispatchEvent(new Event('sensei-auth-ended'));
+    const data = await response.json();
+    if (!response.ok) throw new Error(typeof data.detail === 'string' ? data.detail : '質問の内容を確認してください。');
+    return data;
+  }
+  async function ensureConversation() {
+    const previous = conversationsRef.current[unit];
+    if (previous?.id) return previous.id;
+    const n = generation.current;
+    const abort = new AbortController(); controller.current = abort;
+    const deadline = setTimeout(() => abort.abort(), 15000);
+    try {
+      const data = await post('chat/open', scope, abort.signal);
+      if (n !== generation.current) throw new Error('会話が切り替わりました。');
+      const next = {...conversationsRef.current, [unit]:{id:data.conversation_id, messages:previous?.messages || []}};
+      conversationsRef.current = next; setConversations(next);
+      return data.conversation_id as string;
+    } finally { clearTimeout(deadline); }
+  }
+  async function ask(question = input) {
+    if (!question.trim() || question.trim().length > 500 || pending.current || voiceBusy || !health?.chat_ready) return;
+    pending.current = true; setBusy(true); setError('');
+    const n = generation.current;
+    try {
+      const id = await ensureConversation();
+      if (n !== generation.current) return;
+      const abort = new AbortController(); controller.current = abort;
+      const deadline = setTimeout(() => abort.abort(), 70000);
+      try {
+        const reply = await post('chat', {...scope, stage, message:question.trim(), conversation_id:id, request_id:crypto.randomUUID(),
+          ...(topic === 'statistics' && stage === 'practice' && unit !== 6 && unit !== 7 ? {values, leveled} : {})}, abort.signal);
+        if (n !== generation.current) return;
+        setConversations(c => ({...c, [unit]:{id:reply.conversation_id, messages:[...(c[unit]?.messages || []).slice(-10), {role:'user',text:question.trim()}, {role:'assistant',text:reply.answer,responseId:reply.response_id}]}}));
+        setInput('');
+      } finally { clearTimeout(deadline); }
+    } catch (e) {
+      if (n === generation.current) { setInput(question); setError((e as Error).name === 'AbortError' ? '回答に時間がかかっています。少し待ってから試してください。' : (e as Error).message); }
+    } finally { if (n === generation.current) { pending.current = false; setBusy(false); } }
+  }
+  async function newConversation() {
+    invalidate(); setEpoch(e => e + 1); setBusy(true); setVoiceBusy(false);
+    const n = generation.current;
+    try {
+      if (current.id) await post('chat/reset', {conversation_id:current.id, context:scope});
+      if (n !== generation.current) return;
+      setConversations(c => ({...c, [unit]:{messages:[]}})); setInput(''); setError('');
+    } catch { if (n === generation.current) setError('会話をリセットできませんでした。もう一度試してください。'); }
+    finally { if (n === generation.current) setBusy(false); }
+  }
+  const suggestions = stage === 'assessment' ? ['ヒントをください', '考え方を教えて'] : ['この学習の進め方を教えて', 'わからないところを相談したい'];
+  const label = unit === 0 ? 'Introduction' : `Unit ${unit} · ${title}`;
+  if (!open) return <button className="chat-fab" onClick={onOpen}><Sparkles size={19}/> 先生に聞く <span>{health?.mode === 'mock' ? 'DEMO' : 'AI'}</span></button>;
+  return <section className="chat-panel" aria-label="先生とのチャット">
+    <div className="chat-header"><span className="teacher-symbol"><Sparkles size={20}/></span><div><b>いっしょに考えるAI先生</b><small>{health?.mode === 'mock' ? 'デモ応答' : 'OpenAI'} · {label}</small></div><button className="icon-button" aria-label="チャットを閉じる" onClick={onClose}><X size={20}/></button></div>
+    <div className="chat-context">✧ この単元の教材と、ここでの会話をもとに答えます。</div>
+    <div className="chat-messages" aria-live="polite">
+      <div className="message assistant">こんにちは！ どんなことが気になった？<small>AIもまちがえることがあります。教材と比べながら考えよう。</small></div>
+      {current.messages.map((m,i) => <div className={'message '+m.role} key={m.responseId || i}>{m.text}</div>)}
+      {busy && <div className="message assistant">処理しています…</div>}
+      {error && <p className="error" role="alert">{error}<button type="button" onClick={() => void checkConnection()}>接続を確認</button></p>}
+      <div ref={end}/>
+    </div>
+    <div className="suggestions">{suggestions.map(q => <button disabled={busy || voiceBusy || !health?.chat_ready} key={q} onClick={() => void ask(q)}>{q}</button>)}</div>
+    <form className="chat-form" onSubmit={e => {e.preventDefault(); void ask();}}>
+      <textarea aria-label="先生への質問（音声の認識結果も確認できます）" rows={2} value={input} disabled={busy || voiceBusy} onChange={e => setInput(e.target.value)} placeholder="文字で入力するか、マイクで質問してね"/>
+      <button aria-label="質問を送る" disabled={busy || voiceBusy || !input.trim() || input.trim().length > 500 || !health?.chat_ready}><Send size={18}/></button>
+    </form>
+    <small className="voice-count">{input.length}/500文字{input.length > 500 ? '：短くしてから送信してください。' : '：内容を確認して送信してください。'}</small>
+    <VoiceControls key={`${unit}:${epoch}`} scope={scope} ready={!!health?.audio_ready} disabled={busy} responseId={current.messages.at(-1)?.responseId} ensureConversation={ensureConversation} onText={text => setInput(previous => previous ? previous+'\n'+text : text)} onBusy={setVoiceBusy}/>
+    <div className="chat-bottom"><button className="text-button" onClick={() => void newConversation()}><RotateCcw size={11}/> 会話を新しくする</button><span>直近6往復を参考にします</span></div>
+    <p className="chat-disclaimer">名前や学校名は話したり入力したりしないでね。会話は一時的で、履修・成績の記録は作りません。</p>
+  </section>;
+}

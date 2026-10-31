@@ -1,7 +1,7 @@
 'use client';
 import { useEffect, useState } from 'react';
 
-type Identity = { enabled: boolean; authenticated: boolean; email: string | null };
+type Identity = { enabled: boolean; authenticated: boolean; email: string | null; expires_at?: number | null };
 export default function AuthGate({children}:{children:React.ReactNode}) {
   const [identity, setIdentity] = useState<Identity | null>(null);
   const [error, setError] = useState('');
@@ -11,6 +11,7 @@ export default function AuthGate({children}:{children:React.ReactNode}) {
       const response = await fetch('/api/auth/me', {cache:'no-store'});
       if (!response.ok) throw new Error();
       const data = await response.json();
+      if (data.enabled && !data.authenticated) window.dispatchEvent(new Event('sensei-auth-ended'));
       setIdentity(data);
     } catch { setError('サーバーに接続できません。少し待ってから再読み込みしてください。'); }
   }
@@ -26,7 +27,27 @@ export default function AuthGate({children}:{children:React.ReactNode}) {
     const timer = setInterval(refresh, 60000);
     return () => { window.removeEventListener('focus', refresh); clearInterval(timer); };
   }, []);
+  useEffect(() => {
+    const channel = typeof BroadcastChannel === 'function' ? new BroadcastChannel('sensei-auth') : null;
+    if (channel) channel.onmessage = () => {
+      window.dispatchEvent(new Event('sensei-auth-ended'));
+      setIdentity(previous => previous ? {...previous, authenticated:false} : previous);
+    };
+    return () => channel?.close();
+  }, []);
+  useEffect(() => {
+    if (!identity?.expires_at) return;
+    const timer = setTimeout(() => {
+      window.dispatchEvent(new Event('sensei-auth-ended'));
+      setIdentity(previous => previous ? {...previous, authenticated:false} : previous);
+    }, Math.max(0, identity.expires_at * 1000 - Date.now()));
+    return () => clearTimeout(timer);
+  }, [identity?.expires_at]);
   async function logout() {
+    window.dispatchEvent(new Event('sensei-auth-ended'));
+    if (typeof BroadcastChannel === 'function') {
+      const channel = new BroadcastChannel('sensei-auth'); channel.postMessage('logout'); channel.close();
+    }
     setBusy(true);
     try {
       const response = await fetch('/api/auth/logout', {method:'POST'});

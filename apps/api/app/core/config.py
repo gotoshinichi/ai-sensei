@@ -11,6 +11,9 @@ load_dotenv(ROOT / '.env', override=False, encoding='utf-8-sig')
 class Settings:
     mode: str = os.getenv('AI_MODE', 'openai')
     model: str = os.getenv('OPENAI_MODEL_CHAT') or 'gpt-4.1-mini'
+    transcribe_model: str = os.getenv('OPENAI_MODEL_TRANSCRIBE') or 'gpt-transcribe'
+    speech_model: str = os.getenv('OPENAI_MODEL_SPEECH') or 'gpt-realtime-2.1-mini'
+    speech_voice: str = os.getenv('OPENAI_SPEECH_VOICE') or 'marin'
     api_key: str = os.getenv('OPENAI_API_KEY', '')
     timeout: float = float(os.getenv('AI_TIMEOUT_SECONDS', '45'))
     max_output_tokens: int = int(os.getenv('AI_MAX_OUTPUT_TOKENS', '1800'))

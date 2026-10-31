@@ -88,6 +88,10 @@ with sync_playwright() as p:
             page.get_by_role('button',name='リトマス紙の結果を見る').click()
             page.screenshot(path='.local/solutions-litmus.png',full_page=True)
         if n==5:
+            for item in course['changeComparison']:
+                page.get_by_role('button',name=item['name'],exact=True).click()
+                expect(page.get_by_role('status')).to_have_text(item['newSubstance'])
+        if n==6:
             expect(page.get_by_role('button',name='答えと理由を見る',exact=True)).to_be_disabled()
             for item in course['evidence']:
                 card=page.locator('.solutions-observation-card').filter(has=page.get_by_role('heading',name='液'+item['label']+'の観察カード',exact=True))
@@ -128,7 +132,7 @@ with sync_playwright() as p:
     page.get_by_label('先生への質問（音声の認識結果も確認できます）').fill('リトマス紙をどう使うの？')
     page.get_by_role('button',name='質問を送る',exact=True).click()
     expect(page.get_by_text('赤と青の両方の変化を比べましょう。',exact=True)).to_be_visible()
-    assert requests[-1]['unit']==5 and requests[-1]['stage']=='assessment'
+    assert requests[-1]['unit']==6 and requests[-1]['stage']=='assessment'
     page.get_by_role('button',name='チャットを閉じる').click()
     page.set_viewport_size({'width':390,'height':844})
     page.get_by_role('button',name='単元の案内へ',exact=True).click()
@@ -136,7 +140,7 @@ with sync_playwright() as p:
     page.get_by_role('navigation').get_by_role('button',name='Unit 3',exact=False).click()
     expect(page.get_by_role('heading',name='リトマス紙で仲間分け')).to_be_visible()
     page.get_by_role('button',name='← 理科の単元一覧').click()
-    expect(page.locator('.science-topic').filter(has_text='水よう液の性質')).to_contain_text('5 Units')
+    expect(page.locator('.science-topic').filter(has_text='水よう液の性質')).to_contain_text('6 Units')
     assert not errors,errors
     browser.close()
-    print('PASS: 5 Units, all litmus samples, animations, 20 questions, writing, chat scope and mobile')
+    print('PASS: 6 Units, all litmus samples, animations, 24 questions, writing, chat scope and mobile')

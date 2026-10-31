@@ -459,3 +459,8 @@
 .solutions-evidence .button-row {flex-wrap:wrap}
 .solutions-evidence .button-row button {white-space:normal;text-align:left}
 .solutions-evidence-result {margin-top:20px}
+
+.lever-rule,.lever-calculation {border:2px solid #46849c;border-radius:12px;padding:18px;margin:18px 0;background:#eef8fc;line-height:1.9;overflow-wrap:anywhere}
+.lever-rule>p:first-of-type {font-size:1.15rem;font-weight:700}
+.solutions-change-comparison .button-row {flex-wrap:wrap}
+.solutions-change-comparison button {white-space:normal}

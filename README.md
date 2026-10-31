@@ -86,4 +86,4 @@ Python依存に `websockets` を追加したため、既存環境でも `pip ins
 
 ## 理科：水よう液の性質
 
-科目選択 → 理科 → 水よう液の性質から、Introduction＋5 Unitsを学べます。蒸発、炭酸水、リトマス紙、金属との反応、A・B・Cに共通する4種類の実験と結果一覧からの説明を扱います。20問の練習と参考欄、理科AIを利用できます。[教材の設計](docs/curriculum/grade6/science/SOLUTIONS_COURSE.md)を参照してください。
+科目選択 → 理科 → 水よう液の性質から、Introduction＋6 Unitsを学べます。蒸発、炭酸水、リトマス紙、金属との反応、溶解と化学反応の比較、A・B・Cに共通する4種類の実験と結果一覧からの説明を扱います。24問の練習と参考欄、理科AIを利用できます。[教材の設計](docs/curriculum/grade6/science/SOLUTIONS_COURSE.md)を参照してください。

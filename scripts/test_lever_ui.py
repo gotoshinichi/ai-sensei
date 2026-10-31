@@ -29,6 +29,7 @@ with sync_playwright() as p:
     page.get_by_role('button',name='Unit 1から学ぶ',exact=False).click()
     for unit in course['units']:
         page.get_by_role('button',name='さわってみよう →',exact=True).click()
+        expect(page.locator('.lever-rule')).to_contain_text('支点からの距離 × おもりの重さ')
         page.get_by_role('button',name='手を離して確かめる').click()
         expect(page.get_by_role('status')).to_contain_text('つり合います')
         page.get_by_label('左のおもりの数',exact=True).fill('4')

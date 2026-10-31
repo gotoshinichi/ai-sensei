@@ -45,7 +45,7 @@ export default function ScienceCurriculum({onBack}:{onBack:()=>void}){
     <p className="eyebrow">小学6年生 · 理科</p><h1>自然の「なぜ？」を、見つけよう。</h1>
     <p>観察して、予想して、確かめる。身近なふしぎから、世界のしくみを探ろう。</p>
     <div className="science-banner"><FlaskConical size={32} aria-hidden="true"/><div><strong>学びたい単元を選ぼう</strong><p>「物の燃え方と空気」「水よう液の性質」「てこのはたらき」は、図やアニメーションで学べます。ほかの単元は案内を公開中です。</p></div><span>10の単元</span></div>
-    {['物質とエネルギー','生命','地球と宇宙'].map(group=><section key={group}><h2>{group}</h2><div className="science-topic-grid">{topics.filter(t=>t.group===group).map(t=><button className="science-topic" key={t.id} onClick={()=>select(t.id)}><span className="science-status">{t.id==='combustion'?'授業公開中 · 5 Units':(t.id==='solutions'||t.id==='lever')?'授業公開中 · 5 Units':'単元の案内'}</span><h3>{t.title}</h3><p>{t.question}</p><strong>学ぶことを見る <ArrowRight size={15} aria-hidden="true"/></strong></button>)}</div></section>)}
+    {['物質とエネルギー','生命','地球と宇宙'].map(group=><section key={group}><h2>{group}</h2><div className="science-topic-grid">{topics.filter(t=>t.group===group).map(t=><button className="science-topic" key={t.id} onClick={()=>select(t.id)}><span className="science-status">{t.id==='combustion'?'授業公開中 · 5 Units':t.id==='solutions'?'授業公開中 · 6 Units':t.id==='lever'?'授業公開中 · 5 Units':'単元の案内'}</span><h3>{t.title}</h3><p>{t.question}</p><strong>学ぶことを見る <ArrowRight size={15} aria-hidden="true"/></strong></button>)}</div></section>)}
    </>}
    <p className="science-teacher-note">公開中の理科の授業から、理科のAI先生に質問できます。</p>
    <p className="science-source">単元構成の参考：<a href={source} target="_blank" rel="noreferrer">Wikibooks「小学校理科／参考書6学年」</a>。掲載項目をこのサービス向けに整理し、問いと目標は独自に作成しています。</p>

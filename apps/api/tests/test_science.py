@@ -23,6 +23,7 @@ class ScienceTests(unittest.TestCase):
             self.assertNotIn('"questions"', instructions)
             self.assertNotIn('"answer"', instructions)
             self.assertNotIn('"example"', instructions)
+            self.assertNotIn('"sampleId"', instructions)
             self.assertNotIn('science-grade6-combustion', instructions)
         for changes in ({'unit':7}, {'subject_id':'math'}, {'grade_id':'grade5'}, {'topic':'lever'}):
             with self.assertRaises(ValidationError):

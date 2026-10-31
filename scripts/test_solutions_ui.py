@@ -32,6 +32,20 @@ with sync_playwright() as p:
     for n,unit in enumerate(course['units'],1):
         page.locator('.combustion-reference summary').click()
         expect(page.get_by_text(unit['reference']['text'],exact=True)).to_be_visible()
+        if n==1:
+            expect(page.locator('.solutions-definition')).to_contain_text(course['definition'])
+            expect(page.locator('.solutions-dissolved')).to_be_visible()
+            expect(page.get_by_text(unit['reference']['sections'][0]['text'],exact=True)).to_be_visible()
+        if n==3:
+            table=page.get_by_role('table')
+            for sample in course['samples']:expect(table).to_contain_text(sample['name'])
+            expect(page.locator('.solutions-ph')).to_be_visible()
+        if n==4:expect(page.locator('.solutions-reaction')).to_contain_text(course['reaction']['words'])
+        if n in (1,2,3,4,5):
+            page.set_viewport_size({'width':390,'height':844})
+            assert page.evaluate('document.documentElement.scrollWidth<=window.innerWidth')
+            page.screenshot(path=f'.local/solutions-revised-reading-{n}.png',full_page=True)
+            page.set_viewport_size({'width':1280,'height':900})
         page.get_by_role('button',name='さわってみよう →',exact=True).click()
         page.wait_for_function('window.scrollY < 50')
         if n in (1,2,4):
@@ -60,10 +74,24 @@ with sync_playwright() as p:
             page.get_by_role('button',name='水への溶け方を比べる').click()
             expect(page.get_by_role('table')).to_contain_text('水に溶ける')
         if n==6:
-            page.get_by_role('button',name='液B',exact=True).click()
-            page.get_by_role('combobox').select_option('other')
-            page.get_by_role('button',name='観察カードを開く').click()
-            expect(page.get_by_text(course['evidence'][1]['other'],exact=True)).to_be_visible()
+            for item in course['evidence']:
+                page.get_by_role('button',name='液'+item['label'],exact=True).click()
+                assert page.locator('.solutions-evidence svg').count()==0
+                for method in ('litmus','other'):
+                    page.get_by_role('combobox').select_option(method)
+                    assert page.locator('.solutions-observation-card').count()==0
+                    expect(page.get_by_role('combobox')).to_contain_text(item['methodName'])
+                    page.get_by_role('button',name='観察カードを開く').click()
+                    expect(page.get_by_role('heading',name='液'+item['label']+'の観察結果')).to_be_visible()
+                    if method=='litmus':expect(page.locator('.solutions-litmus-result')).to_be_visible()
+                    else:assert page.locator('.solutions-observation-card svg').count()>0
+                    expect(page.get_by_text(item[method],exact=True)).to_be_visible()
+                    page.get_by_role('button',name='答えと理由を見る',exact=True).click()
+                    expect(page.get_by_role('heading',name='答え：液'+item['label']+'は'+item['answer'])).to_be_visible()
+                    page.set_viewport_size({'width':390,'height':844})
+                    assert page.evaluate('document.documentElement.scrollWidth<=window.innerWidth')
+                    page.screenshot(path=f".local/solutions-evidence-{item['label']}-{method}.png",full_page=True)
+                    page.set_viewport_size({'width':1280,'height':900})
         page.set_viewport_size({'width':390,'height':844})
         assert page.evaluate('document.documentElement.scrollWidth<=window.innerWidth')
         if n in (2,3,5):page.screenshot(path=f'.local/solutions-mobile-{n}.png',full_page=True)

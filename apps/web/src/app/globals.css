@@ -435,3 +435,22 @@
 .solutions-paper.red {background:#f5b1bb;color:#711e36}.solutions-paper.blue {background:#a3c7f4;color:#153e74}
 .solutions-litmus-result {margin-top:24px;text-align:center}
 @media(max-width:600px) {.solutions-gas-path {grid-template-columns:1fr}.solutions-transfer {transform:none}.solutions-intro-jars {grid-template-columns:1fr}.solutions-table th,.solutions-table td {padding:10px 8px}}
+
+.solutions-definition {padding:24px;margin:22px 0;border:2px solid #46849c;border-left-width:7px;border-radius:14px;background:#eef8fc;line-height:1.9}
+.solutions-definition>strong {color:#245b73;font-size:1.05rem}.solutions-definition>p:first-of-type {font-weight:700;font-size:1.2rem;margin:12px 0}
+.solutions-definition>p:last-child {font-size:14px;margin:0}
+.solutions-dissolved svg {display:block;width:100%;max-width:500px;margin:auto}
+.solutions-particle-key {display:flex;flex-wrap:wrap;gap:14px;justify-content:center;color:#254e62;font-size:14px}
+.solutions-gas-diagram svg {display:block;width:100%;max-width:420px;margin:18px auto}
+.solutions-reaction svg {display:block;width:100%;max-width:500px;margin:auto}
+.solutions-reaction-equation {padding:18px;background:white;border:1px solid #bad7e3;border-radius:12px;line-height:1.9}
+.solutions-chemical-formula {font-size:1.15rem;overflow-wrap:anywhere}
+.solutions-ph-bands {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;text-align:center}
+.solutions-ph-bands>div {padding:14px 8px;border:1px solid #acc6d1;border-radius:10px;background:#fff}.solutions-ph-bands p {font-weight:700}
+.solutions-evidence>label {display:block;margin-top:20px}
+.solutions-observation-card {border-top:2px solid #bdd6e1;margin-top:24px;padding-top:12px}
+.solutions-evidence-answer {margin-top:18px}
+@keyframes solutions-gas-travel {to {stroke-dashoffset:-38}}
+.solutions-gas-moving {animation:solutions-gas-travel .8s linear infinite}
+@media(prefers-reduced-motion:reduce) {.solutions-gas-moving {animation:none}}
+@media(max-width:600px) {.solutions-ph-bands {grid-template-columns:1fr}.solutions-definition {padding:18px}.solutions-course .solutions-table th,.solutions-course .solutions-table td {min-width:0;word-break:normal;overflow-wrap:anywhere}.solutions-course .solutions-table {font-size:12px}.solutions-reaction {padding:12px}}

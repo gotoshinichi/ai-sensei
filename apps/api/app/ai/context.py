@@ -109,7 +109,7 @@ def build_science_instructions(unit: int, stage: str, topic: str = 'combustion')
     public = {k: v for k, v in course.items() if k not in ('units', 'writing', 'evidence')}
     public['units'] = [{k: v for k, v in u.items() if k != 'questions'} for u in course['units']]
     if 'evidence' in course:
-        public['evidence'] = [{k: v for k, v in item.items() if k != 'answer'} for item in course['evidence']]
+        public['evidence'] = [{k: v for k, v in item.items() if k not in ('answer', 'sampleId')} for item in course['evidence']]
     if 'writing' in course:
         public['writing'] = {k: v for k, v in course['writing'].items() if k != 'example'}
     return ('あなたは小学6年生の理科のAI先生です。観察した事実と考察を区別し、根拠とともに平易な日本語で説明してください。'

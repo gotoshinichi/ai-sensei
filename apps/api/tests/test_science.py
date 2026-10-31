@@ -29,7 +29,7 @@ class ScienceTests(unittest.TestCase):
             self.assertNotIn('"example"', instructions)
             self.assertNotIn('"sampleId"', instructions)
             self.assertNotIn('science-grade6-combustion', instructions)
-        for changes in ({'unit':6}, {'subject_id':'math'}, {'grade_id':'grade5'}, {'topic':'lever'}):
+        for changes in ({'unit':6}, {'subject_id':'math'}, {'grade_id':'grade5'}, {'topic':'electricity'}):
             with self.assertRaises(ValidationError):
                 ScopeRequest(**({'subject_id':'science','topic':'solutions','unit':1} | changes))
         for unit in course['units']:
@@ -37,6 +37,21 @@ class ScienceTests(unittest.TestCase):
             for question in unit['questions']:
                 self.assertEqual(len(set(question['choices'])), 4)
                 self.assertIn(question['answer'], range(4))
+
+    def test_lever_scope_and_content(self):
+        course = science_course_context('lever')
+        self.assertEqual(len(course['units']), 5)
+        for unit in range(6):
+            scope = ScopeRequest(subject_id='science', topic='lever', unit=unit)
+            self.assertEqual(scope.scope()[2], 'lever')
+            self.assertNotIn('"questions"', build_science_instructions(unit, 'assessment', 'lever'))
+        with self.assertRaises(ValidationError):
+            ScopeRequest(subject_id='science', topic='lever', unit=6)
+        for unit in course['units']:
+            self.assertEqual(len(unit['questions']), 4)
+            for q in unit['questions']:
+                self.assertEqual(len(set(q['choices'])), 4)
+                self.assertIn(q['answer'], range(4))
 
     def test_science_topics_cannot_share_conversation(self):
         store = ConversationStore()

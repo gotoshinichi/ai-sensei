@@ -97,9 +97,9 @@ def build_math_instructions(topic: str, unit: int, stage: str):
             + json.dumps({'topic':topic,'unit':unit,'stage':stage,'course':content, 'current_unit_id': course['units'][unit-1]['id'] if topic in ('fractions', 'mixed', 'expressions', 'proportion', 'ratio', 'equations', 'scaling', 'symmetry', 'circle', 'volume', 'estimation', 'inquiry', 'probability') and 1 <= unit <= len(course['units']) else None},ensure_ascii=False))
 
 
-@lru_cache(maxsize=2)
+@lru_cache(maxsize=3)
 def science_course_context(topic='combustion'):
-    if topic not in ('combustion', 'solutions'):
+    if topic not in ('combustion', 'solutions', 'lever'):
         raise ValueError('Unknown science topic')
     return json.loads((ROOT / f'content/courses/science-grade6-{topic}/v1/course.json').read_text(encoding='utf-8'))
 

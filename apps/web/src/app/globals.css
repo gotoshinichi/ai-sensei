@@ -494,3 +494,22 @@
 .particle-levels button {white-space:normal;text-align:left}
 .lever-lift-diagram,.lever-points svg {display:block;width:100%;max-width:600px;margin:18px auto}
 @media(prefers-reduced-motion:reduce) {.lever-lift-diagram g {transition:none!important}}
+
+/* Illustrated electricity references share lesson colors and responsive cards. */
+.electric-extra-reference svg { display: block; width: 100%; max-width: 520px; height: auto; margin: 1rem auto; }
+.electric-extra-reference svg text { font-size: 16px; fill: #294f64; }
+.electric-extra-reference .electric-pumped svg text { font-size: 22px; }
+.electric-extra-reference svg text[fill="white"] { fill: white; }
+.electric-reference-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 1rem; margin: 1rem 0; }
+.electric-reference-card { padding: 1rem; border: 1px solid #cbdde4; border-radius: 16px; background: #fff; min-width: 0; }
+.electric-reference-card h4 { font-size: 1.15rem; margin: 0 0 .5rem; }
+.electric-reference-card .electric-flow { margin: 1rem 0; }
+.electric-bit-grid { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: .5rem; }
+.electric-bit-grid button { min-width: 0; padding: .6rem .15rem; display: grid; gap: .3rem; justify-items: center; }
+.electric-bit-grid strong { font-size: 1.7rem; }
+.electric-bit-grid small { font-size: .7rem; }
+.electric-binary-pair { display: flex; gap: 1rem; justify-content: center; margin: 1rem; }
+.electric-binary-pair span { border: 2px solid #527d94; background: #eef5f7; border-radius: 12px; padding: 1rem 2rem; text-align: center; }
+.electric-binary-pair span + span { background: #fff1a8; }
+.electric-binary-pair b { font-size: 2rem; }
+@media (max-width: 600px) { .electric-bit-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } .electric-extra-reference .combustion-visual { margin-left: 0; margin-right: 0; padding: .75rem; } }

@@ -8,6 +8,14 @@ from playwright.sync_api import sync_playwright, expect
 with sync_playwright() as p:
     browser=p.chromium.launch(headless=True)
     page=browser.new_page(viewport={'width':1280,'height':900})
+    page.add_init_script('''
+      window.beepEvents=[];
+      const NativeAudioContext=window.AudioContext;
+      window.AudioContext=class extends NativeAudioContext {
+        createOscillator(){const o=super.createOscillator();const start=o.start.bind(o);o.start=(...args)=>{window.beepEvents.push('start');return start(...args)};return o;}
+        close(){window.beepEvents.push('close');return super.close();}
+      };
+    ''')
     errors=[]
     page.on('pageerror',lambda e:errors.append(str(e)))
     requests=[]
@@ -46,7 +54,21 @@ with sync_playwright() as p:
         if n==1:
             for name,slider in [('手回し発電機','ハンドルを回す速さ'),('光電池','光の強さ')]:
                 page.get_by_role('button',name=name,exact=True).click()
-                page.get_by_role('slider',name=slider).fill('2')
+                expect(page.get_by_role('button',name='さげる −',exact=True)).to_be_disabled()
+                glow=[]
+                for level in range(1,4):
+                    page.get_by_role('button',name='あげる ＋',exact=True).click()
+                    expect(page.get_by_role('slider',name=slider)).to_have_value(str(level))
+                    expect(page.locator('.electric-device')).to_have_attribute('data-brightness',str(level))
+                    glow.append(float(page.locator('.electric-glow').get_attribute('opacity')))
+                assert glow[0]<glow[1]<glow[2]
+                expect(page.get_by_role('button',name='あげる ＋',exact=True)).to_be_disabled()
+                page.get_by_role('button',name='さげる −',exact=True).click()
+                expect(page.get_by_role('slider',name=slider)).to_have_value('2')
+                page.set_viewport_size({'width':390,'height':844})
+                assert page.evaluate('document.documentElement.scrollWidth<=window.innerWidth')
+                page.screenshot(path=f'.local/electricity-brightness-{slider}.png',full_page=True)
+                page.set_viewport_size({'width':1280,'height':900})
                 expect(page.get_by_role('status')).to_contain_text('明かりがついています')
                 page.get_by_role('slider',name=slider).fill('0')
                 expect(page.get_by_role('status')).to_contain_text('消えています')
@@ -68,7 +90,15 @@ with sync_playwright() as p:
                 page.get_by_role('button',name=device['name'],exact=True).click()
                 page.get_by_role('button',name='スイッチを入れる').click()
                 expect(page.get_by_role('status')).to_contain_text('電気 → '+device['output'])
+                if device['id']=='sound':
+                    page.wait_for_function("window.beepEvents.filter(e=>e==='start').length===1")
+                    page.wait_for_function("window.beepEvents.includes('close')")
+                    page.get_by_role('button',name='もう一度音を鳴らす').click()
+                    page.wait_for_function("window.beepEvents.filter(e=>e==='start').length===2")
                 page.get_by_role('button',name='スイッチを切る').click()
+                if device['id']=='sound':
+                    page.wait_for_function("window.beepEvents.filter(e=>e==='close').length===2")
+                    expect(page.get_by_role('button',name='もう一度音を鳴らす')).to_be_disabled()
                 expect(page.get_by_role('status')).to_contain_text('切れています')
         if n==4:
             page.get_by_role('button',name='同時に点灯して観察').click()

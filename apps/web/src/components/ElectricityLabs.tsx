@@ -1,11 +1,11 @@
  'use client';
-import {useEffect,useState} from 'react';
+import {useEffect,useRef,useState} from 'react';
 import course from '../../../../content/courses/science-grade6-electricity/v1/course.json';
 import {ElectricDevice,EnergyMeter,GeneratorPicture,EnergyFlow,StreetScene} from './ElectricityDiagrams';
 
 function GenerationLab() {
  const [solar,setSolar]=useState(false),[level,setLevel]=useState(0);const active=level>0;
- return <figure className="combustion-visual"><figcaption>発電して、直接つないだ明かりをつけよう</figcaption><div className="button-row">{[false,true].map(value=><button type="button" key={String(value)} className={solar===value?'primary':'secondary'} aria-pressed={solar===value} onClick={()=>{setSolar(value);setLevel(0)}}>{value?'光電池':'手回し発電機'}</button>)}</div><div className="combustion-pair"><GeneratorPicture solar={solar} active={active} speed={level} animate/><ElectricDevice on={active}/></div><EnergyFlow steps={[solar?'光を受ける':'ハンドルを回す','発電して回路へ供給','明かりに変える']}/><label className="combustion-time">{solar?'光の強さ':'ハンドルを回す速さ'}：{['なし・停止','弱い・ゆっくり','中くらい','強い・速い'][level]}<input aria-label={solar?'光の強さ':'ハンドルを回す速さ'} type="range" min="0" max="3" value={level} onChange={e=>setLevel(Number(e.target.value))}/></label><button type="button" className="secondary" onClick={()=>setLevel(0)}>{solar?'光をさえぎる':'回すのをやめる'}</button><p role="status">{active?(solar?'光を受けて発電し、明かりがついています。':'ハンドルを回して発電し、明かりがついています。'):'発電していないので、明かりは消えています。'}</p><p className="source-note">蓄える装置のない比較例です。光や回転の強さによる発電量・明るさの違いは数値計算していません。実物の回路を示す配線図ではありません。</p></figure>;
+ return <figure className="combustion-visual"><figcaption>発電して、直接つないだ明かりをつけよう</figcaption><div className="button-row">{[false,true].map(value=><button type="button" key={String(value)} className={solar===value?'primary':'secondary'} aria-pressed={solar===value} onClick={()=>{setSolar(value);setLevel(0)}}>{value?'光電池':'手回し発電機'}</button>)}</div><div className="combustion-pair"><GeneratorPicture solar={solar} active={active} speed={level} animate/><ElectricDevice on={active} brightness={level}/></div><EnergyFlow steps={[solar?'光を受ける':'ハンドルを回す','発電して回路へ供給','明かりに変える']}/><label className="combustion-time">{solar?'光の強さ':'ハンドルを回す速さ'}：{['なし・停止','弱い・ゆっくり','中くらい','強い・速い'][level]}<input aria-label={solar?'光の強さ':'ハンドルを回す速さ'} type="range" min="0" max="3" value={level} onChange={e=>setLevel(Number(e.target.value))}/></label><div className="button-row"><button type="button" className="secondary" disabled={level===0} onClick={()=>setLevel(value=>Math.max(0,value-1))}>さげる −</button><button type="button" className="primary" disabled={level===3} onClick={()=>setLevel(value=>Math.min(3,value+1))}>あげる ＋</button></div><p>明かりの明るさ：{['消灯','弱い','中くらい','強い'][level]}</p><button type="button" className="secondary" onClick={()=>setLevel(0)}>{solar?'光をさえぎる':'回すのをやめる'}</button><p role="status">{active?(solar?'光を受けて発電し、明かりがついています。':'ハンドルを回して発電し、明かりがついています。'):'発電していないので、明かりは消えています。'}</p><p className="source-note">蓄える装置のない比較例です。光を強くする・回す速さをあげると、明かりが強くなる様子を3段階で表しています。実物の明るさは回路や道具によっても変わります。実物の回路を示す配線図ではありません。</p></figure>;
 }
 function StorageLab() {
  const [energy,setEnergy]=useState(0),[running,setRunning]=useState(false);
@@ -14,8 +14,28 @@ function StorageLab() {
  return <figure className="combustion-visual"><figcaption>ためる回路から、使う回路へ切り替える</figcaption><EnergyFlow steps={running?['発電機は停止・切り離した状態','コンデンサー → LED','蓄えたエネルギーを光などへ変える']:['発電してコンデンサーへためる','ためたエネルギーを、後で使う']}/><EnergyMeter value={energy} label="コンデンサーの残量"/><ElectricDevice on={running&&energy>0}/><div className="button-row"><button type="button" className="primary" disabled={running||energy===100} onClick={()=>setEnergy(e=>Math.min(100,e+20))}>発電してためる（＋20）</button><button type="button" className="primary" disabled={energy===0} onClick={()=>setRunning(!running)}>{running?'明かりを消す':'ためた電気で点灯'}</button><button type="button" className="secondary" onClick={()=>{setRunning(false);setEnergy(0)}}>最初にもどす</button></div><p role="status">{running?'発電を止めても、ためた電気で明かりがついています。':energy===0?'残量は0です。発電してためましょう。':'明かりは消えています。蓄えたエネルギーが残っています。'}</p><p className="source-note">{course.models.storage} 放電しても電荷そのものが消えるわけではありません。</p></figure>;
 }
 function ConversionLab() {
+ const audio=useRef<AudioContext|null>(null);
+ const [audioError,setAudioError]=useState('');
+ function stopBeep(){const context=audio.current;audio.current=null;if(context&&context.state!=='closed')void context.close().catch(()=>{});}
+ useEffect(()=>()=>{const context=audio.current;audio.current=null;if(context&&context.state!=='closed')void context.close().catch(()=>{});},[]);
+ async function beep(){
+  stopBeep();setAudioError('');
+  let context:AudioContext|null=null;
+  try{
+   context=new AudioContext();audio.current=context;
+   await context.resume();
+   if(audio.current!==context)return;
+   const oscillator=context.createOscillator(),gain=context.createGain(),now=context.currentTime;
+   oscillator.type='sine';oscillator.frequency.value=660;
+   gain.gain.setValueAtTime(0,now);gain.gain.linearRampToValueAtTime(.08,now+.02);gain.gain.setValueAtTime(.08,now+.3);gain.gain.linearRampToValueAtTime(0,now+.4);
+   oscillator.connect(gain);gain.connect(context.destination);
+   oscillator.onended=()=>{if(audio.current===context)stopBeep();};
+   oscillator.start(now);oscillator.stop(now+.42);
+  }catch{if(audio.current===context){stopBeep();setAudioError('音を再生できませんでした。ブラウザや端末の音量設定を確認してください。');}}
+ }
+
  const [selected,setSelected]=useState('light'),[on,setOn]=useState(false);const device=course.devices.find(d=>d.id===selected)!;
- return <figure className="combustion-visual"><figcaption>つなぐ道具で、利用するはたらきが変わる</figcaption><div className="button-row">{course.devices.map(d=><button type="button" key={d.id} aria-pressed={selected===d.id} className={selected===d.id?'primary':'secondary'} onClick={()=>{setSelected(d.id);setOn(false)}}>{d.name}</button>)}</div><ElectricDevice kind={selected} on={on} animate/><button type="button" className="primary" onClick={()=>setOn(!on)}>{on?'スイッチを切る':'スイッチを入れる'}</button><p role="status">{on?`電気 → ${device.output}。${device.name}が動作しています。`:'スイッチは切れています。どんなはたらきになるか予想しましょう。'}</p><p>{device.note}</p><p>身近な例：{device.example}</p><p className="source-note">電源からエネルギーが供給される状態を模式的に表しています。音や熱は画面の記号で示します。</p></figure>;
+ return <figure className="combustion-visual"><figcaption>つなぐ道具で、利用するはたらきが変わる</figcaption><div className="button-row">{course.devices.map(d=><button type="button" key={d.id} aria-pressed={selected===d.id} className={selected===d.id?'primary':'secondary'} onClick={()=>{stopBeep();setAudioError('');setSelected(d.id);setOn(false)}}>{d.name}</button>)}</div><ElectricDevice kind={selected} on={on} animate/><button type="button" className="primary" onClick={()=>{if(!on&&selected==='sound')void beep();else stopBeep();setOn(!on)}}>{on?'スイッチを切る':'スイッチを入れる'}</button>{selected==='sound'&&<><p>スイッチを入れると短いビープ音が鳴ります。</p><button type="button" className="secondary" disabled={!on} onClick={()=>void beep()}>もう一度音を鳴らす</button>{audioError&&<p role="alert">{audioError}</p>}</>}<p role="status">{on?`電気 → ${device.output}。${device.name}が動作しています。`:'スイッチは切れています。どんなはたらきになるか予想しましょう。'}</p><p>{device.note}</p><p>身近な例：{device.example}</p><p className="source-note">電源からエネルギーが供給される状態を模式的に表しています。ブザーは短いビープ音と波の図で、熱は画面の記号で示します。</p></figure>;
 }
 function EfficiencyLab() {
  const [step,setStep]=useState(0),[running,setRunning]=useState(false);const model=course.models.comparison;

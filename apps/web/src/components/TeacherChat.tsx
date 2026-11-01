@@ -11,7 +11,7 @@ type Props = {
   open: boolean; onOpen: () => void; onClose: () => void;
   unit: number; title: string; stage: 'overview' | 'reading' | 'practice' | 'assessment';
   values: number[]; leveled: boolean; gradeId?: string; subjectId?: string;
-  topic?: 'statistics' | 'fractions' | 'curriculum' | 'mixed' | 'expressions' | 'proportion' | 'ratio' | 'equations' | 'scaling' | 'symmetry' | 'circle' | 'volume' | 'estimation' | 'inquiry' | 'probability' | 'combustion' | 'solutions' | 'lever';
+  topic?: 'statistics' | 'fractions' | 'curriculum' | 'mixed' | 'expressions' | 'proportion' | 'ratio' | 'equations' | 'scaling' | 'symmetry' | 'circle' | 'volume' | 'estimation' | 'inquiry' | 'probability' | 'combustion' | 'solutions' | 'lever' | 'electricity';
 };
 
 export default function TeacherChat(props: Props) {

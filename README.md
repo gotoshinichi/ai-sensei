@@ -87,3 +87,7 @@ Python依存に `websockets` を追加したため、既存環境でも `pip ins
 ## 理科：水よう液の性質
 
 科目選択 → 理科 → 水よう液の性質から、Introduction＋6 Unitsを学べます。蒸発、炭酸水、リトマス紙、金属との反応、溶解と化学反応の比較、A・B・Cに共通する4種類の実験と結果一覧からの説明を扱います。24問の練習と参考欄、理科AIを利用できます。[教材の設計](docs/curriculum/grade6/science/SOLUTIONS_COURSE.md)を参照してください。
+
+### 理科：電気の利用
+
+科目選択 → 理科 → 電気の利用から、Introduction＋6 Unitsを学べます。発電・蓄電・光や音などへの変換・豆電球とLEDの比較・センサーと条件分岐・まとめ設計を扱い、24問と記述問題を用意しています。図の数値は明示した学習モデルです。[教材の設計](docs/curriculum/grade6/science/ELECTRICITY_COURSE.md)を参照してください。

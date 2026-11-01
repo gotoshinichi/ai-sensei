@@ -1,0 +1,28 @@
+import course from '../../../../content/courses/science-grade6-combustion/v1/course.json';
+
+function JarState({after=false}:{after?:boolean}) {
+ return <svg viewBox="0 0 340 300" role="img" aria-label={after?'消火後：酸素は減って残る。二酸化炭素と水が増え、ろうは減る。ちっ素はほぼ変わらない。':'燃焼前：酸素、ちっ素、少しの二酸化炭素、水蒸気がある。'}>
+ <rect x="45" y="25" width="250" height="235" rx="20" fill="#e9f4f8" stroke="#6b8e9f" strokeWidth="3"/><rect x="38" y="20" width="264" height="12" rx="5" fill="#668292"/>
+ <text x="170" y="66" textAnchor="middle" fontSize="17">{after?'酸素：減ったが残る':'酸素：空気の約21％'}</text>
+ <text x="170" y="103" textAnchor="middle" fontSize="17">{after?'二酸化炭素：増える':'二酸化炭素：少し'}</text><text x="170" y="140" textAnchor="middle" fontSize="17">{after?'水：新しくできる':'水蒸気：元からある'}</text><text x="170" y="177" textAnchor="middle" fontSize="17">{after?'ちっ素：ほぼ変わらない':'ちっ素：空気の大部分'}</text>
+ <rect x="151" y={after?224:204} width="38" height={after?26:46} fill="#e6c68b" stroke="#927d5e"/><path d={`M170 ${after?224:204} v-8`} stroke="#455b64"/>
+ {after&&[70,273].map(x=><path key={x} d={`M${x} 205 q-12 16 0 17 q12 0 0-17`} fill="#77afca"/>)}<text x="170" y="288" textAnchor="middle" fontSize="17">{after?'火が消えた後（ろうも減る）':'火をつける前'}</text></svg>;
+}
+export function ClosedJarReference() {
+ const data=course.closedJar;
+ return <details className="combustion-reference combustion-closed-reference"><summary>{data.title}</summary><p>{data.intro}</p><div className="combustion-pair"><JarState/><JarState after/></div><div className="solutions-table-wrap"><table className="solutions-table"><caption>燃焼前後の変化</caption><thead><tr><th scope="col">調べるもの</th><th scope="col">燃焼前</th><th scope="col">火が消えた後</th></tr></thead><tbody>{data.rows.map(r=><tr key={r.item}><th scope="row">{r.item}</th><td>{r.before}</td><td>{r.after}</td></tr>)}</tbody></table></div>{data.sections.map(s=><section key={s.title}><h3>{s.title}</h3><p>{s.text}</p></section>)}<figure className="combustion-visual"><figcaption>原子が結び付き直し、別の物質になる</figcaption><MoleculeReaction/><div className="reading-takeaway">{data.reactions.map(r=><p key={r}>{r}</p>)}</div><p>ろうなどに含まれる炭素と水素が、空気の酸素と反応します。</p></figure><p className="source-note">{data.note}</p></details>;
+}
+function MoleculeReaction({co=false}:{co?:boolean}) {
+ return <svg viewBox="0 0 380 170" role="img" aria-label={co?'炭素原子1個と酸素原子1個からなる一酸化炭素':'炭素原子1個と酸素原子2個からなる二酸化炭素'}>
+ <path d={co?'M160 75 H225':'M115 75 H265'} stroke="#758d9b" strokeWidth="9"/>{(co?[[150,'C'],[230,'O']]:[[110,'O'],[190,'C'],[270,'O']]).map(([x,label],i)=><g key={i}><circle cx={Number(x)} cy="75" r="29" fill={label==='C'?'#56768a':'#df9a6f'}/><text x={Number(x)} y="82" textAnchor="middle" fill="white" fontSize="23">{label}</text></g>)}<text x="190" y="139" textAnchor="middle" fontSize="20">{co?'CO：炭素1個＋酸素1個':'CO₂：炭素1個＋酸素2個'}</text></svg>;
+}
+function BloodTransport({co=false}:{co?:boolean}) {
+ return <figure className="combustion-visual"><figcaption>{co?'COを吸い込んだ場合':'普段の酸素の運搬'}</figcaption><svg viewBox="0 0 360 390" role="img" aria-label={co?'肺から入ったCOがヘモグロビンに結び付く。運べる酸素が減り、残った酸素も細胞へ渡しにくい。':'肺で酸素がヘモグロビンに結び付き、体の細胞へ運ばれて渡される。'}>
+ <path d="M180 22 V52 m0-8 l-32 28 m32-28 l32 28" stroke="#6b8796" strokeWidth="8" fill="none"/><ellipse cx="145" cy="78" rx="28" ry="38" fill="#c4e2ea"/><ellipse cx="215" cy="78" rx="28" ry="38" fill="#c4e2ea"/><text x="285" y="82" textAnchor="middle" fontSize="18">肺</text><text x="180" y="137" textAnchor="middle" fontSize="16">{co?'O₂とCOが血液へ ↓':'O₂を血液へ ↓'}</text>
+ <rect x="65" y="155" width="230" height="110" rx="35" fill="#f7dce0" stroke="#bc7780" strokeWidth="3"/><text x="180" y="177" textAnchor="middle" fontSize="16">ヘモグロビン</text>{[0,1,2,3].map(i=><g key={i}><circle cx={100+i*53} cy="219" r="22" fill={co&&i<2?'#88618e':'#44869c'}/><text x={100+i*53} y="225" textAnchor="middle" fill="white" fontSize="17">{co&&i<2?'CO':'O₂'}</text></g>)}
+ <text x="180" y="294" textAnchor="middle" fontSize="16">{co?'↓ 酸素を渡しにくい':'↓ 酸素を渡す'}</text><rect x="58" y="316" width="244" height="52" rx="15" fill={co?'#fff0d5':'#deeee5'} stroke="#708995"/><text x="180" y="347" textAnchor="middle" fontSize="17">{co?'脳・心臓など：酸素不足':'脳・心臓など：酸素を使える'}</text></svg><p>{co?'COで酸素を運ぶ場所が減り、残りのO₂も離れにくくなります。':'赤血球には、酸素を運ぶヘモグロビンがたくさんあります。'}</p></figure>;
+}
+export function CarbonMonoxideReference() {
+ const data=course.carbonMonoxide;
+ return <details className="combustion-reference combustion-co-reference"><summary>{data.title}</summary><p>{data.intro}</p><div className="combustion-pair"><figure className="combustion-visual"><figcaption>十分に反応すると</figcaption><MoleculeReaction/><p>{data.complete}</p></figure><figure className="combustion-visual"><figcaption>不完全燃焼ではCOも生じる</figcaption><MoleculeReaction co/><p>{data.incomplete}</p></figure></div><p>{data.chemistry}</p><h3>肺で吸っても、血液が酸素を届けられなくなる</h3><div className="combustion-pair"><BloodTransport/><BloodTransport co/></div>{data.blood.map(s=><section key={s.title}><h3>{s.title}</h3><p>{s.text}</p></section>)}<p className="combustion-safety">{data.safety}</p><p className="source-note">{data.note} 色・大きさ・数の比率は実物を再現していません。</p><p className="source-note">参考：{data.sources.map((s,i)=><span key={s.url}>{i?' ／ ':''}<a href={s.url} target="_blank" rel="noreferrer">{s.title}</a></span>)}</p></details>;
+}

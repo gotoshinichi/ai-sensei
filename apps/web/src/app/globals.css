@@ -464,3 +464,33 @@
 .lever-rule>p:first-of-type {font-size:1.15rem;font-weight:700}
 .solutions-change-comparison .button-row {flex-wrap:wrap}
 .solutions-change-comparison button {white-space:normal}
+
+/* Electricity: labelled energy models; movement supplements textual results. */
+.electric-device {display:block;width:100%;max-width:260px;margin:12px auto}
+.electric-generator {display:block;width:100%;max-width:350px;margin:12px auto}
+.electric-street {display:block;width:100%;max-width:520px;margin:18px auto}
+.electric-meter {padding:14px;background:#fff;border:1px solid #bfd7e0;border-radius:12px;margin:12px 0;overflow-wrap:anywhere}
+.electric-meter [role=meter] {height:20px;background:#e3edf1;border-radius:6px;margin-top:10px;overflow:hidden}
+.electric-meter [role=meter]>span {display:block;height:100%;background:#38889a;transition:width .2s}
+.electric-flow {list-style:none;padding:0;display:grid;gap:4px;text-align:center;margin:20px 0}
+.electric-flow li {display:grid;gap:4px;justify-items:center}
+.electric-flow span {background:#fff;border:1px solid #bfd7e0;border-radius:10px;padding:12px;max-width:100%}
+.electric-flow b {color:#38758b;font-size:22px}
+.electric-device-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.electric-select {display:grid;gap:8px;margin:22px 0}
+.electric-select select {width:100%;min-width:0;max-width:100%}
+.electricity-course .button-row {flex-wrap:wrap}
+.electricity-course button {white-space:normal}
+.electric-control table {min-width:0}
+@keyframes electric-spin {to{transform:rotate(360deg)}}
+@keyframes electric-wave {50%{opacity:.35}}
+.electric-spin {animation:electric-spin 1.6s linear infinite}
+.electric-wave {animation:electric-wave 1.2s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce) {.electric-spin,.electric-wave {animation:none}.electric-meter [role=meter]>span {transition:none}}
+@media(max-width:600px) {.electric-device-grid {grid-template-columns:1fr}.electricity-course .solutions-table th,.electricity-course .solutions-table td {min-width:0;overflow-wrap:anywhere;padding:8px;font-size:12px}}
+
+.particle-picture {display:block;width:100%;max-width:540px;margin:18px auto}
+.particle-levels {display:flex;flex-wrap:wrap;gap:10px;margin:24px 0}
+.particle-levels button {white-space:normal;text-align:left}
+.lever-lift-diagram,.lever-points svg {display:block;width:100%;max-width:600px;margin:18px auto}
+@media(prefers-reduced-motion:reduce) {.lever-lift-diagram g {transition:none!important}}

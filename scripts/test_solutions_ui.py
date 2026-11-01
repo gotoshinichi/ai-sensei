@@ -28,6 +28,17 @@ with sync_playwright() as p:
     page.locator('.science-topic').filter(has_text='水よう液の性質').click()
     expect(page.get_by_role('heading',name='見た目は同じ。中身はどう違う？')).to_be_visible()
     page.screenshot(path='.local/solutions-introduction.png',full_page=True)
+    page.get_by_role('button',name='参考：原子・分子の世界を見てみる',exact=True).click()
+    expect(page.get_by_role('heading',name=course['particleGuide']['title'],exact=True)).to_be_visible()
+    for i,stage in enumerate(course['particleGuide']['stages']):
+        page.get_by_role('button',name=stage['title'],exact=True).click()
+        expect(page.get_by_role('status')).to_have_text(stage['takeaway'])
+        expect(page.locator('.particle-picture')).to_be_visible()
+        page.set_viewport_size({'width':390,'height':844})
+        assert page.evaluate('document.documentElement.scrollWidth<=window.innerWidth')
+        page.screenshot(path=f'.local/particles-{i}.png',full_page=True)
+        page.set_viewport_size({'width':1280,'height':900})
+    page.get_by_role('button',name='← 教材に戻る',exact=True).click()
     page.get_by_role('button',name='Unit 1から学ぶ',exact=False).click()
     for n,unit in enumerate(course['units'],1):
         page.locator('.combustion-reference summary').click()

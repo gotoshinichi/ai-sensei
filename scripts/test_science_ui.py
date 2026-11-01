@@ -30,8 +30,27 @@ with sync_playwright() as p:
     page.screenshot(path='.local/combustion-introduction.png',full_page=True)
     page.get_by_role('button',name='Unit 1から学ぶ').click()
     for unit in range(1,6):
+        if unit==1:
+            expect(page.get_by_text(course['extinctionExplanation'],exact=True)).to_be_visible()
+            page.locator('.combustion-closed-reference summary').click()
+            expect(page.locator('.combustion-closed-reference')).to_contain_text('C + O₂ → CO₂')
+            page.set_viewport_size({'width':390,'height':844})
+            assert page.evaluate('document.documentElement.scrollWidth<=window.innerWidth')
+            page.screenshot(path='.local/combustion-closed-reference.png',full_page=True)
+            page.set_viewport_size({'width':1280,'height':900})
+            page.locator('.combustion-closed-reference summary').click()
+        if unit==4:
+            page.locator('.combustion-co-reference summary').click()
+            expect(page.locator('.combustion-co-reference')).to_contain_text('2C + O₂ → 2CO')
+            expect(page.locator('.combustion-co-reference')).to_contain_text('渡しにくくなる')
+            expect(page.locator('.combustion-co-reference svg')).to_have_count(4)
+            page.set_viewport_size({'width':390,'height':844})
+            assert page.evaluate('document.documentElement.scrollWidth<=window.innerWidth')
+            page.screenshot(path='.local/combustion-co-reference.png',full_page=True)
+            page.set_viewport_size({'width':1280,'height':900})
+            page.locator('.combustion-co-reference summary').click()
         if unit in (3,4):
-            reference=page.locator('.combustion-reference')
+            reference=page.locator('.combustion-reference').first
             reference.locator('summary').click()
             expect(reference.get_by_text('気体になったろう ＋ 酸素 → 二酸化炭素 ＋ 水（主な生成物）' if unit==3 else '水酸化カルシウム ＋ 二酸化炭素 → 炭酸カルシウム（白い固体）＋ 水',exact=True)).to_be_visible()
             assert reference.locator('.combustion-process li').count()==(5 if unit==3 else 4)

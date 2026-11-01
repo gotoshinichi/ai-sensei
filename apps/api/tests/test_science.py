@@ -30,7 +30,7 @@ class ScienceTests(unittest.TestCase):
             self.assertNotIn('"example"', instructions)
             self.assertNotIn('"sampleId"', instructions)
             self.assertNotIn('science-grade6-combustion', instructions)
-        for changes in ({'unit':7}, {'subject_id':'math'}, {'grade_id':'grade5'}, {'topic':'electricity'}):
+        for changes in ({'unit':7}, {'subject_id':'math'}, {'grade_id':'grade5'}, {'topic':'plants'}):
             with self.assertRaises(ValidationError):
                 ScopeRequest(**({'subject_id':'science','topic':'solutions','unit':1} | changes))
         for unit in course['units']:
@@ -41,6 +41,11 @@ class ScienceTests(unittest.TestCase):
 
     def test_lever_scope_and_content(self):
         course = science_course_context('lever')
+        self.assertEqual([u['id'] for u in course['units']][:3], ['points', 'balance', 'distance'])
+        for unit,stable,legacy in [(2,'balance',1803),(3,'distance',1802)]:
+            scope = ScopeRequest(subject_id='science',topic='lever',unit=unit)
+            self.assertEqual(scope.scope()[-1], stable)
+            self.assertEqual(scope.legacy_unit(), legacy)
         self.assertEqual(len(course['units']), 5)
         for unit in range(6):
             scope = ScopeRequest(subject_id='science', topic='lever', unit=unit)
@@ -53,6 +58,35 @@ class ScienceTests(unittest.TestCase):
             for q in unit['questions']:
                 self.assertEqual(len(set(q['choices'])), 4)
                 self.assertIn(q['answer'], range(4))
+
+    def test_electricity_scope_content_and_answer_boundary(self):
+        course = science_course_context('electricity')
+        self.assertEqual(len(course['units']), 6)
+        self.assertEqual(len({u['id'] for u in course['units']}), 6)
+        for unit in range(7):
+            scope = ScopeRequest(subject_id='science', topic='electricity', unit=unit)
+            self.assertEqual(scope.scope()[:4], ('grade6', 'science', 'electricity', 'v1'))
+            self.assertEqual(scope.legacy_unit(), 1900+unit)
+            instructions = build_science_instructions(unit, 'assessment', 'electricity')
+            self.assertIn('電気の利用', instructions)
+            self.assertNotIn('"questions"', instructions)
+            self.assertNotIn(course['writing']['example'], instructions)
+            self.assertNotIn('science-grade6-lever', instructions)
+        with self.assertRaises(ValidationError):
+            ScopeRequest(subject_id='science', topic='electricity', unit=7)
+        for u in course['units']:
+            self.assertEqual(len(u['questions']), 4)
+            for q in u['questions']:
+                self.assertEqual(len(set(q['choices'])), 4)
+                self.assertIn(q['answer'], range(4))
+                self.assertTrue(q['explanation'])
+        owner = str(uuid4())
+        store = ConversationStore()
+        scope = ScopeRequest(subject_id='science', topic='electricity', unit=1)
+        cid, _ = store.get(owner, scope.legacy_unit(), None, scope=scope.scope())
+        other = ScopeRequest(subject_id='science', topic='lever', unit=1)
+        with self.assertRaises(HTTPException):
+            store.get(owner, other.legacy_unit(), cid, scope=other.scope())
 
     def test_science_topics_cannot_share_conversation(self):
         store = ConversationStore()

@@ -1,5 +1,7 @@
 from pathlib import Path
 import sys
+import json
+from collections import Counter
 import unittest
 from uuid import uuid4
 
@@ -12,6 +14,25 @@ from app.repositories.conversations import ConversationStore
 
 
 class ScienceTests(unittest.TestCase):
+    def test_review_bank_scope_and_answers(self):
+        bank = json.loads((Path(__file__).resolve().parents[3] / 'content/reviews/science-grade6.json').read_text(encoding='utf-8'))
+        self.assertEqual(bank['subject'], 'science')
+        questions = bank['domains'][0]['questions']
+        self.assertEqual(len(questions), 40)
+        self.assertEqual(len({q['id'] for q in questions}), 40)
+        self.assertEqual(Counter(q['topic'] for q in questions), dict.fromkeys(['combustion', 'solutions', 'lever', 'electricity'], 10))
+        for q in questions:
+            course = science_course_context(q['topic'])
+            self.assertEqual(course['domain'], 'A 物質とエネルギー')
+            self.assertEqual(q['category'], course['title'])
+            scope = ScopeRequest(subject_id='science', topic=q['topic'], unit=q['unit'])
+            self.assertEqual(scope.scope()[-1], course['units'][q['unit']-1]['id'])
+            self.assertEqual(len(set(q['options'])), 4)
+            self.assertEqual(q['options'].count(q['answer']), 1)
+            self.assertTrue(q['explanation'])
+            self.assertNotIn(q['id'], build_science_instructions(q['unit'], 'assessment', q['topic']))
+
+
     def test_solutions_catalog_and_public_context(self):
         course = science_course_context('solutions')
         self.assertEqual(len({u['id'] for u in course['units']}), 6)

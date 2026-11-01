@@ -1,6 +1,8 @@
 import bank from '../../../../content/reviews/math-grade6.json';
+import scienceBank from '../../../../content/reviews/science-grade6.json';
 export type ReviewQuestion=typeof bank.domains[number]['questions'][number];
 export const reviewDomains=bank.domains;
+export const scienceReviewDomains=scienceBank.domains;
 /** Round-robin topics so a mixed set does not consist of one consecutive topic. */
 export function reviewSets(questions:ReviewQuestion[],category='all'){
  const buckets=new Map<string,ReviewQuestion[]>();

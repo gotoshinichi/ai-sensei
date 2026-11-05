@@ -41,6 +41,36 @@ function ScienceReference({unitId}:{unitId:string}) {
 }
 
 function Changes({interactive=false}:{interactive?:boolean}) {
+ if(interactive)return <CombustionChangesAnimation/>;
+ return <ChangesComparison/>;
+}
+
+function CombustionChangesAnimation() {
+ const [progress,setProgress]=useState(0),[running,setRunning]=useState(false);
+ useEffect(()=>{if(!running)return;const timer=setInterval(()=>setProgress(p=>Math.min(100,p+1)),80);return()=>clearInterval(timer)},[running]);
+ useEffect(()=>{if(progress===100)setRunning(false)},[progress]);
+ const change=Math.min(progress/90,1),oxygen=21-4*change,co2=.04+2.96*change,flame=Math.max(0,1-change);
+ return <figure className="combustion-visual combustion-changes-animation"><figcaption>石灰水で、二酸化炭素の増加を「見える変化」に</figcaption>
+ <p>{course.limewaterInvestigation.purpose}</p><p>炎と気体の割合、石灰水の濁りを一緒に見てみましょう。</p>
+ <div className="combustion-pair"><div><h3>① 閉じた瓶の中で燃える</h3><Candle closed flame={flame} moving={running&&flame>0} label={change===1?'酸素が残っていても消える':'酸素を使って燃える'}/></div>
+ <div><h3>② その時点の空気を調べる</h3><svg className="combustion-lime-animation" viewBox="0 0 320 270" role="img" aria-label={`石灰水：${progress===0?'ほぼ透明':change===1?'白く濁った':'少しずつ白く濁る'}`}>
+ <path d="M65 125 H255 V225 H65 Z" fill="#d9eef5"/><path className="lime-cloud" d="M65 125 H255 V225 H65 Z" fill="white" opacity={change}/>
+ <path d="M60 92 V220 Q60 232 72 232 H248 Q260 232 260 220 V92" stroke="#668e9f" strokeWidth="5" fill="none"/>
+ <path d="M24 48 H105 V184" stroke="#6995a6" strokeWidth="10" fill="none"/><path d="M24 48 H105 V184" stroke="#eef7fa" strokeWidth="5" fill="none"/>
+ <text x="165" y="45" textAnchor="middle" fontSize="16">空気を石灰水に通す</text>
+ {progress>0&&progress<100&&[0,1,2].map(i=><circle key={i} cx={105+Math.sin(i*2)*10} cy={185-((progress*2+i*21)%64)} r="5" fill="white" stroke="#65a1b5"/>)}
+ {Array.from({length:20},(_,i)=><circle key={i} cx={78+(i*37)%165} cy={140+(i*23)%77} r="3" fill="white" stroke="#c0cdd0" opacity={change}/>) }
+ <text x="160" y="260" textAnchor="middle" fontSize="17">{progress===0?'石灰水：ほぼ透明':change===1?'石灰水：白く濁った':'白い固体の粒が増える'}</text></svg></div></div>
+ <div className="button-row"><button type="button" className="primary" disabled={progress===100} onClick={()=>setRunning(!running)}>{running?'一時停止':'燃焼を再生'}</button><button type="button" className="secondary" onClick={()=>{setProgress(0);setRunning(false)}}>最初にもどす</button></div>
+ <label className="combustion-time">観察の進みぐあい：{progress}%<input aria-label="燃焼と石灰水の観察の進みぐあい" type="range" min="0" max="100" value={progress} onChange={e=>{setRunning(false);setProgress(Number(e.target.value))}}/></label>
+ <div className="combustion-pair">{[['酸素',oxygen,'#df8b46'],['二酸化炭素',co2,'#577bb0']].map(([name,value,color])=><div key={name}><p>{name}：<b>{Number(value).toFixed(2)}%</b></p><div className="combustion-meter" role="meter" aria-label={`${name}の割合`} aria-valuemin={0} aria-valuemax={25} aria-valuenow={Number(value)}><span style={{width:`${Number(value)/25*100}%`,background:String(color)}}/></div></div>)}</div>
+ <p role="status">{progress===0?'燃焼開始。炎と、透明な石灰水に注目しましょう。':change<1?'酸素が減り、二酸化炭素が増えています。炎は小さくなり、石灰水は白く濁っていきます。':'火が消えました。酸素は残っています。二酸化炭素が増え、石灰水は白く濁りました。'}</p>
+ <p className="reading-takeaway">酸素は燃焼に使われて減り、二酸化炭素ができます。石灰水は二酸化炭素と反応して白く濁るため、その増加を目に見える形で確かめられます。</p>
+ <p className="source-note">燃焼と気体の検査を同期させた模式図です。右は各時点の空気を同じ量だけ採り、新しい同量の石灰水で調べた場合のイメージで、瓶と石灰水をつないだ実験装置ではありません。割合は21→17%、約0.04→3%という学習用の例。途中の値・炎・濁りは変化の向きを示し、実測の時間経過や比例関係を表しません。棒の右端はどちらも25%です。</p>
+ </figure>;
+}
+
+function ChangesComparison({interactive=false}:{interactive?:boolean}) {
  const [after,setAfter]=useState(false);
  const panels=interactive?[after]:[false,true];
  return <figure className="combustion-visual"><figcaption>石灰水で、二酸化炭素の増加を「見える変化」に</figcaption><div className="reading-takeaway"><b>何を確かめたい？</b><p>{course.limewaterInvestigation.purpose}</p></div><p>{course.limewaterInvestigation.comparison}</p>{interactive&&<div className="button-row">{[false,true].map(v=><button type="button" className={after===v?'primary':'secondary'} aria-pressed={after===v} onClick={()=>setAfter(v)} key={String(v)}>{v?'燃えた後':'燃える前'}</button>)}</div>}
@@ -81,7 +111,7 @@ export default function CombustionCourse({onBack,onSubjects}:{onBack:()=>void;on
  const changeStep=(n:number)=>{setStep(n);scrollToPageTop()};
  return <div className="science-theme"><div className="curriculum-return"><button type="button" className="secondary" onClick={onSubjects}>← 科目を選ぶ</button><button type="button" className="secondary" onClick={onBack}>← 理科の単元一覧</button></div><div className="course-layout"><CourseNavigation subject="理科" title={course.title} selected={unit} onSelect={go} items={[{label:'Introduction',title:'この単元で学ぶこと'},...course.units.map((u,i)=>({label:`Unit ${i+1}`,title:u.title}))]}/><main className="curriculum-page fraction-lesson combustion-course"><p className="eyebrow">小学6年生 · 理科 ／ {course.domain}</p><h1>{unit===0?course.title:current.title}</h1><div className="goal-box"><div><small>{unit===0?'この単元の目標':`Unit ${unit} の目標`}</small><p>{unit===0?course.goal:current.goal}</p></div></div>
  {unit===0?<><section className="lesson-card"><p className="eyebrow">INTRODUCTION</p><h2>同じ火なのに、どうして？</h2><p>{course.introduction.question}</p><div className="combustion-pair"><Candle closed label="A：ふたで閉じたびん"/><Candle label="B：上下に通り道があるびん"/></div><p>{course.introduction.message}</p><p className="combustion-safety">{course.safety}</p><button type="button" className="primary" onClick={()=>go(1)}>Unit 1から学ぶ →</button></section><div className="unit-grid">{course.units.map((u,i)=><button type="button" className="unit-card" key={u.id} onClick={()=>go(i+1)}><span className="unit-number">UNIT {i+1}</span><h3>{u.title}</h3><p>{u.goal}</p><strong>学んでみる →</strong></button>)}</div></>:<><div className="steps">{['読んでみよう','参考','練習問題'].map((s,i)=><button type="button" className={step===i?'current':''} aria-current={step===i?'step':undefined} onClick={()=>changeStep(i)} key={s}><span>{i+1}</span>{s}</button>)}</div><section className="lesson-card" key={`${unit}:${step}`}>
- {step===0?<><h2>読んでみよう</h2>{current.text.map(p=><p key={p}>{p}</p>)}<h3>読みながら、確かめよう</h3><p>{current.activity}</p>{unit===1?<BurnLab/>:unit===2?<AirDiagram interactive/>:unit===3?<BurnLab gasMode/>:unit===4?<Changes interactive/>:<Evidence/>}<button type="button" className="primary" onClick={()=>changeStep(1)}>参考へ →</button></>:step===1?<><ScienceFurtherReading reading={current.furtherReading}><ScienceReference unitId={current.id}/>{current.id==='airflow'&&<ClosedJarReference/>}{current.id==='changes'&&<CarbonMonoxideReference/>}</ScienceFurtherReading><div className="button-row"><button type="button" className="secondary" onClick={()=>changeStep(0)}>← 読んでみように戻る</button><button type="button" className="primary" onClick={()=>changeStep(2)}>練習問題へ →</button></div></>:<Practice unit={current}/>}
+ {step===0?<><h2>読んでみよう</h2>{current.text.map(p=><p key={p}>{p}</p>)}<h3>確かめてみよう</h3><p>{current.activity}</p>{unit===1?<BurnLab/>:unit===2?<AirDiagram interactive/>:unit===3?<BurnLab gasMode/>:unit===4?<Changes interactive/>:<Evidence/>}<button type="button" className="primary" onClick={()=>changeStep(1)}>参考へ →</button></>:step===1?<><ScienceFurtherReading reading={current.furtherReading}><ScienceReference unitId={current.id}/>{current.id==='airflow'&&<ClosedJarReference/>}{current.id==='changes'&&<CarbonMonoxideReference/>}</ScienceFurtherReading><div className="button-row"><button type="button" className="secondary" onClick={()=>changeStep(0)}>← 読んでみように戻る</button><button type="button" className="primary" onClick={()=>changeStep(2)}>練習問題へ →</button></div></>:<Practice unit={current}/>}
  </section><div className="button-row"><button type="button" className="secondary" onClick={()=>go(unit-1)}>← {unit===1?'Introduction':'前のUnit'}</button><button type="button" className="primary" onClick={()=>go(unit===5?0:unit+1)}>{unit===5?'単元の案内へ':'次のUnitへ →'}</button></div><p className="combustion-safety">{course.safety}</p></>}
  <p className="source-note">回答・メモは画面内だけの一時状態です。ステップやUnitを離れると消えます。履修・成績は保存しません。</p></main></div><TeacherChat open={chat} onOpen={()=>setChat(true)} onClose={()=>setChat(false)} gradeId="grade6" subjectId="science" topic="combustion" unit={unit} title={current?.title||course.title} stage={unit===0?'overview':step===0?'reading':step===1?'reference':'assessment'} values={[]} leveled={false}/></div>;
 }

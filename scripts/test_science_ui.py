@@ -69,8 +69,28 @@ with sync_playwright() as p:
             page.get_by_role('combobox').select_option('1')
             assert page.locator('.combustion-air-grid span').count()==100
         if unit==4:
-            page.get_by_role('button',name='燃えた後',exact=True).click()
-            expect(page.locator('.cloudy')).to_be_visible()
+            progress=page.get_by_role('slider',name='燃焼と石灰水の観察の進みぐあい',exact=True)
+            readings=[]
+            for value in ['0','45','90','100']:
+                progress.fill(value)
+                readings.append([float(page.get_by_role('meter',name=label).get_attribute('aria-valuenow')) for label in ['酸素の割合','二酸化炭素の割合']]+[float(page.locator('.lime-cloud').get_attribute('opacity'))])
+            assert readings[0][0]>readings[1][0]>readings[2][0]==readings[3][0]
+            assert readings[0][1]<readings[1][1]<readings[2][1]==readings[3][1]
+            assert readings[0][2]<readings[1][2]<readings[2][2]==1
+            expect(page.get_by_role('status')).to_contain_text('火が消えました')
+            expect(page.get_by_role('button',name='燃焼を再生',exact=True)).to_be_disabled()
+            progress.fill('99')
+            page.get_by_role('button',name='燃焼を再生',exact=True).click()
+            expect(progress).to_have_value('100')
+            page.get_by_role('button',name='最初にもどす',exact=True).click()
+            expect(progress).to_have_value('0')
+            page.get_by_role('button',name='燃焼を再生',exact=True).click()
+            page.get_by_role('button',name='一時停止',exact=True).click()
+            progress.fill('45')
+            page.set_viewport_size({'width':390,'height':844})
+            assert page.evaluate('document.documentElement.scrollWidth<=window.innerWidth')
+            page.locator('.combustion-changes-animation').screenshot(path='.local/combustion-linked-animation.png')
+            page.set_viewport_size({'width':1280,'height':900})
         page.get_by_role('button',name='参考へ →',exact=True).click()
         expect(page.locator('.science-reference-page')).to_be_visible()
         page.get_by_role('button',name='練習問題へ →',exact=True).click()

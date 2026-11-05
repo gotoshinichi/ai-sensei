@@ -30,6 +30,11 @@ with sync_playwright() as p:
     for title in ['A 物質とエネルギー','B 生命','C 地球と宇宙']:
         expect(page.get_by_role('heading',name=title,exact=True)).to_be_visible()
     expect(page.locator('.domain-review-card')).to_have_count(1)
+    card=page.locator('.domain-review-card')
+    expect(card).to_have_class('science-topic domain-review-card')
+    standard=page.locator('.science-topic').first
+    assert abs(card.bounding_box()['width']-standard.bounding_box()['width'])<2
+    page.screenshot(path='.local/science-menu-review-card.png',full_page=True)
     page.locator('.domain-review-card').click()
     expect(page.locator('.course-sidebar-brand')).to_contain_text('理科')
     expect(page.locator('.unit-card')).to_have_count(4)

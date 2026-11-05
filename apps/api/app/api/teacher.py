@@ -67,7 +67,7 @@ class ScopeRequest(BaseModel):
 
 class Question(ScopeRequest):
     message: str = Field(min_length=1, max_length=500)
-    stage: Literal['overview', 'reading', 'practice', 'assessment'] = 'reading'
+    stage: Literal['overview', 'reading', 'reference', 'practice', 'assessment'] = 'reading'
     values: list[Annotated[FiniteFloat, Field(ge=0, le=12)]] | None = Field(default=None, min_length=5, max_length=5)
     leveled: bool = False
     request_id: UUID | None = None

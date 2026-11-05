@@ -43,11 +43,10 @@ with sync_playwright() as p:
     page.screenshot(path='.local/electricity-introduction.png',full_page=True)
     page.get_by_role('button',name='Unit 1から学ぶ',exact=False).click()
     for n,unit in enumerate(course['units'],1):
-        page.locator('.combustion-reference summary').first.click()
+        page.get_by_role('button',name='参考へ →',exact=True).click()
         expect(page.get_by_text(unit['reference']['text'],exact=True)).to_be_visible()
         if n in (1,2,5):
             extra=page.locator('.electric-extra-reference')
-            extra.locator('summary').click()
             if n==1:
                 expect(extra.locator('.electric-reference-card')).to_have_count(5)
                 for plant in course['extraReferences']['generate']['plants']:
@@ -86,7 +85,7 @@ with sync_playwright() as p:
             page.locator('.electric-bits').screenshot(path='.local/electricity-bits.png')
             page.locator('.electric-program-example').screenshot(path='.local/electricity-program.png')
         page.set_viewport_size({'width':1280,'height':900})
-        page.get_by_role('button',name='さわってみよう →',exact=True).click()
+        page.get_by_role('button',name='← 読んでみように戻る',exact=True).click()
         page.wait_for_function('window.scrollY < 50')
         if n==1:
             for name,slider in [('手回し発電機','ハンドルを回す速さ'),('光電池','光の強さ')]:
@@ -173,6 +172,8 @@ with sync_playwright() as p:
         assert page.locator('.electric-spin').evaluate_all("els=>els.every(e=>getComputedStyle(e).animationName==='none')")
         page.emulate_media(reduced_motion='no-preference')
         page.set_viewport_size({'width':1280,'height':900})
+        page.get_by_role('button',name='参考へ →',exact=True).click()
+        expect(page.locator('.science-reference-page')).to_be_visible()
         page.get_by_role('button',name='練習問題へ →',exact=True).click()
         page.get_by_role('button',name='答え合わせ',exact=True).click()
         expect(page.get_by_text('未回答',exact=True)).to_have_count(4)

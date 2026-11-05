@@ -41,23 +41,19 @@ with sync_playwright() as p:
     page.get_by_role('button',name='← 教材に戻る',exact=True).click()
     page.get_by_role('button',name='Unit 1から学ぶ',exact=False).click()
     for n,unit in enumerate(course['units'],1):
-        page.locator('.combustion-reference summary').click()
+        page.get_by_role('button',name='参考へ →',exact=True).click()
         expect(page.get_by_text(unit['reference']['text'],exact=True)).to_be_visible()
         if n==1:
-            expect(page.locator('.solutions-definition')).to_contain_text(course['definition'])
             expect(page.locator('.solutions-dissolved')).to_be_visible()
             expect(page.get_by_text(unit['reference']['sections'][0]['text'],exact=True)).to_be_visible()
         if n==3:
-            table=page.get_by_role('table')
-            for sample in course['samples']:expect(table).to_contain_text(sample['name'])
             expect(page.locator('.solutions-ph')).to_be_visible()
-        if n==4:expect(page.locator('.solutions-reaction')).to_contain_text(course['reaction']['words'])
         if n in (1,2,3,4,5):
             page.set_viewport_size({'width':390,'height':844})
             assert page.evaluate('document.documentElement.scrollWidth<=window.innerWidth')
             page.screenshot(path=f'.local/solutions-revised-reading-{n}.png',full_page=True)
             page.set_viewport_size({'width':1280,'height':900})
-        page.get_by_role('button',name='さわってみよう →',exact=True).click()
+        page.get_by_role('button',name='← 読んでみように戻る',exact=True).click()
         page.wait_for_function('window.scrollY < 50')
         if n==1:
             marker=page.locator('.solutions-salt-marker').first
@@ -123,6 +119,8 @@ with sync_playwright() as p:
         assert page.evaluate('document.documentElement.scrollWidth<=window.innerWidth')
         if n in (2,3,5):page.screenshot(path=f'.local/solutions-mobile-{n}.png',full_page=True)
         page.set_viewport_size({'width':1280,'height':900})
+        page.get_by_role('button',name='参考へ →',exact=True).click()
+        expect(page.locator('.science-reference-page')).to_be_visible()
         page.get_by_role('button',name='練習問題へ →',exact=True).click()
         page.get_by_role('button',name='答え合わせ',exact=True).click()
         assert page.get_by_text('未回答',exact=True).count()==len(unit['questions'])

@@ -9,11 +9,25 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from fastapi import HTTPException
 from pydantic import ValidationError
 from app.ai.context import science_course_context, build_science_instructions
-from app.api.teacher import ScopeRequest
+from app.api.teacher import ScopeRequest, Question
 from app.repositories.conversations import ConversationStore
 
 
 class ScienceTests(unittest.TestCase):
+    def test_integrated_reading_and_reference_stage(self):
+        for topic in ('combustion', 'solutions', 'lever', 'electricity'):
+            course = science_course_context(topic)
+            self.assertEqual(course['lessonFormat']['steps'], ['読んでみよう', '参考', '練習問題'])
+            for n, unit in enumerate(course['units'], 1):
+                reading = unit['furtherReading']
+                self.assertGreaterEqual(len(reading['sections']), 2)
+                self.assertTrue(all(len(s['text']) >= 70 for s in reading['sections']))
+                Question(subject_id='science', topic=topic, unit=n, stage='reference', message='参考を説明してください')
+                instructions = build_science_instructions(n, 'reference', topic)
+                self.assertIn(reading['title'], instructions)
+                self.assertNotIn('"questions"', instructions)
+
+
     def test_review_bank_scope_and_answers(self):
         bank = json.loads((Path(__file__).resolve().parents[3] / 'content/reviews/science-grade6.json').read_text(encoding='utf-8'))
         self.assertEqual(bank['subject'], 'science')

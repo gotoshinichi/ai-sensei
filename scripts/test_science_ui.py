@@ -30,17 +30,15 @@ with sync_playwright() as p:
     page.screenshot(path='.local/combustion-introduction.png',full_page=True)
     page.get_by_role('button',name='Unit 1から学ぶ').click()
     for unit in range(1,6):
+        page.get_by_role('button',name='参考へ →',exact=True).click()
         if unit==1:
-            expect(page.get_by_text(course['extinctionExplanation'],exact=True)).to_be_visible()
-            page.locator('.combustion-closed-reference summary').click()
+            expect(page.locator('.science-reference-page')).to_be_visible()
             expect(page.locator('.combustion-closed-reference')).to_contain_text('C + O₂ → CO₂')
             page.set_viewport_size({'width':390,'height':844})
             assert page.evaluate('document.documentElement.scrollWidth<=window.innerWidth')
             page.screenshot(path='.local/combustion-closed-reference.png',full_page=True)
             page.set_viewport_size({'width':1280,'height':900})
-            page.locator('.combustion-closed-reference summary').click()
         if unit==4:
-            page.locator('.combustion-co-reference summary').click()
             expect(page.locator('.combustion-co-reference')).to_contain_text('2C + O₂ → 2CO')
             expect(page.locator('.combustion-co-reference')).to_contain_text('渡しにくくなる')
             expect(page.locator('.combustion-co-reference svg')).to_have_count(4)
@@ -48,18 +46,15 @@ with sync_playwright() as p:
             assert page.evaluate('document.documentElement.scrollWidth<=window.innerWidth')
             page.screenshot(path='.local/combustion-co-reference.png',full_page=True)
             page.set_viewport_size({'width':1280,'height':900})
-            page.locator('.combustion-co-reference summary').click()
         if unit in (3,4):
             reference=page.locator('.combustion-reference').first
-            reference.locator('summary').click()
             expect(reference.get_by_text('気体になったろう ＋ 酸素 → 二酸化炭素 ＋ 水（主な生成物）' if unit==3 else '水酸化カルシウム ＋ 二酸化炭素 → 炭酸カルシウム（白い固体）＋ 水',exact=True)).to_be_visible()
             assert reference.locator('.combustion-process li').count()==(5 if unit==3 else 4)
             page.set_viewport_size({'width':390,'height':844})
             assert page.evaluate('document.documentElement.scrollWidth<=window.innerWidth')
             page.screenshot(path=f'.local/combustion-reference-{unit}.png',full_page=True)
             page.set_viewport_size({'width':1280,'height':900})
-            reference.locator('summary').click()
-        page.get_by_role('button',name='さわってみよう →',exact=True).click()
+        page.get_by_role('button',name='← 読んでみように戻る',exact=True).click()
         page.wait_for_function('window.scrollY < 50')
         if unit in (1,3):
             page.get_by_role('button',name='観察を再生',exact=True).click()
@@ -76,6 +71,8 @@ with sync_playwright() as p:
         if unit==4:
             page.get_by_role('button',name='燃えた後',exact=True).click()
             expect(page.locator('.cloudy')).to_be_visible()
+        page.get_by_role('button',name='参考へ →',exact=True).click()
+        expect(page.locator('.science-reference-page')).to_be_visible()
         page.get_by_role('button',name='練習問題へ →',exact=True).click()
         page.get_by_role('button',name='答え合わせ',exact=True).click()
         assert page.get_by_text('未回答',exact=True).count()==len(course['units'][unit-1]['questions'])
@@ -98,7 +95,6 @@ with sync_playwright() as p:
     page.get_by_role('button',name='単元の案内へ',exact=True).click()
     page.get_by_role('button',name='ユニット一覧を開く').click()
     page.get_by_role('navigation').get_by_role('button',name='Unit 2 空気は何の集まり？',exact=False).click()
-    page.get_by_role('button',name='さわってみよう →',exact=True).click()
     assert page.evaluate('document.documentElement.scrollWidth<=window.innerWidth')
     page.screenshot(path='.local/combustion-mobile.png',full_page=True)
     page.emulate_media(reduced_motion='reduce')

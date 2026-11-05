@@ -16,6 +16,8 @@ with sync_playwright() as p:
     def api(route):
         if route.request.url.endswith('/auth/me'): data={'enabled':False,'authenticated':False}
         elif route.request.url.endswith('/health'): data={'mode':'mock','chat_ready':True,'audio_ready':False}
+        elif route.request.url.endswith('/chat/open'):
+            data={'conversation_id':'00000000-0000-4000-8000-000000000001','messages':[]}
         else:
             body=route.request.post_data_json; requests.append(body)
             assert body['subject_id']=='science' and body['stage']=='assessment'

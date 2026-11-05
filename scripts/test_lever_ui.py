@@ -31,7 +31,6 @@ with sync_playwright() as p:
     for unit in course['units']:
         if unit['id']=='points': expect(page.locator('.lever-rule')).to_have_count(0)
         if unit['id']=='distance': expect(page.locator('.lever-lift')).to_contain_text('200g相当')
-        page.get_by_role('button',name='さわってみよう →',exact=True).click()
         if unit['id']=='points':
             expect(page.locator('.lever-rule')).to_have_count(0)
             expect(page.locator('.lever-calculation')).to_have_count(0)
@@ -66,6 +65,8 @@ with sync_playwright() as p:
         assert page.evaluate('document.documentElement.scrollWidth<=window.innerWidth')
         page.screenshot(path=f".local/lever-revised-{unit['id']}.png",full_page=True)
         page.set_viewport_size({'width':1280,'height':900})
+        page.get_by_role('button',name='参考へ →',exact=True).click()
+        expect(page.locator('.science-reference-page')).to_contain_text(unit['furtherReading']['title'])
         page.get_by_role('button',name='練習問題へ →',exact=True).click()
         for q,field in zip(unit['questions'],page.locator('fieldset').all()):field.get_by_role('radio').nth(q['answer']).check()
         page.get_by_role('button',name='答え合わせ',exact=True).click()

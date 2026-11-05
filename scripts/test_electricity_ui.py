@@ -56,7 +56,7 @@ with sync_playwright() as p:
                 expect(pumped.get_by_role('status')).to_contain_text('電気 → ポンプ')
                 pumped.get_by_role('button',name='使う（水を流す）',exact=True).click()
                 expect(pumped.get_by_role('status')).to_contain_text('水車の運動 → 電気')
-                expect(pumped.get_by_role('img')).to_have_attribute('aria-label',course['extraReferences']['store']['discharge'])
+                expect(pumped.get_by_role('img')).to_have_attribute('aria-label','上部貯水池の水が水車を回し、軸につながった発電機で電気をつくり、下部貯水池へ流れる')
                 pumped.get_by_role('button',name='ためる（くみ上げる）',exact=True).click()
                 expect(pumped.get_by_role('status')).to_contain_text('電気 → ポンプ')
             if n==5:
@@ -88,6 +88,7 @@ with sync_playwright() as p:
         page.get_by_role('button',name='← 読んでみように戻る',exact=True).click()
         page.wait_for_function('window.scrollY < 50')
         if n==1:
+            expect(page.locator('.electric-flow-horizontal')).to_be_visible()
             for name,slider in [('手回し発電機','ハンドルを回す速さ'),('光電池','光の強さ')]:
                 page.get_by_role('button',name=name,exact=True).click()
                 expect(page.get_by_role('button',name='さげる −',exact=True)).to_be_disabled()
@@ -103,6 +104,8 @@ with sync_playwright() as p:
                 expect(page.get_by_role('slider',name=slider)).to_have_value('2')
                 page.set_viewport_size({'width':390,'height':844})
                 assert page.evaluate('document.documentElement.scrollWidth<=window.innerWidth')
+                cells=page.locator('.electric-flow-horizontal li').all()
+                assert abs(cells[0].bounding_box()['y']-cells[2].bounding_box()['y'])<2
                 page.screenshot(path=f'.local/electricity-brightness-{slider}.png',full_page=True)
                 page.set_viewport_size({'width':1280,'height':900})
                 expect(page.get_by_role('status')).to_contain_text('明かりがついています')

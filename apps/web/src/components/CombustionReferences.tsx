@@ -26,3 +26,14 @@ export function CarbonMonoxideReference() {
  const data=course.carbonMonoxide;
  return <details open className="combustion-reference combustion-co-reference"><summary>{data.title}</summary><p>{data.intro}</p><div className="combustion-pair"><figure className="combustion-visual"><figcaption>十分に反応すると</figcaption><MoleculeReaction/><p>{data.complete}</p></figure><figure className="combustion-visual"><figcaption>不完全燃焼ではCOも生じる</figcaption><MoleculeReaction co/><p>{data.incomplete}</p></figure></div><p>{data.chemistry}</p><h3>肺で吸っても、血液が酸素を届けられなくなる</h3><div className="combustion-pair"><BloodTransport/><BloodTransport co/></div>{data.blood.map(s=><section key={s.title}><h3>{s.title}</h3><p>{s.text}</p></section>)}<p className="combustion-safety">{data.safety}</p><p className="source-note">{data.note} 色・大きさ・数の比率は実物を再現していません。</p><p className="source-note">参考：{data.sources.map((s,i)=><span key={s.url}>{i?' ／ ':''}<a href={s.url} target="_blank" rel="noreferrer">{s.title}</a></span>)}</p></details>;
 }
+
+export function AirflowReference() {
+ const data=course.airflowReference;
+ return <figure className="combustion-visual airflow-reference"><figcaption>{data.caption}</figcaption><svg viewBox="0 0 440 390" role="img" aria-label="下の入口から新しい空気が入り、ろうそくの近くで温まって上がり、上の出口から外へ出る。青は入る空気、橙は温まった空気。">
+ <path d="M105 80 V300 H335 V80" fill="#edf7fa" stroke="#759ca9" strokeWidth="6"/><path d="M105 260 v30 M335 260 v30" stroke="#edf7fa" strokeWidth="12"/>
+ <rect x="203" y="225" width="34" height="73" rx="4" fill="#e7c282"/><path d="M220 225 v-12" stroke="#455965" strokeWidth="3"/><path d="M220 215 C180 204 212 174 221 158 C222 182 250 203 220 215" fill="#ec9b42"/>
+ <path d="M20 277 H160 l-14-10 m14 10 l-14 10 M420 277 H280 l14-10 m-14 10 l14 10" stroke="#2889b1" strokeWidth="6" fill="none"/>
+ <path d="M180 247 Q165 170 192 115 V40 l-11 14 m11-14 l11 14 M260 247 Q280 170 250 115 V40 l-11 14 m11-14 l11 14" stroke="#c77b2f" strokeWidth="6" fill="none"/>
+ <text x="220" y="25" textAnchor="middle" fontSize="22">③ 上の出口</text><text x="220" y="145" textAnchor="middle" fontSize="20">② 温まって上へ</text><text x="220" y="340" textAnchor="middle" fontSize="22">① 下のすき間から入る</text><text x="220" y="375" textAnchor="middle" fontSize="18">青：新しい空気 ／ 橙：温まった空気</text>
+ </svg><ol>{data.steps.map(text=><li key={text}>{text}</li>)}</ol><p className="source-note">{data.note}</p></figure>;
+}

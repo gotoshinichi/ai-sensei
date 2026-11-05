@@ -16,8 +16,8 @@ export function GeneratorPicture({solar=false,active=false,speed=1,animate=false
  {solar?<><circle cx="65" cy="48" r="24" fill={active?'#f9cf63':'#bdcbd3'}/>{active&&[0,1,2].map(i=><path key={i} d={`M${90+i*20} 55 l30 35`} stroke="#c38a22" strokeWidth="4"/>)}<path d="M125 100 h140 l-30 65 H95 Z" fill="#47849f" stroke="#244d68" strokeWidth="3"/>{[0,1,2].map(i=><path key={i} d={`M${153+i*33} 100 l-30 65`} stroke="#b2d6e6"/>)}<path d="M110 132 h140" stroke="#b2d6e6"/></>:<><rect x="65" y="65" width="180" height="95" rx="16" fill="#d9ebf0" stroke="#49778a" strokeWidth="3"/><circle cx="155" cy="107" r="32" fill="#89b5c3"/><g className={active&&animate?'electric-spin':''} style={{transformOrigin:'155px 107px',animationDuration:`${2/Math.max(speed,1)}s`}}><path d="M155 107 L195 68" stroke="#355c6d" strokeWidth="8"/><circle cx="195" cy="68" r="10" fill="#e0a647"/></g></>}
  <text x="160" y="185" textAnchor="middle" fontSize="16" fill="#254e62">{solar?'光 → 電気':'運動 → 電気'}</text></svg>;
 }
-export function EnergyFlow({steps}:{steps:string[]}) {
- return <ol className="electric-flow">{steps.map((s,i)=><li key={`${i}-${s}`}><span>{s}</span>{i<steps.length-1&&<b aria-hidden="true">↓</b>}</li>)}</ol>;
+export function EnergyFlow({steps,horizontal=false}:{steps:string[];horizontal?:boolean}) {
+ return <ol className={horizontal?'electric-flow electric-flow-horizontal':'electric-flow'}>{steps.map((s,i)=><li key={`${i}-${s}`}><span>{s}</span>{i<steps.length-1&&<b aria-hidden="true">{horizontal?'→':'↓'}</b>}</li>)}</ol>;
 }
 export function StreetScene({dark=false,person=false,on=false}:{dark?:boolean;person?:boolean;on?:boolean}) {
  return <svg className="electric-street" viewBox="0 0 440 240" role="img" aria-label={`${dark?'夜・暗い':'昼・明るい'}、${person?'人がいる':'人がいない'}、明かりは${on?'点灯':'消灯'}`}>

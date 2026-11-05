@@ -32,6 +32,10 @@ with sync_playwright() as p:
     for unit in range(1,6):
         page.get_by_role('button',name='参考へ →',exact=True).click()
         if unit==1:
+            expect(page.locator('.airflow-reference')).to_be_visible()
+            expect(page.locator('.combustion-closed-reference')).to_have_count(0)
+            page.locator('.airflow-reference').screenshot(path='.local/airflow-reference.png')
+        if unit==3:
             expect(page.locator('.science-reference-page')).to_be_visible()
             expect(page.locator('.combustion-closed-reference')).to_contain_text('C + O₂ → CO₂')
             page.set_viewport_size({'width':390,'height':844})

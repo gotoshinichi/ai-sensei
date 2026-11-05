@@ -98,6 +98,11 @@ with sync_playwright() as p:
                     expect(page.get_by_role('slider',name=slider)).to_have_value(str(level))
                     expect(page.locator('.electric-device')).to_have_attribute('data-brightness',str(level))
                     glow.append(float(page.locator('.electric-glow').get_attribute('opacity')))
+                    if name=='光電池':
+                        expect(page.locator('.solar-scene')).to_have_attribute('data-light-level',str(level))
+                        expect(page.locator('.solar-sun')).to_have_attribute('opacity',str(level/3) if level<3 else '1')
+                        page.wait_for_timeout(700)
+                        page.locator('.electric-generator').screenshot(path=f'.local/solar-level-{level}.png')
                 assert glow[0]<glow[1]<glow[2]
                 expect(page.get_by_role('button',name='あげる ＋',exact=True)).to_be_disabled()
                 page.get_by_role('button',name='さげる −',exact=True).click()
@@ -111,6 +116,13 @@ with sync_playwright() as p:
                 expect(page.get_by_role('status')).to_contain_text('明かりがついています')
                 page.get_by_role('slider',name=slider).fill('0')
                 expect(page.get_by_role('status')).to_contain_text('消えています')
+                if name=='光電池':
+                    expect(page.locator('.solar-scene')).to_have_attribute('data-light-level','0')
+                    page.wait_for_timeout(700)
+                    page.locator('.electric-generator').screenshot(path='.local/solar-level-0.png')
+                    page.emulate_media(reduced_motion='reduce')
+                    assert page.locator('.solar-sun').evaluate("e=>getComputedStyle(e).transitionDuration==='0s'")
+                    page.emulate_media(reduced_motion='no-preference')
         if n==2:
             expect(page.get_by_role('button',name='ためた電気で点灯')).to_be_disabled()
             page.get_by_role('button',name='発電してためる（＋20）').click()

@@ -1,4 +1,19 @@
+import {useId} from 'react';
 import course from '../../../../content/courses/science-grade6-electricity/v1/course.json';
+
+function SolarScene({level,animate}:{level:number;animate:boolean}) {
+ const skyId=useId();
+ const top=['#101b39','#685c91','#80b7de','#62bce9'][level];
+ const bottom=['#263b5a','#f1b6a2','#f8ddb3','#e5f7ff'][level];
+ return <g className={animate?'solar-scene solar-scene-animated':'solar-scene'} data-light-level={level}>
+ <defs><linearGradient id={skyId} x1="0" y1="0" x2="0" y2="1"><stop className="solar-sky-top" offset="0%" stopColor={top}/><stop className="solar-sky-bottom" offset="100%" stopColor={bottom}/></linearGradient></defs>
+ <rect x="5" y="5" width="310" height="165" rx="16" fill={`url(#${skyId})`}/>
+ <g className="solar-night" opacity={1-level/3}>{[[35,32],[155,29],[185,61],[280,95]].map(([x,y])=><path key={x} d={`M${x-3} ${y} h6 M${x} ${y-3} v6`} stroke="#f1f5ff" strokeWidth="2"/>)}<path d="M270 23 A18 18 0 1 0 290 49 A21 21 0 0 1 270 23" fill="#e2eafa"/></g>
+ <g className="solar-sun" opacity={level/3} style={{transform:`translate(65px,${[125,105,72,43][level]}px)`}}><circle r="24" fill="#ffda6b"/>{[0,45,90,135,180,225,270,315].map(angle=><path key={angle} d="M0-30 v-8" stroke="#ffe6a3" strokeWidth="3" transform={`rotate(${angle})`}/>)}</g>
+ <g className="solar-rays" opacity={level/3}>{[0,1,2].map(i=><path key={i} d={`M${100+i*23} 68 l23 23 m-8-1 h8 v-8`} stroke="#ffe498" strokeWidth="4" fill="none"/>)}</g>
+ <path d="M125 100 h140 l-30 65 H95 Z" fill={['#294055','#3d5873','#467e9b','#438cae'][level]} stroke="#244d68" strokeWidth="3"/>{[0,1,2].map(i=><path key={i} d={`M${153+i*33} 100 l-30 65`} stroke="#b2d6e6"/>)}<path d="M110 132 h140" stroke="#b2d6e6"/>
+ </g>;
+}
 
 export function ElectricDevice({kind='light',on=false,animate=false,brightness=3}:{kind?:string;on?:boolean;animate?:boolean;brightness?:number}) {
  const strength=on?Math.max(1,Math.min(3,brightness)):0;
@@ -13,7 +28,7 @@ export function EnergyMeter({value,label}:{value:number;label:string}) {
 }
 export function GeneratorPicture({solar=false,active=false,speed=1,animate=false}:{solar?:boolean;active?:boolean;speed?:number;animate?:boolean}) {
  return <svg className="electric-generator" viewBox="0 0 320 190" role="img" aria-label={solar?`光電池：${active?'光を受けて発電':'暗く、発電していない'}`:`手回し発電機：${active?'回して発電':'停止'}`}>
- {solar?<><circle cx="65" cy="48" r="24" fill={active?'#f9cf63':'#bdcbd3'}/>{active&&[0,1,2].map(i=><path key={i} d={`M${90+i*20} 55 l30 35`} stroke="#c38a22" strokeWidth="4"/>)}<path d="M125 100 h140 l-30 65 H95 Z" fill="#47849f" stroke="#244d68" strokeWidth="3"/>{[0,1,2].map(i=><path key={i} d={`M${153+i*33} 100 l-30 65`} stroke="#b2d6e6"/>)}<path d="M110 132 h140" stroke="#b2d6e6"/></>:<><rect x="65" y="65" width="180" height="95" rx="16" fill="#d9ebf0" stroke="#49778a" strokeWidth="3"/><circle cx="155" cy="107" r="32" fill="#89b5c3"/><g className={active&&animate?'electric-spin':''} style={{transformOrigin:'155px 107px',animationDuration:`${2/Math.max(speed,1)}s`}}><path d="M155 107 L195 68" stroke="#355c6d" strokeWidth="8"/><circle cx="195" cy="68" r="10" fill="#e0a647"/></g></>}
+ {solar?<SolarScene level={active?Math.max(1,Math.min(3,speed)):0} animate={animate}/>:<><rect x="65" y="65" width="180" height="95" rx="16" fill="#d9ebf0" stroke="#49778a" strokeWidth="3"/><circle cx="155" cy="107" r="32" fill="#89b5c3"/><g className={active&&animate?'electric-spin':''} style={{transformOrigin:'155px 107px',animationDuration:`${2/Math.max(speed,1)}s`}}><path d="M155 107 L195 68" stroke="#355c6d" strokeWidth="8"/><circle cx="195" cy="68" r="10" fill="#e0a647"/></g></>}
  <text x="160" y="185" textAnchor="middle" fontSize="16" fill="#254e62">{solar?'光 → 電気':'運動 → 電気'}</text></svg>;
 }
 export function EnergyFlow({steps,horizontal=false}:{steps:string[];horizontal?:boolean}) {

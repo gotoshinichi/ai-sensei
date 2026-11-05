@@ -534,3 +534,8 @@
 .electric-generation-lab .combustion-time { margin: .6rem 0; }
 .electric-extra-reference .hydro-storage-diagram text { font-size: 21px; }
 .electric-extra-reference .hydro-storage-diagram { max-width: 500px; }
+
+.solar-scene-animated stop { transition: stop-color .65s ease; }
+.solar-scene-animated .solar-sun { transition: transform .65s ease, opacity .65s ease; }
+.solar-scene-animated .solar-night, .solar-scene-animated .solar-rays { transition: opacity .65s ease; }
+.solar-scene-animated > path { transition: fill .65s ease; }

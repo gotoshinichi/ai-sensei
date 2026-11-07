@@ -17,13 +17,15 @@ function Activity({unit}:{unit:Unit}){
  const [choice,setChoice]=useState(0),[revealed,setRevealed]=useState(false),[progress,setProgress]=useState(0),[playing,setPlaying]=useState(false);
  useEffect(()=>{if(!playing)return;const timer=window.setInterval(()=>setProgress(p=>Math.min(100,p+2)),80);return()=>window.clearInterval(timer)},[playing]);
  useEffect(()=>{if(progress===100)setPlaying(false)},[progress]);
- const water=unit.id==='water-path';
+ const water=unit.id==='water-path', flow=unit.id==='digestion'||unit.id==='circulation', animated=water||flow;
+ const playLabel=water?'水の動きを再生':flow?'全体の流れを再生':'結果を観察';
+ const progressLabel=water?'水の移動の進み具合':'流れの進み具合';
  return <figure className="combustion-visual life-activity"><figcaption>確かめてみよう</figcaption><p>{unit.activity.task}</p>
-  <div className="button-row">{unit.activity.options.map((o,i)=><button type="button" key={o.label} className={choice===i?'primary':'secondary'} aria-pressed={choice===i} onClick={()=>{setChoice(i);setRevealed(false);setPlaying(false);setProgress(0)}}>{o.label}</button>)}</div>
+  <div className="button-row">{unit.activity.options.map((o,i)=><button type="button" key={o.label} className={choice===i?'primary':'secondary'} aria-pressed={choice===i} onClick={()=>{setChoice(i);if(!flow){setRevealed(false);setPlaying(false);setProgress(0)}}}>{o.label}</button>)}</div>
   <LifeScene kind={unit.id} choice={choice} revealed={revealed} progress={progress} description={unit.activity.options[choice].label+'。'+(revealed?unit.activity.options[choice].result:'観察前の条件を示す模式図です。')}/>
-  <div className="button-row"><button type="button" className="primary" onClick={()=>{setRevealed(true);if(water){setProgress(0);setPlaying(true)}}}>{water?'水の動きを再生':'結果を観察'}</button>{water&&<button type="button" className="secondary" disabled={!playing} onClick={()=>setPlaying(false)}>一時停止</button>}<button type="button" className="secondary" onClick={()=>{setChoice(0);setRevealed(false);setPlaying(false);setProgress(0)}}>最初にもどす</button></div>
-  {water&&<label className="combustion-time">水の移動の進み具合：{progress}%<input type="range" aria-label="水の移動の進み具合" min="0" max="100" value={progress} onChange={e=>{setProgress(Number(e.target.value));setRevealed(true);setPlaying(false)}}/></label>}
-  <p role="status" className="reading-takeaway">{revealed?unit.activity.options[choice].result:'まず図の条件を見て予想し、「'+(water?'水の動きを再生':'結果を観察')+'」を押しましょう。'}</p>
+  <div className="button-row"><button type="button" className="primary" onClick={()=>{setRevealed(true);if(animated){setProgress(0);setPlaying(true)}}}>{playLabel}</button>{animated&&<button type="button" className="secondary" disabled={!playing} onClick={()=>setPlaying(false)}>一時停止</button>}<button type="button" className="secondary" onClick={()=>{setChoice(0);setRevealed(false);setPlaying(false);setProgress(0)}}>最初にもどす</button></div>
+  {animated&&<label className="combustion-time">{progressLabel}：{progress}%<input type="range" aria-label={progressLabel} min="0" max="100" value={progress} onChange={e=>{setProgress(Number(e.target.value));setRevealed(true);setPlaying(false)}}/></label>}
+  <p role="status" className="reading-takeaway">{revealed?unit.activity.options[choice].result:'まず図の条件を見て予想し、「'+playLabel+'」を押しましょう。'}</p>
   <p className="source-note">{unit.activity.note}</p>
  </figure>;
 }

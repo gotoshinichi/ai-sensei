@@ -1,4 +1,5 @@
 import {useId} from 'react';
+import BodyFlowDiagram from './BodyFlowDiagram';
 import PlantWaterDiagram from './PlantWaterDiagram';
 
 /** Original, schematic vector illustrations; text labels are provided by callers. */
@@ -35,6 +36,7 @@ function Label({x,y,children}:{x:number;y:number;children:React.ReactNode}){retu
 export default function LifeScene({kind,choice=0,revealed=true,progress=100,description}:{kind:string;choice?:number;revealed?:boolean;progress?:number;description?:string}){
  const marker=useId();
  if(kind==='water-path')return <PlantWaterDiagram choice={choice} progress={progress} revealed={revealed} description={description}/>;
+ if(kind==='digestion'||kind==='circulation')return <BodyFlowDiagram kind={kind} choice={choice} progress={progress} revealed={revealed} description={description}/>;
  const active=revealed?choice:-1;
  const arrow=(d:string,color='#448fa4')=><path d={d} fill="none" stroke={color} strokeWidth="4" markerEnd={`url(#${marker})`}/>;
  let drawing:React.ReactNode;
@@ -50,15 +52,11 @@ export default function LifeScene({kind,choice=0,revealed=true,progress=100,desc
   </>;
  }else if(kind==='breathing'){
   drawing=<><g style={{transform:`translate(200px,170px) scale(${choice===0?1.06:.94}) translate(-200px,-170px)`,transition:'transform .6s ease'}}><Icon kind="lungs" x={95} y={65} size={210}/></g><Label x={220} y={30}>{choice===0?'吸う空気':'吐く空気'}</Label>{revealed&&arrow(choice===0?'M200 35 V100':'M235 100 V35')}<Label x={220} y={292}>肺で気体を交換</Label><Label x={220} y={326}>酸素：{choice===0?'約21%':'約16%'} ／ CO₂：{choice===0?'約0.04%':'約4%'}</Label></>;
- }else if(kind==='digestion'){
-  drawing=<><path d="M165 28 Q220 5 275 28 L312 110 V290 H128 V110Z" fill="#f4e8da" stroke="#c0a995" strokeWidth="2"/><path d="M220 48 V120 Q284 106 273 161 Q235 184 214 157" stroke="#c88c8d" strokeWidth="15" fill="none"/><path d="M180 198 Q260 165 262 205 Q260 228 179 222 Q150 249 260 247" fill="none" stroke="#d8a185" strokeWidth="12"/><path d="M157 275 V188 Q157 172 178 172 H285 V278 H232 V304" fill="none" stroke="#ae8d7a" strokeWidth="12"/>{[[220,48],[252,139],[218,220],[285,253]].map(([x,y],i)=><circle key={i} cx={x} cy={y} r="12" fill={active===i?'#d8ac42':'#ffffff'} stroke="#8a695c" strokeWidth="3"/>)}<Label x={75} y={52}>口</Label><Label x={75} y={106}>食道</Label><Label x={350} y={145}>胃</Label><Label x={65} y={220}>小腸</Label><Label x={350} y={258}>大腸</Label><Label x={220} y={338}>肛門へ ↓</Label><path d="M98 48 H205 M103 101 H208 M275 139 H320 M98 218 H195 M298 251 H320" stroke="#8d9d9b" fill="none"/></>;
- }else if(kind==='circulation'){
-  drawing=<><Icon kind="heart" x={180} y={125}/><Label x={220} y={225}>心臓</Label><Icon kind="lungs" x={180} y={5}/><Label x={220} y={108}>肺</Label><Icon kind={choice===2?'kidney':'cell'} x={180} y={250}/><Label x={220} y={348}>{choice===2?'腎臓（全身の一部）':'全身の細胞'}</Label>{arrow('M180 170 C95 170 95 50 180 50','#628db6')}{arrow('M260 50 C345 50 345 170 260 170','#bc7776')}{arrow('M265 190 C345 190 345 293 270 293','#bc7776')}{arrow('M172 293 C95 293 95 190 175 190','#628db6')}<Label x={60} y={150}>肺へ</Label><Label x={380} y={155}>心臓へ</Label><Label x={375} y={262}>全身へ</Label><Label x={65} y={262}>心臓へ</Label>{revealed&&<circle cx={choice===0?125:315} cy={choice===0?75:265} r="10" fill="#e0b64c"/>}</>;
  }else if(kind==='animal-bodies'){
   drawing=<><Icon kind={['lungs','fish','bug','lungs'][choice]} x={125} y={80} size={190}/><Label x={220} y={40}>{['人の肺','魚のえら','昆虫の気管','クジラの肺'][choice]}</Label>{revealed&&<>{arrow('M50 170 H135')}<Label x={85} y={135}>{choice===1?'水':'空気'}</Label>{arrow('M310 170 H390')}<Label x={220} y={310}>{choice===2?'気門 → 気管 → 体の各部分':'薄い壁を通して酸素が血液へ'}</Label></>}</>;
  }else if(kind==='food-web'){
   const nodes=[['leaf',20,130,'草'],['bug',170,130,'バッタ'],['frog',330,25,'カエル'],['bird',330,230,'鳥']] as const;
-  drawing=<>{nodes.map(([k,x,y,label])=><g key={k} opacity={revealed&&choice===2&&k==='leaf'?.25:1}><Icon kind={k} x={x} y={y}/><Label x={x+40} y={y+98}>{label}</Label></g>)}{arrow('M105 170 H167')}{arrow('M250 160 L325 80',choice===1?'#b5c5c4':'#448fa4')}{arrow('M250 190 L325 265',choice===0?'#b5c5c4':'#448fa4')}<Label x={220} y={25}>食べられるもの → 食べるもの</Label></>;
+  drawing=<>{nodes.map(([k,x,y,label])=><g key={k} opacity={choice===2&&k==='leaf'?.25:1}><Icon kind={k} x={x} y={y}/><Label x={x+40} y={y+98}>{label}</Label></g>)}{choice===2?<><g className="food-web-reduced"><path d="M110 170 H162" stroke="#c3d5d8" strokeWidth="3"/><text x="136" y="181" textAnchor="middle" fontSize="32" fill="#b56d50">×</text></g><g className="food-web-uncertain" opacity=".3">{arrow('M250 160 L325 80')}{arrow('M250 190 L325 265')}</g><text x="287" y="125" textAnchor="middle" fontSize="30" fill="#637d89">？</text><text x="287" y="230" textAnchor="middle" fontSize="30" fill="#637d89">？</text></>:<>{arrow('M105 170 H167')}{arrow('M250 160 L325 80',choice===1?'#b5c5c4':'#448fa4')}{arrow('M250 190 L325 265',choice===0?'#b5c5c4':'#448fa4')}</>}<Label x={220} y={25}>食べられるもの → 食べるもの</Label>{choice===2&&<Label x={220} y={355}>×：えさが減る ／ ？：影響を考えよう</Label>}</>;
  }else if(kind==='air-water'){
   drawing=choice===0?<><rect x="120" y="10" width="200" height="60" rx="20" fill="#e0eff3"/><Label x={220} y={45}>空気：酸素・CO₂</Label><Icon kind="leaf" x={30} y={180}/><Icon kind="frog" x={330} y={180}/><Label x={70} y={285}>植物</Label><Label x={370} y={285}>動物</Label>{arrow('M130 60 Q45 85 60 170')}{arrow('M100 170 Q140 105 180 78')}{arrow('M300 75 Q350 105 355 170')}{arrow('M390 170 Q420 75 325 40')}<Label x={220} y={130}>光合成：CO₂を使い</Label><Label x={220} y={157}>酸素を出す</Label><Label x={220} y={325}>呼吸：どちらも酸素を使い</Label><Label x={220} y={350}>CO₂を出す</Label></>:<><Icon kind="cloud" x={180} y={5}/><Icon kind="leaf" x={45} y={175}/><Icon kind="pond" x={310} y={175}/><Label x={220} y={110}>雲・雨</Label><Label x={85} y={285}>土・植物</Label><Label x={350} y={285}>川・海</Label>{arrow('M170 70 Q75 65 80 170')}{arrow('M355 170 Q350 65 270 70')}{arrow('M135 220 H300')}{arrow('M120 170 L180 108')}<Label x={220} y={325}>蒸発・雨・吸収・蒸散で移動</Label></>;
  }else if(kind==='decomposers'){

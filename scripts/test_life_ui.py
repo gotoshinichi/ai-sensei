@@ -33,15 +33,32 @@ with sync_playwright() as p:
             lab=page.locator('.life-activity')
             for i,option in enumerate(unit['activity']['options']):
                 lab.get_by_role('button',name=option['label'],exact=True).click()
-                expect(lab.get_by_role('status')).to_contain_text('予想')
+                if unit['id'] not in ['digestion','circulation']: expect(lab.get_by_role('status')).to_contain_text('予想')
                 if unit['id']=='water-path':
                     for j,part in enumerate(['root','stem','leaf']):
                         expect(lab.locator(f'[data-water-part="{part}"]')).to_have_attribute('stroke','#43add6' if i==j else '#b2dfef')
                     expect(lab.locator('[data-water-part="root"] > path')).to_have_count(3)
                     expect(lab.locator('.plant-water-section')).to_have_attribute('data-section',['root','stem','leaf'][i])
 
-                lab.get_by_role('button',name='水の動きを再生' if unit['id']=='water-path' else '結果を観察',exact=True).click()
+                lab.get_by_role('button',name='水の動きを再生' if unit['id']=='water-path' else '全体の流れを再生' if unit['id'] in ['digestion','circulation'] else '結果を観察',exact=True).click()
                 expect(lab.get_by_role('status')).to_have_text(option['result'])
+                if unit['id'] in ['digestion','circulation']:
+                    lab.get_by_role('button',name='一時停止',exact=True).click()
+                    slider=lab.get_by_role('slider',name='流れの進み具合')
+                    slider.fill('25')
+                    before=lab.locator('.body-flow-dot').evaluate_all('(els)=>els.map(e=>[e.getAttribute("cx"),e.getAttribute("cy")])')
+                    slider.fill('75')
+                    after=lab.locator('.body-flow-dot').evaluate_all('(els)=>els.map(e=>[e.getAttribute("cx"),e.getAttribute("cy")])')
+                    assert before!=after
+                    attr='data-organ' if unit['id']=='digestion' else 'data-route'
+                    expect(lab.locator(f'[{attr}="{i}"]')).to_have_attribute('data-selected','true')
+                    page.set_viewport_size({'width':390,'height':844})
+                    lab.locator('.body-flow-diagram').screenshot(path=f'.local/body-flow-{unit["id"]}-{i}.png')
+                    page.set_viewport_size({'width':1280,'height':900})
+                if unit['id']=='food-web' and i==2:
+                    expect(lab.locator('.food-web-reduced')).to_contain_text('×')
+                    expect(lab.locator('.food-web-uncertain')).to_have_attribute('opacity','.3')
+                    expect(lab.locator('svg text').filter(has_text='？')).to_have_count(3)
                 if unit['id']=='water-path':
                     lab.get_by_role('button',name='一時停止',exact=True).click()
                     lab.get_by_role('slider').fill('50')

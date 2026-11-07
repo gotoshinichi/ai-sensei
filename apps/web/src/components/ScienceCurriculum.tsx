@@ -9,6 +9,7 @@ import {scienceReviewDomains} from '../lib/domainReview';
 import CombustionCourse from './CombustionCourse';
 import ElectricityCourse from './ElectricityCourse';
 import LeverCourse from './LeverCourse';
+import LifeCourse,{lifeCourses,type LifeTopic} from './LifeCourse';
 import SolutionsCourse from './SolutionsCourse';
 
 const source='https://ja.wikibooks.org/wiki/小学校理科/参考書6学年';
@@ -29,7 +30,8 @@ export default function ScienceCurriculum({onBack}:{onBack:()=>void}){
  const [selected,setSelected]=useState<string|null>(null);
  const current=topics.find(t=>t.id===selected);
  const select=(id:string|null)=>{setSelected(id);scrollToPageTop()};
- if(selected==='review-A')return <div className="science-theme"><div className="curriculum-return"><button type="button" className="secondary" onClick={onBack}>← 科目を選ぶ</button><button type="button" className="secondary" onClick={()=>select(null)}>← 理科の単元一覧</button></div><DomainReview domain="A" subject="science"/></div>;
+ if(selected&&selected in lifeCourses)return <LifeCourse key={selected} topic={selected as LifeTopic} onBack={()=>select(null)} onSubjects={onBack}/>;
+ if(selected==='review-A'||selected==='review-B')return <div className="science-theme"><div className="curriculum-return"><button type="button" className="secondary" onClick={onBack}>← 科目を選ぶ</button><button type="button" className="secondary" onClick={()=>select(null)}>← 理科の単元一覧</button></div><DomainReview domain={selected==='review-A'?'A':'B'} subject="science"/></div>;
  if(selected==='electricity')return <ElectricityCourse onBack={()=>select(null)} onSubjects={onBack}/>;
  if(selected==='lever')return <LeverCourse onBack={()=>select(null)} onSubjects={onBack}/>;
  if(selected==='solutions')return <SolutionsCourse onBack={()=>select(null)} onSubjects={onBack}/>;
@@ -49,8 +51,8 @@ export default function ScienceCurriculum({onBack}:{onBack:()=>void}){
    </section>:<>
     <p className="eyebrow">小学6年生 · 理科</p><h1>自然の「なぜ？」を、見つけよう。</h1>
     <p>観察して、予想して、確かめる。身近なふしぎから、世界のしくみを探ろう。</p>
-    <div className="science-banner"><FlaskConical size={32} aria-hidden="true"/><div><strong>学びたい単元を選ぼう</strong><p>「物の燃え方と空気」「水よう液の性質」「てこのはたらき」「電気の利用」は、図やアニメーションで学べます。ほかの単元は案内を公開中です。</p></div><span>10の単元</span></div>
-    {['A 物質とエネルギー','B 生命','C 地球と宇宙'].map(group=><section key={group}><h2>{group}</h2><div className="science-topic-grid">{topics.filter(t=>t.group===group).map(t=><button className="science-topic" key={t.id} onClick={()=>select(t.id)}><span className="science-status">{t.id==='combustion'?'授業公開中 · 5 Units':(t.id==='solutions'||t.id==='electricity')?'授業公開中 · 6 Units':t.id==='lever'?'授業公開中 · 4 Units':'単元の案内'}</span><h3>{t.title}</h3><p>{t.question}</p><strong>学ぶことを見る <ArrowRight size={15} aria-hidden="true"/></strong></button>)}{group==='A 物質とエネルギー'&&<button type="button" className="science-topic domain-review-card" onClick={()=>select('review-A')}><span className="science-status">全{scienceReviewDomains[0].questions.length}問 · 4単元の復習</span><h3>A 物質とエネルギー まとめの練習問題</h3><p>10問ずつ、単元別にも。間違えた問題を解き直そう。</p><strong>練習を始める <ArrowRight size={15} aria-hidden="true"/></strong></button>}</div></section>)}
+    <div className="science-banner"><FlaskConical size={32} aria-hidden="true"/><div><strong>学びたい単元を選ぼう</strong><p>A「物質とエネルギー」とB「生命」の8単元は、図を操作しながら学べます。C「地球と宇宙」は案内を公開中です。</p></div><span>10の単元</span></div>
+    {['A 物質とエネルギー','B 生命','C 地球と宇宙'].map(group=><section key={group}><h2>{group}</h2><div className="science-topic-grid">{topics.filter(t=>t.group===group).map(t=><button className="science-topic" key={t.id} onClick={()=>select(t.id)}><span className="science-status">{t.id==='combustion'?'授業公開中 · 5 Units':(t.id==='solutions'||t.id==='electricity')?'授業公開中 · 6 Units':t.id==='lever'||t.id in lifeCourses?'授業公開中 · 4 Units':'単元の案内'}</span><h3>{t.title}</h3><p>{t.question}</p><strong>学ぶことを見る <ArrowRight size={15} aria-hidden="true"/></strong></button>)}{scienceReviewDomains.filter(d=>d.title===group).map(d=><button key={d.id} type="button" className="science-topic domain-review-card" onClick={()=>select(`review-${d.id}`)}><span className="science-status">全{d.questions.length}問 · 4単元の復習</span><h3>{d.title} まとめの練習問題</h3><p>10問ずつ、単元別にも。間違えた問題を解き直そう。</p><strong>練習を始める <ArrowRight size={15} aria-hidden="true"/></strong></button>)}</div></section>)}
    </>}
    <p className="science-teacher-note">公開中の理科の授業から、理科のAI先生に質問できます。</p>
    <p className="science-source">単元構成の参考：<a href={source} target="_blank" rel="noreferrer">Wikibooks「小学校理科／参考書6学年」</a>。掲載項目をこのサービス向けに整理し、問いと目標は独自に作成しています。</p>

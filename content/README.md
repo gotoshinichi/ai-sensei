@@ -15,3 +15,5 @@
 小学6年生理科「物の燃え方と空気」は `courses/science-grade6-combustion/v1/course.json` に配置。画面と理科AIが同じ本文を参照します。公開の練習問題は画面で答え合わせし、AI文脈からquestionsを除外します。[教材設計](../docs/curriculum/grade6/science/README.md)を参照してください。
 
 小学6年生理科「水よう液の性質」は `courses/science-grade6-solutions/v1/course.json`。Introduction＋6 Units、参考欄・観察資料を画面とAIで共有し、正答・記述例はAI文脈から除外します。
+
+B生命は `science-grade6-plants` / `science-grade6-body` / `science-grade6-ecosystem` / `science-grade6-nature` の各 `v1/course.json`。各4 Units・16問、本文と操作・参考を共有しquestionsはAIから除外。まとめ40問は `reviews/science-grade6.json` のdomain B。[教材設計](../docs/curriculum/grade6/science/LIFE_COURSES.md)を参照。

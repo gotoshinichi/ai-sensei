@@ -31,7 +31,8 @@ docs/
 - [プロトタイプ検証記録](verification/PROTOTYPE_STATUS.md)、[AI評価記録](verification/teacher-evaluation.json)。検証日・対象版の記録であり、現在の品質保証ではない。
 - [廃止済みの旧計画](history/PROJECT_PLAN_2026-10-17.md)：現行要件として使用しない。
 
-- [小学6年生理科の構成と燃焼の教材](curriculum/grade6/science/README.md)：燃焼5 Units・水よう液6 Units、図・アニメーション、AIの公開範囲。
+- [小学6年生理科の構成](curriculum/grade6/science/README.md)：A物質とエネルギー・B生命の授業、図・操作、AIの公開範囲。
+- [B生命の教材](curriculum/grade6/science/LIFE_COURSES.md)：4単元・16 Units、本文と操作を統合、図解の参考、まとめ練習40問。
 
 ## 新しい資料の置き方
 

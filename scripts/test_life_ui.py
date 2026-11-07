@@ -1,0 +1,82 @@
+"""Life courses: 16 Units, 64 questions, all observations, references, AI scope, mobile."""
+import json, os
+from pathlib import Path
+from playwright.sync_api import sync_playwright, expect
+with sync_playwright() as p:
+    browser=p.chromium.launch(headless=True)
+    page=browser.new_page(viewport={'width':1280,'height':900})
+    errors=[];requests=[]
+    page.on('pageerror',lambda e:errors.append(str(e)))
+    def api(route):
+        if route.request.url.endswith('/auth/me'): data={'enabled':False,'authenticated':False}
+        elif route.request.url.endswith('/health'): data={'mode':'mock','chat_ready':True,'audio_ready':False}
+        elif route.request.url.endswith('/chat/open'): data={'conversation_id':'00000000-0000-4000-8000-000000000001','messages':[]}
+        else:
+            body=route.request.post_data_json;requests.append(body)
+            assert body['subject_id']=='science' and body['stage']=='reference'
+            assert 'values' not in body
+            data={'conversation_id':'00000000-0000-4000-8000-000000000001','answer':'図の矢印と器官の役割を比べましょう。','response_id':'00000000-0000-4000-8000-000000000002'}
+        route.fulfill(status=200,content_type='application/json',body=json.dumps(data))
+    page.route('**/api/**',api)
+    page.goto(os.environ.get('SCIENCE_TEST_URL','http://127.0.0.1:3101'))
+    page.get_by_role('button',name='理科の単元を選ぶ',exact=False).click()
+    for topic in ['plants','body','ecosystem','nature']:
+        course=json.loads(Path(f'content/courses/science-grade6-{topic}/v1/course.json').read_text(encoding='utf-8'))
+        card=page.locator('.science-topic').filter(has_text=course['title'])
+        expect(card).to_contain_text('4 Units');card.click()
+        expect(page.locator('.unit-card')).to_have_count(4)
+        expect(page.locator('.course-sidebar-brand')).to_contain_text('理科')
+        page.get_by_role('button',name='Unit 1から学ぶ',exact=False).click()
+        for n,unit in enumerate(course['units'],1):
+            expect(page.locator('h1')).to_have_text(unit['title'])
+            expect(page.locator('.steps button')).to_have_count(3)
+            lab=page.locator('.life-activity')
+            for i,option in enumerate(unit['activity']['options']):
+                lab.get_by_role('button',name=option['label'],exact=True).click()
+                expect(lab.get_by_role('status')).to_contain_text('予想')
+                lab.get_by_role('button',name='水の動きを再生' if unit['id']=='water-path' else '結果を観察',exact=True).click()
+                expect(lab.get_by_role('status')).to_have_text(option['result'])
+                if unit['id']=='water-path':
+                    lab.get_by_role('button',name='一時停止',exact=True).click()
+                    lab.get_by_role('slider').fill('50')
+                    expect(lab.get_by_role('slider')).to_have_value('50')
+            page.set_viewport_size({'width':390,'height':844})
+            assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'), unit['id']
+            lab.screenshot(path=f'.local/life-{topic}-{unit["id"]}.png')
+            page.set_viewport_size({'width':1280,'height':900})
+            lab.get_by_role('button',name='最初にもどす',exact=True).click()
+            expect(lab.get_by_role('status')).to_contain_text('予想')
+            page.get_by_role('button',name='参考へ →',exact=True).click()
+            expect(page.locator('.life-reference')).to_contain_text(unit['furtherReading']['title'])
+            expect(page.locator('.life-reference svg')).to_have_count(5)
+            if n==1:
+                page.get_by_role('button',name='先生に聞く',exact=False).click()
+                page.get_by_label('先生への質問（音声の認識結果も確認できます）').fill('この参考のしくみを教えてください。')
+                page.get_by_role('button',name='質問を送る',exact=True).click()
+                expect(page.get_by_text('図の矢印と器官の役割を比べましょう。',exact=True)).to_be_visible()
+                assert requests[-1]['topic']==topic and requests[-1]['unit']==1
+                assert unit['questions'][0]['prompt'] not in json.dumps(requests[-1],ensure_ascii=False)
+                page.get_by_role('button',name='チャットを閉じる').click()
+            page.set_viewport_size({'width':390,'height':844})
+            assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+            page.locator('.life-reference').screenshot(path=f'.local/life-reference-{topic}-{unit["id"]}.png')
+            page.set_viewport_size({'width':1280,'height':900})
+            page.get_by_role('button',name='練習問題へ →',exact=True).click()
+            page.get_by_role('button',name='答え合わせ',exact=True).click()
+            expect(page.get_by_text('未回答です',exact=True)).to_have_count(4)
+            for q,field in zip(unit['questions'],page.locator('fieldset').all()):field.get_by_role('radio').nth(q['answer']).check()
+            page.get_by_role('button',name='答え合わせ',exact=True).click()
+            expect(page.get_by_text('正解です',exact=True)).to_have_count(4)
+            page.get_by_role('button',name='もう一度解く',exact=True).click()
+            expect(page.locator('input:checked')).to_have_count(0)
+            if n<4:page.get_by_role('button',name='次のUnitへ →',exact=True).click()
+            else:
+                page.get_by_label('自分の説明').fill('図の観察から考えました。')
+                page.get_by_role('button',name='見直すポイント',exact=True).click()
+                expect(page.get_by_text('図や観察のどの事実を根拠にしたか書けましたか。',exact=True)).to_be_visible()
+                page.get_by_role('button',name='単元の案内へ',exact=True).click()
+                expect(page.locator('.unit-card')).to_have_count(4)
+        page.get_by_role('button',name='← 理科の単元一覧',exact=True).click()
+    assert not errors,errors
+    browser.close()
+    print('PASS: B life 4 courses / 16 Units / 64 questions, all observations and references, AI scope and mobile')

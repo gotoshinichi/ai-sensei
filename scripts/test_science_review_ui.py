@@ -3,7 +3,8 @@ import json
 import os
 from pathlib import Path
 from playwright.sync_api import sync_playwright, expect
-bank=json.loads(Path('content/reviews/science-grade6.json').read_text(encoding='utf-8'))['domains'][0]
+domain=os.environ.get('SCIENCE_REVIEW_DOMAIN','A')
+bank=next(d for d in json.loads(Path('content/reviews/science-grade6.json').read_text(encoding='utf-8'))['domains'] if d['id']==domain)
 questions=bank['questions']
 categories=list(dict.fromkeys(q['category'] for q in questions))
 buckets={c:[q for q in questions if q['category']==c] for c in categories}
@@ -29,13 +30,13 @@ with sync_playwright() as p:
     page.get_by_role('button',name='理科の単元を選ぶ',exact=False).click()
     for title in ['A 物質とエネルギー','B 生命','C 地球と宇宙']:
         expect(page.get_by_role('heading',name=title,exact=True)).to_be_visible()
-    expect(page.locator('.domain-review-card')).to_have_count(1)
-    card=page.locator('.domain-review-card')
+    expect(page.locator('.domain-review-card')).to_have_count(2)
+    card=page.locator('.domain-review-card').filter(has_text=bank['title'])
     expect(card).to_have_class('science-topic domain-review-card')
     standard=page.locator('.science-topic').first
     assert abs(card.bounding_box()['width']-standard.bounding_box()['width'])<2
     page.screenshot(path='.local/science-menu-review-card.png',full_page=True)
-    page.locator('.domain-review-card').click()
+    page.locator('.domain-review-card').filter(has_text=bank['title']).click()
     expect(page.locator('.course-sidebar-brand')).to_contain_text('理科')
     expect(page.locator('.unit-card')).to_have_count(4)
     page.locator('.unit-card').first.click()
@@ -86,10 +87,10 @@ with sync_playwright() as p:
     page.get_by_role('button',name='練習の案内へ',exact=True).click()
     page.screenshot(path='.local/science-review-introduction.png',full_page=True)
     page.get_by_role('button',name='← 理科の単元一覧',exact=True).click()
-    page.locator('.domain-review-card').click()
+    page.locator('.domain-review-card').filter(has_text=bank['title']).click()
     expect(page.get_by_role('combobox')).to_have_value('all')
     page.locator('.unit-card').first.click()
     expect(page.locator('input[type=radio]:checked')).to_have_count(0)
     assert not errors,errors
     browser.close()
-    print('PASS: science A 40 questions, mixed/topic sets, grading/retry/persistence/reset, scoped AI, mobile')
+    print(f'PASS: science {domain} 40 questions, mixed/topic sets, grading/retry/persistence/reset, scoped AI, mobile')

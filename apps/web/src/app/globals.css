@@ -539,3 +539,23 @@
 .solar-scene-animated .solar-sun { transition: transform .65s ease, opacity .65s ease; }
 .solar-scene-animated .solar-night, .solar-scene-animated .solar-rays { transition: opacity .65s ease; }
 .solar-scene-animated > path { transition: fill .65s ease; }
+/* Life courses use the shared science layout; illustrations stay next to their controls. */
+.life-scene { display:block; width:100%; max-width:580px; margin:12px auto; height:auto; }
+.life-activity .button-row { margin:12px 0; }
+.life-reference-detail { display:flex; align-items:flex-start; gap:20px; }
+.life-reference-detail > svg { flex:0 0 110px; width:110px; height:110px; margin-top:8px; }
+.life-reference-detail > p { flex:1; min-width:0; }
+.life-reference-flow { list-style:none; padding:0; margin:0; }
+.life-reference-flow li { display:grid; grid-template-columns:100px 1fr; align-items:center; gap:12px; }
+.life-reference-flow svg { width:100px; height:100px; }
+.life-reference-flow li > span { grid-column:1 / -1; text-align:center; color:#4d8690; font-size:25px; }
+.life-reference-flow p { margin:6px 0; }
+.life-intro-art { display:flex; align-items:center; gap:20px; margin:20px 0; }
+.life-intro-art svg { width:140px; flex:0 0 140px; }
+@media (max-width:600px) {
+ .life-reference-detail { display:block; }
+ .life-reference-detail > svg { display:block; margin:12px auto; }
+ .life-reference-flow li { grid-template-columns:70px 1fr; }
+ .life-reference-flow svg { width:70px; height:70px; }
+ .life-intro-art svg { width:90px; flex-basis:90px; }
+}

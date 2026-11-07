@@ -60,7 +60,7 @@ class ScopeRequest(BaseModel):
         if self.topic == 'ratio':
             unit = 6 if unit == 7 else 7 if unit == 6 else unit
         if self.topic == 'lever':
-            unit = 3 if unit == 2 else 2 if unit == 3 else unit
+            unit = {0: 0, 1: 1, 2: 3, 3: 4, 4: 5}[unit]
         if self.topic == 'circle':
             unit = 6 if unit == 2 else unit - 1 if unit >= 3 else unit
         return unit + {'statistics': 0, 'fractions': 300, 'curriculum': 200, 'mixed': 400, 'expressions': 500, 'proportion': 600, 'ratio': 700, 'equations': 800, 'scaling': 900, 'symmetry': 1000, 'circle': 1100, 'volume': 1200, 'estimation': 1300, 'inquiry': 1400, 'probability': 1500, 'combustion': 1600, 'solutions': 1700, 'lever': 1800, 'electricity': 1900}[self.topic]

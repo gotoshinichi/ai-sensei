@@ -76,20 +76,20 @@ class ScienceTests(unittest.TestCase):
 
     def test_lever_scope_and_content(self):
         course = science_course_context('lever')
-        self.assertEqual([u['id'] for u in course['units']][:3], ['points', 'balance', 'distance'])
-        for unit,stable,legacy in [(2,'balance',1803),(3,'distance',1802)]:
+        self.assertEqual([u['id'] for u in course['units']], ['points', 'balance', 'tools', 'explain'])
+        for unit,stable,legacy in [(2,'balance',1803),(3,'tools',1804),(4,'explain',1805)]:
             scope = ScopeRequest(subject_id='science',topic='lever',unit=unit)
             self.assertEqual(scope.scope()[-1], stable)
             self.assertEqual(scope.legacy_unit(), legacy)
-        self.assertEqual(len(course['units']), 5)
-        for unit in range(6):
+        self.assertEqual(len(course['units']), 4)
+        for unit in range(5):
             scope = ScopeRequest(subject_id='science', topic='lever', unit=unit)
             self.assertEqual(scope.scope()[2], 'lever')
             self.assertNotIn('"questions"', build_science_instructions(unit, 'assessment', 'lever'))
         with self.assertRaises(ValidationError):
-            ScopeRequest(subject_id='science', topic='lever', unit=6)
+            ScopeRequest(subject_id='science', topic='lever', unit=5)
         for unit in course['units']:
-            self.assertEqual(len(unit['questions']), 4)
+            self.assertEqual(len(unit['questions']), 8 if unit['id'] == 'balance' else 4)
             for q in unit['questions']:
                 self.assertEqual(len(set(q['choices'])), 4)
                 self.assertIn(q['answer'], range(4))

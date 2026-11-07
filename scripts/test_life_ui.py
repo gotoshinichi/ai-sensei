@@ -34,12 +34,21 @@ with sync_playwright() as p:
             for i,option in enumerate(unit['activity']['options']):
                 lab.get_by_role('button',name=option['label'],exact=True).click()
                 expect(lab.get_by_role('status')).to_contain_text('予想')
+                if unit['id']=='water-path':
+                    for j,part in enumerate(['root','stem','leaf']):
+                        expect(lab.locator(f'[data-water-part="{part}"]')).to_have_attribute('stroke','#43add6' if i==j else '#b2dfef')
+                    expect(lab.locator('[data-water-part="root"] > path')).to_have_count(3)
+                    expect(lab.locator('.plant-water-section')).to_have_attribute('data-section',['root','stem','leaf'][i])
+
                 lab.get_by_role('button',name='水の動きを再生' if unit['id']=='water-path' else '結果を観察',exact=True).click()
                 expect(lab.get_by_role('status')).to_have_text(option['result'])
                 if unit['id']=='water-path':
                     lab.get_by_role('button',name='一時停止',exact=True).click()
                     lab.get_by_role('slider').fill('50')
                     expect(lab.get_by_role('slider')).to_have_value('50')
+                    page.set_viewport_size({'width':390,'height':844})
+                    lab.locator('.plant-water-diagram').screenshot(path=f'.local/plant-water-{i}.png')
+                    page.set_viewport_size({'width':1280,'height':900})
             page.set_viewport_size({'width':390,'height':844})
             assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'), unit['id']
             lab.screenshot(path=f'.local/life-{topic}-{unit["id"]}.png')
@@ -49,6 +58,10 @@ with sync_playwright() as p:
             page.get_by_role('button',name='参考へ →',exact=True).click()
             expect(page.locator('.life-reference')).to_contain_text(unit['furtherReading']['title'])
             expect(page.locator('.life-reference svg')).to_have_count(5)
+            if unit['id']=='water-path':
+                assert page.locator('.life-reference-flow li').nth(0).locator('[stroke="#43add6"]').count()>0
+                assert page.locator('.life-reference-flow li').nth(2).locator('[stroke="#43add6"]').count()>0
+
             if n==1:
                 page.get_by_role('button',name='先生に聞く',exact=False).click()
                 page.get_by_label('先生への質問（音声の認識結果も確認できます）').fill('この参考のしくみを教えてください。')

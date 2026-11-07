@@ -1,9 +1,10 @@
 import {useId} from 'react';
+import PlantWaterDiagram from './PlantWaterDiagram';
 
 /** Original, schematic vector illustrations; text labels are provided by callers. */
-export function LifeGlyph({kind}:{kind:string}) {
+export function LifeGlyph({kind,waterPath=false}:{kind:string;waterPath?:boolean}) {
  const green='#54986c',blue='#478fa8',ink='#36576a',gold='#dca944';
- if(['leaf','tree','root','stem','seed'].includes(kind))return <g><path d="M50 85 V28 M50 59 Q20 62 20 30 Q50 25 50 59 M50 44 Q80 47 80 16 Q50 12 50 44" fill={green} stroke="#326744" strokeWidth="3"/>{kind==='root'?<path d="M50 80 l-20 15 m20-15 l20 15 m-20-15 v18" stroke="#936c42" strokeWidth="4"/>:kind==='seed'?<><ellipse cx="32" cy="85" rx="15" ry="10" fill={gold}/><ellipse cx="68" cy="85" rx="15" ry="10" fill={gold}/></>:<path d="M28 91 H72" stroke="#936c42" strokeWidth="3"/>}{kind==='stem'&&<path d="M50 80 V24" stroke={blue} strokeWidth="5"/>}</g>;
+ if(['leaf','tree','root','stem','seed'].includes(kind))return <g><path d="M50 85 V28 M50 59 Q20 62 20 30 Q50 25 50 59 M50 44 Q80 47 80 16 Q50 12 50 44" fill={green} stroke="#326744" strokeWidth="3"/>{kind==='root'?<path d="M50 80 l-20 15 m20-15 l20 15 m-20-15 v18" stroke={waterPath?'#43add6':'#936c42'} strokeWidth="4"/>:kind==='seed'?<><ellipse cx="32" cy="85" rx="15" ry="10" fill={gold}/><ellipse cx="68" cy="85" rx="15" ry="10" fill={gold}/></>:<path d="M28 91 H72" stroke="#936c42" strokeWidth="3"/>}{waterPath&&kind==='leaf'&&<g fill="none" stroke="#43add6" strokeWidth="2.5"><path d="M50 59 L25 34 M50 44 L74 20 M37 46 H28 M37 46 V35 M62 32 V22 M62 32 H74"/></g>}{kind==='stem'&&<path d="M50 80 V24" stroke={blue} strokeWidth="5"/>}</g>;
  if(kind==='sun')return <g stroke={gold} strokeWidth="4"><circle cx="50" cy="50" r="22" fill="#f9d66e"/>{Array.from({length:8},(_,i)=><path key={i} d="M50 9 v10" transform={`rotate(${i*45} 50 50)`}/>)}</g>;
  if(kind==='lungs')return <g><path d="M50 8 V40 M50 30 L32 49 M50 30 L68 49" stroke={ink} strokeWidth="7" fill="none"/><path d="M39 33 Q12 40 12 78 Q17 94 40 81Z M61 33 Q88 40 88 78 Q83 94 60 81Z" fill="#edb6ae" stroke="#b26c69" strokeWidth="3"/>{[25,75].map(x=><g key={x}><circle cx={x} cy="65" r="6" fill="#fff2dd"/><circle cx={x+8} cy="72" r="6" fill="#fff2dd"/><circle cx={x-3} cy="77" r="6" fill="#fff2dd"/></g>)}</g>;
  if(kind==='heart')return <g><path d="M50 82 C5 55 9 14 36 24 Q50 29 50 39 Q50 20 72 22 C103 32 86 65 50 82" fill="#cc7778" stroke="#8c4c55" strokeWidth="3"/><path d="M51 40 V9 M62 38 V14" stroke={blue} strokeWidth="6"/></g>;
@@ -32,7 +33,9 @@ function Icon({kind,x,y,size=80}:{kind:string;x:number;y:number;size?:number}){r
 function Label({x,y,children}:{x:number;y:number;children:React.ReactNode}){return <text x={x} y={y} textAnchor="middle" fontSize="18" fill="#284f5b">{children}</text>}
 
 export default function LifeScene({kind,choice=0,revealed=true,progress=100,description}:{kind:string;choice?:number;revealed?:boolean;progress?:number;description?:string}){
- const marker=useId();const active=revealed?choice:-1;
+ const marker=useId();
+ if(kind==='water-path')return <PlantWaterDiagram choice={choice} progress={progress} revealed={revealed} description={description}/>;
+ const active=revealed?choice:-1;
  const arrow=(d:string,color='#448fa4')=><path d={d} fill="none" stroke={color} strokeWidth="4" markerEnd={`url(#${marker})`}/>;
  let drawing:React.ReactNode;
  if(['water-path','starch','transpiration','plant-cycle'].includes(kind)) {
@@ -40,7 +43,6 @@ export default function LifeScene({kind,choice=0,revealed=true,progress=100,desc
    <path d="M15 270 H425 V310 H15Z" fill="#eadbc1"/>
    <path d={kind==='transpiration'&&choice===1?'M220 270 V100':kind==='starch'?'M220 270 V130 M220 190 Q125 190 125 120 Q210 105 220 190':'M220 270 V100 M220 190 Q125 190 125 120 Q210 105 220 190 M220 145 Q310 145 310 65 Q230 60 220 145'} fill="#9cc77d" stroke="#50845a" strokeWidth="5"/>
    <path d="M220 270 l-50 35 m50-35 l50 35 m-50-35 v40" fill="none" stroke="#9b744b" strokeWidth="5"/>
-   {kind==='water-path'&&<><path d="M220 300 V105 M220 185 L150 145 M220 140 L285 90" stroke="#258eaa" strokeWidth="6" fill="none" opacity={revealed?1:.1}/>{revealed&&<circle cx="220" cy={300-progress*1.9} r="8" fill="#e1faff" stroke="#187c98" strokeWidth="3"/>}<Label x={80} y={65}>{['根で吸収','茎の中へ','葉脈へ'][choice]}</Label>{choice===1&&<><circle cx="75" cy="160" r="38" fill="#d3dba8"/>{[0,1,2,3,4,5].map(n=><circle key={n} cx={75+24*Math.cos(n*Math.PI/3)} cy={160+24*Math.sin(n*Math.PI/3)} r="5" fill={revealed?'#258eaa':'#9da578'}/>)}<Label x={75} y={220}>茎の切り口</Label></>}</>}
    {kind==='starch'&&<><Icon kind="sun" x={25} y={20}/>{!revealed&&choice!==1&&<path d={choice===0?'M135 125 H177 V174 H135Z':'M120 115 H215 V195 H120Z'} fill="#71818c"/>}{revealed&&<path d={choice===0?'M180 132 Q210 142 213 180 L182 170Z':'M132 128 Q202 117 212 179 Q137 178 132 128'} fill={choice===2?'#ba9653':'#615b9c'}/>}<Label x={220} y={318}>{revealed?'紙を外し、処理してから調べる':'調べる葉の光の条件を変える'}</Label><Label x={220} y={345}>{revealed?(choice===2?'青むらさき色にならない':'青むらさき色：でんぷんあり'):'紙でおおう部分を比べよう'}</Label></>}
    {kind==='transpiration'&&<><path d="M115 53 H325 V230 Q220 250 115 230Z" fill="#eff8fc" fillOpacity=".65" stroke="#75a6b6" strokeWidth="3"/>{choice===1&&<path d="M125 120 Q165 105 213 160 M230 140 Q265 105 310 65" fill="none" stroke="#eff8fc" strokeWidth="30"/>}{revealed&&Array.from({length:choice===0?13:2},(_,i)=><ellipse key={i} cx={130+(i%5)*43} cy={70+Math.floor(i/5)*50} rx="4" ry="7" fill="#78b9ce"/>)}<Label x={220} y={340}>同じ場所・時間・乾いた袋</Label></>}
    {kind==='plant-cycle'&&<><Icon kind={choice===0?'sun':'cloud'} x={20} y={12}/>{revealed&&<><Label x={88} y={128}>{choice===0?'光合成':'光合成なし'}</Label>{choice===0&&<><Label x={83} y={160}>CO₂ →</Label><Label x={80} y={194}>← 酸素</Label></>}<Label x={350} y={168}>呼吸</Label><Label x={353} y={200}>← 酸素</Label><Label x={355} y={232}>CO₂ →</Label></>}<Label x={220} y={340}>呼吸は昼も夜も続く</Label></>}

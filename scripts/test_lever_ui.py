@@ -88,6 +88,20 @@ with sync_playwright() as p:
         expect(page.locator('.science-reference-page')).to_contain_text(unit['furtherReading']['title'])
         if unit['id'] in ('balance','distance'):
             page.locator('.lever-mechanism').screenshot(path=f".local/lever-mechanism-{unit['id']}.png")
+        if unit['id']=='explain':
+            work=page.locator('.lever-work')
+            expect(work.get_by_role('status')).to_contain_text('2N × 0.30m ＝ 0.60J')
+            work.get_by_role('button',name='力点までの距離：2倍',exact=True).click()
+            expect(work.get_by_role('status')).to_contain_text('3N × 0.20m ＝ 0.60J')
+            expect(work.get_by_role('slider',name='持ち上げる高さ')).to_have_attribute('step','10')
+            work.get_by_role('slider',name='持ち上げる高さ').fill('50')
+            expect(work.get_by_role('status')).to_contain_text('3N × 0.10m ＝ 0.30J')
+            expect(work.get_by_role('status')).to_contain_text('6N × 0.05m ＝ 0.30J')
+            page.set_viewport_size({'width':390,'height':844})
+            assert page.evaluate('document.documentElement.scrollWidth<=window.innerWidth')
+            work.screenshot(path='.local/lever-work.png')
+            page.locator('.bike-work').screenshot(path='.local/bike-work.png')
+            page.set_viewport_size({'width':1280,'height':900})
         if unit['id']=='tools':
             expect(page.locator('.lever-applications')).to_contain_text('ギア')
             bike=page.locator('.lever-bike')

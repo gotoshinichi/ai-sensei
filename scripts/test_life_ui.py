@@ -72,7 +72,7 @@ with sync_playwright() as p:
             page.set_viewport_size({'width':1280,'height':900})
             lab.get_by_role('button',name='最初にもどす',exact=True).click()
             expect(lab.get_by_role('status')).to_contain_text('予想')
-            page.get_by_role('button',name='参考へ →',exact=True).click()
+            page.get_by_role('button',name='より深く学ぼうへ →',exact=True).click()
             expect(page.locator('.life-reference')).to_contain_text(unit['furtherReading']['title'])
             expect(page.locator('.life-reference svg')).to_have_count(5)
             if unit['id']=='water-path':

@@ -64,13 +64,17 @@ with sync_playwright() as p:
         assert page.evaluate('document.documentElement.scrollWidth<=window.innerWidth')
         page.screenshot(path=f".local/lever-revised-{unit['id']}.png",full_page=True)
         page.set_viewport_size({'width':1280,'height':900})
-        page.get_by_role('button',name='参考へ →',exact=True).click()
+        page.get_by_role('button',name='より深く学ぼうへ →',exact=True).click()
         expect(page.locator('.science-reference-page')).to_contain_text(unit['furtherReading']['title'])
         if unit['id'] in ('balance','distance'):
             page.locator('.lever-mechanism').screenshot(path=f".local/lever-mechanism-{unit['id']}.png")
         if unit['id']=='explain':
             expect(page.locator('.lever-energy-law')).to_contain_text('変化する前のエネルギーの合計 ＝ 変化した後のエネルギーの合計')
             expect(page.locator('.bike-work')).to_have_count(0)
+            derivation=page.locator('.lever-work-derivation')
+            expect(derivation).to_contain_text('X × A ＝ Y × B')
+            expect(derivation).to_contain_text('(Z / 360) × 2πX × A')
+            expect(derivation).to_contain_text('上下の移動距離')
             work=page.locator('.lever-work')
             for ratio,force,length in [(1,6,72),(2,3,36),(3,2,24)]:
                 work.get_by_role('button',name=f'力点までの距離：{ratio}倍',exact=True).click()
@@ -86,6 +90,7 @@ with sync_playwright() as p:
             page.set_viewport_size({'width':390,'height':844})
             assert page.evaluate('document.documentElement.scrollWidth<=window.innerWidth')
             work.screenshot(path='.local/lever-work.png')
+            derivation.locator('figure').screenshot(path='.local/lever-energy-derivation-mobile.png')
 
             page.set_viewport_size({'width':1280,'height':900})
         if unit['id']=='tools':

@@ -30,7 +30,7 @@ with sync_playwright() as p:
     page.screenshot(path='.local/combustion-introduction.png',full_page=True)
     page.get_by_role('button',name='Unit 1から学ぶ').click()
     for unit in range(1,6):
-        page.get_by_role('button',name='参考へ →',exact=True).click()
+        page.get_by_role('button',name='より深く学ぼうへ →',exact=True).click()
         if unit==1:
             expect(page.locator('.airflow-reference')).to_be_visible()
             expect(page.locator('.combustion-closed-reference')).to_have_count(0)
@@ -95,7 +95,7 @@ with sync_playwright() as p:
             assert page.evaluate('document.documentElement.scrollWidth<=window.innerWidth')
             page.locator('.combustion-changes-animation').screenshot(path='.local/combustion-linked-animation.png')
             page.set_viewport_size({'width':1280,'height':900})
-        page.get_by_role('button',name='参考へ →',exact=True).click()
+        page.get_by_role('button',name='より深く学ぼうへ →',exact=True).click()
         expect(page.locator('.science-reference-page')).to_be_visible()
         page.get_by_role('button',name='練習問題へ →',exact=True).click()
         page.get_by_role('button',name='答え合わせ',exact=True).click()

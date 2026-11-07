@@ -28,7 +28,7 @@ with sync_playwright() as p:
     page.locator('.science-topic').filter(has_text='水よう液の性質').click()
     expect(page.get_by_role('heading',name='見た目は同じ。中身はどう違う？')).to_be_visible()
     page.screenshot(path='.local/solutions-introduction.png',full_page=True)
-    page.get_by_role('button',name='参考：原子・分子の世界を見てみる',exact=True).click()
+    page.get_by_role('button',name='より深く学ぼう：原子・分子の世界を見てみる',exact=True).click()
     expect(page.get_by_role('heading',name=course['particleGuide']['title'],exact=True)).to_be_visible()
     for i,stage in enumerate(course['particleGuide']['stages']):
         page.get_by_role('button',name=stage['title'],exact=True).click()
@@ -41,7 +41,7 @@ with sync_playwright() as p:
     page.get_by_role('button',name='← 教材に戻る',exact=True).click()
     page.get_by_role('button',name='Unit 1から学ぶ',exact=False).click()
     for n,unit in enumerate(course['units'],1):
-        page.get_by_role('button',name='参考へ →',exact=True).click()
+        page.get_by_role('button',name='より深く学ぼうへ →',exact=True).click()
         expect(page.get_by_text(unit['reference']['text'],exact=True)).to_be_visible()
         if n==1:
             expect(page.locator('.solutions-dissolved')).to_be_visible()
@@ -119,7 +119,7 @@ with sync_playwright() as p:
         assert page.evaluate('document.documentElement.scrollWidth<=window.innerWidth')
         if n in (2,3,5):page.screenshot(path=f'.local/solutions-mobile-{n}.png',full_page=True)
         page.set_viewport_size({'width':1280,'height':900})
-        page.get_by_role('button',name='参考へ →',exact=True).click()
+        page.get_by_role('button',name='より深く学ぼうへ →',exact=True).click()
         expect(page.locator('.science-reference-page')).to_be_visible()
         page.get_by_role('button',name='練習問題へ →',exact=True).click()
         page.get_by_role('button',name='答え合わせ',exact=True).click()

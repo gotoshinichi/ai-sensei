@@ -43,7 +43,7 @@ with sync_playwright() as p:
     page.screenshot(path='.local/electricity-introduction.png',full_page=True)
     page.get_by_role('button',name='Unit 1から学ぶ',exact=False).click()
     for n,unit in enumerate(course['units'],1):
-        page.get_by_role('button',name='参考へ →',exact=True).click()
+        page.get_by_role('button',name='より深く学ぼうへ →',exact=True).click()
         expect(page.get_by_text(unit['reference']['text'],exact=True)).to_be_visible()
         if n in (1,2,5):
             extra=page.locator('.electric-extra-reference')
@@ -187,7 +187,7 @@ with sync_playwright() as p:
         assert page.locator('.electric-spin').evaluate_all("els=>els.every(e=>getComputedStyle(e).animationName==='none')")
         page.emulate_media(reduced_motion='no-preference')
         page.set_viewport_size({'width':1280,'height':900})
-        page.get_by_role('button',name='参考へ →',exact=True).click()
+        page.get_by_role('button',name='より深く学ぼうへ →',exact=True).click()
         expect(page.locator('.science-reference-page')).to_be_visible()
         page.get_by_role('button',name='練習問題へ →',exact=True).click()
         page.get_by_role('button',name='答え合わせ',exact=True).click()

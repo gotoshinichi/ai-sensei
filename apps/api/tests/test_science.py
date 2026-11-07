@@ -17,7 +17,7 @@ class ScienceTests(unittest.TestCase):
     def test_integrated_reading_and_reference_stage(self):
         for topic in ('combustion', 'solutions', 'lever', 'electricity', 'plants', 'body', 'ecosystem', 'nature'):
             course = science_course_context(topic)
-            self.assertEqual(course['lessonFormat']['steps'], ['読んでみよう', '参考', '練習問題'])
+            self.assertEqual(course['lessonFormat']['steps'], ['読んでみよう', 'より深く学ぼう', '練習問題'])
             for n, unit in enumerate(course['units'], 1):
                 reading = unit['furtherReading']
                 self.assertGreaterEqual(len(reading['sections']), 2)

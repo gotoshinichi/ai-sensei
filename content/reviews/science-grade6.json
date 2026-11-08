@@ -1808,7 +1808,7 @@
         {
           "id": "science-C-15",
           "topic": "moon",
-          "unit": 3,
+          "unit": 2,
           "category": "月と太陽",
           "kind": "模型",
           "prompt": "観察者とライトを固定し、球だけ位置を変えました。比べるものは？",
@@ -1827,7 +1827,7 @@
         {
           "id": "science-C-16",
           "topic": "moon",
-          "unit": 3,
+          "unit": 2,
           "category": "月と太陽",
           "kind": "模型の対応",
           "prompt": "模型で球がライトと同じ方向にあるとき、観察者側はほぼ暗い。対応するのは？",
@@ -1846,7 +1846,7 @@
         {
           "id": "science-C-17",
           "topic": "moon",
-          "unit": 3,
+          "unit": 2,
           "category": "月と太陽",
           "kind": "現象の区別",
           "prompt": "通常の満ち欠けと月食の違いは？",
@@ -1865,7 +1865,7 @@
         {
           "id": "science-C-18",
           "topic": "moon",
-          "unit": 4,
+          "unit": 3,
           "category": "月と太陽",
           "kind": "観察計画",
           "prompt": "同じ日の月の動きを調べたい。適切な記録は？",
@@ -1884,7 +1884,7 @@
         {
           "id": "science-C-19",
           "topic": "moon",
-          "unit": 4,
+          "unit": 3,
           "category": "月と太陽",
           "kind": "根拠",
           "prompt": "雨で月を観察できなかった日に、適切な記録は？",
@@ -1903,7 +1903,7 @@
         {
           "id": "science-C-20",
           "topic": "moon",
-          "unit": 4,
+          "unit": 3,
           "category": "月と太陽",
           "kind": "模型の限界",
           "prompt": "模型の球が小さく描かれていることから、実際の月の大きさを求めてよい？",

@@ -75,18 +75,18 @@ class ScienceTests(unittest.TestCase):
         for offset,topic in enumerate(('earth','moon')):
             course=science_course_context(topic)
             self.assertEqual(course['domain'],'C 地球と宇宙')
-            self.assertEqual(len(course['units']),4)
+            self.assertEqual(len(course['units']),4 if topic=='earth' else 3)
             for n,unit in enumerate(course['units'],1):
                 scope=ScopeRequest(subject_id='science',topic=topic,unit=n)
-                self.assertEqual(scope.legacy_unit(),2400+offset*100+n)
+                self.assertEqual(scope.legacy_unit(),2400+offset*100+(4 if topic=='moon' and n==3 else n))
                 self.assertEqual(scope.scope()[-1],unit['id'])
                 self.assertIn(unit['paragraphs'][0],build_science_instructions(n,'reference',topic))
                 self.assertNotIn('"questions"',build_science_instructions(n,'assessment',topic))
-                self.assertEqual(len(unit['questions']),4)
+                self.assertEqual(len(unit['questions']),8 if topic=='moon' and n==2 else 4)
                 for q in unit['questions']:
                     self.assertEqual(len(set(q['choices'])),4)
                     self.assertIn(q['answer'],range(4))
-            for changes in ({'unit':5},{'subject_id':'math'},{'grade_id':'grade5'}):
+            for changes in ({'unit':len(course['units'])+1},{'subject_id':'math'},{'grade_id':'grade5'}):
                 with self.assertRaises(ValidationError):
                     ScopeRequest(**({'subject_id':'science','topic':topic,'unit':1}|changes))
         bank=json.loads((Path(__file__).resolve().parents[3]/'content/reviews/science-grade6.json').read_text(encoding='utf-8'))

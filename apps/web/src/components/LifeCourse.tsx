@@ -5,6 +5,7 @@ import body from '../../../../content/courses/science-grade6-body/v1/course.json
 import ecosystem from '../../../../content/courses/science-grade6-ecosystem/v1/course.json';
 import earth from '../../../../content/courses/science-grade6-earth/v1/course.json';
 import moon from '../../../../content/courses/science-grade6-moon/v1/course.json';
+import EarthSpaceDeepDive from './EarthSpaceDeepDive';
 import EarthSpaceScene,{EarthGlyph,earthSpaceUnits} from './EarthSpaceIllustrations';
 import nature from '../../../../content/courses/science-grade6-nature/v1/course.json';
 import CourseNavigation from './CourseNavigation';
@@ -24,21 +25,22 @@ function Activity({unit}:{unit:Unit}){
  useEffect(()=>{if(!playing)return;const timer=window.setInterval(()=>setProgress(p=>Math.min(100,p+2)),80);return()=>window.clearInterval(timer)},[playing]);
  useEffect(()=>{if(progress===100)setPlaying(false)},[progress]);
  const direct=['decomposers','benefits','water-use','human-impact','action-plan'].includes(unit.id)||earthSpaceUnits.includes(unit.id);
- const water=unit.id==='water-path', flow=unit.id==='digestion'||unit.id==='circulation', animated=water||flow||direct;
+ const staticObservation=['strata','fossils','moon-evidence'].includes(unit.id);
+ const water=unit.id==='water-path', flow=unit.id==='digestion'||unit.id==='circulation', animated=(water||flow||direct)&&!staticObservation;
  const playLabel=water?'水の動きを再生':flow?'全体の流れを再生':'結果を観察';
  const Scene=earthSpaceUnits.includes(unit.id)?EarthSpaceScene:LifeScene;
- const progressLabel=water?'水の移動の進み具合':'流れの進み具合';
+ const progressLabel=water?'水の移動の進み具合':unit.id==='moon-light'?'光・天体の動きの進み具合':unit.id==='moon-shapes'?'選んだ月の位置まで':unit.id==='deposition'?'堆積の進み具合':unit.id==='land-change'?'大地の変化の進み具合':'流れの進み具合';
  return <figure className="combustion-visual life-activity"><figcaption>確かめてみよう</figcaption><p>{unit.activity.task}</p>
-  <div className="button-row">{unit.activity.options.map((o,i)=><button type="button" key={o.label} className={choice===i?'primary':'secondary'} aria-pressed={choice===i} onClick={()=>{setChoice(i);if(direct){setRevealed(true);const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;setProgress(reduced?100:0);setPlaying(!reduced)}else if(!flow){setRevealed(false);setPlaying(false);setProgress(0)}}}>{o.label}</button>)}</div>
-  <Scene kind={unit.id} choice={choice} revealed={revealed} progress={progress} description={unit.activity.options[choice].label+'。'+(revealed?unit.activity.options[choice].result:'観察前の条件を示す模式図です。')}/>
+  <div className="button-row">{unit.activity.options.map((o,i)=><button type="button" key={o.label} className={choice===i?'primary':'secondary'} aria-pressed={choice===i} onClick={()=>{setChoice(i);if(direct){setRevealed(true);const reduced=staticObservation||window.matchMedia('(prefers-reduced-motion: reduce)').matches;setProgress(reduced?100:0);setPlaying(!reduced)}else if(!flow){setRevealed(false);setPlaying(false);setProgress(0)}}}>{o.label}</button>)}</div>
+  <Scene kind={unit.id} choice={choice} revealed={revealed} progress={staticObservation?100:progress} description={unit.activity.options[choice].label+'。'+(revealed?unit.activity.options[choice].result:'観察前の条件を示す模式図です。')}/>
   <div className="button-row">{!direct&&<button type="button" className="primary" onClick={()=>{setRevealed(true);if(animated){setProgress(0);setPlaying(true)}}}>{playLabel}</button>}{animated&&<button type="button" className="secondary" disabled={!playing} onClick={()=>setPlaying(false)}>一時停止</button>}<button type="button" className="secondary" onClick={()=>{setChoice(0);setRevealed(false);setPlaying(false);setProgress(0)}}>最初にもどす</button></div>
   {animated&&<label className="combustion-time">{progressLabel}：{progress}%<input type="range" aria-label={progressLabel} min="0" max="100" value={progress} onChange={e=>{setProgress(Number(e.target.value));setRevealed(true);setPlaying(false)}}/></label>}
-  <p role="status" className="reading-takeaway">{revealed?unit.activity.options[choice].result:direct?'図を見て予想し、上のボタンを押すと動きが始まります。':'まず図の条件を見て予想し、「'+playLabel+'」を押しましょう。'}</p>
+  <p role="status" className="reading-takeaway">{revealed?unit.activity.options[choice].result:staticObservation?'図を見て予想し、上のボタンで観察する資料を選びましょう。':direct?'図を見て予想し、上のボタンを押すと動きが始まります。':'まず図の条件を見て予想し、「'+playLabel+'」を押しましょう。'}</p>
   <p className="source-note">{unit.activity.note}</p>
  </figure>;
 }
 
-function Reference({unit}:{unit:Unit}){const Glyph=earthSpaceUnits.includes(unit.id)?EarthGlyph:LifeGlyph;return <div className="science-reference-page life-reference"><h2>より深く学ぼう</h2><p>小さなつくりや、見えないつながりまで考えてみましょう。</p><h3>{unit.furtherReading.title}</h3>
+function Reference({unit}:{unit:Unit}){if(earthSpaceUnits.includes(unit.id))return <EarthSpaceDeepDive unit={unit}/>;const Glyph=earthSpaceUnits.includes(unit.id)?EarthGlyph:LifeGlyph;return <div className="science-reference-page life-reference"><h2>より深く学ぼう</h2><p>小さなつくりや、見えないつながりまで考えてみましょう。</p><h3>{unit.furtherReading.title}</h3>
  {unit.furtherReading.sections.map((s,i)=><section key={s.title}><h4>{s.title}</h4><div className="life-reference-detail"><svg viewBox="0 0 100 100" role="img" aria-label={s.title+'の模式図'}><Glyph kind={unit.id==='digestion'&&i===1?'liver':unit.referenceNodes[i+1].icon}/></svg><p>{s.text}</p></div></section>)}
  <figure className="combustion-visual"><figcaption>図でつなげて説明しよう</figcaption><ol className="life-reference-flow">{unit.referenceNodes.map((node,i)=><li key={node.label}><svg viewBox="0 0 100 100" role="img" aria-label={node.label}><Glyph kind={node.icon} waterPath={unit.id==='water-path'}/></svg><div><strong>{i+1}. {node.label}</strong><p>{node.detail}</p></div>{i<2&&<span aria-hidden="true">↓</span>}</li>)}</ol><p className="source-note">つくりや関係を表す模式図です。大きさや数は実物と同じではありません。</p></figure><p className="reading-takeaway">{unit.furtherReading.reflection}</p></div>}
 

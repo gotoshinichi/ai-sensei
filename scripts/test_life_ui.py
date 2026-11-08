@@ -24,14 +24,15 @@ with sync_playwright() as p:
     for topic in topics:
         course=json.loads(Path(f'content/courses/science-grade6-{topic}/v1/course.json').read_text(encoding='utf-8'))
         card=page.locator('.science-topic').filter(has_text=course['title'])
-        expect(card).to_contain_text('4 Units');card.click()
-        expect(page.locator('.unit-card')).to_have_count(4)
+        expect(card).to_contain_text(f'{len(course["units"])} Units');card.click()
+        expect(page.locator('.unit-card')).to_have_count(len(course['units']))
         expect(page.locator('.course-sidebar-brand')).to_contain_text('理科')
         page.get_by_role('button',name='Unit 1から学ぶ',exact=False).click()
         for n,unit in enumerate(course['units'],1):
             expect(page.locator('h1')).to_have_text(unit['title'])
             expect(page.locator('.steps button')).to_have_count(3)
             lab=page.locator('.life-activity')
+            static=unit['id'] in ['strata','fossils','moon-evidence']
             direct=topic in ['earth','moon'] or unit['id'] in ['decomposers','benefits','water-use','human-impact','action-plan']
             for i,option in enumerate(unit['activity']['options']):
                 lab.get_by_role('button',name=option['label'],exact=True).click()
@@ -44,7 +45,7 @@ with sync_playwright() as p:
 
                 if not direct: lab.get_by_role('button',name='水の動きを再生' if unit['id']=='water-path' else '全体の流れを再生' if unit['id'] in ['digestion','circulation'] else '結果を観察',exact=True).click()
                 expect(lab.get_by_role('status')).to_have_text(option['result'])
-                if direct:
+                if direct and not static:
                     expect(lab.get_by_role('button',name='結果を観察',exact=True)).to_have_count(0)
                     if i==0:
                         page.wait_for_function('Number(document.querySelector(".life-activity input[type=range]").value)>0')
@@ -60,6 +61,10 @@ with sync_playwright() as p:
                     assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
                     lab.screenshot(path=f'.local/inquiry-{topic}-{unit["id"]}-{i}.png')
                     page.set_viewport_size({'width':1280,'height':900})
+                if static:
+                    expect(lab.get_by_role('slider')).to_have_count(0)
+                    expect(lab.get_by_role('button',name='一時停止',exact=True)).to_have_count(0)
+                    expect(lab.get_by_role('button',name='結果を観察',exact=True)).to_have_count(0)
                 if unit['id'] in ['digestion','circulation']:
                     lab.get_by_role('button',name='一時停止',exact=True).click()
                     slider=lab.get_by_role('slider',name='流れの進み具合')
@@ -88,7 +93,7 @@ with sync_playwright() as p:
             assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'), unit['id']
             lab.screenshot(path=f'.local/life-{topic}-{unit["id"]}.png')
             page.set_viewport_size({'width':1280,'height':900})
-            if direct:
+            if direct and not static:
                 page.emulate_media(reduced_motion='reduce')
                 lab.get_by_role('slider').fill('30')
                 lab.get_by_role('button',name=unit['activity']['options'][0]['label'],exact=True).click()
@@ -99,7 +104,7 @@ with sync_playwright() as p:
             expect(lab.get_by_role('status')).to_contain_text('予想')
             page.get_by_role('button',name='より深く学ぼうへ →',exact=True).click()
             expect(page.locator('.life-reference')).to_contain_text(unit['furtherReading']['title'])
-            expect(page.locator('.life-reference svg')).to_have_count(5)
+            expect(page.locator('.life-reference svg')).to_have_count(len(unit['furtherReading']['sections']) if topic in ['earth','moon'] else 5)
             if unit['id']=='water-path':
                 assert page.locator('.life-reference-flow li').nth(0).locator('[stroke="#43add6"]').count()>0
                 assert page.locator('.life-reference-flow li').nth(2).locator('[stroke="#43add6"]').count()>0
@@ -114,23 +119,28 @@ with sync_playwright() as p:
                 page.get_by_role('button',name='チャットを閉じる').click()
             page.set_viewport_size({'width':390,'height':844})
             assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+            if topic in ['earth','moon']:
+                for fig in page.locator('.earth-deep-diagram').all():
+                    fig.screenshot(path=f'.local/deep-{fig.get_attribute("data-diagram")}.png')
+                    overflow=fig.evaluate('(svg)=>{const b=svg.getBoundingClientRect();return Array.from(svg.querySelectorAll("text")).filter(t=>{const r=t.getBoundingClientRect();return r.left<b.left-1||r.right>b.right+1}).map(t=>t.textContent)}')
+                    assert not overflow, (unit['id'],overflow)
             page.locator('.life-reference').screenshot(path=f'.local/life-reference-{topic}-{unit["id"]}.png')
             page.set_viewport_size({'width':1280,'height':900})
             page.get_by_role('button',name='練習問題へ →',exact=True).click()
             page.get_by_role('button',name='答え合わせ',exact=True).click()
-            expect(page.get_by_text('未回答です',exact=True)).to_have_count(4)
+            expect(page.get_by_text('未回答です',exact=True)).to_have_count(len(unit['questions']))
             for q,field in zip(unit['questions'],page.locator('fieldset').all()):field.get_by_role('radio').nth(q['answer']).check()
             page.get_by_role('button',name='答え合わせ',exact=True).click()
-            expect(page.get_by_text('正解です',exact=True)).to_have_count(4)
+            expect(page.get_by_text('正解です',exact=True)).to_have_count(len(unit['questions']))
             page.get_by_role('button',name='もう一度解く',exact=True).click()
             expect(page.locator('input:checked')).to_have_count(0)
-            if n<4:page.get_by_role('button',name='次のUnitへ →',exact=True).click()
+            if n<len(course['units']):page.get_by_role('button',name='次のUnitへ →',exact=True).click()
             else:
                 page.get_by_label('自分の説明').fill('図の観察から考えました。')
                 page.get_by_role('button',name='見直すポイント',exact=True).click()
                 expect(page.get_by_text('図や観察のどの事実を根拠にしたか書けましたか。',exact=True)).to_be_visible()
                 page.get_by_role('button',name='単元の案内へ',exact=True).click()
-                expect(page.locator('.unit-card')).to_have_count(4)
+                expect(page.locator('.unit-card')).to_have_count(len(course['units']))
         page.get_by_role('button',name='← 理科の単元一覧',exact=True).click()
     assert not errors,errors
     browser.close()

@@ -20,7 +20,8 @@ with sync_playwright() as p:
     page.route('**/api/**',api)
     page.goto(os.environ.get('SCIENCE_TEST_URL','http://127.0.0.1:3101'))
     page.get_by_role('button',name='理科の単元を選ぶ',exact=False).click()
-    for topic in ['plants','body','ecosystem','nature']:
+    topics=os.environ.get('SCIENCE_INQUIRY_TOPICS','plants,body,ecosystem,nature').split(',')
+    for topic in topics:
         course=json.loads(Path(f'content/courses/science-grade6-{topic}/v1/course.json').read_text(encoding='utf-8'))
         card=page.locator('.science-topic').filter(has_text=course['title'])
         expect(card).to_contain_text('4 Units');card.click()
@@ -31,17 +32,34 @@ with sync_playwright() as p:
             expect(page.locator('h1')).to_have_text(unit['title'])
             expect(page.locator('.steps button')).to_have_count(3)
             lab=page.locator('.life-activity')
+            direct=topic in ['earth','moon'] or unit['id'] in ['decomposers','benefits','water-use','human-impact','action-plan']
             for i,option in enumerate(unit['activity']['options']):
                 lab.get_by_role('button',name=option['label'],exact=True).click()
-                if unit['id'] not in ['digestion','circulation']: expect(lab.get_by_role('status')).to_contain_text('予想')
+                if not direct and unit['id'] not in ['digestion','circulation']: expect(lab.get_by_role('status')).to_contain_text('予想')
                 if unit['id']=='water-path':
                     for j,part in enumerate(['root','stem','leaf']):
                         expect(lab.locator(f'[data-water-part="{part}"]')).to_have_attribute('stroke','#43add6' if i==j else '#b2dfef')
                     expect(lab.locator('[data-water-part="root"] > path')).to_have_count(3)
                     expect(lab.locator('.plant-water-section')).to_have_attribute('data-section',['root','stem','leaf'][i])
 
-                lab.get_by_role('button',name='水の動きを再生' if unit['id']=='water-path' else '全体の流れを再生' if unit['id'] in ['digestion','circulation'] else '結果を観察',exact=True).click()
+                if not direct: lab.get_by_role('button',name='水の動きを再生' if unit['id']=='water-path' else '全体の流れを再生' if unit['id'] in ['digestion','circulation'] else '結果を観察',exact=True).click()
                 expect(lab.get_by_role('status')).to_have_text(option['result'])
+                if direct:
+                    expect(lab.get_by_role('button',name='結果を観察',exact=True)).to_have_count(0)
+                    if i==0:
+                        page.wait_for_function('Number(document.querySelector(".life-activity input[type=range]").value)>0')
+                    lab.get_by_role('button',name='一時停止',exact=True).click()
+                    slider=lab.get_by_role('slider')
+                    slider.fill('20'); before=lab.locator('svg').first.inner_html()
+                    slider.fill('80'); after=lab.locator('svg').first.inner_html()
+                    assert before!=after, (topic,unit['id'],i)
+                    slider.fill('100')
+                    if unit['id']=='decomposers' and i==2:
+                        assert all(l>100 for l in lab.locator('.fungal-hyphae path').evaluate_all('(els)=>els.map(e=>e.getTotalLength())'))
+                    page.set_viewport_size({'width':390,'height':844})
+                    assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+                    lab.screenshot(path=f'.local/inquiry-{topic}-{unit["id"]}-{i}.png')
+                    page.set_viewport_size({'width':1280,'height':900})
                 if unit['id'] in ['digestion','circulation']:
                     lab.get_by_role('button',name='一時停止',exact=True).click()
                     slider=lab.get_by_role('slider',name='流れの進み具合')
@@ -70,6 +88,13 @@ with sync_playwright() as p:
             assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'), unit['id']
             lab.screenshot(path=f'.local/life-{topic}-{unit["id"]}.png')
             page.set_viewport_size({'width':1280,'height':900})
+            if direct:
+                page.emulate_media(reduced_motion='reduce')
+                lab.get_by_role('slider').fill('30')
+                lab.get_by_role('button',name=unit['activity']['options'][0]['label'],exact=True).click()
+                expect(lab.get_by_role('slider')).to_have_value('100')
+                expect(lab.get_by_role('button',name='一時停止',exact=True)).to_be_disabled()
+                page.emulate_media(reduced_motion='no-preference')
             lab.get_by_role('button',name='最初にもどす',exact=True).click()
             expect(lab.get_by_role('status')).to_contain_text('予想')
             page.get_by_role('button',name='より深く学ぼうへ →',exact=True).click()
@@ -109,4 +134,4 @@ with sync_playwright() as p:
         page.get_by_role('button',name='← 理科の単元一覧',exact=True).click()
     assert not errors,errors
     browser.close()
-    print('PASS: B life 4 courses / 16 Units / 64 questions, all observations and references, AI scope and mobile')
+    print(f'PASS: {topics}: all Units, questions, observations/references, AI scope and mobile')

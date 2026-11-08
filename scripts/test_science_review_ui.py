@@ -30,7 +30,7 @@ with sync_playwright() as p:
     page.get_by_role('button',name='理科の単元を選ぶ',exact=False).click()
     for title in ['A 物質とエネルギー','B 生命','C 地球と宇宙']:
         expect(page.get_by_role('heading',name=title,exact=True)).to_be_visible()
-    expect(page.locator('.domain-review-card')).to_have_count(2)
+    expect(page.locator('.domain-review-card')).to_have_count(3)
     card=page.locator('.domain-review-card').filter(has_text=bank['title'])
     expect(card).to_have_class('science-topic domain-review-card')
     standard=page.locator('.science-topic').first
@@ -38,7 +38,7 @@ with sync_playwright() as p:
     page.screenshot(path='.local/science-menu-review-card.png',full_page=True)
     page.locator('.domain-review-card').filter(has_text=bank['title']).click()
     expect(page.locator('.course-sidebar-brand')).to_contain_text('理科')
-    expect(page.locator('.unit-card')).to_have_count(4)
+    expect(page.locator('.unit-card')).to_have_count(len(questions)//10)
     page.locator('.unit-card').first.click()
     expect(page.locator('fieldset')).to_have_count(10)
     page.get_by_role('button',name='答え合わせ',exact=True).click()
@@ -61,11 +61,11 @@ with sync_playwright() as p:
     page.get_by_role('button',name='答え合わせ',exact=True).click()
     expect(page.get_by_role('heading',name='9問中 9問正解',exact=True)).to_be_visible()
     page.get_by_role('button',name='セット全体に戻る',exact=True).click()
-    for index in range(4):
+    for index in range(len(questions)//10):
         for q in ordered[index*10:(index+1)*10]: answer(q)
         page.get_by_role('button',name='答え合わせ',exact=True).click()
         expect(page.get_by_role('heading',name='10問中 10問正解',exact=True)).to_be_visible()
-        if index<3:page.get_by_role('button',name='次のセットへ →',exact=True).click()
+        if index<len(questions)//10-1:page.get_by_role('button',name='次のセットへ →',exact=True).click()
     for category in categories:
         page.get_by_role('combobox').select_option(category)
         expect(page.locator('.unit-card')).to_have_count(1)
@@ -93,4 +93,4 @@ with sync_playwright() as p:
     expect(page.locator('input[type=radio]:checked')).to_have_count(0)
     assert not errors,errors
     browser.close()
-    print(f'PASS: science {domain} 40 questions, mixed/topic sets, grading/retry/persistence/reset, scoped AI, mobile')
+    print(f'PASS: science {domain} {len(questions)} questions, mixed/topic sets, grading/retry/persistence/reset, scoped AI, mobile')

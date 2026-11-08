@@ -15,7 +15,7 @@ from app.repositories.conversations import ConversationStore
 
 class ScienceTests(unittest.TestCase):
     def test_integrated_reading_and_reference_stage(self):
-        for topic in ('combustion', 'solutions', 'lever', 'electricity', 'plants', 'body', 'ecosystem', 'nature'):
+        for topic in ('combustion', 'solutions', 'lever', 'electricity', 'plants', 'body', 'ecosystem', 'nature', 'earth', 'moon'):
             course = science_course_context(topic)
             self.assertEqual(course['lessonFormat']['steps'], ['読んでみよう', 'より深く学ぼう', '練習問題'])
             for n, unit in enumerate(course['units'], 1):
@@ -70,12 +70,40 @@ class ScienceTests(unittest.TestCase):
                 with self.assertRaises(ValidationError):
                     ScopeRequest(**({'subject_id':'science','topic':topic,'unit':1}|changes))
 
+
+    def test_earth_space_scope_and_review(self):
+        for offset,topic in enumerate(('earth','moon')):
+            course=science_course_context(topic)
+            self.assertEqual(course['domain'],'C 地球と宇宙')
+            self.assertEqual(len(course['units']),4)
+            for n,unit in enumerate(course['units'],1):
+                scope=ScopeRequest(subject_id='science',topic=topic,unit=n)
+                self.assertEqual(scope.legacy_unit(),2400+offset*100+n)
+                self.assertEqual(scope.scope()[-1],unit['id'])
+                self.assertIn(unit['paragraphs'][0],build_science_instructions(n,'reference',topic))
+                self.assertNotIn('"questions"',build_science_instructions(n,'assessment',topic))
+                self.assertEqual(len(unit['questions']),4)
+                for q in unit['questions']:
+                    self.assertEqual(len(set(q['choices'])),4)
+                    self.assertIn(q['answer'],range(4))
+            for changes in ({'unit':5},{'subject_id':'math'},{'grade_id':'grade5'}):
+                with self.assertRaises(ValidationError):
+                    ScopeRequest(**({'subject_id':'science','topic':topic,'unit':1}|changes))
+        bank=json.loads((Path(__file__).resolve().parents[3]/'content/reviews/science-grade6.json').read_text(encoding='utf-8'))
+        domain=next(d for d in bank['domains'] if d['id']=='C')
+        self.assertEqual(Counter(q['topic'] for q in domain['questions']),{'earth':10,'moon':10})
+        for q in domain['questions']:
+            self.assertEqual(len(set(q['options'])),4)
+            self.assertEqual(q['options'].count(q['answer']),1)
+            self.assertNotIn(q['prompt'],build_science_instructions(q['unit'],'assessment',q['topic']))
+            self.assertEqual(ScopeRequest(subject_id='science',topic=q['topic'],unit=q['unit']).scope()[-1],science_course_context(q['topic'])['units'][q['unit']-1]['id'])
+
     def test_life_review_bank(self):
         bank=json.loads((Path(__file__).resolve().parents[3]/'content/reviews/science-grade6.json').read_text(encoding='utf-8'))
         domain=next(d for d in bank['domains'] if d['id']=='B')
         self.assertEqual(len(domain['questions']),40)
         self.assertEqual(Counter(q['topic'] for q in domain['questions']),dict.fromkeys(['plants','body','ecosystem','nature'],10))
-        self.assertEqual(len({q['id'] for d in bank['domains'] for q in d['questions']}),80)
+        self.assertEqual(len({q['id'] for d in bank['domains'] for q in d['questions']}),100)
         for q in domain['questions']:
             scope=ScopeRequest(subject_id='science',topic=q['topic'],unit=q['unit'])
             self.assertEqual(scope.scope()[-1],science_course_context(q['topic'])['units'][q['unit']-1]['id'])
@@ -101,7 +129,7 @@ class ScienceTests(unittest.TestCase):
             self.assertNotIn('"example"', instructions)
             self.assertNotIn('"sampleId"', instructions)
             self.assertNotIn('science-grade6-combustion', instructions)
-        for changes in ({'unit':7}, {'subject_id':'math'}, {'grade_id':'grade5'}, {'topic':'earth'}):
+        for changes in ({'unit':7}, {'subject_id':'math'}, {'grade_id':'grade5'}, {'topic':'unpublished'}):
             with self.assertRaises(ValidationError):
                 ScopeRequest(**({'subject_id':'science','topic':'solutions','unit':1} | changes))
         for unit in course['units']:

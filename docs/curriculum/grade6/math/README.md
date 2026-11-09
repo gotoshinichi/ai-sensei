@@ -2,6 +2,8 @@
 
 共通ルールは[カリキュラム構成](../../../common/CURRICULUM_FORMAT.md)、[教材画面](../../../common/LESSON_UI_FORMAT.md)、[AI先生](../../../common/AI_TEACHER.md)を参照する。このフォルダには学年・科目固有の内容を置く。
 
+算数固有の学習段階・数式表示は[算数の教材構成](LESSON_FORMAT.md)を参照する。理科の読解・操作統合とは区別する。
+
 ## 全体
 
 - [カリキュラムと分数教材の実装経緯](GRADE6_CURRICULUM.md)

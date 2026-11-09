@@ -26,8 +26,8 @@ const topics=[
  {id:'moon',group:'C 地球と宇宙',title:'月と太陽',question:'月の形が日によって違って見えるのはなぜ？',goal:'太陽と月の位置関係に注目し、月の見える形が変わる理由を考える。',keywords:['太陽の光','月の形','位置関係']},
 ];
 
-export default function ScienceCurriculum({onBack}:{onBack:()=>void}){
- const [selected,setSelected]=useState<string|null>(null);
+export default function ScienceCurriculum({onBack,initialTopic=null}:{onBack:()=>void;initialTopic?:string|null}){
+ const [selected,setSelected]=useState<string|null>(initialTopic);
  const current=topics.find(t=>t.id===selected);
  const select=(id:string|null)=>{setSelected(id);scrollToPageTop()};
  if(selected&&selected in {...lifeCourses,...earthSpaceCourses})return <LifeCourse key={selected} topic={selected as InquiryTopic} onBack={()=>select(null)} onSubjects={onBack}/>;

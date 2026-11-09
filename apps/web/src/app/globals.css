@@ -73,6 +73,48 @@
 .subject-home h1{font-size:clamp(26px,4vw,38px);line-height:1.6}
 .subject-intro{color:#667562;line-height:2}
 .subject-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;margin:36px 0}
+.subject-workbook{grid-column:1/-1;order:1}
+.subject-home .subject-workbook{background:#fff9ee;border-color:#e7d6b8}
+.workbook-page{max-width:1100px}
+.workbook-page h1{line-height:1.4}
+.workbook-page p{line-height:1.9}
+.workbook-page a{color:#315b72;text-underline-offset:4px}
+.workbook-intro{font-size:18px}
+.workbook-guide,.workbook-prerequisites{background:#f1f6f5;border:1px solid #d7e4df;border-radius:16px;padding:24px;margin:24px 0}
+.workbook-guide h2,.workbook-prerequisites h2{font-size:20px;margin-top:0}
+.workbook-levels{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:24px 0}
+.workbook-levels>div{border-left:3px solid #e3ad78;padding:8px 12px}
+.workbook-levels p{font-size:13px;margin-bottom:0}
+.workbook-difficulty{display:inline-block;font-size:13px;font-weight:700;color:#824820}
+.workbook-filters{display:flex;gap:10px;flex-wrap:wrap;margin:28px 0 16px}
+.workbook-filters button[aria-pressed=true]{background:#315b3d;border-color:#315b3d;color:white}
+.workbook-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.workbook-card,.workbook-reading,.workbook-question{background:white;border:1px solid #dee5e2;border-radius:18px;padding:26px;min-width:0}
+.workbook-card{display:flex;flex-direction:column;align-items:flex-start}
+.workbook-card h2{font-size:22px;line-height:1.5;margin:14px 0 8px}
+.workbook-card h3{font-size:14px;margin:14px 0 0}
+.workbook-card p{margin:6px 0}
+.workbook-unit-links{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:12px 0 20px}
+.workbook-unit-links a{display:block;font-size:13px;border:1px solid #cbdcd6;border-radius:8px;background:#f7faf9;padding:7px 10px;line-height:1.6}
+.workbook-start{margin-top:auto;font-weight:700;padding-top:12px}
+.workbook-reading{margin:28px 0}
+.workbook-reading>p:not(.eyebrow):not(.workbook-note){font-size:17px;line-height:2.2;margin:22px 0}
+.workbook-question{margin:22px 0}
+.workbook-question h2{margin-top:0;font-size:22px}
+.workbook-question>label{display:block;font-weight:700;margin:22px 0 8px}
+.workbook-question textarea{display:block;width:100%;box-sizing:border-box;resize:vertical;border:1px solid #aebeb6;border-radius:10px;padding:14px;font:inherit;line-height:1.8;background:#fff}
+.workbook-question details{margin:20px 0;padding:14px;background:#faf7ef;border-radius:10px}
+.workbook-question summary{cursor:pointer;font-weight:700}
+.workbook-solution{margin-top:20px;padding:22px;background:#eff6f2;border-radius:12px}
+.workbook-solution h3{font-size:16px}
+.workbook-note{font-size:13px;color:#616c66}
+.workbook-finish{display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between;margin:32px 0;padding:20px;background:#f1f6f5;border-radius:12px}
+.workbook-finish label{display:flex;align-items:center;gap:10px;line-height:1.8}
+.workbook-finish input{width:18px;height:18px;flex-shrink:0}
+.workbook-return{background:#fff4dd}
+.workbook-return a{color:#714d20;font-weight:700}
+.workbook-page :is(a,button,textarea,summary,input):focus-visible{outline:3px solid #39799c;outline-offset:4px}
+@media(max-width:760px){.workbook-levels{grid-template-columns:repeat(2,minmax(0,1fr))}.workbook-grid{grid-template-columns:minmax(0,1fr)}.workbook-card,.workbook-reading,.workbook-question{padding:20px}.workbook-page h1{font-size:28px}}
 .subject-card{text-align:left;padding:34px;border:1px solid #d5e3ce;border-radius:22px;background:#f1f6eb;color:#315b3d;transition:transform .15s,box-shadow .15s}
 .subject-card:hover{transform:translateY(-3px);box-shadow:0 12px 28px #274d3512}
 .subject-icon{display:grid;place-items:center;width:72px;height:72px;border-radius:20px;background:#fff9;margin-bottom:24px}

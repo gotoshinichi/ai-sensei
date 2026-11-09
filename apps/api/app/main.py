@@ -13,6 +13,8 @@ from starlette.middleware.sessions import SessionMiddleware
 from fastapi.responses import JSONResponse
 app = FastAPI(title='AI Sensei prototype')
 app.include_router(teacher_router)
+from app.api.workbook import router as workbook_router
+app.include_router(workbook_router)
 from app.api.audio import router as audio_router
 app.include_router(audio_router)
 app.include_router(auth_router)

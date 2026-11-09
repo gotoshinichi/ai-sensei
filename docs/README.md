@@ -1,6 +1,6 @@
 # ドキュメント案内
 
-更新日：2026年11月9日
+更新日：2026年11月10日
 
 ## 配置
 
@@ -16,12 +16,14 @@ docs/
 │     ├─ math/                   # 算数のLESSON_FORMAT.mdと各単元
 │     └─ science/                # 理科のLESSON_FORMAT.mdと各単元
 ├─ operations/                   # 公開・環境・セキュリティ更新
+├─ workbook/                     # 算数と理科の問題集・AI記述評価
 ├─ verification/                 # 検証記録、評価JSON、screenshots/
 └─ history/                      # 廃止済み仕様・旧計画
 ```
 
 ## まず読む資料
 
+- [算数と理科の問題集](workbook/README.md)：問題構成、単元リンク、短いAI評価、教材の追加手順。
 - [全体計画](../PROJECT_PLAN.md)：現在の範囲と進め方。
 - [共通カリキュラム構成](common/CURRICULUM_FORMAT.md)：新しい科目・単元を作る際の共通ルール。
 - [教材画面の共通フォーマット](common/LESSON_UI_FORMAT.md)：共通デザイン、図、画面遷移、練習問題。

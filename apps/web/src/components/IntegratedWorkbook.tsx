@@ -1,6 +1,6 @@
 'use client';
 
-import {useState} from 'react';
+import {useEffect, useRef, useState} from 'react';
 import {difficultyLevels, workbookProblems, workbookUnits, type WorkbookUnit} from '../lib/integratedWorkbook';
 
 function UnitLinks({units}: {units: WorkbookUnit[]}) {
@@ -19,6 +19,30 @@ export default function IntegratedWorkbook({problemId}: {problemId: string}) {
   const [answers, setAnswers] = useState<Record<string, string>>({});
   const [revealed, setRevealed] = useState<Record<string, boolean>>({});
   const [checked, setChecked] = useState<Record<string, boolean>>({});
+  const [evaluations, setEvaluations] = useState<Record<string, {busy?: boolean; feedback?: string; error?: string}>>({});
+  const requests = useRef(new Map<string, AbortController>());
+  useEffect(() => () => { requests.current.forEach(controller => controller.abort()); requests.current.clear(); }, []);
+  async function evaluate(id: string, index: number) {
+    const key = `${id}-${index}`;
+    const text = (answers[key] || '').trim();
+    if (!text || requests.current.has(key)) return;
+    const controller = new AbortController();
+    requests.current.set(key, controller);
+    setEvaluations(previous => ({...previous, [key]: {busy: true}}));
+    const timer = setTimeout(() => controller.abort(), 70000);
+    try {
+      const response = await fetch('/api/workbook/feedback', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({problem_id: id, question_index: index, text}), signal: controller.signal});
+      const data = await response.json();
+      if (!response.ok) throw new Error(typeof data.detail === 'string' ? data.detail : '入力内容を確認して、もう一度試してください。');
+      if (typeof data.feedback !== 'string' || !data.feedback.trim()) throw new Error('評価を取得できませんでした。もう一度試してください。');
+      setEvaluations(previous => ({...previous, [key]: {feedback: data.feedback}}));
+    } catch (error) {
+      setEvaluations(previous => ({...previous, [key]: {error: controller.signal.aborted ? '評価がタイムアウトしました。回答は残っています。もう一度試してください。' : error instanceof Error ? error.message : '接続できませんでした。もう一度試してください。'}}));
+    } finally {
+      clearTimeout(timer);
+      requests.current.delete(key);
+    }
+  }
   const problem = workbookProblems.find(p => p.id === problemId);
   return <main className="curriculum-page workbook-page">
     <a className="back-link" href={problemId ? '#workbook' : '#home'}>← {problemId ? '問題集の一覧へ' : '科目を選ぶ'}</a>
@@ -33,22 +57,28 @@ export default function IntegratedWorkbook({problemId}: {problemId: string}) {
         return <article className="workbook-question" key={key}>
           <h2>問{i + 1}</h2><p>{question.prompt}</p>
           <label htmlFor={`answer-${key}`}>答え・式・考え方</label>
-          <textarea id={`answer-${key}`} value={answers[key] || ''} onChange={e => setAnswers(previous => ({...previous, [key]: e.target.value}))} rows={5} maxLength={4000} placeholder="数値には単位を付け、文章のどの条件を使ったかも書こう。"/>
+          <textarea id={`answer-${key}`} value={answers[key] || ''} disabled={!!evaluations[key]?.busy} onChange={e => {setAnswers(previous => ({...previous, [key]: e.target.value})); setEvaluations(previous => ({...previous, [key]: {}}));}} rows={5} maxLength={4000} placeholder="数値には単位を付け、文章のどの条件を使ったかも書こう。"/>
+          <p className="workbook-note">AIが回答を読んで、短くコメントします。名前や学校名は書かないでね。</p>
+          <button className="primary" disabled={!!evaluations[key]?.busy || !(answers[key] || '').trim()} onClick={() => void evaluate(problem.id, i)}>{evaluations[key]?.busy ? 'AIが確認しています…' : 'AIに回答を評価してもらう'}</button>
+          <div aria-live="polite" aria-busy={!!evaluations[key]?.busy}>
+            {evaluations[key]?.feedback && <div className="workbook-solution"><h3>AIからのコメント</h3><p>{evaluations[key].feedback}</p><small>AIの評価には誤りがあることもあります。解説も確認しよう。</small></div>}
+            {evaluations[key]?.error && <p className="error" role="alert">{evaluations[key].error}</p>}
+          </div>
           <details><summary>ヒントを見る</summary><p>{question.hint}</p></details>
           <button className="secondary" aria-expanded={!!revealed[key]} aria-controls={`solution-${key}`} onClick={() => setRevealed(previous => ({...previous, [key]: !previous[key]}))}>{revealed[key] ? '解答・解説を閉じる' : '解答・解説と比べる'}</button>
-          {revealed[key] && <div className="workbook-solution" id={`solution-${key}`}><h3>解答・解説</h3><p>{question.answer}</p><h3>この設問で使った単元</h3><UnitLinks units={question.units}/><p className="workbook-note">記述は解答例です。同じ意味を自分の言葉で説明できていれば大丈夫。自動採点は行いません。</p></div>}
+          {revealed[key] && <div className="workbook-solution" id={`solution-${key}`}><h3>解答・解説</h3><p>{question.answer}</p><h3>この設問で使った単元</h3><UnitLinks units={question.units}/><p className="workbook-note">記述は解答例です。同じ意味を自分の言葉で説明できていれば大丈夫。AIのコメントと合わせて確認しよう。</p></div>}
         </article>;
       })}</section>
       <div className="workbook-finish"><label><input type="checkbox" checked={!!checked[problem.id]} onChange={e => setChecked(previous => ({...previous, [problem.id]: e.target.checked}))}/> 解説と比べて、使った知識を確認した</label><a href="#workbook">問題集の一覧に戻る →</a></div>
     </> : <>
       <p className="eyebrow">READ · CONNECT · SOLVE</p><h1>算数と理科の問題集</h1>
       <p className="workbook-intro">文章の中から手がかりを見つけ、算数と理科をつないで考えよう。<br/>小学6年生までの知識で取り組む、8つの長文問題です。</p>
-      <div className="workbook-guide"><h2>問題への取り組み方</h2><p>① 前提の単元を確認 → ② 文章の条件を整理 → ③ 式と理由を書く → ④ 解説と比べる</p><p>分からない単元はリンクから復習できます。難しいときはヒントを開いてみよう。</p></div>
+      <div className="workbook-guide"><h2>問題への取り組み方</h2><p>① 前提の単元を確認 → ② 文章の条件を整理 → ③ 式と理由を書く → ④ AIのコメントと解説で確認</p><p>分からない単元はリンクから復習できます。難しいときはヒントを開いてみよう。</p></div>
       <div className="workbook-levels">{difficultyLevels.map(item => <div key={item.level}><Difficulty level={item.level}/><p>{item.description}</p></div>)}</div>
       <div className="workbook-filters" role="group" aria-label="難易度で絞り込み"><button className="secondary" aria-pressed={filter === 0} onClick={() => setFilter(0)}>すべて</button>{difficultyLevels.map(item => <button className="secondary" key={item.level} aria-pressed={filter === item.level} onClick={() => setFilter(item.level)}>レベル{item.level} · {item.label}</button>)}</div>
       <p role="status">{workbookProblems.filter(p => !filter || p.level === filter).length}題を表示 ／ 確認済み {Object.values(checked).filter(Boolean).length} / 8題</p>
       <div className="workbook-grid">{workbookProblems.filter(p => !filter || p.level === filter).map(p => <article className="workbook-card" key={p.id}><Difficulty level={p.level}/><h2><a href={`#workbook/${p.id}`}>{p.title}</a></h2><p>{p.summary}</p><p className="workbook-note">目安 {p.minutes}分 · {p.questions.length}問{checked[p.id] && ' · ✓ 確認済み'}</p><h3>前提となる単元</h3><UnitLinks units={p.prerequisites}/><a className="workbook-start" href={`#workbook/${p.id}`}>問題に取り組む →</a></article>)}</div>
     </>}
-    <p className="workbook-note">入力した答えと確認済みの印は、この画面を開いている間だけ保持されます。再読み込みするとリセットされます。</p>
+    <p className="workbook-note">回答・AIのコメント・確認済みの印は、この画面を開いている間だけ保持されます。再読み込みするとリセットされます。</p>
   </main>;
 }

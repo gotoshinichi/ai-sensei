@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-const allowed = new Set(['ready', 'health', 'statistics/preview', 'chat', 'writing-feedback', 'chat/reset', 'chat/open', 'audio/transcribe', 'audio/speech', 'submissions', 'auth/me', 'auth/login', 'auth/callback', 'auth/logout']);
+const allowed = new Set(['ready', 'health', 'statistics/preview', 'chat', 'writing-feedback', 'workbook/feedback', 'chat/reset', 'chat/open', 'audio/transcribe', 'audio/speech', 'submissions', 'auth/me', 'auth/login', 'auth/callback', 'auth/logout']);
 async function proxy(req: NextRequest, context: { params: Promise<{ path: string[] }> }) {
   const path = (await context.params).path.join('/');
   if (!allowed.has(path)) return NextResponse.json({detail:'Not found'}, {status:404});
@@ -39,7 +39,7 @@ async function proxy(req: NextRequest, context: { params: Promise<{ path: string
     if (path === 'audio/transcribe') headers['Content-Type'] = req.headers.get('content-type') || '';
     const response = await fetch(`${process.env.BACKEND_BASE_URL || 'http://127.0.0.1:8000'}/api/v1/${path}${query}`, {
       method:req.method, headers, redirect:'manual',
-      body:body as BodyInit | undefined, cache:'no-store', signal:AbortSignal.timeout((path === 'chat' || path === 'writing-feedback' || path.startsWith('audio/')) ? 65000 : 45000)
+      body:body as BodyInit | undefined, cache:'no-store', signal:AbortSignal.timeout((path === 'chat' || path === 'writing-feedback' || path === 'workbook/feedback' || path.startsWith('audio/')) ? 65000 : 45000)
     });
     const result = new NextResponse(await response.arrayBuffer(), {status:response.status});
     for (const name of ['content-type','location']) {

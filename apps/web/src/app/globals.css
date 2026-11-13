@@ -601,3 +601,8 @@
  .life-reference-flow svg { width:70px; height:70px; }
  .life-intro-art svg { width:90px; flex-basis:90px; }
 }
+
+.chocolate-sharing-picture { display:block; width:100%; max-width:600px; margin:16px auto; font-size:17px; }
+.chocolate-sharing-piece { transition:transform 1s ease-in-out; }
+.chocolate-sharing-cuts { transition:opacity .7s ease; }
+@media(prefers-reduced-motion:reduce) { .chocolate-sharing-piece,.chocolate-sharing-cuts { transition:none; } }

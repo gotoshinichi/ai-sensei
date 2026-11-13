@@ -1,6 +1,7 @@
 'use client';
 import {scrollToPageTop} from '../lib/scrollToPageTop';
 import {useState} from 'react';
+import ChocolateSharing from './ChocolateSharing';
 import course from '../../../../content/courses/math-grade6-fractions/v2/course.json';
 import MathFraction,{Equation,FractionResult} from './MathFraction';
 import {AreaModel,ChallengePicture,DivisionModel,FractionText,ChocolateModel,SharingModel,VisualBox} from './FractionVisuals';
@@ -21,8 +22,8 @@ function ReadingFigures({index}:{index:number}){
   <div className="reading-takeaway"><strong>計算の大切なルール：わり算を、分数のかけ算に直す</strong><p><FractionText text="÷2 は ×1/2、÷3 は ×1/3、÷4 は ×1/4。同じ大きさに分ける正の整数でのわり算は、その整数を分母、1を分子にした分数をかける計算に直せます。"/></p></div>
   <h2>② 4分の3枚の板チョコを、2等分しよう</h2>
   <p><FractionText text="今度は、取っておいた3/4枚を2人で等しく分けます。1人分は、この3/4枚の半分です。1枚全部の半分ではありません。"/></p>
-  <AreaModel a={3} b={4} c={1} d={2}/>
-  <p><FractionText text="茶色の6マスが、もとの3/4枚です。それを上下に2等分すると、1人分は濃い茶色の3マス。1枚全体は8マスなので、答えは3/8枚です。"/></p>
+  <ChocolateSharing/>
+  <p><FractionText text="青い枠で囲った範囲が、もとの3/4枚です。上下に2等分して取り出した3マスが1人分です。1枚全体は8マスなので、答えは3/8枚です。"/></p>
   <div className="formula-panel"><span>もとの量を2でわる ＝ もとの量の半分を取る</span><Equation><MathFraction n={3} d={4}/><span>÷ 2 ＝</span><MathFraction n={3} d={4}/><span>×</span><MathFraction n={1} d={2}/><span>＝</span><MathFraction n={3} d={8}/><span>枚</span></Equation></div>
   <p><FractionText text="式の3/4は「もとの板チョコの量」、×1/2は「その量を2等分した1つ分を取る」という考え方を表しています。"/></p>
  </>;
@@ -51,15 +52,14 @@ function ReadingFigures({index}:{index:number}){
 const fractionOptions=[[3,4],[2,3],[4,5],[1,2]];
 function Practice({index}:{index:number}){
  const [values,setValues]=useState([2,3,3,5]);
- const [pieces,setPieces]=useState(3),[portion,setPortion]=useState(0);
+ const [pieces,setPieces]=useState(3);
  const [people,setPeople]=useState(2),[amount,setAmount]=useState(0);
  const [division,setDivision]=useState(0),[cancel,setCancel]=useState(false),[worked,setWorked]=useState(0);
  const [workedAnswer,setWorkedAnswer]=useState(''),[workedChecked,setWorkedChecked]=useState(false);
  const [a,b,c,d]=values;
  if(index===0)return <>
   <h2>4等分した板チョコから、いくつ取る？</h2><VisualBox title="外側の四角全体が1枚。取る数を変えよう"><ChocolateModel parts={4} taken={pieces}/><div className="fraction-presets">{[1,2,3,4].map(n=><button className="secondary" key={n} aria-pressed={pieces===n} onClick={()=>setPieces(n)}>{n}つ取る</button>)}</div><div aria-live="polite"><p>1枚を4でわって、{pieces}つ分を取ります。</p><Equation><span>1 ÷ 4 × {pieces} ＝ 1 ×</span><MathFraction n={1} d={4}/><span>× {pieces}</span></Equation><Equation><span>＝ 1 ×</span><MathFraction n={pieces} d={4}/><span>＝</span><FractionResult n={pieces} d={4}/><span>枚</span></Equation></div></VisualBox>
-  <h2>次は、4分の3枚を等しく分けよう</h2><p><FractionText text="ここからは、もとの量を3/4枚に固定します。何等分するか選んで、1つ分の量を比べよう。"/></p><div className="fraction-presets">{[2,3,4].map((n,i)=><button key={n} className="secondary" aria-pressed={portion===i} onClick={()=>setPortion(i)}>{n}等分する</button>)}</div>
-  <div aria-live="polite"><AreaModel a={3} b={4} c={1} d={portion+2}/><Equation><MathFraction n={3} d={4}/><span>÷ {portion+2} ＝</span><MathFraction n={3} d={4}/><span>×</span><MathFraction n={1} d={portion+2}/><span>＝</span><FractionResult n={3} d={4*(portion+2)}/><span>枚</span></Equation><p>茶色全体を{portion+2}等分した1つ分が、濃い茶色の部分です。分ける数を増やすと、1つ分は小さくなります。</p></div>
+  <h2>次は、4分の3枚を等しく分けよう</h2><ChocolateSharing interactive/>
  </>;
  if(index===1)return <>
   <h2>図のマスと式を、一緒に変えよう</h2><p>左辺の4つの数字を選べます。ここでは図を1枚以内に収めるため、分子は分母以下です。</p>

@@ -2,6 +2,7 @@
 import {scrollToPageTop} from '../lib/scrollToPageTop';
 import {useState} from 'react';
 import ChocolateSharing from './ChocolateSharing';
+import {EquivalentChocolate,DivisionReading,DivisionPractice} from './FractionDivisionMeaning';
 import course from '../../../../content/courses/math-grade6-fractions/v2/course.json';
 import MathFraction,{Equation,FractionResult} from './MathFraction';
 import {AreaModel,ChallengePicture,DivisionModel,FractionText,ChocolateModel,SharingModel,VisualBox} from './FractionVisuals';
@@ -40,12 +41,7 @@ function ReadingFigures({index}:{index:number}){
   <SharingModel n={3} d={4} people={2}/><div className="formula-panel"><Equation><MathFraction n={3} d={4}/><span>÷ 2 ＝</span><MathFraction n={3} d={4}/><span>×</span><MathFraction n={1} d={2}/><span>＝</span><MathFraction n={3} d={8}/></Equation></div>
   <VisualBox title="かけると1になる、逆数のペア"><div className="inverse-pairs"><div><Equation><span>2 ×</span><MathFraction n={1} d={2}/><span>＝ 1</span></Equation></div><div><Equation><MathFraction n={2} d={3}/><span>×</span><MathFraction n={3} d={2}/><span>＝ 1</span></Equation></div></div><p>0に何をかけても0なので、0の逆数はありません。0ではわれません。</p></VisualBox>
  </>;
- if(index===4)return <>
-  <VisualBox title="1枚の中に、3分の1枚が何切れ？"><ChocolateModel parts={3} taken={3}/><Equation><span>1 ÷</span><MathFraction n={1} d={3}/><span>＝ 3</span></Equation><p><FractionText text="答えは3切れ分。1÷3＝1/3は「3人で分けた1人分」で、別の問いです。"/></p></VisualBox>
-  <DivisionModel a={3} b={4} c={2} d={3}/>
-  <div className="formula-panel"><span>わる数を1にそろえる</span><Equation><span>（</span><MathFraction n={3} d={4}/><span>×</span><MathFraction n={3} d={2}/><span>）÷（</span><MathFraction n={2} d={3}/><span>×</span><MathFraction n={3} d={2}/><span>）</span></Equation><Equation><span>＝</span><MathFraction n={9} d={8}/><span>÷ 1 ＝</span><MathFraction n={9} d={8}/></Equation><p>両方に同じ数をかけても商は変わりません。わる数を1にするため、その逆数を使います。</p></div>
-  <p><FractionText text="答え9/8杯分は、1杯と1/8杯分。満杯が2杯作れるという意味ではありません。9/8×2/3=3/4 Lで検算できます。"/></p>
- </>;
+ if(index===4)return <DivisionReading/>;
  return <><ChallengePicture/><div className="solution-path"><span>① 何を求める？</span><span>② 量の関係を式に</span><span>③ 計算と単位</span><span>④ もとに戻して確かめる</span></div><p>「〜の何分のいくつ」はかけ算、「その量が何個分」はわり算。同じ言葉だけに頼らず、図にして量の関係を考えましょう。</p><p>重さから長さを求めるときも、「1 mの重さ × 長さ ＝ 全体の重さ」という関係が使えます。</p></>;
 }
 
@@ -54,7 +50,7 @@ function Practice({index}:{index:number}){
  const [values,setValues]=useState([2,3,3,5]);
  const [pieces,setPieces]=useState(3);
  const [people,setPeople]=useState(2),[amount,setAmount]=useState(0),[shared,setShared]=useState(false);
- const [division,setDivision]=useState(0),[cancel,setCancel]=useState(false),[worked,setWorked]=useState(0);
+ const [cancel,setCancel]=useState(false),[worked,setWorked]=useState(0);
  const [workedAnswer,setWorkedAnswer]=useState(''),[workedChecked,setWorkedChecked]=useState(false);
  const [a,b,c,d]=values;
  if(index===0)return <>
@@ -68,14 +64,12 @@ function Practice({index}:{index:number}){
  </>;
  if(index===2)return <>
   <h2>途中で約分すると、数字はどう変わる？</h2><p>左右の式の値は変えずに、かける数を小さくします。</p><div className="fraction-editor"><Equation><MathFraction n={cancel?1:4} d={cancel?3:9}/><span>×</span><MathFraction n={cancel?1:3} d={cancel?2:8}/><span>＝</span><MathFraction n={1} d={6}/></Equation><button className="primary" onClick={()=>setCancel(!cancel)}>{cancel?'約分前に戻す':'分子・分母の組を約分する'}</button></div><div aria-live="polite">{cancel?<div className="cancel-pairs"><span>4と8を ÷4 → 1と2</span><span>3と9を ÷3 → 1と3</span></div>:<p>分子4と分母8、分子3と分母9を同じ数でわれそうです。</p>}</div>
-  <VisualBox title="同じ量でも、分け方が違う"><div className="equivalent-strips"><div className="equal-bar"><span style={{width:'50%'}}/></div><p><MathFraction n={1} d={2}/> ＝ <MathFraction n={2} d={4}/> ＝ <MathFraction n={3} d={6}/></p></div><p>約分は量を減らす操作ではありません。同じ量を、より小さな整数の組で表します。</p></VisualBox>
+  <VisualBox title="同じ量でも、分け方が違う"><EquivalentChocolate/><Equation><MathFraction n={1} d={2}/><span>＝</span><MathFraction n={2} d={4}/><span>＝</span><MathFraction n={3} d={6}/></Equation><p>約分は量を減らす操作ではありません。同じ量を、より小さな整数の組で表します。</p></VisualBox>
  </>;
  if(index===3){const [n,den]=fractionOptions[amount];return <>
   <h2>量と人数を変えて、等しく分けよう</h2><div className="fraction-controls"><label>全体の量<select value={amount} onChange={e=>{setAmount(Number(e.target.value));setShared(false)}}>{fractionOptions.map(([x,y],i)=><option value={i} key={i}>{y}分の{x} L</option>)}</select></label><label>分ける人数<select value={people} onChange={e=>{setPeople(Number(e.target.value));setShared(false)}}>{[2,3,4,5].map(n=><option key={n} value={n}>{n}人</option>)}</select></label></div><button type="button" className="primary" onClick={()=>setShared(v=>!v)}>{shared?'分ける前に戻す':`${people}人に等しく分ける`}</button><SharingModel n={n} d={den} people={people} divided={shared}/>{shared&&<><Equation><MathFraction n={n} d={den}/><span>÷ {people} ＝</span><MathFraction n={n} d={den}/><span>×</span><MathFraction n={1} d={people}/><span>＝</span><FractionResult n={n} d={den*people}/><span>L</span></Equation><p>人数を増やすと、1人分はどう変わるかな？</p></>}
  </>;}
- if(index===4){const examples=[[1,1,1,3],[3,4,1,4],[2,3,1,2],[3,4,2,3],[3,4,3,2]];const [n,den,r,s]=examples[division];return <>
-  <h2>コップの量を基準に、何杯分か考えよう</h2><div className="fraction-presets">{examples.map((v,i)=><button key={i} className="secondary" aria-pressed={division===i} onClick={()=>setDivision(i)}><FractionResult n={v[0]} d={v[1]}/> ÷ <FractionResult n={v[2]} d={v[3]}/></button>)}</div><DivisionModel a={n} b={den} c={r} d={s}/><Equation><FractionResult n={n} d={den}/><span>÷</span><FractionResult n={r} d={s}/><span>＝</span><MathFraction n={n} d={den}/><span>×</span><MathFraction n={s} d={r}/><span>＝</span><FractionResult n={n*s} d={den*r}/></Equation><p>{r<s?'1より小さい数でわったので、答えの数値は大きくなりました。':r>s?'1より大きい数でわったので、答えの数値は小さくなりました。':'1でわると、答えの数値は変わりません。'}量が増減したのではなく、何杯分かを数えています。</p>
- </>;}
+ if(index===4)return <DivisionPractice/>;
  return <>
   <h2>例題を、順番にほどこう</h2><p><FractionText text="3/5 Lのジュースの2/3を配ります。1杯に1/10 Lずつ入れると、何杯分になるでしょう？"/></p>
   <div className="solution-path"><span><FractionText text="もとの量：3/5 L"/></span><span><FractionText text="配る割合：2/3"/></span><span><FractionText text="1杯：1/10 L"/></span></div>

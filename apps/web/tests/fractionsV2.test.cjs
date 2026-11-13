@@ -554,3 +554,20 @@ test('sharing diagrams use one fixed litre scale and conserve the amount across 
   assert.ok(initial.includes('まだ分けていません'));assert.ok(!initial.includes('人目'));
  }
 });
+
+test('fraction division diagrams preserve the dividend and distinguish partial groups',()=>{
+ const {DivisionPicture,EquivalentChocolate}=load(path.join(root,'components/FractionDivisionMeaning.tsx'));
+ for(const [a,b,c,d,expectedGroups] of [[1,1,1,3,3],[3,4,1,4,3],[1,2,1,4,2],[3,4,1,2,2],[3,4,2,3,2]]){
+  const html=renderToStaticMarkup(React.createElement(DivisionPicture,{a,b,c,d}));
+  const result=html.match(/<svg[^>]*aria-label="もとの量を1個分ずつ区切った図[^]*?<\/svg>/)[0];
+  const widths=[...result.matchAll(/<rect[^>]*? width="([\d.]+)"/g)].map(m=>Number(m[1])).slice(1);
+  assert.equal(widths.length,expectedGroups);
+  assert.ok(Math.abs(widths.reduce((s,n)=>s+n,0)-360*a/b)<1e-8);
+  assert.ok(widths.every(w=>w<=360*c/d+1e-8));
+  assert.equal(result.includes('一部分'),a*d%(b*c)!==0);
+  const initial=renderToStaticMarkup(React.createElement(DivisionPicture,{a,b,c,d,reveal:false}));
+  assert.ok(!initial.includes('個目'));assert.ok(!initial.includes('答えは'));
+ }
+ const equivalent=renderToStaticMarkup(React.createElement(EquivalentChocolate));
+ for(const [d,n] of [[2,1],[4,2],[6,3]])assert.ok(equivalent.includes(`板チョコ1枚を${d}等分して${n}つ取った図`));
+});

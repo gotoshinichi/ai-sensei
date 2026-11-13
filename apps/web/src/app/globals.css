@@ -606,3 +606,8 @@
 .chocolate-sharing-piece { transition:transform 1s ease-in-out; }
 .chocolate-sharing-cuts { transition:opacity .7s ease; }
 @media(prefers-reduced-motion:reduce) { .chocolate-sharing-piece,.chocolate-sharing-cuts { transition:none; } }
+
+/* Equivalent fractions keep a common whole and explicit subdivisions. */
+.equivalent-chocolate {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;}
+.equivalent-chocolate .fraction-area {margin:0;min-width:0;}
+@media(max-width:700px){.equivalent-chocolate{grid-template-columns:1fr;}}

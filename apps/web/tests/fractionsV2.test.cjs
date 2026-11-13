@@ -540,3 +540,17 @@ test('geometry review diagrams match independently calculated areas and volumes'
   assert.ok(html.includes('role="img"'));assert.ok(html.includes('色のついた部分'));assert.ok(!html.includes('NaN'));assert.ok(!html.includes(q.answer));
  }
 });
+
+test('sharing diagrams use one fixed litre scale and conserve the amount across people',()=>{
+ const {SharingModel}=load(path.join(root,'components/FractionVisuals.tsx'));
+ for(const [n,d] of [[3,4],[2,3],[4,5],[1,2]])for(const people of [2,3,4,5]){
+  const html=renderToStaticMarkup(React.createElement(SharingModel,{n,d,people}));
+  const widths=[...html.matchAll(/<rect[^>]*width="([^"]+)"[^>]*fill="#d6a650"/g)].map(m=>Number(m[1]));
+  assert.equal(widths.length,people+1);
+  assert.ok(Math.abs(widths[0]/360-n/d)<1e-12);
+  assert.ok(Math.abs(widths.slice(1).reduce((a,b)=>a+b,0)-widths[0])<1e-10);
+  assert.ok(widths.slice(1).every(w=>Math.abs(w-widths[0]/people)<1e-12));
+  const initial=renderToStaticMarkup(React.createElement(SharingModel,{n,d,people,divided:false}));
+  assert.ok(initial.includes('まだ分けていません'));assert.ok(!initial.includes('人目'));
+ }
+});

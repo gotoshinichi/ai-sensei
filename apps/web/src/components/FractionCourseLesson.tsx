@@ -53,7 +53,7 @@ const fractionOptions=[[3,4],[2,3],[4,5],[1,2]];
 function Practice({index}:{index:number}){
  const [values,setValues]=useState([2,3,3,5]);
  const [pieces,setPieces]=useState(3);
- const [people,setPeople]=useState(2),[amount,setAmount]=useState(0);
+ const [people,setPeople]=useState(2),[amount,setAmount]=useState(0),[shared,setShared]=useState(false);
  const [division,setDivision]=useState(0),[cancel,setCancel]=useState(false),[worked,setWorked]=useState(0);
  const [workedAnswer,setWorkedAnswer]=useState(''),[workedChecked,setWorkedChecked]=useState(false);
  const [a,b,c,d]=values;
@@ -71,7 +71,7 @@ function Practice({index}:{index:number}){
   <VisualBox title="同じ量でも、分け方が違う"><div className="equivalent-strips"><div className="equal-bar"><span style={{width:'50%'}}/></div><p><MathFraction n={1} d={2}/> ＝ <MathFraction n={2} d={4}/> ＝ <MathFraction n={3} d={6}/></p></div><p>約分は量を減らす操作ではありません。同じ量を、より小さな整数の組で表します。</p></VisualBox>
  </>;
  if(index===3){const [n,den]=fractionOptions[amount];return <>
-  <h2>量と人数を変えて、等しく分けよう</h2><div className="fraction-controls"><label>全体の量<select value={amount} onChange={e=>setAmount(Number(e.target.value))}>{fractionOptions.map(([x,y],i)=><option value={i} key={i}>{y}分の{x} L</option>)}</select></label><label>分ける人数<select value={people} onChange={e=>setPeople(Number(e.target.value))}>{[2,3,4,5].map(n=><option key={n} value={n}>{n}人</option>)}</select></label></div><SharingModel n={n} d={den} people={people}/><Equation><MathFraction n={n} d={den}/><span>÷ {people} ＝</span><MathFraction n={n} d={den}/><span>×</span><MathFraction n={1} d={people}/><span>＝</span><FractionResult n={n} d={den*people}/></Equation><p>人数を増やすと、1人分はどう変わるかな？</p>
+  <h2>量と人数を変えて、等しく分けよう</h2><div className="fraction-controls"><label>全体の量<select value={amount} onChange={e=>{setAmount(Number(e.target.value));setShared(false)}}>{fractionOptions.map(([x,y],i)=><option value={i} key={i}>{y}分の{x} L</option>)}</select></label><label>分ける人数<select value={people} onChange={e=>{setPeople(Number(e.target.value));setShared(false)}}>{[2,3,4,5].map(n=><option key={n} value={n}>{n}人</option>)}</select></label></div><button type="button" className="primary" onClick={()=>setShared(v=>!v)}>{shared?'分ける前に戻す':`${people}人に等しく分ける`}</button><SharingModel n={n} d={den} people={people} divided={shared}/>{shared&&<><Equation><MathFraction n={n} d={den}/><span>÷ {people} ＝</span><MathFraction n={n} d={den}/><span>×</span><MathFraction n={1} d={people}/><span>＝</span><FractionResult n={n} d={den*people}/><span>L</span></Equation><p>人数を増やすと、1人分はどう変わるかな？</p></>}
  </>;}
  if(index===4){const examples=[[1,1,1,3],[3,4,1,4],[2,3,1,2],[3,4,2,3],[3,4,3,2]];const [n,den,r,s]=examples[division];return <>
   <h2>コップの量を基準に、何杯分か考えよう</h2><div className="fraction-presets">{examples.map((v,i)=><button key={i} className="secondary" aria-pressed={division===i} onClick={()=>setDivision(i)}><FractionResult n={v[0]} d={v[1]}/> ÷ <FractionResult n={v[2]} d={v[3]}/></button>)}</div><DivisionModel a={n} b={den} c={r} d={s}/><Equation><FractionResult n={n} d={den}/><span>÷</span><FractionResult n={r} d={s}/><span>＝</span><MathFraction n={n} d={den}/><span>×</span><MathFraction n={s} d={r}/><span>＝</span><FractionResult n={n*s} d={den*r}/></Equation><p>{r<s?'1より小さい数でわったので、答えの数値は大きくなりました。':r>s?'1より大きい数でわったので、答えの数値は小さくなりました。':'1でわると、答えの数値は変わりません。'}量が増減したのではなく、何杯分かを数えています。</p>

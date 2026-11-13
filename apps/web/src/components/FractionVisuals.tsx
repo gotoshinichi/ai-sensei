@@ -32,10 +32,31 @@ export function DivisionModel({a,b,c,d}:{a:number;b:number;c:number;d:number}){
   <p>色の区切り1つが1杯分。{total}÷{size}＝<FractionResult n={total} d={size}/> 杯分です。{total%size!==0&&<>満杯が{Math.floor(total/size)}杯、残りはコップ <FractionResult n={total%size} d={size}/> 杯分です。</>}</p>
  </VisualBox>;
 }
-export function SharingModel({n,d,people}:{n:number;d:number;people:number}){
- return <VisualBox title="同じ量ずつ分けると、1人分はいくら？">
-  <p><FractionResult n={n} d={d}/> Lを{people}人で等しく分けます。</p><div className="share-people">{Array.from({length:people},(_,i)=><div key={i}><span aria-hidden="true">●</span><div className="juice-cup"/><small>{i+1}人目</small><strong><FractionResult n={n} d={d*people}/> L</strong></div>)}</div>
-  <p>1人分を{people}人分集めると、もとの <FractionResult n={n} d={d}/> Lに戻ります。</p>
+export function SharingModel({n,d,people,divided=true}:{n:number;d:number;people:number;divided?:boolean}){
+ const width=360,total=width*n/d,share=total/people;
+ return <VisualBox title="まず全体の量を見て、同じ量ずつ分けよう">
+  <p>もとの量は <FractionResult n={n} d={d}/> L。黒い外枠はいつも1 Lで、色のついた部分が分けるジュースです。</p>
+  <svg viewBox={`0 0 520 ${divided?230+people*70:170}`} role="img" aria-label={`1 Lの枠のうち${d}分の${n} Lに色をつけた図。${divided?`${people}人に等しく分け、1人分は${d*people}分の${n} L。各人の枠も1 L。`:'まだ分けていません。'}`} style={{display:'block',width:'100%',maxWidth:650,margin:'16px auto'}}>
+   <text x="285" y="24" textAnchor="middle" fontSize="18">分ける前：{n}/{d} L</text>
+   <rect x="105" y="45" width={width} height="60" fill="#f3eee5"/>
+   <rect x="105" y="45" width={total} height="60" fill="#d6a650"/>
+   {Array.from({length:d-1},(_,i)=><line key={i} x1={105+width*(i+1)/d} x2={105+width*(i+1)/d} y1="45" y2="105" stroke="#8f7d5e" strokeDasharray="3 4"/>)}
+   <rect x="105" y="45" width={width} height="60" fill="none" stroke="#374b42" strokeWidth="2"/>
+   <text x="105" y="132" fontSize="16">0 L</text><text x="465" y="132" textAnchor="end" fontSize="16">1 L</text>
+   {divided&&<>
+    {Array.from({length:people-1},(_,i)=><line key={i} x1={105+share*(i+1)} x2={105+share*(i+1)} y1="43" y2="107" stroke="#245f7a" strokeWidth="3"/>)}
+    <text x="285" y="166" textAnchor="middle" fontSize="17">色の部分を青い線で{people}等分 ↓</text>
+    <text x="285" y="195" textAnchor="middle" fontSize="16">分けた後（どの黒い外枠も1 L）</text>
+    {Array.from({length:people},(_,i)=><g key={i} transform={`translate(0 ${215+i*70})`}>
+     <text x="88" y="24" textAnchor="end" fontSize="17">{i+1}人目</text>
+     <rect x="105" y="0" width={width} height="35" fill="#f3eee5"/>
+     <rect x="105" y="0" width={share} height="35" fill="#d6a650"/>
+     <rect x="105" y="0" width={width} height="35" fill="none" stroke="#374b42" strokeWidth="2"/>
+     <text x="285" y="57" textAnchor="middle" fontSize="16">{n}/{d*people} L</text>
+    </g>)}
+   </>}
+  </svg>
+  {divided?<><p>1人分は <FractionResult n={n} d={d*people}/> Lです。人数分の色の部分を集めると、上のもとの量と同じ長さになります。</p><p>1 L全部を{people}等分するのではなく、もとの <FractionResult n={n} d={d}/> Lを{people}等分しています。</p></>:<p>まず色の部分の長さを比べてみよう。量を変えても、黒い外枠の1 Lの大きさは変わりません。</p>}
  </VisualBox>;
 }
 export function ChallengePicture(){

@@ -15,9 +15,11 @@
 
 文字チャットと音声の初期版を実装済み。認証セッション所有者と学年・科目・topic・教材版・Unit IDを照合し、現在公開していない学年・科目は拒否する。実APIを用いる音声品質評価と実端末確認は別途必要。
 
-## 科目別の学習段階（2026-11-09）
+## 科目別の学習段階（2026-11-14）
 
 画面の段階名と内部stageは科目ごとに対応させる。Introductionは `overview`。算数は読む `reading`／操作 `practice`／練習 `assessment`。理科のA・B・Cは読む（操作・観察を含む） `reading`／より深く学ぼう `reference`／練習 `assessment`。
+
+算数の「文章をそのまま式であらわそう」は `reading` → `assessment` の2段階で、`practice` は設けない。画面上の「2 練習問題」を操作段階と解釈しない。教材には「言葉から式へ、式ができてから解く」という説明順と、わり算を逆数のかけ算で表す単元固有の方針を含める。
 
 理科の「確かめてみよう」は読んでみよう内の見出しで、独立した `practice` 段階ではない。表示名を「より深く学ぼう」に変えても内部キー `reference`・`furtherReading` を変更しない。詳細は[算数](../curriculum/grade6/math/LESSON_FORMAT.md)・[理科](../curriculum/grade6/science/LESSON_FORMAT.md)の教材構成に従う。下記の統計教材固有の数値情報を他の教材へ一律に要求しない。
 

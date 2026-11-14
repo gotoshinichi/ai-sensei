@@ -30,13 +30,13 @@
 
 ## 実装・AI
 
-正本は `content/courses/science-grade6-{earth,moon}/v1/course.json`。既存Bの `LifeCourse.tsx` の共通画面を再利用し、CのSVGは `EarthSpaceIllustrations.tsx`、`MoonExperiments.tsx`、`EarthSpaceDeepDive.tsx` に分ける。選択ボタンから直接再生し、停止・スライダー・リセットを提供。再生中の選び直しは新条件の先頭へ戻る。減らす設定では最終図を表示。画面を離れたらタイマー・答案・操作を破棄する。
+正本は `content/courses/science-grade6-{earth,moon}/v1/course.json`。既存Bの `LifeCourse.tsx` の共通画面を再利用し、CのSVGは `EarthSpaceIllustrations.tsx`、`MoonExperiments.tsx`、`EarthSpaceDeepDive.tsx` に分ける。時間経過を扱う図は選択ボタンから直接再生し、停止・スライダー・リセットを提供。strata・fossils・moon-evidenceは静止図の選択で、進行操作を置かない。再生中の選び直しは新条件の先頭へ戻る。減らす設定では最終図を表示。画面を離れたらタイマー・答案・操作を破棄する。
 
 AIはgrade6/science/earthのUnit 0〜4、moonのUnit 0〜3のみ許可。旧番号の領域はearth=2400台、moon=2500台。月の新Unit3は旧Unit4の2504を維持し、削除したmoon-modelの会話を引き継がない。公開本文と同じJSONを参照し、questions・答案・操作値を送らない。履修・成績の保存を追加しない。
 
 まとめは `content/reviews/science-grade6.json` のC。2単元各10問を混ぜた10問×2セット。A/Bと同じ単元別フィルター、採点、解説、誤答再挑戦、ページ内の一時保持、対応単元のAI先生への導線を使う。
 
-文部科学省の小学校理科解説で範囲を確認。本文・図は独自作成。内容確認の資料はUSGS、米国国立公園局、気象庁、NASA、国立天文台、米国海軍天文台で、教材に出典リンクを掲示する。
+文部科学省の小学校理科解説で範囲を確認。本文と模式図は独自作成。月の地球画像は下記のユーザー指定素材を使用。内容確認の資料はUSGS、米国国立公園局、気象庁、NASA、国立天文台、米国海軍天文台で、教材に出典リンクを掲示する。
 
 ## 検証方法
 
@@ -62,3 +62,7 @@ strata・fossils・moon-evidenceは静止観察として、進み具合・一時
 ## 月と太陽の地球画像（2026-11-14）
 
 指定画像 `earth_illust_2334.png` は `apps/web/public/images/science/moon/earth_illust_2334.png` に配置する。`EarthIllustration.tsx` を共通部品とし、読んでみようの公転・満ち欠け、より深く学ぼうの自転・公転・潮汐などの地球、および軌道アイコンに使用する。画像の縦横比を維持し、位置・大きさは各模式図に合わせる。大地の内部構造を説明する断面図は専用の図を使用する。
+
+この画像はユーザー指定のファイルを移動したもので、画像自体は加工していない。`MoonExperiments.tsx`・`EarthSpaceDeepDive.tsx`・`EarthSpaceIllustrations.tsx` から共通部品を利用し、SVG内の `image` で表示する。描画サイズは各図の半径指定に合わせ、画像内部の陰影は教材の光源方向を計算したものではない。
+
+画像変更時の検証記録（2026-11-14）：Node.js 22.23.4で本番ビルド・型チェック成功、差分の空白チェックと移動先ファイルの存在を確認。ブラウザ確認はローカル接続の制限と `ERR_CONNECTION_TIMED_OUT` により未完了。HTTPでの画像取得、PC・スマートフォン幅の実表示は成功確認に含めない。今回の文書更新でも表示確認は再実行していない。

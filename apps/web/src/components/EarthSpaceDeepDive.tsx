@@ -1,9 +1,9 @@
+import Earth from './EarthIllustration';
 import type {ReactNode} from 'react';
 type ReadingUnit={furtherReading:{title:string;sections:{title:string;text:string;figure?:string}[];reflection:string}};
 const ink='#355669',blue='#459bb8',gold='#efc65f',rock='#af9673';
 function T({x=220,y,children,size=17}:{x?:number;y:number;children:ReactNode;size?:number}){return <text x={x} y={y} textAnchor="middle" fontSize={size} fill={ink}>{children}</text>}
 function Arrow({x,y,toX,toY,color=blue}:{x:number;y:number;toX:number;toY:number;color?:string}){const a=Math.atan2(toY-y,toX-x)*180/Math.PI;return <g stroke={color} strokeWidth="3" fill="none"><path d={`M${x} ${y} L${toX} ${toY}`}/><path d="M-9-5 L0 0 L-9 5" transform={`translate(${toX} ${toY}) rotate(${a})`}/></g>}
-function Earth({x,y,r=28}:{x:number;y:number;r?:number}){return <g><circle cx={x} cy={y} r={r} fill="#7fb6ce" stroke={ink}/><path d={`M${x-r*.6} ${y-r*.5} q${r*.7} ${-r*.3} ${r*.7} ${r*.3} t${-r*.4} ${r*.8}Z`} fill="#82ad7b"/></g>}
 function Sun({x,y,r=25}:{x:number;y:number;r?:number}){return <g><circle cx={x} cy={y} r={r} fill={gold}/>{[0,60,120,180,240,300].map(a=><path key={a} d={`M${x+r+5} ${y} h9`} transform={`rotate(${a} ${x} ${y})`} stroke="#cda143" strokeWidth="3"/>)}</g>}
 function Stone({x,y,r=23,angular=false}:{x:number;y:number;r?:number;angular?:boolean}){return angular?<path d={`M${x-r} ${y} l${r*.6} ${-r} l${r*1.2} 4 l${r*.5} ${r} l${-r*.9} ${r} l${-r} -3Z`} fill={rock} stroke="#796649"/>:<ellipse cx={x} cy={y} rx={r} ry={r*.65} fill={rock} stroke="#796649"/>}
 function Cell({x,y,w=115,title,detail}:{x:number;y:number;w?:number;title:string;detail:string}){return <g><rect x={x-w/2} y={y-25} width={w} height="63" rx="12" fill="#e6eff0" stroke="#a5bbc2"/><T x={x} y={y} size={16}>{title}</T><T x={x} y={y+24} size={13}>{detail}</T></g>}

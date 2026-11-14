@@ -1,3 +1,4 @@
+import Earth from './EarthIllustration';
 import {useId} from 'react';
 const ink='#355669';
 function Text({x=220,y,children}:{x?:number;y:number;children:React.ReactNode}){return <text x={x} y={y} textAnchor="middle" fontSize="17" fill={ink}>{children}</text>}
@@ -7,7 +8,6 @@ export function PhaseDisk({angle,r=35}:{angle:number;r?:number}){
  for(let i=50;i>=0;i--){const y=-r+2*r*i/50;points.push(`${(waxing?1:-1)*Math.cos(angle)*Math.sqrt(Math.max(0,r*r-y*y))},${y}`)}
  return <g data-phase-angle={angle}><circle r={r} fill="#34465c" stroke="#9babb7"/><polygon points={points.join(' ')} fill="#ffdf88"/></g>;
 }
-function Earth({x,y,r=30}:{x:number;y:number;r?:number}){return <g><circle cx={x} cy={y} r={r} fill="#83b8d0" stroke="#477890"/><path d={`M${x-r*.6} ${y-r*.6} q${r*.6} ${-r*.1} ${r*.8} ${r*.4} t${-r*.5} ${r*.9}Z`} fill="#81ad76"/></g>}
 function LitMoon({x,y,sx,sy,r=22}:{x:number;y:number;sx:number;sy:number;r?:number}){const a=Math.atan2(sy-y,sx-x)*180/Math.PI;return <g transform={`translate(${x} ${y}) rotate(${a})`}><circle r={r} fill="#34465c"/><path d={`M0 ${-r} A${r} ${r} 0 0 1 0 ${r}Z`} fill="#ffdf88"/></g>}
 export function MoonLightScene({choice,progress,description}:{choice:number;progress:number;description?:string}){
  const id=useId(),p=progress/100,a=p*Math.PI*2;
@@ -29,7 +29,7 @@ export function LunarPhaseScene({choice,progress,description}:{choice:number;pro
  const angle=phaseAngles[choice]*progress/100,x=240-105*Math.cos(angle),y=170+105*Math.sin(angle);
  return <svg className="life-scene earth-space-scene lunar-phase-scene" viewBox="0 0 440 520" role="img" aria-label={description}>
  <Text y={25}>太陽側の半分は、どの位置でも明るい</Text><circle cx="35" cy="165" r="24" fill="#efca65"/><Text x={35} y={212}>太陽</Text><circle cx="240" cy="170" r="105" fill="none" stroke="#acbfc8" strokeDasharray="5 5"/>{[75,240].map(y=><path key={y} d={`M65 ${y} H405 l-10-5 m10 5 l-10 5`} stroke="#d0ac48" strokeWidth="2" fill="none"/>)}
- <Earth x={240} y={170}/><Text x={240} y={215}>地上の観察者</Text><path d={`M240 170 L${x} ${y}`} stroke="#8fa6b5" strokeDasharray="4 5"/><g data-moon-position={`${x},${y}`}><LitMoon x={x} y={y} sx={-10000} sy={y} r={22}/></g>
+ <Earth x={240} y={170} r={30}/><Text x={240} y={215}>地上の観察者</Text><path d={`M240 170 L${x} ${y}`} stroke="#8fa6b5" strokeDasharray="4 5"/><g data-moon-position={`${x},${y}`}><LitMoon x={x} y={y} sx={-10000} sy={y} r={22}/></g>
  <Text y={322}>↓ この位置で、地上から見ると</Text><g transform="translate(240 385)"><PhaseDisk angle={angle} r={46}/></g>
  <Text y={465}>{['新月','細い月','上弦の半月','満月','下弦の半月'][choice]}の位置まで：{progress}%</Text><Text y={500}>通常の満ち欠け。地球の影による月食とは別</Text>
  </svg>;

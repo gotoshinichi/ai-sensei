@@ -1,3 +1,4 @@
+import Earth from './EarthIllustration';
 import {MoonLightScene,LunarPhaseScene} from './MoonExperiments';
 import {useId} from 'react';
 
@@ -15,7 +16,7 @@ export function EarthGlyph({kind}:{kind:string;waterPath?:boolean}){
  if(kind==='sun')return <g fill={gold} stroke="#d0a94f" strokeWidth="3"><circle cx="50" cy="50" r="25"/>{[0,45,90,135,180,225,270,315].map(a=><path key={a} d="M50 5 V17" transform={`rotate(${a} 50 50)`}/>)}</g>;
  if(kind==='moon')return <g transform="translate(50 50)"><MoonDisk phase={.25} r={36}/></g>;
  if(kind==='eye')return <g><path d="M4 50 Q50 1 96 50 Q50 99 4 50Z" fill="#fff" stroke={ink} strokeWidth="3"/><circle cx="50" cy="50" r="19" fill={blue}/><circle cx="50" cy="50" r="9" fill={ink}/></g>;
- if(kind==='orbit')return <g><circle cx="50" cy="50" r="36" fill="none" stroke={ink} strokeDasharray="4 4"/><circle cx="50" cy="50" r="12" fill={blue}/><circle cx="14" cy="50" r="10" fill={gold}/><path d="M65 14 l12 8 l-14 3" fill="none" stroke={ink} strokeWidth="3"/></g>;
+ if(kind==='orbit')return <g><circle cx="50" cy="50" r="36" fill="none" stroke={ink} strokeDasharray="4 4"/><Earth x={50} y={50} r={12}/><circle cx="14" cy="50" r="10" fill={gold}/><path d="M65 14 l12 8 l-14 3" fill="none" stroke={ink} strokeWidth="3"/></g>;
  if(kind==='river')return <g><path d="M10 15 H90 V90 H10Z" fill="#d1dfba"/><path d="M34 10 Q90 38 40 62 Q20 74 70 95" fill="none" stroke="#86c6df" strokeWidth="22"/><path d="M34 10 Q90 38 40 62" fill="none" stroke={blue} strokeWidth="2"/>{[25,45,65].map(x=><circle key={x} cx={x} cy="85" r="5" fill="#ac9379"/>)}</g>;
  if(kind==='sky')return <g><path d="M5 90 A45 70 0 0 1 95 90Z" fill="#d9ecf6"/><circle cx="76" cy="58" r="13" fill={gold}/><path d="M5 90 H95" stroke={ink} strokeWidth="3"/></g>;
  return <g><rect x="17" y="7" width="66" height="86" rx="5" fill="#fff7df" stroke={ink} strokeWidth="3"/>{[30,48,66,80].map(y=><path key={y} d={`M28 ${y} H72`} stroke={blue} strokeWidth="3"/>)}<path d="M24 10 L37 22 L65 12" fill="none" stroke="#9ba775" strokeWidth="4"/></g>;

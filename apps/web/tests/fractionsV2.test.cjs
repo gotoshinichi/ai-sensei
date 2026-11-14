@@ -575,7 +575,7 @@ test('fraction division diagrams preserve the dividend and distinguish partial g
 test('word problems provide fifty checked equations, worked steps and geometry diagrams',()=>{
  const data=load(path.resolve(__dirname,'../../../content/courses/math-grade6-wordproblems/v1/course.json'));
  const {default:Lesson,WordProblemsIntro,wordProblemValue}=load(path.join(root,'components/WordProblemsLesson.tsx'));
- const expected=[[23,32,18,15,18,25,30,50,42,50],[5,7,6,8,7,24,40,36,35,54],[20,10,8,10,6,12,15,10,10,8],[10,18,25,20,35,7,9,12,8,10],[5,4,6,3,20,6,6,10,24,10]];
+ const expected=[[23,32,18,15,18,25,30,50,42,50],[5,7,6,8,7,24,40,36,35,54],[20,10,8,10,6,12,15,10,18,12],[10,18,25,20,35,7,9,12,8,10],[5,4,6,3,20,6,6,10,24,10]];
  const value=(s,x)=>{const expression=s.replaceAll('x',String(x)).replaceAll('−','-').replaceAll('×','*').replaceAll('÷','/');assert.match(expression,/^[\d\s.+*/()\-]+$/);return Function(`return (${expression})`)();};
  const holds=(s,x)=>{const [l,r]=s.split('=');return Math.abs(value(l,x)-value(r,x))<1e-8};
  assert.equal(data.units.length,5);
@@ -591,16 +591,32 @@ test('word problems provide fifty checked equations, worked steps and geometry d
    assert.equal(wordProblemValue(q.model,x),q.model.target);
    assert.ok(!holds(q.expression,x+1));
   });
-  for(const interactive of [false,true]){
-   const html=renderToStaticMarkup(React.createElement(Lesson,{mode:u.mode,interactive}));
-   assert.ok(html.includes('x')||html.includes('𝑥'));assert.ok(!html.includes('NaN'));
-   assert.equal(html.includes('<select'),interactive);
-   if(i===3)assert.ok(html.includes('<svg'));
-   if(!interactive)assert.ok(html.includes('元の文章に戻って確かめよう'));
+  assert.equal(u.examples.length,4);
+  for(const e of u.examples){
+   assert.ok(holds(e.translations.at(-1).expression,Number(e.answer)));
+   assert.ok(holds(e.check,Number(e.answer)));
+   for(const step of e.steps)assert.ok(holds(step.equation,Number(e.answer)));
   }
+  const html=renderToStaticMarkup(React.createElement(Lesson,{mode:u.mode}));
+  assert.ok(!/<select|<input|<button/.test(html));
+  assert.equal((html.match(/文章をそのまま式にしてみよう/g)||[]).length,4);
+  assert.ok(html.indexOf(u.examples[0].story)<html.indexOf('文章をそのまま式にしてみよう'));
+  assert.ok(html.includes('できた式を使って、答えを求めよう'));
+
  });
  const intro=renderToStaticMarkup(React.createElement(WordProblemsIntro));assert.ok(intro.includes('100'));assert.ok(intro.includes('20人'));assert.ok(!intro.includes('答え'));
  const menu=renderToStaticMarkup(React.createElement(load(path.join(root,'components/MathCurriculum.tsx')).default,{statistics:null,onBack:()=>{}}));
- assert.ok(menu.indexOf('等式の性質：天秤で考えよう')<menu.indexOf('文章を式にして解こう'));
+ assert.ok(menu.indexOf('等式の性質：天秤で考えよう')<menu.indexOf('文章をそのまま式であらわそう'));
  const courseHtml=renderToStaticMarkup(React.createElement(load(path.join(root,'components/NumberCourses.tsx')).default,{topic:'wordproblems'}));assert.ok(courseHtml.includes('Unit 5'));assert.ok(courseHtml.includes('先生に'));
+});
+
+test('word problems skip the lab but keep assessment stage 2 for the teacher',()=>{
+ const {lessonStages}=load(path.join(root,'components/NumberCourses.tsx'));
+ assert.deepEqual(lessonStages('wordproblems'),[{id:0,label:'読んでみよう'},{id:2,label:'練習問題'}]);
+ assert.equal(lessonStages('equations').length,3);
+ const data=load(path.resolve(__dirname,'../../../content/courses/math-grade6-wordproblems/v1/course.json'));
+ const first=data.units[0].examples[0];
+ assert.equal(first.story,'ある数に12をたすと35です。ある数はなんでしょう？');
+ assert.deepEqual(first.translations.map(r=>r.expression),['x','x + 12','x + 12 = 35']);
+ assert.equal(first.steps[0].equation,'x = 35 − 12');
 });

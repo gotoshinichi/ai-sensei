@@ -616,3 +616,9 @@
 .word-story-flow>div{padding:16px;background:white;border:2px solid #b3cabc;border-radius:12px;min-width:0}
 .word-cakes{display:grid;grid-template-columns:repeat(5,1fr);color:#975e37;font-size:28px}
 @media(max-width:700px){.word-story-flow{grid-template-columns:1fr}}
+
+.words-to-equation{list-style:none;padding:0;display:grid;gap:12px}
+.words-to-equation li{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:18px;padding:16px;background:#f0f5f1;border-radius:10px}
+.words-to-equation p{margin:0}
+.word-reading-example+ .word-reading-example{border-top:2px solid #dce6df;margin-top:40px;padding-top:24px}
+@media(max-width:600px){.words-to-equation li{grid-template-columns:1fr;gap:8px}.words-to-equation li>span[aria-label]{display:none}}

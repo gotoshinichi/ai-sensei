@@ -15,7 +15,7 @@ import estimationCourse from '../../../../content/courses/math-grade6-estimation
 import inquiryCourse from '../../../../content/courses/math-grade6-inquiry/v1/course.json';
 import probabilityCourse from '../../../../content/courses/math-grade6-probability/v1/course.json';
 import wordproblemsCourse from '../../../../content/courses/math-grade6-wordproblems/v1/course.json';
-const groups=[['A 数と計算','分数のかけ算・わり算','分数・小数・整数の混じった計算','文字を使った式','等式の性質：天秤で考えよう','文章を式にして解こう'],['B 変化と関係','比','比例と反比例'],['C 図形','拡大図と縮図','線対称・点対称（対称な図形）','円の面積','角柱・円柱の体積','概数とおよその面積'],['D データの活用','代表値と度数分布表・ヒストグラム','統計的な問題解決','起こり得る場合（確率の基礎）']];
+const groups=[['A 数と計算','分数のかけ算・わり算','分数・小数・整数の混じった計算','文字を使った式','等式の性質：天秤で考えよう','文章をそのまま式であらわそう'],['B 変化と関係','比','比例と反比例'],['C 図形','拡大図と縮図','線対称・点対称（対称な図形）','円の面積','角柱・円柱の体積','概数とおよその面積'],['D データの活用','代表値と度数分布表・ヒストグラム','統計的な問題解決','起こり得る場合（確率の基礎）']];
 export default function MathCurriculum({statistics,onBack,initialTopic=''}:{statistics:ReactNode;onBack:()=>void;initialTopic?:string}){
  const [selected,setSelected]=useState(initialTopic);const [chat,setChat]=useState(false);
  if(selected.startsWith('review-'))return <><div className="curriculum-return"><button className="secondary" onClick={onBack}>← 科目を選ぶ</button><button className="secondary" onClick={()=>{setSelected('');scrollToPageTop()}}>← 小学6年生の算数メニュー</button></div><DomainReview key={selected} domain={selected.slice(7)}/></>;

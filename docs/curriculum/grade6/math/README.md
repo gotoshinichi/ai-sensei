@@ -14,6 +14,7 @@
 - [分数のかけ算・わり算の再構成案](FRACTIONS_RESTRUCTURE_PROPOSAL.md)
 - [混合計算・文字を使った式](NUMBER_COURSES.md)
 - [等式の性質](EQUATIONS_COURSE.md)
+- [文章を式にして解こう](WORD_PROBLEMS_COURSE.md)：5 Units・50問と記述添削
 
 ## B 変化と関係
 

@@ -212,14 +212,29 @@ class TeacherTests(unittest.TestCase):
             teacher.Question(message='質問', topic='proportion', unit=6)
 
     def test_new_number_courses_context_and_bounds(self):
-        for topic in ('mixed', 'expressions', 'equations', 'scaling', 'symmetry', 'circle', 'volume', 'estimation', 'inquiry', 'probability'):
-            last_unit = 6 if topic in ('equations', 'circle') else 5 if topic in ('scaling', 'symmetry', 'circle', 'volume', 'estimation', 'inquiry', 'probability') else 4
+        for topic in ('mixed', 'expressions', 'equations', 'scaling', 'symmetry', 'circle', 'volume', 'estimation', 'inquiry', 'probability', 'wordproblems'):
+            last_unit = 6 if topic in ('equations', 'circle') else 5 if topic in ('scaling', 'symmetry', 'circle', 'volume', 'estimation', 'inquiry', 'probability', 'wordproblems') else 4
             text = build_math_instructions(topic, last_unit, 'assessment')
             self.assertIn(f'{topic}-{last_unit}', text)
             self.assertNotIn('"questions"', text)
             teacher.Question(message='質問', topic=topic, unit=last_unit)
             with self.assertRaises(ValueError):
                 teacher.Question(message='質問', topic=topic, unit=last_unit + 1)
+
+    def test_wordproblems_writing_and_subject_scope(self):
+        q = teacher.Question(message='式にするには？', topic='wordproblems', unit=5)
+        self.assertEqual(q.scope(), ('grade6', 'math', 'wordproblems', '1.0.0', 'wordproblems-5'))
+        self.assertEqual(q.legacy_unit(), 2605)
+        with self.assertRaises(ValueError):
+            teacher.Question(message='質問', topic='wordproblems', unit=1, subject_id='science')
+        submission = teacher.WritingSubmission(topic='wordproblems', unit=5, task_id='wordproblems-cake', text='失敗した数をx個とします。')
+        unit = teacher.number_course_context(submission.topic)['units'][4]
+        task = next(t for t in unit['writingTasks'] if t['id'] == submission.task_id)
+        instructions = teacher.writing_instructions(unit, task)
+        self.assertIn('(100 − x) ÷ 20 = 4', instructions)
+        self.assertIn('同値の式', instructions)
+        with self.assertRaises(ValueError):
+            teacher.WritingSubmission(topic='wordproblems', unit=6, task_id='wordproblems-cake', text='説明')
 
     def test_fraction_v2_curriculum_and_unit_validation(self):
         text = build_math_instructions('fractions', 6, 'assessment')

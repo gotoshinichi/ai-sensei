@@ -611,3 +611,8 @@
 .equivalent-chocolate {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;}
 .equivalent-chocolate .fraction-area {margin:0;min-width:0;}
 @media(max-width:700px){.equivalent-chocolate{grid-template-columns:1fr;}}
+
+.word-story-flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:20px 0}
+.word-story-flow>div{padding:16px;background:white;border:2px solid #b3cabc;border-radius:12px;min-width:0}
+.word-cakes{display:grid;grid-template-columns:repeat(5,1fr);color:#975e37;font-size:28px}
+@media(max-width:700px){.word-story-flow{grid-template-columns:1fr}}

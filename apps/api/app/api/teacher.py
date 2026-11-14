@@ -24,7 +24,7 @@ COOKIE = 'teacher_session'
 PUBLIC_TEACHERS = {('grade6', 'math'): frozenset({
     'statistics', 'fractions', 'curriculum', 'mixed', 'expressions', 'proportion',
     'ratio', 'equations', 'scaling', 'symmetry', 'circle', 'volume', 'estimation',
-    'inquiry', 'probability',
+    'inquiry', 'probability', 'wordproblems',
 }), ('grade6', 'science'): frozenset({'combustion', 'solutions', 'lever', 'electricity', 'plants', 'body', 'ecosystem', 'nature', 'earth', 'moon'})}
 
 class ScopeRequest(BaseModel):
@@ -32,7 +32,7 @@ class ScopeRequest(BaseModel):
     grade_id: str = 'grade6'
     subject_id: str = 'math'
     unit: int = Field(ge=0)
-    topic: Literal['statistics', 'fractions', 'curriculum', 'mixed', 'expressions', 'proportion', 'ratio', 'equations', 'scaling', 'symmetry', 'circle', 'volume', 'estimation', 'inquiry', 'probability', 'combustion', 'solutions', 'lever', 'electricity', 'plants', 'body', 'ecosystem', 'nature', 'earth', 'moon'] = 'statistics'
+    topic: Literal['statistics', 'fractions', 'curriculum', 'mixed', 'expressions', 'proportion', 'ratio', 'equations', 'scaling', 'symmetry', 'circle', 'volume', 'estimation', 'inquiry', 'probability', 'wordproblems', 'combustion', 'solutions', 'lever', 'electricity', 'plants', 'body', 'ecosystem', 'nature', 'earth', 'moon'] = 'statistics'
     conversation_id: UUID | None = None
 
     @model_validator(mode='after')
@@ -40,7 +40,7 @@ class ScopeRequest(BaseModel):
         if self.topic not in PUBLIC_TEACHERS.get((self.grade_id, self.subject_id), frozenset()):
             raise ValueError('この学年・科目のAI先生は公開されていません。')
         limit = len(fraction_course_context()['units']) if self.topic == 'fractions' else len(course_context()['units']) - 1
-        if self.topic in ('mixed', 'expressions', 'proportion', 'ratio', 'equations', 'scaling', 'symmetry', 'circle', 'volume', 'estimation', 'inquiry', 'probability'):
+        if self.topic in ('mixed', 'expressions', 'proportion', 'ratio', 'equations', 'scaling', 'symmetry', 'circle', 'volume', 'estimation', 'inquiry', 'probability', 'wordproblems'):
             limit = len(number_course_context(self.topic)['units'])
         if self.topic in ('combustion', 'solutions', 'lever', 'electricity', 'plants', 'body', 'ecosystem', 'nature', 'earth', 'moon'):
             limit = len(science_course_context(self.topic)['units'])
@@ -65,7 +65,7 @@ class ScopeRequest(BaseModel):
             unit = {0: 0, 1: 1, 2: 2, 3: 4}[unit]
         if self.topic == 'circle':
             unit = 6 if unit == 2 else unit - 1 if unit >= 3 else unit
-        return unit + {'statistics': 0, 'fractions': 300, 'curriculum': 200, 'mixed': 400, 'expressions': 500, 'proportion': 600, 'ratio': 700, 'equations': 800, 'scaling': 900, 'symmetry': 1000, 'circle': 1100, 'volume': 1200, 'estimation': 1300, 'inquiry': 1400, 'probability': 1500, 'combustion': 1600, 'solutions': 1700, 'lever': 1800, 'electricity': 1900, 'plants': 2000, 'body': 2100, 'ecosystem': 2200, 'nature': 2300, 'earth': 2400, 'moon': 2500}[self.topic]
+        return unit + {'statistics': 0, 'fractions': 300, 'curriculum': 200, 'mixed': 400, 'expressions': 500, 'proportion': 600, 'ratio': 700, 'equations': 800, 'scaling': 900, 'symmetry': 1000, 'circle': 1100, 'volume': 1200, 'estimation': 1300, 'inquiry': 1400, 'probability': 1500, 'combustion': 1600, 'solutions': 1700, 'lever': 1800, 'electricity': 1900, 'plants': 2000, 'body': 2100, 'ecosystem': 2200, 'nature': 2300, 'earth': 2400, 'moon': 2500, 'wordproblems': 2600}[self.topic]
 
 class Question(ScopeRequest):
     message: str = Field(min_length=1, max_length=500)
@@ -215,7 +215,7 @@ def reset(body: ResetRequest, request: Request):
 
 class WritingSubmission(BaseModel):
     model_config = ConfigDict(extra='forbid')
-    topic: Literal['ratio', 'scaling', 'proportion', 'symmetry', 'circle', 'volume', 'estimation', 'inquiry', 'probability'] = 'ratio'
+    topic: Literal['ratio', 'scaling', 'proportion', 'symmetry', 'circle', 'volume', 'estimation', 'inquiry', 'probability', 'wordproblems'] = 'ratio'
     unit: int = Field(ge=1)
     task_id: str = Field(min_length=1, max_length=40)
     text: str = Field(min_length=1, max_length=2000)

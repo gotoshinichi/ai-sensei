@@ -571,3 +571,36 @@ test('fraction division diagrams preserve the dividend and distinguish partial g
  const equivalent=renderToStaticMarkup(React.createElement(EquivalentChocolate));
  for(const [d,n] of [[2,1],[4,2],[6,3]])assert.ok(equivalent.includes(`板チョコ1枚を${d}等分して${n}つ取った図`));
 });
+
+test('word problems provide fifty checked equations, worked steps and geometry diagrams',()=>{
+ const data=load(path.resolve(__dirname,'../../../content/courses/math-grade6-wordproblems/v1/course.json'));
+ const {default:Lesson,WordProblemsIntro,wordProblemValue}=load(path.join(root,'components/WordProblemsLesson.tsx'));
+ const expected=[[23,32,18,15,18,25,30,50,42,50],[5,7,6,8,7,24,40,36,35,54],[20,10,8,10,6,12,15,10,10,8],[10,18,25,20,35,7,9,12,8,10],[5,4,6,3,20,6,6,10,24,10]];
+ const value=(s,x)=>{const expression=s.replaceAll('x',String(x)).replaceAll('−','-').replaceAll('×','*').replaceAll('÷','/');assert.match(expression,/^[\d\s.+*/()\-]+$/);return Function(`return (${expression})`)();};
+ const holds=(s,x)=>{const [l,r]=s.split('=');return Math.abs(value(l,x)-value(r,x))<1e-8};
+ assert.equal(data.units.length,5);
+ data.units.forEach((u,i)=>{
+  assert.equal(u.questions.length,10);
+  u.questions.forEach((q,j)=>{
+   const x=expected[i][j];assert.equal(Number(q.answer),x);
+   assert.ok(holds(q.expression,x));assert.ok(holds(q.check,x));
+   assert.equal(q.expressionOptions.filter(e=>holds(e,x)).length,1);
+   assert.equal(new Set(q.options).size,4);assert.equal(new Set(q.expressionOptions).size,4);
+   assert.ok(q.options.includes(q.answer));
+   for(const step of q.steps)assert.ok(holds(step.equation,x));
+   assert.equal(wordProblemValue(q.model,x),q.model.target);
+   assert.ok(!holds(q.expression,x+1));
+  });
+  for(const interactive of [false,true]){
+   const html=renderToStaticMarkup(React.createElement(Lesson,{mode:u.mode,interactive}));
+   assert.ok(html.includes('x')||html.includes('𝑥'));assert.ok(!html.includes('NaN'));
+   assert.equal(html.includes('<select'),interactive);
+   if(i===3)assert.ok(html.includes('<svg'));
+   if(!interactive)assert.ok(html.includes('元の文章に戻って確かめよう'));
+  }
+ });
+ const intro=renderToStaticMarkup(React.createElement(WordProblemsIntro));assert.ok(intro.includes('100'));assert.ok(intro.includes('20人'));assert.ok(!intro.includes('答え'));
+ const menu=renderToStaticMarkup(React.createElement(load(path.join(root,'components/MathCurriculum.tsx')).default,{statistics:null,onBack:()=>{}}));
+ assert.ok(menu.indexOf('等式の性質：天秤で考えよう')<menu.indexOf('文章を式にして解こう'));
+ const courseHtml=renderToStaticMarkup(React.createElement(load(path.join(root,'components/NumberCourses.tsx')).default,{topic:'wordproblems'}));assert.ok(courseHtml.includes('Unit 5'));assert.ok(courseHtml.includes('先生に'));
+});

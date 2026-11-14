@@ -1,7 +1,7 @@
 'use client';
 
 import {useEffect, useRef, useState} from 'react';
-import {difficultyLevels, workbookProblems, workbookUnits, type WorkbookUnit} from '../lib/integratedWorkbook';
+import {difficultyLevels, workbookProblems, workbookUnits, type WorkbookUnit} from '@/lib/integratedWorkbook';
 
 function UnitLinks({units}: {units: WorkbookUnit[]}) {
   return <ul className="workbook-unit-links">{units.map(id => {

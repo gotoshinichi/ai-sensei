@@ -1,16 +1,16 @@
 'use client';
-import {scrollToPageTop} from '../lib/scrollToPageTop';
+import {scrollToPageTop} from '@/lib/scrollToPageTop';
 
 import {useState} from 'react';
 import {ArrowRight, FlaskConical} from 'lucide-react';
-import CourseNavigation from './CourseNavigation';
-import DomainReview from './DomainReview';
-import {scienceReviewDomains} from '../lib/domainReview';
-import CombustionCourse from './CombustionCourse';
-import ElectricityCourse from './ElectricityCourse';
-import LeverCourse from './LeverCourse';
-import LifeCourse,{lifeCourses,earthSpaceCourses,type InquiryTopic} from './LifeCourse';
-import SolutionsCourse from './SolutionsCourse';
+import CourseNavigation from '@/components/CourseNavigation';
+import DomainReview from '@/components/DomainReview';
+import {scienceReviewDomains} from '@/lib/domainReview';
+import CombustionCourse from '@/components/CombustionCourse';
+import ElectricityCourse from '@/components/ElectricityCourse';
+import LeverCourse from '@/components/LeverCourse';
+import LifeCourse,{lifeCourses,earthSpaceCourses,type InquiryTopic} from '@/components/LifeCourse';
+import SolutionsCourse from '@/components/SolutionsCourse';
 
 const source='https://ja.wikibooks.org/wiki/小学校理科/参考書6学年';
 const topics=[

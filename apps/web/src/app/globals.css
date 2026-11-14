@@ -622,3 +622,12 @@
 .words-to-equation p{margin:0}
 .word-reading-example+ .word-reading-example{border-top:2px solid #dce6df;margin-top:40px;padding-top:24px}
 @media(max-width:600px){.words-to-equation li{grid-template-columns:1fr;gap:8px}.words-to-equation li>span[aria-label]{display:none}}
+
+/* Grade selection and shared navigation between independent learning pages. */
+.grade-card{display:block;text-decoration:none}
+.grade-navigation{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:16px 24px;background:#f1f6eb;border-bottom:1px solid #d5e3ce;font-size:14px;color:#315b3d}
+.grade-navigation a{color:inherit;text-underline-offset:4px}
+.grade-navigation .grade-switch{margin-left:auto}
+.grade-coming-soon{padding:32px;background:white;border:1px solid #d5e3ce;border-radius:22px;color:#315b3d}
+.grade-navigation a:focus-visible,.grade-coming-soon a:focus-visible{outline:3px solid #39799c;outline-offset:4px}
+@media(max-width:540px){.grade-navigation{padding:14px;gap:10px;font-size:13px}.grade-coming-soon{padding:24px}}

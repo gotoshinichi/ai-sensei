@@ -55,7 +55,7 @@ with sync_playwright() as p:
         else: data={}
         route.fulfill(status=200,content_type='application/json',body=json.dumps(data))
     page.route('**/api/**',api)
-    page.goto('http://127.0.0.1:3100')
+    page.goto('http://127.0.0.1:3100/grade6')
     page.get_by_role('button',name='算数の単元を選ぶ',exact=False).click()
     page.get_by_role('button',name='先生に聞く',exact=False).click()
     mic=page.get_by_role('button',name='マイクで質問',exact=True)

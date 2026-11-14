@@ -1,0 +1,48 @@
+'use client';
+
+import {useEffect, useState} from 'react';
+import {ArrowRight, BookOpen, Calculator, FlaskConical} from 'lucide-react';
+import GradeNavigation from '@/components/GradeNavigation';
+import {scrollToPageTop} from '@/lib/scrollToPageTop';
+
+const entries = [
+  {id: 'math', title: '算数', english: 'MATHEMATICS', icon: Calculator},
+  {id: 'science', title: '理科', english: 'SCIENCE', icon: FlaskConical},
+  {id: 'workbook', title: '算数と理科の問題集', english: 'MATH × SCIENCE', icon: BookOpen},
+];
+
+export default function Grade5App() {
+  const [route, setRoute] = useState('home');
+  useEffect(() => {
+    const sync = () => {setRoute(window.location.hash.slice(1) || 'home'); scrollToPageTop();};
+    sync();
+    window.addEventListener('hashchange', sync);
+    return () => window.removeEventListener('hashchange', sync);
+  }, []);
+  const selected = entries.find(entry => entry.id === route);
+
+  return <>
+    <GradeNavigation grade={5}/>
+    <div className="subject-theme"><main className="curriculum-page subject-home">
+      <p className="eyebrow">まなびのアトリエ ／ 小学5年生</p>
+      {selected ? <>
+        <a className="back-link" href="#home">← 科目を選ぶ</a>
+        <h1>{selected.title}</h1>
+        <section className="grade-coming-soon"><selected.icon size={36} aria-hidden="true"/>
+          <h2>ただいま準備中です</h2>
+          <p>小学5年生の{selected.title}を、これから用意していきます。<br/>公開まで、楽しみに待っていてね。</p>
+        </section>
+      </> : <>
+        <h1>新しい学びを、ここから。</h1>
+        <p className="subject-intro">小学5年生の学びの入口です。<br/>教材はただいま準備中です。</p>
+        <div className="subject-grid">{entries.map(({id, title, english, icon: Icon}) =>
+          <a key={id} href={`#${id}`} className={`subject-card grade-card subject-${id}`}>
+            <span className="subject-icon"><Icon size={36} aria-hidden="true"/></span>
+            <small>{english}</small><h2>{title}</h2><p>小学5年生の教材を準備しています。</p>
+            <span className="subject-topics">準備中</span>
+            <strong>{title}の入口へ <ArrowRight size={18} aria-hidden="true"/></strong>
+          </a>)}</div>
+      </>}
+    </main></div>
+  </>;
+}

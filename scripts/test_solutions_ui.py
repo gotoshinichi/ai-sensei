@@ -23,7 +23,7 @@ with sync_playwright() as p:
             data={'conversation_id':'00000000-0000-4000-8000-000000000001','answer':'赤と青の両方の変化を比べましょう。','response_id':'00000000-0000-4000-8000-000000000002'}
         route.fulfill(status=200,content_type='application/json',body=json.dumps(data))
     page.route('**/api/**',api)
-    page.goto(os.environ.get('SCIENCE_TEST_URL','http://127.0.0.1:3101'))
+    page.goto(os.environ.get('SCIENCE_TEST_URL','http://127.0.0.1:3101/grade6'))
     page.get_by_role('button',name='理科の単元を選ぶ',exact=False).click()
     page.locator('.science-topic').filter(has_text='水よう液の性質').click()
     expect(page.get_by_role('heading',name='見た目は同じ。中身はどう違う？')).to_be_visible()

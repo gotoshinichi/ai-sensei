@@ -1,14 +1,14 @@
 'use client';
-import {scrollToPageTop} from '../lib/scrollToPageTop';
+import {scrollToPageTop} from '@/lib/scrollToPageTop';
 
 import {useEffect, useState, type ReactNode} from 'react';
 import {ArrowRight, BookOpen, Calculator, FlaskConical} from 'lucide-react';
 import MathCurriculum from './MathCurriculum';
 import ScienceCurriculum from './ScienceCurriculum';
 import IntegratedWorkbook from './IntegratedWorkbook';
-import {workbookUnits, type WorkbookUnit} from '../lib/integratedWorkbook';
+import {workbookUnits, type WorkbookUnit} from '@/lib/integratedWorkbook';
 
-export default function SubjectHome({statistics}:{statistics:ReactNode}){
+export default function Grade6Home({statistics}:{statistics:ReactNode}){
  const [route,setRoute]=useState('home');
  const [workbookRoute,setWorkbookRoute]=useState('workbook');
  useEffect(()=>{

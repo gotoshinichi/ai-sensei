@@ -23,7 +23,7 @@ with sync_playwright() as p:
             data={'conversation_id':'00000000-0000-4000-8000-000000000001','answer':'観察したことを比べましょう。','response_id':'00000000-0000-4000-8000-000000000002'}
         route.fulfill(status=200,content_type='application/json',body=json.dumps(data))
     page.route('**/api/**',api)
-    page.goto(os.environ.get('SCIENCE_TEST_URL', 'http://127.0.0.1:3100'))
+    page.goto(os.environ.get('SCIENCE_TEST_URL', 'http://127.0.0.1:3100/grade6'))
     page.get_by_role('button',name='理科の単元を選ぶ',exact=False).click()
     expect(page.locator('.science-topic').filter(has_text='てこのはたらき')).to_contain_text('4 Units')
     page.locator('.science-topic').filter(has_text='てこのはたらき').click()

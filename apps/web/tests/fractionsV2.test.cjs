@@ -620,3 +620,16 @@ test('word problems skip the lab but keep assessment stage 2 for the teacher',()
  assert.deepEqual(first.translations.map(r=>r.expression),['x','x + 12','x + 12 = 35']);
  assert.equal(first.steps[0].equation,'x = 35 − 12');
 });
+
+test('word problems express division as multiplication by a stacked reciprocal',()=>{
+ const data=load(path.resolve(__dirname,'../../../content/courses/math-grade6-wordproblems/v1/course.json'));
+ const Lesson=load(path.join(root,'components/WordProblemsLesson.tsx')).default;
+ assert.ok(!JSON.stringify(data).includes('÷'));
+ assert.equal(data.units[1].questions[5].expression,'x × 1/6 = 4');
+ assert.equal(data.units[2].questions[0].expression,'(100 − x) × 1/20 = 4');
+ assert.ok(data.units[1].examples[0].steps.some(s=>s.equation==='x = 600 × 1/120'));
+ for(const mode of ['wordproblems-2','wordproblems-3']){
+  const html=renderToStaticMarkup(React.createElement(Lesson,{mode}));
+  assert.ok(html.includes('class="math-fraction"'));assert.ok(html.includes('逆数'));assert.ok(!html.includes('÷'));
+ }
+});

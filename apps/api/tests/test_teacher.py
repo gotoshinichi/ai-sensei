@@ -231,7 +231,7 @@ class TeacherTests(unittest.TestCase):
         unit = teacher.number_course_context(submission.topic)['units'][4]
         task = next(t for t in unit['writingTasks'] if t['id'] == submission.task_id)
         instructions = teacher.writing_instructions(unit, task)
-        self.assertIn('(100 − x) ÷ 20 = 4', instructions)
+        self.assertIn('(100 − x) × 1/20 = 4', instructions)
         self.assertIn('同値の式', instructions)
         with self.assertRaises(ValueError):
             teacher.WritingSubmission(topic='wordproblems', unit=6, task_id='wordproblems-cake', text='説明')

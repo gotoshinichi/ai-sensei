@@ -28,10 +28,11 @@ export default function WordProblemsLesson({mode}:{mode:string}){
   <h2>例題 {i+1}</h2><div className="goal-box"><FractionText text={q.story}/></div>
   <h3>文章をそのまま式にしてみよう</h3>
   <p><FractionText text={`${q.unknown}をx${q.unit}とします。文章を短く区切り、言葉を順に式へ置きかえましょう。`}/></p>
+  {q.reciprocalNote&&<div className="reading-takeaway"><FractionText text={q.reciprocalNote}/></div>}
   <WordsToEquation rows={q.translations}/>
   <p><strong>これで、文章を表す式ができました。</strong>ここまでは、まだ答えを計算していません。</p>
   <h3>できた式を使って、答えを求めよう</h3>
-  {q.steps.map((step,j)=><div className="formula-panel" key={j}><p>{step.instruction}</p><CalculationSteps inlineChain text={step.equation}/></div>)}
+  {q.steps.map((step,j)=><div className="formula-panel" key={j}><p><FractionText text={step.instruction}/></p><CalculationSteps inlineChain text={step.equation}/></div>)}
   <p><strong>答え　{q.answer}{q.unit}</strong></p>
   <p><FractionText text={`xに${q.answer}を入れると、問題文のとおりになるか確かめます。`}/></p>
   <CalculationSteps inlineChain text={q.check}/>

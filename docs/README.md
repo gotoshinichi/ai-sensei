@@ -13,7 +13,7 @@ docs/
 │  ├─ SYSTEM_DESIGN.md            # システム設計・情報分離の正本
 │  └─ AI_TEACHER.md               # AI先生、文字・音声、一時会話
 ├─ curriculum/
-│  ├─ grade5/                    # 5年生の準備状況
+│  ├─ grade5/                    # 5年生の算数メニュー・準備状況
 │  └─ grade6/
 │     ├─ math/                   # 算数のLESSON_FORMAT.mdと各単元
 │     └─ science/                # 理科のLESSON_FORMAT.mdと各単元
@@ -26,7 +26,7 @@ docs/
 ## まず読む資料
 
 - [サイト構造](common/SITE_STRUCTURE.md)：学年選択トップ、5年生・6年生のSPA、URLと実装フォルダ。
-- [小学5年生の案内](curriculum/grade5/README.md)：入口のみ公開、教材は準備中。
+- [小学5年生の案内](curriculum/grade5/README.md)：算数の単元メニューを実装、教材は準備中。
 
 - [算数と理科の問題集](workbook/README.md)：問題構成、単元リンク、短いAI評価、教材の追加手順。
 - [全体計画](../PROJECT_PLAN.md)：現在の範囲と進め方。

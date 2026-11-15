@@ -1,12 +1,13 @@
 """Grade routes regression check. Web on 3100; all APIs mocked."""
 import json
+import os
 from pathlib import Path
 from playwright.sync_api import sync_playwright, expect
 
 BASE = 'http://127.0.0.1:3100'
 
 with sync_playwright() as p:
-    browser = p.chromium.launch(headless=True)
+    browser = p.chromium.launch(headless=True, channel=os.environ.get('PLAYWRIGHT_CHANNEL') or None)
     page = browser.new_page(viewport={'width': 1280, 'height': 900})
     errors = []
     page.on('pageerror', lambda error: errors.append(str(error)))
@@ -32,8 +33,23 @@ with sync_playwright() as p:
     expect(page).to_have_url(BASE + '/grade5')
     for subject in ('算数', '理科', '算数と理科の問題集'):
         page.get_by_role('link', name=f'{subject}の入口へ', exact=False).click()
-        expect(page.get_by_role('heading', name=subject, exact=True)).to_be_visible()
-        expect(page.get_by_role('heading', name='ただいま準備中です')).to_be_visible()
+        if subject == '算数':
+            expect(page.get_by_role('heading', name='学びたい単元を選ぼう')).to_be_visible()
+            expect(page.locator('.curriculum-items button')).to_have_count(31)
+            expect(page.locator('.curriculum-items button:enabled')).to_have_count(0)
+            for domain in ('A 数と計算', 'B 変化と関係', 'C 図形', 'D データの活用'):
+                expect(page.get_by_role('heading', name=domain, exact=True)).to_be_visible()
+            expect(page.get_by_role('button', name='小数の倍 教材準備中', exact=True)).to_be_disabled()
+            expect(page.get_by_role('button', name='18．角柱と円柱 教材準備中', exact=True)).to_be_disabled()
+            page.reload()
+            expect(page.locator('.curriculum-items button')).to_have_count(31)
+            page.get_by_role('link', name='← 科目を選ぶ', exact=True).click()
+            expect(page.locator('.grade-card')).to_have_count(3)
+            page.go_back()
+            expect(page.locator('.curriculum-items button')).to_have_count(31)
+        else:
+            expect(page.get_by_role('heading', name=subject, exact=True)).to_be_visible()
+            expect(page.get_by_role('heading', name='ただいま準備中です')).to_be_visible()
         page.go_back()
         expect(page.locator('.grade-card')).to_have_count(3)
     page.get_by_role('link', name='小学6年生へ →').click()

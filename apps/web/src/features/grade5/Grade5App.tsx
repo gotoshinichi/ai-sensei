@@ -4,6 +4,7 @@ import {useEffect, useState} from 'react';
 import {ArrowRight, BookOpen, Calculator, FlaskConical} from 'lucide-react';
 import GradeNavigation from '@/components/GradeNavigation';
 import {scrollToPageTop} from '@/lib/scrollToPageTop';
+import MathCurriculum from './MathCurriculum';
 
 const entries = [
   {id: 'math', title: '算数', english: 'MATHEMATICS', icon: Calculator},
@@ -23,7 +24,7 @@ export default function Grade5App() {
 
   return <>
     <GradeNavigation grade={5}/>
-    <div className="subject-theme"><main className="curriculum-page subject-home">
+    {route === 'math' ? <MathCurriculum/> : <div className="subject-theme"><main className="curriculum-page subject-home">
       <p className="eyebrow">まなびのアトリエ ／ 小学5年生</p>
       {selected ? <>
         <a className="back-link" href="#home">← 科目を選ぶ</a>
@@ -38,11 +39,11 @@ export default function Grade5App() {
         <div className="subject-grid">{entries.map(({id, title, english, icon: Icon}) =>
           <a key={id} href={`#${id}`} className={`subject-card grade-card subject-${id}`}>
             <span className="subject-icon"><Icon size={36} aria-hidden="true"/></span>
-            <small>{english}</small><h2>{title}</h2><p>小学5年生の教材を準備しています。</p>
-            <span className="subject-topics">準備中</span>
+            <small>{english}</small><h2>{title}</h2><p>{id === 'math' ? '単元の一覧から、これからの学びを見てみよう。' : '小学5年生の教材を準備しています。'}</p>
+            <span className="subject-topics">{id === 'math' ? '単元メニュー · 教材準備中' : '準備中'}</span>
             <strong>{title}の入口へ <ArrowRight size={18} aria-hidden="true"/></strong>
           </a>)}</div>
       </>}
-    </main></div>
+    </main></div>}
   </>;
 }

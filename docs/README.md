@@ -1,12 +1,13 @@
 # ドキュメント案内
 
-更新日：2026年11月15日
+更新日：2026年11月16日
 
 ## 配置
 
 ```text
 docs/
 ├─ common/                       # 学年・科目をまたぐ共通仕様
+│  ├─ LEARNING_POLICY.md          # 思考・探究・自分でわかる学習体験の全体方針
 │  ├─ CURRICULUM_FORMAT.md        # 教材の階層・Introduction・Unit・練習
 │  ├─ LESSON_UI_FORMAT.md         # 共通デザイン、図、ナビゲーション
 │  ├─ SITE_STRUCTURE.md           # URL・学年別SPA・フォルダ構成
@@ -25,6 +26,8 @@ docs/
 ```
 
 ## まず読む資料
+
+- [学習体験の全体ポリシー](common/LEARNING_POLICY.md)：思考を促す教材・デザイン、豊かな参考情報と探究の導線、自分で理解を確かめる体験。全学年・全科目の制作と改訂の判断基準。
 
 - [学習指導要領の原典資料](references/curriculum/elementary/README.md)：全科目共通の本文と算数編解説。いずれも小学1〜6年共通。
 

@@ -8,8 +8,8 @@ import MathFraction from './MathFraction';
 import {ChallengePicture,FractionText} from './FractionVisuals';
 import course from '../../../../content/courses/math-grade6-fractions/v2/course.json';
 
-export default function Fractions(){
- const [unit,setUnitRaw]=useState(-1),[stage,setStage]=useState(0),[chat,setChat]=useState(false);
+export default function Fractions({initialUnit=0}:{initialUnit?:number}){
+ const [unit,setUnitRaw]=useState(initialUnit>=1&&initialUnit<=course.units.length?initialUnit-1:-1),[stage,setStage]=useState(0),[chat,setChat]=useState(false);
  const setUnit=(next:number)=>{setUnitRaw(next);setStage(0);scrollToPageTop()};
  return <div className="course-layout">
   <CourseNavigation title={course.title} items={[{label:'Introduction',title:course.introduction.title},...course.units.map((u,i)=>({label:`Unit ${i+1}`,title:u.title}))]} selected={unit+1} onSelect={i=>setUnit(i-1)}/>

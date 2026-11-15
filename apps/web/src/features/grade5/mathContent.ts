@@ -15,6 +15,12 @@ export function multiplicationPlan(a:number,b:number) {
   const left=Math.round(a*leftScale),right=Math.round(b*rightScale);
   return {left,right,leftScale,rightScale,scale:leftScale*rightScale,product:left*right,answer:formatNumber(a*b)};
 }
+export const divisionCases=[[3.6,0.6],[24,0.2],[5.4,2],[3.6,0.06],[2.52,0.6]];
+export function divisionPlan(a:number,b:number):number[][] {
+ const rows=[[a,b]];
+ while(!Number.isInteger(b)){a=Number((a*10).toFixed(8));b=Number((b*10).toFixed(8));rows.push([a,b]);}
+ return rows;
+}
 export function labResult(lab: Grade5Lab, n: number) {
   const {a,b,kind} = lab, f = formatNumber;
   switch (kind) {
@@ -32,11 +38,16 @@ export function labResult(lab: Grade5Lab, n: number) {
       return {formula:`${p.left} × ${p.right} = ${p.product}`+(p.scale>1?`\n${p.product} × 1/${p.scale} = ${p.answer}`:'')+`\n${a} × ${f(n)} = ${p.answer}`,detail:`${a}を1個分とした${f(n)}個分は${p.answer}です。${n<1?'1個分より少ないので、もとの数より小さくなります。':n===1?'1個分なので、もとの数と同じです。':'1個分より多いので、もとの数より大きくなります。'}${p.scale>1?`${p.leftScale>1?`もとの数を${p.leftScale}倍、`:''}かける数を${p.rightScale}倍して整数として計算したので、積を1/${p.scale}倍して戻します。`:'整数の計算なので、小数点を戻す操作はありません。'}`};
     }
     case 'divide': {const exact = Math.abs(a/n-Number((a/n).toFixed(6)))<1e-10;return {formula:exact?`${a} ÷ ${f(n)} = ${f(a/n)}`:'',detail:`${a}の中に${f(n)}が${exact?'':'約'}${f(a/n)}個分あります。${exact?'商にわる数をかけると、もとの量に戻ります。':'表示は小数第六位までに丸めています。'}`};}
+    case 'division-meaning': {const divisor=[0.1,1,10][n];return {formula:`10 ÷ ${divisor} = ${10/divisor}`,detail:`同じ10の中に${divisor}が${10/divisor}個入ります。一つ分が小さいほど入る個数は多くなります。`};}
+    case 'division-method': {const [x,y]=divisionCases[n];return {formula:divisionPlan(x,y).map(([v,d])=>`${v} ÷ ${d}`).join(' = ')+` = ${f(x/y)}`,detail:'わる数が整数になるまで、両方を同時に10倍します。入る個数（商）は変わりません。'};}
     case 'remainder': {const q=Math.floor((n+1e-9)/a),r=Number((n-a*q).toFixed(6));return {formula:`${f(n)} ÷ ${a} = ${q} 余り ${f(r)}`,detail:`${q}本、余り${f(r)}mです。${a}×${q}＋${f(r)}＝${f(n)}。余りは${a}mより短くなっています。`};}
     case 'fraction': return {formula:`${a} ÷ ${n} = ${a}/${n}`,detail:`一つ分は${fraction(a,n)}です。小数では${Number.isInteger(a/n*1000000)?'':'約'}${f(a/n)}（小数第六位まで）。分数なら丸めずに表せます。`};
     case 'decimal-fraction': return {formula:`${f(n/10)} = ${n}/10 = ${fraction(n,10)}`,detail:`0.1が${n}個分です。表し方が変わっても量は同じです。`};
     case 'equivalent': return {formula:`${a}/${b} = ${a*n}/${b*n}`,detail:`分母も分子も${n}倍。全体の大きさを変えず、区切りだけを細かくします。`};
     case 'compare': return {formula:`${n}/3 = ${n*4}/12\n3/4 = 9/12`,detail:`同じ1/12の個数で比べると、${n*4===9?'同じ':n*4>9?`${n}/3の方が大きい`:'3/4の方が大きい'}と分かります。`};
+    case 'reduction': {const d=[1,2,3,6][n];return {formula:`12/18 = ${12/d}/${18/d}`,detail:`12と18を共通の約数${d}でわります。${d===6?'最大公約数6なので、一度で2/3まで約分できます。':'さらに共通の約数でわって簡単にできるか調べましょう。'}`};}
+    case 'common-denominator': return {formula:`2/3 = ${8*n}/${12*n}\n3/4 = ${9*n}/${12*n}`,detail:`分母${12*n}は3と4の公倍数です。最小公倍数は12。分子も分母も同じ倍にして、量を変えずに区切りをそろえます。`};
+    case 'construction': return {formula:'',detail:['三つの辺を決め、コンパスの弧の交点を見つけます。','二つの辺とその間の角で、最後の頂点が決まります。','一つの辺とその両端の角で、二本の半直線の交点が決まります。'][n]};
     case 'fraction-add': return {formula:`${n}/3 + 1/4 = ${n*4}/12 + 3/12 = ${fraction(n*4+3,12)}`,detail:'一つ分を1/12にそろえます。12個で全体の1つ分になります。'};
     case 'fraction-subtract': return {formula:`3/4 − ${n}/6 = 9/12 − ${n*2}/12 = ${fraction(9-n*2,12)}`,detail:'分母を12にそろえて、取り去る分の個数を引きます。'};
     case 'relation': return {formula:`${a} × ${n}${b?` + ${b}`:''} = ${a*n+b}`,detail:`□に${n}を入れると△は${a*n+b}です。□が1増えると△は${a}増えます。`};
@@ -45,6 +56,7 @@ export function labResult(lab: Grade5Lab, n: number) {
     case 'polygon-angles': return {formula:`180 × ${n-2} = ${180*(n-2)}`,detail:`${n}角形を一つの頂点から${n-2}個の三角形に分けました。角の和は${180*(n-2)}度です。`};
     case 'polygon': return {formula:Number.isInteger(360/n*1000000)?`360 ÷ ${n} = ${f(360/n)}`:'',detail:`正${n}角形。中心の角は${Number.isInteger(360/n)?'':'約'}${f(360/n)}度です。辺も角もそれぞれ等しくなります。`};
     case 'circle': return {formula:`${n} × 3.14 = ${f(n*3.14)}`,detail:`直径${n}cm、半径${f(n/2)}cm、円周は約${f(n*3.14)}cmです。円周率は3.14で計算しています。`};
+    case 'circle-bounds': return {formula:`${n} × 3 = ${n*3}\n${n} × 4 = ${n*4}`,detail:`直径${n}cmなら、内側の正六角形の周り${n*3}cmより円周は長く、外側の正方形の周り${n*4}cmより短くなります。円周率は3より大きく4より小さい数です。`};
     case 'prism': return {formula:`${n} × 2 = ${n*2}\n${n} × 3 = ${n*3}`,detail:`${n}角柱：底面2枚、側面${n}枚、面の合計${n+2}枚、頂点${n*2}個、辺${n*3}本です。`};
     case 'prism-net': return {formula:'',detail:`正${n}角形の底面2枚と、長方形の側面${n}枚をつないだ展開図です。線で区切られたところを折ると角柱になります。`};
     case 'area-parallelogram': return {formula:`${a} × ${n} = ${a*n}`,detail:`底辺${a}cm、垂直な高さ${n}cm、面積${a*n}cm²です。斜めの辺の長さを高さとして使いません。`};

@@ -18,9 +18,10 @@
 | --- | --- |
 | `/grade5#home`、`/grade6#home` | その学年の科目選択 |
 | `/grade5#math` | 学習指導要領に基づく算数21単元と4分野のまとめ練習 |
-| `/grade5#math/course/<topic>` | 小5算数のIntroductionとUnit（topicはg5-*） |
+| `/grade5#math/course/<topic>`、`/grade5#math/course/<topic>/unit/<番号>` | 小5算数のIntroductionとUnit（topicはg5-*） |
 | `/grade5#math/review/<A〜D>` | 小5算数の分野別まとめ |
 | `/grade5#science`、`/grade5#workbook` | 科目ごとの準備中画面 |
+| `/grade6#math/course/<topic>/unit/<番号>` | 参考教材からの直接リンク（fractions・circle・expressions・equations・wordproblems） |
 | `/grade6#math`、`/grade6#science` | 既存の科目メニュー |
 | `/grade6#workbook` | 問題集一覧 |
 | `/grade6#workbook/<problem-id>` | 問題 |

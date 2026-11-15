@@ -25,12 +25,13 @@ export default function Grade6Home({statistics}:{statistics:ReactNode}){
  const [,linkedSubject,topic]=route.split('/');
  const linkedUnit=Object.prototype.hasOwnProperty.call(workbookUnits,topic)?workbookUnits[topic as WorkbookUnit]:undefined;
  const isLesson=route.startsWith('learn/')&&linkedUnit?.subject===linkedSubject;
- const subject=isLesson?linkedSubject:route;
+ const directMath=route.match(/^math\/course\/(fractions|circle|expressions|equations|wordproblems)(?:\/unit\/([1-9]\d*))?$/);
+ const subject=directMath?'math':isLesson?linkedSubject:route;
  const isWorkbook=route==='workbook'||route.startsWith('workbook/');
  return <>
   <div hidden={!isWorkbook}><IntegratedWorkbook problemId={workbookRoute.split('/')[1]||''}/></div>
   {isLesson&&<div className="curriculum-return workbook-return"><a href={`#${workbookRoute}`}>← 問題集に戻る</a><span>前提となる単元を復習中</span></div>}
-  {subject==='math'?<MathCurriculum key={route} statistics={statistics} initialTopic={isLesson?topic:''} onBack={()=>choose(null)}/>:subject==='science'?<ScienceCurriculum key={route} initialTopic={isLesson?topic:null} onBack={()=>choose(null)}/>:!isWorkbook&&<div className="subject-theme"><main className="curriculum-page subject-home">
+  {subject==='math'?<MathCurriculum key={route} statistics={statistics} initialTopic={directMath?directMath[1]:isLesson?topic:''} initialUnit={directMath?Number(directMath[2]||0):0} onBack={()=>choose(null)}/>:subject==='science'?<ScienceCurriculum key={route} initialTopic={isLesson?topic:null} onBack={()=>choose(null)}/>:!isWorkbook&&<div className="subject-theme"><main className="curriculum-page subject-home">
   <p className="eyebrow">まなびのアトリエ ／ 小学6年生</p>
   <h1>今日は、どんな発見をしよう？</h1>
   <p className="subject-intro">数のふしぎも、自然のふしぎも。<br/>気になる科目から、学びをはじめよう。</p>

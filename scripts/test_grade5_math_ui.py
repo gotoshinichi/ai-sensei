@@ -8,7 +8,17 @@ COURSES=json.loads(Path('content/courses/math-grade5/v1/courses.json').read_text
 def set_lab_value(page,value):
     state=page.locator('[data-place-exponent]')
     multiply=page.locator('[data-multiply-control]')
-    if multiply.count():
+    stepped=page.locator('[data-lab-step]')
+    construction=page.locator('[data-construction-method]')
+    if construction.count():
+        page.get_by_role('button',name=['三つの辺','二辺とその間の角','一辺とその両端の角'][int(value)],exact=True).click()
+    elif stepped.count():
+        current=float(stepped.get_attribute('data-lab-step'))
+        step=float(stepped.get_attribute('data-lab-step-size'))
+        for _ in range(round(abs(value-current)/step)):
+            page.get_by_role('button',name='一つ進める' if value>current else '一つ戻す',exact=True).click()
+        expect(stepped).to_have_attribute('data-lab-step',f'{value:g}')
+    elif multiply.count():
         current=float(multiply.get_attribute('data-multiply-control'))
         label='0.1大きくする' if value>current else '0.1小さくする'
         for _ in range(round(abs(value-current)*10)):

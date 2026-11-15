@@ -4,6 +4,10 @@ import CalculationSteps from '@/components/CalculationSteps';
 import {FractionText} from '@/components/FractionVisuals';
 import {formatNumber as f, gcd, labResult, type Grade5Lab} from './mathContent';
 import DecimalMultiplyDiagram from './DecimalMultiplyDiagram';
+import {DivisionMeaning,DivisionMethod,RemainderFigure} from './DivisionFigures';
+import {FractionReasoning} from './FractionReasoning';
+import {TriangleAngles,PolygonAngles,CircleBounds} from './GeometryFigures';
+import ConstructionLab,{ConstructionPicture} from './ConstructionLab';
 import DivisorDiagram from './DivisorDiagram';
 import DecimalShiftDiagram from './DecimalShiftDiagram';
 
@@ -28,6 +32,14 @@ export function MathDiagram({lab,n}:{lab:Grade5Lab;n:number}) {
  if(kind==='multiply') return <DecimalMultiplyDiagram lab={lab} n={n}/>;
  if(kind==='place-step') return <DecimalShiftDiagram lab={lab} n={n}/>;
  if(kind==='divisors') return <DivisorDiagram lab={lab} n={n}/>;
+ if(kind==='division-meaning') return <DivisionMeaning index={n}/>;
+ if(kind==='division-method') return <DivisionMethod index={n}/>;
+ if(kind==='remainder') return <RemainderFigure length={n}/>;
+ if(kind==='reduction'||kind==='common-denominator') return <FractionReasoning kind={kind} n={n}/>;
+ if(kind==='triangle-angles') return <TriangleAngles a={n} b={a}/>;
+ if(kind==='polygon-angles') return <PolygonAngles n={n}/>;
+ if(kind==='circle-bounds') return <CircleBounds diameter={n}/>;
+ if(kind==='construction') return <ConstructionPicture method={n} step={4}/>;
  let drawing;
  if(kind==='parity') drawing=<g>{Array.from({length:n},(_,i)=><g key={i}><circle cx={55+Math.floor(i/2)%6*65} cy={65+(i%2)*32+Math.floor(i/12)*90} r="12" fill={i===n-1&&n%2?gold:green} stroke={ink}/>{i%2===0&&i+1<n&&<rect x={37+Math.floor(i/2)%6*65} y={45+Math.floor(i/12)*90} width="36" height="70" rx="10" fill="none" stroke={ink}/>}</g>)}<text x="35" y="270">2個ずつの組。黄色は余った1個です。</text></g>;
  else if(kind==='place') {
@@ -94,6 +106,9 @@ export function MathDiagram({lab,n}:{lab:Grade5Lab;n:number}) {
 }
 export default function MathLab({lab}:{lab:Grade5Lab}) {
  const [n,setN]=useState(lab.initial),id=useId(),result=labResult(lab,n);
+ const buttonKinds=['division-meaning','division-method','remainder','reduction','common-denominator','circle-bounds'];
+ const stepped=buttonKinds.includes(lab.kind);
+ if(lab.kind==='construction') return <ConstructionLab/>;
  const isPlace=lab.kind==='place-step'||lab.kind==='place';
  const displayed=isPlace?(n===0?'もとの数（1倍）':`${n<0?'1/':''}${10**Math.abs(n)}倍（小数点は${n<0?'左':'右'}へ${Math.abs(n)}つ）`):`${f(n)}${lab.unit}`;
  return <section>
@@ -110,8 +125,13 @@ export default function MathLab({lab}:{lab:Grade5Lab}) {
    <p aria-live="polite" data-multiply-control={f(n)}>かける数：<strong>{f(n)}</strong>（{f(n)}個分）</p>
    <div className="button-row"><button type="button" className="secondary" disabled={n<=lab.min} onClick={()=>setN(v=>Math.max(lab.min,Number((v-lab.step).toFixed(1))))}>0.1小さくする</button><button type="button" className="secondary" disabled={n>=lab.max} onClick={()=>setN(v=>Math.min(lab.max,Number((v+lab.step).toFixed(1))))}>0.1大きくする</button></div>
    <div className="button-row">{[0.2,1,1.5].map(v=><button type="button" className="secondary" key={v} aria-pressed={n===v} onClick={()=>setN(v)}>{v}個分にする</button>)}</div>
+  </div>:stepped?<div className="g5-step-controls">
+   <p aria-live="polite" data-lab-step={f(n)} data-lab-step-size={lab.step}>現在の条件：{lab.kind==='remainder'?`${f(n)}m`:lab.kind==='division-meaning'?['10 ÷ 0.1','10 ÷ 1','10 ÷ 10'][n]:lab.kind==='reduction'?`公約数${[1,2,3,6][n]}`:lab.kind==='common-denominator'?`共通の分母${12*n}`:lab.kind==='division-method'?`例${n+1}`:`直径${n}cm`}</p>
+   <div className="button-row"><button type="button" className="secondary" disabled={n<=lab.min} onClick={()=>setN(v=>Math.max(lab.min,Number((v-lab.step).toFixed(6))))}>一つ戻す</button><button type="button" className="secondary" disabled={n>=lab.max} onClick={()=>setN(v=>Math.min(lab.max,Number((v+lab.step).toFixed(6))))}>一つ進める</button></div>
+   {lab.kind==='division-meaning'&&<div className="button-row">{[0.1,1,10].map((d,i)=><button type="button" className="secondary" key={d} aria-pressed={n===i} onClick={()=>setN(i)}>{d}でわる</button>)}</div>}
+   {lab.kind==='division-method'&&<label>計算例を選ぶ<select aria-label="計算例を選ぶ" value={n} onChange={e=>setN(Number(e.target.value))}>{['3.6 ÷ 0.6','24 ÷ 0.2','5.4 ÷ 2','3.6 ÷ 0.06','2.52 ÷ 0.6'].map((v,i)=><option key={v} value={i}>{v}</option>)}</select></label>}
   </div>:<label className="g5-slider" htmlFor={id}>{lab.label}：<strong>{displayed}</strong><input id={id} type="range" min={lab.min} max={lab.max} step={lab.step} value={n} aria-valuetext={displayed} onChange={e=>setN(Number(e.target.value))}/></label>}
-  <MathDiagram lab={lab} n={n}/><div aria-live="polite">{result.formula&&<CalculationSteps text={result.formula}/>}<p><FractionText text={result.detail}/></p></div>
+  {lab.kind==='division-method'?<DivisionMethod index={n} interactive/>:lab.kind==='remainder'?<RemainderFigure length={n} interactive/>:<MathDiagram lab={lab} n={n}/>}<div aria-live="polite">{result.formula&&<CalculationSteps text={result.formula}/>}<p><FractionText text={result.detail}/></p></div>
   <button type="button" className="secondary" onClick={()=>setN(lab.initial)}>最初の条件に戻す</button>
  </section>;
 }

@@ -28,7 +28,7 @@ def build_grade5_instructions(topic, unit, stage):
             for c in grade5_catalog().values()]}
     else:
         public = {k:course[k] for k in ('id','version','grade','subject','title','domain','standards','prerequisites','introduction')}
-        public['units'] = [{k:u[k] for k in ('id','title','goal','text','example','lab')} for u in course['units']]
+        public['units'] = [{k:u[k] for k in ('id','title','goal','text','example','extraExamples','references','lab')} for u in course['units']]
     return (
         'あなたは小学5年生の算数のAI先生です。学習指導要領の第5学年の範囲を基本に、平易な日本語で量の意味と理由を説明してください。'
         '領域はA数と計算、B図形、C変化と関係、Dデータの活用です。小6の領域記号と混同しないでください。'

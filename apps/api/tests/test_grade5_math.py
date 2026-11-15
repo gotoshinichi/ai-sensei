@@ -77,7 +77,7 @@ class Grade5Tests(unittest.TestCase):
                     self.assertEqual(q['expressionOptions'].count(q['expression']),1)
                     answer=re.match(r'[\d./]+',q['answer']).group()
                     self.assertEqual(numeric(q['expression']),numeric(answer),q['id'])
-            formulas=[u['example']['formula'] for u in c['units']]+[q['calculation'] for q in questions]
+            formulas=[e['formula'] for u in c['units'] for e in [u['example'],*u.get('extraExamples',[])]]+[q['calculation'] for q in questions]
             for formula in formulas:
                 for line in formula.splitlines():
                     if not line or any(x in line for x in ('□','△','余り')):continue

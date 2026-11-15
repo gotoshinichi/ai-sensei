@@ -653,3 +653,17 @@
 .g5-bag-remainder { margin-top: 16px; padding: 12px; border: 2px dashed #9e8b67; border-radius: 12px; background: #fffaf0; }
 .g5-bags .g5-bag-remainder svg { max-width: 180px; font-size: 14px; }
 .g5-bag-comparison h4 { margin-top: 32px; }
+.g5-multiply-controls, .g5-place-controls { display: grid; gap: 16px; margin: 20px 0; }
+.g5-multiply-controls > p, .g5-place-controls > p,
+.g5-multiply-controls > .button-row, .g5-place-controls > .button-row { margin: 0; }
+.fraction-equation, .pi-equation { flex-wrap: nowrap; overflow-x: auto; max-width: 100%; white-space: nowrap; }
+.fraction-equation > *, .pi-equation > * { flex: none; }
+.g5-step-controls { display: grid; gap: 16px; margin: 20px 0; }
+.g5-step-controls > .button-row, .g5-step-controls > p { margin: 0; }
+.g5-step-controls select { display: block; max-width: 100%; padding: 12px; margin-top: 8px; }
+.g5-division-method li { margin: 12px 0; }
+.g5-references { border-left: 4px solid #82b29a; background: #eef5f0; padding: 18px; margin: 24px 0; }
+.g5-references a { font-weight: 700; text-underline-offset: 4px; }
+.g5-example + .g5-example { margin-top: 20px; }
+.g5-construction-copy { transition: transform .9s ease, opacity .9s ease; }
+@media (prefers-reduced-motion: reduce) { .g5-construction-copy { transition: none; } }

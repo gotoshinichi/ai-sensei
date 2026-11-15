@@ -92,6 +92,20 @@ export function MathDiagram({lab,n}:{lab:Grade5Lab;n:number}) {
 }
 export default function MathLab({lab}:{lab:Grade5Lab}) {
  const [n,setN]=useState(lab.initial),id=useId(),result=labResult(lab,n);
- const displayed=lab.kind==='place-step'?(n===0?'もとの数（1倍）':n===1?'10倍（小数点は右へ一つ）':'1/10倍（小数点は左へ一つ）'):lab.kind==='place'?(n===0?'そのまま':`${n<0?'左':'右'}へ${Math.abs(n)}けた`):`${f(n)}${lab.unit}`;
- return <section><h2>条件を変えて確かめよう</h2><p>{lab.task}</p><p>まず結果を予想してから動かし、変わったところと変わらないところを説明してみよう。</p><label className="g5-slider" htmlFor={id}>{lab.kind==='place'?'小数点を動かす向きとけた数':lab.label}：<strong>{displayed}</strong><input id={id} type="range" min={lab.min} max={lab.max} step={lab.step} value={n} aria-valuetext={displayed} onChange={e=>setN(Number(e.target.value))}/></label>{lab.kind==='place-step'&&<div className="button-row"><button type="button" className="secondary" disabled={n<=lab.min} onClick={()=>setN(n-1)}>← 左へ一つ（×1/10）</button><button type="button" className="secondary" disabled={n>=lab.max} onClick={()=>setN(n+1)}>右へ一つ（×10） →</button></div>}<MathDiagram lab={lab} n={n}/><div aria-live="polite">{result.formula&&<CalculationSteps text={result.formula}/>}<p><FractionText text={result.detail}/></p></div><button type="button" className="secondary" onClick={()=>setN(lab.initial)}>最初の条件に戻す</button></section>;
+ const isPlace=lab.kind==='place-step'||lab.kind==='place';
+ const displayed=isPlace?(n===0?'もとの数（1倍）':`${n<0?'1/':''}${10**Math.abs(n)}倍（小数点は${n<0?'左':'右'}へ${Math.abs(n)}つ）`):`${f(n)}${lab.unit}`;
+ return <section>
+  <h2>条件を変えて確かめよう</h2><p>{lab.task}</p>
+  <p>まず結果を予想してから動かし、変わったところと変わらないところを説明してみよう。</p>
+  {isPlace?<div className="g5-place-controls">
+   <p aria-live="polite" data-place-exponent={n}>もとの数{lab.a}に対する倍率：<strong>{displayed}</strong></p>
+   <p>1回押すと、今の数の小数点が一つ動きます。</p>
+   <div className="button-row">
+    <button type="button" className="secondary" disabled={n<=lab.min} onClick={()=>setN(v=>Math.max(lab.min,v-1))}>← 左へ一つ（×1/10）</button>
+    <button type="button" className="secondary" disabled={n>=lab.max} onClick={()=>setN(v=>Math.min(lab.max,v+1))}>右へ一つ（×10） →</button>
+   </div>
+  </div>:<label className="g5-slider" htmlFor={id}>{lab.label}：<strong>{displayed}</strong><input id={id} type="range" min={lab.min} max={lab.max} step={lab.step} value={n} aria-valuetext={displayed} onChange={e=>setN(Number(e.target.value))}/></label>}
+  <MathDiagram lab={lab} n={n}/><div aria-live="polite">{result.formula&&<CalculationSteps text={result.formula}/>}<p><FractionText text={result.detail}/></p></div>
+  <button type="button" className="secondary" onClick={()=>setN(lab.initial)}>最初の条件に戻す</button>
+ </section>;
 }

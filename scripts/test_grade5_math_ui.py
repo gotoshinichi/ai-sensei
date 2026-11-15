@@ -5,6 +5,17 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright, expect
 BASE=os.environ.get('GRADE_TEST_URL','http://127.0.0.1:3102').rstrip('/')
 COURSES=json.loads(Path('content/courses/math-grade5/v1/courses.json').read_text(encoding='utf-8'))
+def set_lab_value(page,value):
+    state=page.locator('[data-place-exponent]')
+    if state.count():
+        current=int(state.get_attribute('data-place-exponent'))
+        label='右へ一つ（×10） →' if value>current else '← 左へ一つ（×1/10）'
+        for _ in range(abs(int(value)-current)):
+            page.get_by_role('button',name=label,exact=True).click()
+        expect(state).to_have_attribute('data-place-exponent',str(value))
+    else:
+        page.get_by_role('slider').fill(str(value))
+
 def check_bags(figure,n):
     expect(figure.locator('[data-equal-bag]')).to_have_count(n)
     for color,total in [('red',12),('blue',18)]:
@@ -73,6 +84,15 @@ with sync_playwright() as p:
             page.get_by_role('button',name='さわってみよう →',exact=True).click()
             expect(page.get_by_role('heading',name='条件を変えて確かめよう')).to_be_visible()
             slider=page.get_by_role('slider')
+            if u['lab']['kind'] in ('place','place-step'):
+                expect(slider).to_have_count(0)
+                for value in range(u['lab']['min'],u['lab']['max']+1):
+                    set_lab_value(page,value)
+                expect(page.get_by_role('button',name='右へ一つ（×10） →',exact=True)).to_be_disabled()
+                set_lab_value(page,u['lab']['min'])
+                expect(page.get_by_role('button',name='← 左へ一つ（×1/10）',exact=True)).to_be_disabled()
+                page.get_by_role('button',name='最初の条件に戻す',exact=True).click()
+                expect(page.locator('[data-place-exponent]')).to_have_attribute('data-place-exponent',str(u['lab']['initial']))
             if u['lab']['kind']=='place-step':
                 for label,shift,answer in [('右へ一つ（×10） →',1,'3240'),('← 左へ一つ（×1/10）',0,'324'),('← 左へ一つ（×1/10）',-1,'32.4')]:
                     page.get_by_role('button',name=label,exact=True).click()
@@ -103,7 +123,7 @@ with sync_playwright() as p:
                 page.screenshot(path='.local/g5-multiples-lab-mobile.png')
                 page.set_viewport_size({'width':1280,'height':900})
             for val in [u['lab']['min'],u['lab']['max']]:
-                slider.fill(str(val))
+                set_lab_value(page,val)
                 assert 'NaN' not in page.locator('main').inner_text()
                 assert 'Infinity' not in page.locator('main').inner_text()
             page.get_by_role('button',name='練習問題へ →',exact=True).click()
@@ -159,7 +179,8 @@ with sync_playwright() as p:
         page.locator('.course-unit-link').nth(3).click()
         assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'),topic
         page.get_by_role('button',name='さわってみよう →',exact=True).click()
-        slider=page.get_by_role('slider');slider.fill(slider.get_attribute('max'))
+        lab=next(c for c in COURSES if c['topic']==topic)['units'][2]['lab']
+        set_lab_value(page,lab['max'])
         assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'),topic
         page.evaluate('window.scrollTo(0, 0)')
         page.screenshot(path=f'.local/{topic}-mobile.png',full_page=True)

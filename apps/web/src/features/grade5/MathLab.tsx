@@ -4,6 +4,7 @@ import CalculationSteps from '@/components/CalculationSteps';
 import {FractionText} from '@/components/FractionVisuals';
 import {formatNumber as f, labResult, type Grade5Lab} from './mathContent';
 import DivisorDiagram from './DivisorDiagram';
+import DecimalShiftDiagram from './DecimalShiftDiagram';
 
 const ink='#315743', green='#82b29a', pale='#e8f1e9', gold='#e7b65b';
 const points=(n:number,cx:number,cy:number,r:number,start=-Math.PI/2)=>Array.from({length:n},(_,i)=>[cx+r*Math.cos(start+i*2*Math.PI/n),cy+r*Math.sin(start+i*2*Math.PI/n)]);
@@ -23,6 +24,7 @@ function Pie({ratio}:{ratio:number}) {
 export function MathDiagram({lab,n}:{lab:Grade5Lab;n:number}) {
  const {kind,a,b}=lab;
  const result=labResult(lab,n);
+ if(kind==='place-step') return <DecimalShiftDiagram lab={lab} n={n}/>;
  if(kind==='divisors') return <DivisorDiagram lab={lab} n={n}/>;
  let drawing;
  if(kind==='parity') drawing=<g>{Array.from({length:n},(_,i)=><g key={i}><circle cx={55+Math.floor(i/2)%6*65} cy={65+(i%2)*32+Math.floor(i/12)*90} r="12" fill={i===n-1&&n%2?gold:green} stroke={ink}/>{i%2===0&&i+1<n&&<rect x={37+Math.floor(i/2)%6*65} y={45+Math.floor(i/12)*90} width="36" height="70" rx="10" fill="none" stroke={ink}/>}</g>)}<text x="35" y="270">2個ずつの組。黄色は余った1個です。</text></g>;
@@ -90,6 +92,6 @@ export function MathDiagram({lab,n}:{lab:Grade5Lab;n:number}) {
 }
 export default function MathLab({lab}:{lab:Grade5Lab}) {
  const [n,setN]=useState(lab.initial),id=useId(),result=labResult(lab,n);
- const displayed=lab.kind==='place'?(n===0?'そのまま':`${n<0?'左':'右'}へ${Math.abs(n)}けた`):`${f(n)}${lab.unit}`;
- return <section><h2>条件を変えて確かめよう</h2><p>{lab.task}</p><p>まず結果を予想してから動かし、変わったところと変わらないところを説明してみよう。</p><label className="g5-slider" htmlFor={id}>{lab.kind==='place'?'小数点を動かす向きとけた数':lab.label}：<strong>{displayed}</strong><input id={id} type="range" min={lab.min} max={lab.max} step={lab.step} value={n} aria-valuetext={displayed} onChange={e=>setN(Number(e.target.value))}/></label><MathDiagram lab={lab} n={n}/><div aria-live="polite">{result.formula&&<CalculationSteps text={result.formula}/>}<p><FractionText text={result.detail}/></p></div><button type="button" className="secondary" onClick={()=>setN(lab.initial)}>最初の条件に戻す</button></section>;
+ const displayed=lab.kind==='place-step'?(n===0?'もとの数（1倍）':n===1?'10倍（小数点は右へ一つ）':'1/10倍（小数点は左へ一つ）'):lab.kind==='place'?(n===0?'そのまま':`${n<0?'左':'右'}へ${Math.abs(n)}けた`):`${f(n)}${lab.unit}`;
+ return <section><h2>条件を変えて確かめよう</h2><p>{lab.task}</p><p>まず結果を予想してから動かし、変わったところと変わらないところを説明してみよう。</p><label className="g5-slider" htmlFor={id}>{lab.kind==='place'?'小数点を動かす向きとけた数':lab.label}：<strong>{displayed}</strong><input id={id} type="range" min={lab.min} max={lab.max} step={lab.step} value={n} aria-valuetext={displayed} onChange={e=>setN(Number(e.target.value))}/></label>{lab.kind==='place-step'&&<div className="button-row"><button type="button" className="secondary" disabled={n<=lab.min} onClick={()=>setN(n-1)}>← 左へ一つ（×1/10）</button><button type="button" className="secondary" disabled={n>=lab.max} onClick={()=>setN(n+1)}>右へ一つ（×10） →</button></div>}<MathDiagram lab={lab} n={n}/><div aria-live="polite">{result.formula&&<CalculationSteps text={result.formula}/>}<p><FractionText text={result.detail}/></p></div><button type="button" className="secondary" onClick={()=>setN(lab.initial)}>最初の条件に戻す</button></section>;
 }

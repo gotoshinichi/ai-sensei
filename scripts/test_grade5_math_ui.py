@@ -42,6 +42,17 @@ with sync_playwright() as p:
             page.locator('.course-unit-link').nth(i+1).click()
             expect(page.get_by_role('heading',level=1)).to_have_text(u['title'])
             expect(page.locator('.g5-diagram svg').first).to_be_visible()
+            if u['lab']['kind']=='place-step':
+                for shift,point in [(-1,'234'),(1,'386')]:
+                    figure=page.locator(f'[data-decimal-shift="{shift}"]')
+                    expect(figure.locator('[data-decimal-point="before"]')).to_have_attribute('cx','310')
+                    expect(figure.locator('[data-decimal-point="after"]')).to_have_attribute('cx',point)
+                assert '÷' not in page.locator('main').inner_text()
+                page.set_viewport_size({'width':390,'height':844})
+                assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+                page.evaluate('window.scrollTo(0, 0)')
+                page.screenshot(path='.local/g5-place-step-reading-mobile.png',full_page=True)
+                page.set_viewport_size({'width':1280,'height':900})
             if u['lab']['kind']=='divisors':
                 for bags in (2,3,4,6,5):
                     check_bags(page.locator(f'[data-bag-scenario="{bags}"]'),bags)
@@ -62,6 +73,17 @@ with sync_playwright() as p:
             page.get_by_role('button',name='さわってみよう →',exact=True).click()
             expect(page.get_by_role('heading',name='条件を変えて確かめよう')).to_be_visible()
             slider=page.get_by_role('slider')
+            if u['lab']['kind']=='place-step':
+                for label,shift,answer in [('右へ一つ（×10） →',1,'3240'),('← 左へ一つ（×1/10）',0,'324'),('← 左へ一つ（×1/10）',-1,'32.4')]:
+                    page.get_by_role('button',name=label,exact=True).click()
+                    expect(page.locator(f'[data-decimal-shift="{shift}"]')).to_contain_text('答え：'+answer)
+                expect(page.get_by_role('button',name='← 左へ一つ（×1/10）',exact=True)).to_be_disabled()
+                assert '÷' not in page.locator('main').inner_text()
+                page.set_viewport_size({'width':390,'height':844})
+                page.evaluate('window.scrollTo(0, 0)')
+                page.screenshot(path='.local/g5-place-step-lab-mobile.png',full_page=True)
+                assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+                page.set_viewport_size({'width':1280,'height':900})
             if u['lab']['kind']=='divisors':
                 for bags in range(1,19):
                     slider.fill(str(bags))

@@ -5,6 +5,14 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright, expect
 BASE=os.environ.get('GRADE_TEST_URL','http://127.0.0.1:3102').rstrip('/')
 COURSES=json.loads(Path('content/courses/math-grade5/v1/courses.json').read_text(encoding='utf-8'))
+def check_bags(figure,n):
+    expect(figure.locator('[data-equal-bag]')).to_have_count(n)
+    for color,total in [('red',12),('blue',18)]:
+        expect(figure.locator(f'[data-ball-color="{color}"]')).to_have_count(total)
+        for bag in figure.locator('[data-equal-bag]').all():
+            expect(bag.locator(f'[data-ball-color="{color}"]')).to_have_count(total//n)
+        expect(figure.locator(f'[data-remainder] [data-ball-color="{color}"]')).to_have_count(total%n)
+
 with sync_playwright() as p:
     browser=p.chromium.launch(headless=True,channel=os.environ.get('PLAYWRIGHT_CHANNEL') or None)
     page=browser.new_page(viewport={'width':1280,'height':900})
@@ -33,7 +41,16 @@ with sync_playwright() as p:
         for i,u in enumerate(c['units']):
             page.locator('.course-unit-link').nth(i+1).click()
             expect(page.get_by_role('heading',level=1)).to_have_text(u['title'])
-            expect(page.locator('.g5-diagram svg')).to_be_visible()
+            expect(page.locator('.g5-diagram svg').first).to_be_visible()
+            if u['lab']['kind']=='divisors':
+                for bags in (2,3,4,6,5):
+                    check_bags(page.locator(f'[data-bag-scenario="{bags}"]'),bags)
+                expect(page.get_by_text('12と18の最大公約数は6です。',exact=False)).to_be_visible()
+                page.set_viewport_size({'width':390,'height':844})
+                assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+                page.locator('[data-bag-scenario="4"]').screenshot(path='.local/g5-divisors-reading-4-mobile.png',style='.curriculum-return, .chat-fab { visibility: hidden !important; }')
+                page.locator('[data-bag-scenario="6"]').screenshot(path='.local/g5-divisors-reading-6-mobile.png',style='.curriculum-return, .chat-fab { visibility: hidden !important; }')
+                page.set_viewport_size({'width':1280,'height':900})
             if u['lab']['kind']=='multiples':
                 expect(page.locator('[data-common-minute="12"]')).to_have_count(1)
                 expect(page.locator('[data-common-minute="24"]')).to_have_count(1)
@@ -45,6 +62,15 @@ with sync_playwright() as p:
             page.get_by_role('button',name='さわってみよう →',exact=True).click()
             expect(page.get_by_role('heading',name='条件を変えて確かめよう')).to_be_visible()
             slider=page.get_by_role('slider')
+            if u['lab']['kind']=='divisors':
+                for bags in range(1,19):
+                    slider.fill(str(bags))
+                    check_bags(page.locator('.g5-bags'),bags)
+                slider.fill('5')
+                page.set_viewport_size({'width':390,'height':844})
+                assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+                page.locator('.g5-bags').screenshot(path='.local/g5-divisors-lab-5-mobile.png',style='.curriculum-return, .chat-fab { visibility: hidden !important; }')
+                page.set_viewport_size({'width':1280,'height':900})
             if u['lab']['kind']=='multiples':
                 for minute,common_count in [(0,0),(11,0),(12,1),(23,1),(24,2)]:
                     slider.fill(str(minute))

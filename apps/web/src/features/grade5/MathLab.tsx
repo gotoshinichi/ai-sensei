@@ -3,6 +3,7 @@ import {useId, useState} from 'react';
 import CalculationSteps from '@/components/CalculationSteps';
 import {FractionText} from '@/components/FractionVisuals';
 import {formatNumber as f, labResult, type Grade5Lab} from './mathContent';
+import DivisorDiagram from './DivisorDiagram';
 
 const ink='#315743', green='#82b29a', pale='#e8f1e9', gold='#e7b65b';
 const points=(n:number,cx:number,cy:number,r:number,start=-Math.PI/2)=>Array.from({length:n},(_,i)=>[cx+r*Math.cos(start+i*2*Math.PI/n),cy+r*Math.sin(start+i*2*Math.PI/n)]);
@@ -22,6 +23,7 @@ function Pie({ratio}:{ratio:number}) {
 export function MathDiagram({lab,n}:{lab:Grade5Lab;n:number}) {
  const {kind,a,b}=lab;
  const result=labResult(lab,n);
+ if(kind==='divisors') return <DivisorDiagram lab={lab} n={n}/>;
  let drawing;
  if(kind==='parity') drawing=<g>{Array.from({length:n},(_,i)=><g key={i}><circle cx={55+Math.floor(i/2)%6*65} cy={65+(i%2)*32+Math.floor(i/12)*90} r="12" fill={i===n-1&&n%2?gold:green} stroke={ink}/>{i%2===0&&i+1<n&&<rect x={37+Math.floor(i/2)%6*65} y={45+Math.floor(i/12)*90} width="36" height="70" rx="10" fill="none" stroke={ink}/>}</g>)}<text x="35" y="270">2個ずつの組。黄色は余った1個です。</text></g>;
  else if(kind==='place') {
@@ -78,7 +80,6 @@ export function MathDiagram({lab,n}:{lab:Grade5Lab;n:number}) {
    <text x="25" y="286">黄色の点と縦の帯：同時に鳴る時刻（公倍数）</text>
   </>;
  }
- else if(kind==='divisors')drawing=<>{[a,b].map((v,j)=><g key={j}><text x="25" y={55+j*110}>{v}を分ける</text>{Array.from({length:Math.floor(v/n)},(_,i)=><g key={i}><rect x={25+(i%9)*47} y={70+j*110+Math.floor(i/9)*32} width="42" height="28" fill={pale} stroke={ink}/><text x={46+(i%9)*47} y={90+j*110+Math.floor(i/9)*32} textAnchor="middle">{n}</text></g>)}</g>)}</>;
  else {
   const value=['relation','proportion'].includes(kind)?a*n+(kind==='relation'?b:0):kind==='multiply'?a*n:kind==='distance'?a*n:kind==='remainder'?Math.floor((n+1e-9)/a)*a:kind==='divide'?a/n:['density','speed'].includes(kind)?a/n:n;
   const base=kind==='remainder'?n:a,max=Math.max(base,value,1);

@@ -9,6 +9,12 @@ export const grade5Course = (topic: string) => grade5Courses.find(c => c.topic =
 export const formatNumber = (n: number) => Number(n.toFixed(6)).toString();
 export function gcd(a: number, b: number): number {return b ? gcd(b, a % b) : a;}
 export function fraction(a: number, b: number) {const g = gcd(a,b); return b/g === 1 ? String(a/g) : `${a/g}/${b/g}`;}
+export function multiplicationPlan(a:number,b:number) {
+  const places=(v:number)=>(formatNumber(v).split('.')[1]||'').length;
+  const leftScale=10**places(a),rightScale=10**places(b);
+  const left=Math.round(a*leftScale),right=Math.round(b*rightScale);
+  return {left,right,leftScale,rightScale,scale:leftScale*rightScale,product:left*right,answer:formatNumber(a*b)};
+}
 export function labResult(lab: Grade5Lab, n: number) {
   const {a,b,kind} = lab, f = formatNumber;
   switch (kind) {
@@ -21,7 +27,10 @@ export function labResult(lab: Grade5Lab, n: number) {
     case 'divisors': return {formula:`${a} ÷ ${n} = ${Math.floor(a/n)} 余り ${a%n}\n${b} ÷ ${n} = ${Math.floor(b/n)} 余り ${b%n}`, detail:`${n}袋のそれぞれに赤${Math.floor(a/n)}個・青${Math.floor(b/n)}個入り、余りは赤${a%n}個・青${b%n}個です。${a%n===0&&b%n===0?`${n}は${a}も${b}もわり切るので、公約数です。${n===gcd(a,b)?`公約数の中で最大なので、最大公約数は${n}です。`:'もっと多い袋の数でも、余りなく分けられるか確かめましょう。'}`:`${a%n===0?`${n}は${a}の約数ですが、${b}の約数ではありません。`:b%n===0?`${n}は${b}の約数ですが、${a}の約数ではありません。`:`${n}は${a}も${b}もわり切れません。`}両方を余りなく分けられないので、公約数ではありません。`}`};
     case 'place-step':
     case 'place': return {formula:n>=0?`${a} × ${10**n} = ${f(a*10**n)}`:`${a} × 1/${10**(-n)} = ${f(a*10**n)}`, detail:n===0?'もとの数です。':`小数点を${n<0?'左':'右'}へ${Math.abs(n)}けた動かした表し方です。量はもとの${n<0?'1/':''}${10**Math.abs(n)}倍です。`};
-    case 'multiply': return {formula:`${a} × ${f(n)} = ${f(a*n)}`,detail:`もとの量の${f(n)}倍です。${n<1?'1倍より小さい量になります。':n===1?'1倍なので同じ量です。':'1倍より大きい量になります。'}`};
+    case 'multiply': {
+      const p=multiplicationPlan(a,n);
+      return {formula:`${p.left} × ${p.right} = ${p.product}`+(p.scale>1?`\n${p.product} × 1/${p.scale} = ${p.answer}`:'')+`\n${a} × ${f(n)} = ${p.answer}`,detail:`${a}を1個分とした${f(n)}個分は${p.answer}です。${n<1?'1個分より少ないので、もとの数より小さくなります。':n===1?'1個分なので、もとの数と同じです。':'1個分より多いので、もとの数より大きくなります。'}${p.scale>1?`${p.leftScale>1?`もとの数を${p.leftScale}倍、`:''}かける数を${p.rightScale}倍して整数として計算したので、積を1/${p.scale}倍して戻します。`:'整数の計算なので、小数点を戻す操作はありません。'}`};
+    }
     case 'divide': {const exact = Math.abs(a/n-Number((a/n).toFixed(6)))<1e-10;return {formula:exact?`${a} ÷ ${f(n)} = ${f(a/n)}`:'',detail:`${a}の中に${f(n)}が${exact?'':'約'}${f(a/n)}個分あります。${exact?'商にわる数をかけると、もとの量に戻ります。':'表示は小数第六位までに丸めています。'}`};}
     case 'remainder': {const q=Math.floor((n+1e-9)/a),r=Number((n-a*q).toFixed(6));return {formula:`${f(n)} ÷ ${a} = ${q} 余り ${f(r)}`,detail:`${q}本、余り${f(r)}mです。${a}×${q}＋${f(r)}＝${f(n)}。余りは${a}mより短くなっています。`};}
     case 'fraction': return {formula:`${a} ÷ ${n} = ${a}/${n}`,detail:`一つ分は${fraction(a,n)}です。小数では${Number.isInteger(a/n*1000000)?'':'約'}${f(a/n)}（小数第六位まで）。分数なら丸めずに表せます。`};

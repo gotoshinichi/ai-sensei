@@ -7,7 +7,14 @@ BASE=os.environ.get('GRADE_TEST_URL','http://127.0.0.1:3102').rstrip('/')
 COURSES=json.loads(Path('content/courses/math-grade5/v1/courses.json').read_text(encoding='utf-8'))
 def set_lab_value(page,value):
     state=page.locator('[data-place-exponent]')
-    if state.count():
+    multiply=page.locator('[data-multiply-control]')
+    if multiply.count():
+        current=float(multiply.get_attribute('data-multiply-control'))
+        label='0.1大きくする' if value>current else '0.1小さくする'
+        for _ in range(round(abs(value-current)*10)):
+            page.get_by_role('button',name=label,exact=True).click()
+        expect(multiply).to_have_attribute('data-multiply-control',f'{value:g}')
+    elif state.count():
         current=int(state.get_attribute('data-place-exponent'))
         label='右へ一つ（×10） →' if value>current else '← 左へ一つ（×1/10）'
         for _ in range(abs(int(value)-current)):
@@ -53,6 +60,18 @@ with sync_playwright() as p:
             page.locator('.course-unit-link').nth(i+1).click()
             expect(page.get_by_role('heading',level=1)).to_have_text(u['title'])
             expect(page.locator('.g5-diagram svg').first).to_be_visible()
+            if u['lab']['kind']=='multiply':
+                expect(page.locator('[data-multiply-factor]')).to_have_count(1)
+                assert '半分' not in page.locator('main').inner_text()
+                assert '240 + 120' not in page.locator('main').inner_text()
+                if i==0:
+                    page.set_viewport_size({'width':390,'height':844})
+                    page.evaluate('window.scrollTo(0, 0)')
+                    page.screenshot(path='.local/g5-multiply-reading-mobile.png',full_page=True)
+                    page.set_viewport_size({'width':1280,'height':900})
+            if c['topic']=='g5-fraction-meaning' and i==1:
+                expect(page.locator('.g5-diagram')).to_contain_text('1/2')
+                expect(page.locator('main')).to_contain_text('半分')
             if u['lab']['kind']=='place-step':
                 for shift,point in [(-1,'234'),(1,'386')]:
                     figure=page.locator(f'[data-decimal-shift="{shift}"]')
@@ -84,6 +103,24 @@ with sync_playwright() as p:
             page.get_by_role('button',name='さわってみよう →',exact=True).click()
             expect(page.get_by_role('heading',name='条件を変えて確かめよう')).to_be_visible()
             slider=page.get_by_role('slider')
+            if u['lab']['kind']=='multiply':
+                expect(slider).to_have_count(0)
+                for tenth in range(1,21):
+                    set_lab_value(page,tenth/10)
+                    expect(page.locator('[data-tenth-filled="true"]')).to_have_count(tenth)
+                expect(page.get_by_role('button',name='0.1大きくする',exact=True)).to_be_disabled()
+                set_lab_value(page,0.1)
+                expect(page.get_by_role('button',name='0.1小さくする',exact=True)).to_be_disabled()
+                for value in (0.2,1,1.5):
+                    page.get_by_role('button',name=f'{value}個分にする',exact=True).click()
+                    expect(page.locator('[data-multiply-control]')).to_have_attribute('data-multiply-control',str(value))
+                page.get_by_role('button',name='最初の条件に戻す',exact=True).click()
+                expect(page.locator('[data-multiply-control]')).to_have_attribute('data-multiply-control',str(u['lab']['initial']))
+                page.set_viewport_size({'width':390,'height':844})
+                assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+                page.evaluate('window.scrollTo(0, 0)')
+                page.screenshot(path=f'.local/g5-multiply-u{i+1}-mobile.png',full_page=True)
+                page.set_viewport_size({'width':1280,'height':900})
             if u['lab']['kind'] in ('place','place-step'):
                 expect(slider).to_have_count(0)
                 for value in range(u['lab']['min'],u['lab']['max']+1):

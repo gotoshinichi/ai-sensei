@@ -2,7 +2,8 @@
 import {useId, useState} from 'react';
 import CalculationSteps from '@/components/CalculationSteps';
 import {FractionText} from '@/components/FractionVisuals';
-import {formatNumber as f, labResult, type Grade5Lab} from './mathContent';
+import {formatNumber as f, gcd, labResult, type Grade5Lab} from './mathContent';
+import DecimalMultiplyDiagram from './DecimalMultiplyDiagram';
 import DivisorDiagram from './DivisorDiagram';
 import DecimalShiftDiagram from './DecimalShiftDiagram';
 
@@ -24,6 +25,7 @@ function Pie({ratio}:{ratio:number}) {
 export function MathDiagram({lab,n}:{lab:Grade5Lab;n:number}) {
  const {kind,a,b}=lab;
  const result=labResult(lab,n);
+ if(kind==='multiply') return <DecimalMultiplyDiagram lab={lab} n={n}/>;
  if(kind==='place-step') return <DecimalShiftDiagram lab={lab} n={n}/>;
  if(kind==='divisors') return <DivisorDiagram lab={lab} n={n}/>;
  let drawing;
@@ -34,7 +36,7 @@ export function MathDiagram({lab,n}:{lab:Grade5Lab;n:number}) {
  }
  else if(['fraction','decimal-fraction','equivalent','compare','fraction-add','fraction-subtract'].includes(kind)) {
   if(kind==='fraction')drawing=<><FractionStrip numerator={a} denominator={n} y={70} label={`${a}/${n}：同じ全体を${n}等分した${a}個分`}/><text x="35" y="210">1つ分の大きさを固定して、区切りを見ます。</text></>;
-  else if(kind==='decimal-fraction')drawing=<FractionStrip numerator={n} denominator={10} y={90} label={`${f(n/10)} と ${n}/10 は同じ量`}/>;
+  else if(kind==='decimal-fraction')drawing=<><FractionStrip numerator={n} denominator={10} y={65} label={`${f(n/10)} は ${n}/10`}/><FractionStrip numerator={n/gcd(n,10)} denominator={10/gcd(n,10)} y={180} label={`${n/gcd(n,10)}/${10/gcd(n,10)}：色のついた長さは同じ`}/></>;
   else if(kind==='equivalent')drawing=<><FractionStrip numerator={a} denominator={b} y={65} label={`${a}/${b}`}/><FractionStrip numerator={a*n} denominator={b*n} y={180} label={`${a*n}/${b*n}：選んだ面積は同じ`}/></>;
   else if(kind==='compare')drawing=<><FractionStrip numerator={n*4} denominator={12} y={65} label={`${n}/3 を12等分で表す`}/><FractionStrip numerator={9} denominator={12} y={180} label="3/4 を12等分で表す"/></>;
   else if(kind==='fraction-add')drawing=<><FractionStrip numerator={n*4} denominator={12} y={55} label={`${n}/3 は ${n*4}/12`}/><FractionStrip numerator={n*4+3} denominator={12} y={170} label="1/4（3/12）を加えた量"/></>;
@@ -104,6 +106,10 @@ export default function MathLab({lab}:{lab:Grade5Lab}) {
     <button type="button" className="secondary" disabled={n<=lab.min} onClick={()=>setN(v=>Math.max(lab.min,v-1))}>← 左へ一つ（×1/10）</button>
     <button type="button" className="secondary" disabled={n>=lab.max} onClick={()=>setN(v=>Math.min(lab.max,v+1))}>右へ一つ（×10） →</button>
    </div>
+  </div>:lab.kind==='multiply'?<div className="g5-multiply-controls">
+   <p aria-live="polite" data-multiply-control={f(n)}>かける数：<strong>{f(n)}</strong>（{f(n)}個分）</p>
+   <div className="button-row"><button type="button" className="secondary" disabled={n<=lab.min} onClick={()=>setN(v=>Math.max(lab.min,Number((v-lab.step).toFixed(1))))}>0.1小さくする</button><button type="button" className="secondary" disabled={n>=lab.max} onClick={()=>setN(v=>Math.min(lab.max,Number((v+lab.step).toFixed(1))))}>0.1大きくする</button></div>
+   <div className="button-row">{[0.2,1,1.5].map(v=><button type="button" className="secondary" key={v} aria-pressed={n===v} onClick={()=>setN(v)}>{v}個分にする</button>)}</div>
   </div>:<label className="g5-slider" htmlFor={id}>{lab.label}：<strong>{displayed}</strong><input id={id} type="range" min={lab.min} max={lab.max} step={lab.step} value={n} aria-valuetext={displayed} onChange={e=>setN(Number(e.target.value))}/></label>}
   <MathDiagram lab={lab} n={n}/><div aria-live="polite">{result.formula&&<CalculationSteps text={result.formula}/>}<p><FractionText text={result.detail}/></p></div>
   <button type="button" className="secondary" onClick={()=>setN(lab.initial)}>最初の条件に戻す</button>

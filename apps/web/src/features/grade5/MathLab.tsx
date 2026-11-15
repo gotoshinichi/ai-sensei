@@ -58,7 +58,27 @@ export function MathDiagram({lab,n}:{lab:Grade5Lab;n:number}) {
  else if(kind==='mean') {const vals=[a,b,n],max=Math.max(...vals,1),avg=(a+b+n)/3,scale=150/max;drawing=<>{vals.map((v,i)=><g key={i}><rect x={65+i*115} y={230-v*scale} width="65" height={v*scale} fill={green}/><text x={97+i*115} y="255" textAnchor="middle">{i+1}回目</text><text x={97+i*115} y={220-v*scale} textAnchor="middle">{f(v)}</text></g>)}<line x1="40" x2="420" y1={230-avg*scale} y2={230-avg*scale} stroke={ink} strokeDasharray="5 4"/><text x="35" y="30">点線：ならした高さ（平均 約{f(avg)}{lab.unit}）</text><line x1="40" x2="420" y1="230" y2="230" stroke={ink}/><text x="22" y="235">0</text></>;}
  else if(kind==='survey')drawing=<><rect x="40" y="70" width="180" height="100" fill={green} stroke={ink}/><rect x="250" y="70" width="180" height="100" fill={n?pale:'white'} stroke={ink} strokeDasharray={n?undefined:'5 4'}/><text x="130" y="115" textAnchor="middle">利用する人</text><text x="340" y="115" textAnchor="middle">利用しない人</text><text x="130" y="150" textAnchor="middle">調査に含める</text><text x="340" y="150" textAnchor="middle">{n?'調査に含める':'調査から抜ける'}</text><text x="35" y="230">調べる相手によって、分かる範囲が変わります。</text></>;
  else if(kind==='survey-chart')drawing=<><text x="35" y="35">練習用の架空データ：10、20、30</text>{n===2?<><Bar ratio={1/6} label="最初の項目10は全体60の約16.7％" y={100}/><Pie ratio={1/6}/></>:<><line x1="70" x2="410" y1="240" y2="240" stroke={ink}/><line x1="70" x2="70" y1="60" y2="240" stroke={ink}/>{[0,10,20,30].map(v=><text key={v} x="60" y={244-v*5} textAnchor="end">{v}</text>)}{[10,20,30].map((v,i)=><g key={i}>{n===0?<rect x={100+i*100} y={240-v*5} width="50" height={v*5} fill={green}/>:<circle cx={125+i*100} cy={240-v*5} r="5" fill={ink}/>}<text x={125+i*100} y="265" textAnchor="middle">{n===0?['物語','科学','歴史'][i]:`${i+4}月`}</text></g>)}{n===1&&<polyline points="125,190 225,140 325,90" fill="none" stroke={ink} strokeWidth="3"/>}<text x="80" y="65">{n===0?'人数（人）':'冊数（冊）'}</text></>}</>;
- else if(kind==='multiples'||kind==='divisors')drawing=<>{[a,b].map((v,j)=><g key={j}><text x="25" y={55+j*110}>{v}{kind==='multiples'?'の倍数':'を分ける'}</text>{Array.from({length:kind==='multiples'?n:Math.floor(v/n)},(_,i)=><g key={i}><rect x={25+(i%9)*47} y={70+j*110+Math.floor(i/9)*32} width="42" height="28" fill={pale} stroke={ink}/><text x={46+(i%9)*47} y={90+j*110+Math.floor(i/9)*32} textAnchor="middle">{kind==='multiples'?v*(i+1):n}</text></g>)}</g>)}</>;
+ else if(kind==='multiples') {
+  const x=(minute:number)=>40+minute/lab.max*390;
+  const common=Array.from({length:Math.floor(n)},(_,i)=>i+1).filter(t=>t%a===0&&t%b===0);
+  drawing=<>
+   {common.map(t=><g key={t} data-common-minute={t}><rect x={x(t)-10} y="65" width="20" height="155" rx="8" fill={gold} opacity="0.4"/><line x1={x(t)} x2={x(t)} y1="65" y2="220" stroke={ink} strokeDasharray="4 4"/></g>)}
+   {[a,b].map((period,row)=>{const y=100+row*100;return <g key={period}>
+    <text x="25" y={y-52}>{period}分ごとのベル（{period}の倍数）</text>
+    <line x1="40" x2="443" y1={y} y2={y} stroke={ink} strokeWidth="3"/>
+    <path d={`M 438 ${y-5} l 7 5 l -7 5`} fill="none" stroke={ink}/>
+    <circle cx="40" cy={y} r="5" fill="white" stroke={ink}/><text x="40" y={y+25} textAnchor="middle">0</text>
+    {Array.from({length:Math.floor(lab.max/period)},(_,i)=>(i+1)*period).map(t=><g key={t}>
+     <line x1={x(t)} x2={x(t)} y1={y-5} y2={y+5} stroke={ink}/>
+     {t<=n&&<><circle data-bell-minute={t} cx={x(t)} cy={y} r="7" fill={t%a===0&&t%b===0?gold:green} stroke={ink}/><text x={x(t)} y={y+25} textAnchor="middle">{t}</text></>}
+    </g>)}
+   </g>})}
+   <line x1={x(n)} x2={x(n)} y1="63" y2="225" stroke={ink} strokeWidth="2"/>
+   <text x="25" y="257">開始からの時間（分）／ 今は{n}分後</text>
+   <text x="25" y="286">黄色の点と縦の帯：同時に鳴る時刻（公倍数）</text>
+  </>;
+ }
+ else if(kind==='divisors')drawing=<>{[a,b].map((v,j)=><g key={j}><text x="25" y={55+j*110}>{v}を分ける</text>{Array.from({length:Math.floor(v/n)},(_,i)=><g key={i}><rect x={25+(i%9)*47} y={70+j*110+Math.floor(i/9)*32} width="42" height="28" fill={pale} stroke={ink}/><text x={46+(i%9)*47} y={90+j*110+Math.floor(i/9)*32} textAnchor="middle">{n}</text></g>)}</g>)}</>;
  else {
   const value=['relation','proportion'].includes(kind)?a*n+(kind==='relation'?b:0):kind==='multiply'?a*n:kind==='distance'?a*n:kind==='remainder'?Math.floor((n+1e-9)/a)*a:kind==='divide'?a/n:['density','speed'].includes(kind)?a/n:n;
   const base=kind==='remainder'?n:a,max=Math.max(base,value,1);

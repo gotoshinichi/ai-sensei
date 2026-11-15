@@ -34,9 +34,26 @@ with sync_playwright() as p:
             page.locator('.course-unit-link').nth(i+1).click()
             expect(page.get_by_role('heading',level=1)).to_have_text(u['title'])
             expect(page.locator('.g5-diagram svg')).to_be_visible()
+            if u['lab']['kind']=='multiples':
+                expect(page.locator('[data-common-minute="12"]')).to_have_count(1)
+                expect(page.locator('[data-common-minute="24"]')).to_have_count(1)
+                page.set_viewport_size({'width':390,'height':844})
+                page.evaluate('window.scrollTo(0, 0)')
+                page.screenshot(path='.local/g5-multiples-reading-mobile.png',full_page=True)
+                assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+                page.set_viewport_size({'width':1280,'height':900})
             page.get_by_role('button',name='さわってみよう →',exact=True).click()
             expect(page.get_by_role('heading',name='条件を変えて確かめよう')).to_be_visible()
             slider=page.get_by_role('slider')
+            if u['lab']['kind']=='multiples':
+                for minute,common_count in [(0,0),(11,0),(12,1),(23,1),(24,2)]:
+                    slider.fill(str(minute))
+                    expect(page.locator('[data-common-minute]')).to_have_count(common_count)
+                    expect(page.locator('[data-bell-minute]')).to_have_count(minute//4+minute//6)
+                page.set_viewport_size({'width':390,'height':844})
+                page.locator('.g5-diagram').scroll_into_view_if_needed()
+                page.screenshot(path='.local/g5-multiples-lab-mobile.png')
+                page.set_viewport_size({'width':1280,'height':900})
             for val in [u['lab']['min'],u['lab']['max']]:
                 slider.fill(str(val))
                 assert 'NaN' not in page.locator('main').inner_text()

@@ -13,7 +13,11 @@ export function labResult(lab: Grade5Lab, n: number) {
   const {a,b,kind} = lab, f = formatNumber;
   switch (kind) {
     case 'parity': return {formula:`${n} ÷ 2 = ${Math.floor(n/2)} 余り ${n%2}`, detail: n%2 ? '1個余るので奇数です。' : '余りがないので偶数です。0も偶数に含まれます。'};
-    case 'multiples': return {formula:'', detail:`${a}の倍数：${Array.from({length:n},(_,i)=>a*(i+1)).join('、')}。${b}の倍数：${Array.from({length:n},(_,i)=>b*(i+1)).join('、')}。この二つの数の最小公倍数は${a*b/gcd(a,b)}です。`};
+    case 'multiples': {
+      const times=(period:number)=>Array.from({length:Math.floor(n/period)},(_,i)=>period*(i+1));
+      const least=a*b/gcd(a,b),common=times(least);
+      return {formula:'',detail:`${n}分後まで進めました。${a}分ごとのベル：${times(a).join('、')||'まだありません'}${n>=a?'分後':''}。${b}分ごとのベル：${times(b).join('、')||'まだありません'}${n>=b?'分後':''}。${common.length?`${common.join('、')}分後に同時に鳴ります。${common.join('、')}は${a}と${b}の公倍数です。0分より後で最初に重なるのは${least}分後なので、最小公倍数は${least}です。`:'0分より後では、まだ同時に鳴っていません。時間を進めて探しましょう。'}0分は出発点として、ここで探す倍数には含めません。`};
+    }
     case 'divisors': return {formula:`${a} ÷ ${n} = ${Math.floor(a/n)} 余り ${a%n}\n${b} ÷ ${n} = ${Math.floor(b/n)} 余り ${b%n}`, detail:a%n===0&&b%n===0?'両方をわり切るので公約数です。':'どちらかに余りがあるので、二つの数の公約数ではありません。'};
     case 'place': return {formula:n>=0?`${a} × ${10**n} = ${f(a*10**n)}`:`${a} ÷ ${10**(-n)} = ${f(a*10**n)}`, detail:n===0?'もとの数です。':`小数点を${n<0?'左':'右'}へ${Math.abs(n)}けた動かした表し方です。量はもとの${n<0?'1/':''}${10**Math.abs(n)}倍です。`};
     case 'multiply': return {formula:`${a} × ${f(n)} = ${f(a*n)}`,detail:`もとの量の${f(n)}倍です。${n<1?'1倍より小さい量になります。':n===1?'1倍なので同じ量です。':'1倍より大きい量になります。'}`};

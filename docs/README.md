@@ -12,6 +12,7 @@ docs/
 │  ├─ SITE_STRUCTURE.md           # URL・学年別SPA・フォルダ構成
 │  ├─ SYSTEM_DESIGN.md            # システム設計・情報分離の正本
 │  └─ AI_TEACHER.md               # AI先生、文字・音声、一時会話
+├─ references/curriculum/elementary/ # 小学1〜6年の原典（common/全科目・math/算数）
 ├─ curriculum/
 │  ├─ grade5/                    # 5年生の算数メニュー・準備状況
 │  └─ grade6/
@@ -24,6 +25,8 @@ docs/
 ```
 
 ## まず読む資料
+
+- [学習指導要領の原典資料](references/curriculum/elementary/README.md)：全科目共通の本文と算数編解説。いずれも小学1〜6年共通。
 
 - [サイト構造](common/SITE_STRUCTURE.md)：学年選択トップ、5年生・6年生のSPA、URLと実装フォルダ。
 - [小学5年生の案内](curriculum/grade5/README.md)：算数の単元メニューを実装、教材は準備中。

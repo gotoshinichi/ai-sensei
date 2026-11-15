@@ -17,7 +17,7 @@
 | ページ内のURL | 表示 |
 | --- | --- |
 | `/grade5#home`、`/grade6#home` | その学年の科目選択 |
-| `/grade5#math` | 算数の分野別単元メニュー（教材準備中） |
+| `/grade5#math` | 学習指導要領に基づく算数21単元と4分野のまとめ練習（教材準備中） |
 | `/grade5#science`、`/grade5#workbook` | 科目ごとの準備中画面 |
 | `/grade6#math`、`/grade6#science` | 既存の科目メニュー |
 | `/grade6#workbook` | 問題集一覧 |

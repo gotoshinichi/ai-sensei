@@ -2,8 +2,9 @@
 
 更新日：2026年11月15日
 
-`/grade5#math` に分野別の単元メニューを実装した。現時点では全カードが「教材準備中」で、単元本文・Introduction・Unit・問題・AI先生は未実装。
+`/grade5#math` に学習指導要領の第5学年に基づく21単元と4分野のまとめ練習メニューを実装した。領域はA 数と計算・B 図形・C 変化と関係・D データの活用。現時点では全カードが「教材準備中」で、単元本文・Introduction・Unit・問題・AI先生は未実装。
 
+- [全学年共通の原典資料](../../../references/curriculum/elementary/README.md)
 - [単元一覧・出典・実装範囲](GRADE5_CURRICULUM.md)
 - [共通カリキュラム構成](../../../common/CURRICULUM_FORMAT.md)
 - [教材画面の共通フォーマット](../../../common/LESSON_UI_FORMAT.md)

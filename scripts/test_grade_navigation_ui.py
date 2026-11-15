@@ -4,7 +4,7 @@ import os
 from pathlib import Path
 from playwright.sync_api import sync_playwright, expect
 
-BASE = 'http://127.0.0.1:3100'
+BASE = os.environ.get('GRADE_TEST_URL', 'http://127.0.0.1:3100').rstrip('/')
 
 with sync_playwright() as p:
     browser = p.chromium.launch(headless=True, channel=os.environ.get('PLAYWRIGHT_CHANNEL') or None)
@@ -35,18 +35,21 @@ with sync_playwright() as p:
         page.get_by_role('link', name=f'{subject}の入口へ', exact=False).click()
         if subject == '算数':
             expect(page.get_by_role('heading', name='学びたい単元を選ぼう')).to_be_visible()
-            expect(page.locator('.curriculum-items button')).to_have_count(31)
+            expect(page.locator('.curriculum-items button')).to_have_count(25)
             expect(page.locator('.curriculum-items button:enabled')).to_have_count(0)
-            for domain in ('A 数と計算', 'B 変化と関係', 'C 図形', 'D データの活用'):
+            for domain in ('A 数と計算', 'B 図形', 'C 変化と関係', 'D データの活用'):
                 expect(page.get_by_role('heading', name=domain, exact=True)).to_be_visible()
-            expect(page.get_by_role('button', name='小数の倍 教材準備中', exact=True)).to_be_disabled()
-            expect(page.get_by_role('button', name='18．角柱と円柱 教材準備中', exact=True)).to_be_disabled()
+            expect(page.get_by_role('button', name='数量の関係を表す式 教材準備中', exact=True)).to_be_disabled()
+            expect(page.get_by_role('button', name='速さ 教材準備中', exact=True)).to_be_disabled()
+            expect(page.get_by_role('button', name='データを集めて問題を解決しよう 教材準備中', exact=True)).to_be_disabled()
+            expect(page.get_by_text('番号は教科書の単元番号です。')).to_have_count(0)
+            expect(page.get_by_role('heading', name='学びを広げる・ふりかえる')).to_have_count(0)
             page.reload()
-            expect(page.locator('.curriculum-items button')).to_have_count(31)
+            expect(page.locator('.curriculum-items button')).to_have_count(25)
             page.get_by_role('link', name='← 科目を選ぶ', exact=True).click()
             expect(page.locator('.grade-card')).to_have_count(3)
             page.go_back()
-            expect(page.locator('.curriculum-items button')).to_have_count(31)
+            expect(page.locator('.curriculum-items button')).to_have_count(25)
         else:
             expect(page.get_by_role('heading', name=subject, exact=True)).to_be_visible()
             expect(page.get_by_role('heading', name='ただいま準備中です')).to_be_visible()

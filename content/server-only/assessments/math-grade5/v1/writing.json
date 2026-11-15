@@ -1,0 +1,233 @@
+{
+  "g5-integers": {
+    "g5-integers-u1": {
+      "explain": "十のまとまりは2等分できる。一の位を2でわった余りで判断する。"
+    },
+    "g5-integers-u2": {
+      "explain": "6と8の倍数を並べ、最初の共通の数が24であると説明する。"
+    },
+    "g5-integers-u3": {
+      "challenge": "6の倍数6、12、18、24と8の倍数8、16、24から最小公倍数24。次は24秒後。"
+    }
+  },
+  "g5-decimals": {
+    "g5-decimals-u1": {
+      "explain": "0.01の40個と35個として比べ、0.4が大きいと説明する。"
+    },
+    "g5-decimals-u2": {
+      "explain": "各数字が二つ左の位へ移る。100でわれば元に戻る。"
+    },
+    "g5-decimals-u3": {
+      "challenge": "2.35×100=235m、2.35÷10=0.235m。位の変化を説明。"
+    }
+  },
+  "g5-decimal-multiply": {
+    "g5-decimal-multiply-u1": {
+      "explain": "240×1.5=360円。240と120を合わせる。"
+    },
+    "g5-decimal-multiply-u2": {
+      "explain": "両方を10倍したため積が100倍。元へ戻すため100でわる。"
+    },
+    "g5-decimal-multiply-u3": {
+      "challenge": "240×1.5=360円。240円と0.5倍の120円の和。"
+    }
+  },
+  "g5-decimal-divide": {
+    "g5-decimal-divide-u1": {
+      "explain": "4Lの中に0.5Lが8個入る。小さい単位で数えるので個数が増える。"
+    },
+    "g5-decimal-divide-u2": {
+      "explain": "両方なら24÷6=4。片方だけなら2.4÷6=0.4になり、商が変わる。"
+    },
+    "g5-decimal-divide-u3": {
+      "challenge": "13本、余り0.1m。0.4×13+0.1=5.3、余りは0.4m未満。"
+    }
+  },
+  "g5-fraction-meaning": {
+    "g5-fraction-meaning-u1": {
+      "explain": "1/3Lが二つで2/3L。3人分で2Lになる。"
+    },
+    "g5-fraction-meaning-u2": {
+      "explain": "0.01=1/100を75個集めた数。"
+    },
+    "g5-fraction-meaning-u3": {
+      "challenge": "1Lを三等分した1/3Lを二つ合わせて2/3L。2÷3の商を正確に表す。"
+    }
+  },
+  "g5-fraction-compare": {
+    "g5-fraction-compare-u1": {
+      "explain": "全体を4等分すると半分は2個分。全体の大きさは同じ。"
+    },
+    "g5-fraction-compare-u2": {
+      "explain": "分子だけなら量が変わる。分母も同じ数でわり、同じ大きさを保つ。"
+    },
+    "g5-fraction-compare-u3": {
+      "challenge": "2/3=8/12、3/4=9/12なので3/4の方が大きい。同じ1枚を基準にする。"
+    }
+  },
+  "g5-fraction-add": {
+    "g5-fraction-add-u1": {
+      "explain": "一つ分の大きさが違う。1/6にそろえ3個と2個を合わせる。"
+    },
+    "g5-fraction-add-u2": {
+      "explain": "7/12+1/6=9/12=3/4と戻して確認する。"
+    },
+    "g5-fraction-add-u3": {
+      "challenge": "9/12+8/12−6/12=11/12L。単位分数1/12をそろえる。"
+    }
+  },
+  "g5-relations": {
+    "g5-relations-u1": {
+      "explain": "□は冊数、△は代金（円）。1冊の値段は固定。"
+    },
+    "g5-relations-u2": {
+      "explain": "違う。同じ□に対して後者が2大きい。増え方だけでは式は決まらない。"
+    },
+    "g5-relations-u3": {
+      "challenge": "△=50×□+20。6本なら320円。袋代は一度だけ。"
+    }
+  },
+  "g5-congruence": {
+    "g5-congruence-u1": {
+      "explain": "移動・回転・裏返しで重なる。形と大きさが同じ。"
+    },
+    "g5-congruence-u2": {
+      "explain": "回転・裏返しで左右は変わる。対応する頂点の組で判断する。"
+    },
+    "g5-congruence-u3": {
+      "challenge": "三辺が決まれば形と大きさが決まり、回転や裏返しで重なる。作図の手順を根拠にする。"
+    }
+  },
+  "g5-angles": {
+    "g5-angles-u1": {
+      "explain": "180度から分かっている二つの角を引き、合計で検算する。"
+    },
+    "g5-angles-u2": {
+      "explain": "一本の対角線で三角形二つ。180度が二つ分。"
+    },
+    "g5-angles-u3": {
+      "challenge": "五角形を一つの頂点から三つの三角形に分け、180×3=540度。"
+    }
+  },
+  "g5-polygons-circle": {
+    "g5-polygons-circle-u1": {
+      "explain": "角もすべて等しい条件が必要。正方形でないひし形などを例にする。"
+    },
+    "g5-polygons-circle-u2": {
+      "explain": "円周を直径でわった割合。単なる長さではなくどの円でも同じ比率。"
+    },
+    "g5-polygons-circle-u3": {
+      "challenge": "20×3.14=62.8cm。直径を使い、円周率3.14で近似した長さ。"
+    }
+  },
+  "g5-prisms": {
+    "g5-prisms-u1": {
+      "explain": "底面の三辺それぞれに長方形の側面がつながる。"
+    },
+    "g5-prisms-u2": {
+      "explain": "二つの底面各5本と、つなぐ辺5本の合計15本。"
+    },
+    "g5-prisms-u3": {
+      "challenge": "合同な三角形の底面が2枚、底面の三辺に対応する長方形の側面が3枚。"
+    }
+  },
+  "g5-area": {
+    "g5-area-u1": {
+      "explain": "長方形に移し替えた縦は垂直な距離であり、斜めの辺ではない。"
+    },
+    "g5-area-u2": {
+      "explain": "合同な二つで同じ底辺・高さの平行四辺形ができるから半分にする。"
+    },
+    "g5-area-u3": {
+      "challenge": "合同な台形二つで底辺12m、高さ3mの平行四辺形。36÷2=18m²。"
+    }
+  },
+  "g5-volume": {
+    "g5-volume-u1": {
+      "explain": "面積ではなく空間の大きさ。1cmの三方向をもつ立方体を単位に数える。"
+    },
+    "g5-volume-u2": {
+      "explain": "縦×横で一段の単位立方体、さらに高さの段数倍。"
+    },
+    "g5-volume-u3": {
+      "challenge": "20×30×10=6000cm³、1L=1000cm³なので6L。容器の内側の寸法。"
+    }
+  },
+  "g5-proportion": {
+    "g5-proportion-u1": {
+      "explain": "対応する高さや一段ごとの増え方が分かり、ほかの段数も予想できる。"
+    },
+    "g5-proportion-u2": {
+      "explain": "比例には同じ倍率という条件がある。足し算の増え方だけでは判断できない。"
+    },
+    "g5-proportion-u3": {
+      "challenge": "2、4、6、8段の高さ30、60、90、120cm。段数と高さが同じ倍率で増える。"
+    }
+  },
+  "g5-unit-quantity": {
+    "g5-unit-quantity-u1": {
+      "explain": "面積も関わる。広ければ人数が多くても1m²あたりでは少ないことがある。"
+    },
+    "g5-unit-quantity-u2": {
+      "explain": "18÷12=1.5、24÷20=1.2。Aの方が混んでいる。"
+    },
+    "g5-unit-quantity-u3": {
+      "challenge": "Aは18÷12=1.5人/m²、Bは24÷20=1.2人/m²。Aが混む。"
+    }
+  },
+  "g5-speed": {
+    "g5-speed-u1": {
+      "explain": "かかった時間も必要。同じ時間にそろえて初めて比較できる。"
+    },
+    "g5-speed-u2": {
+      "explain": "900÷6=150、1200÷10=120。1分あたりの道のりで比較する。"
+    },
+    "g5-speed-u3": {
+      "challenge": "Aは分速150m、Bは分速120mなのでAが速い。Aの15分の道のり150×15=2250m。"
+    }
+  },
+  "g5-percentage": {
+    "g5-percentage-u1": {
+      "explain": "試した回数を基準に割合を求める。同じ成功数でも全回数により割合が変わる。"
+    },
+    "g5-percentage-u2": {
+      "explain": "基準を100とした25は、基準を1とすると25÷100=0.25。"
+    },
+    "g5-percentage-u3": {
+      "challenge": "基準は定価2400円。値引き2400×0.25=600円、支払額1800円。"
+    }
+  },
+  "g5-graphs": {
+    "g5-graphs-u1": {
+      "explain": "全体が100人とは限らない。人数÷全体×100で求める。"
+    },
+    "g5-graphs-u2": {
+      "explain": "その項目の始まりから終わりまでの差が割合。"
+    },
+    "g5-graphs-u3": {
+      "challenge": "割合はA40％が大きい。人数はA8人、B9人なのでBが多い。全体の人数が違う。"
+    }
+  },
+  "g5-data-solving": {
+    "g5-data-solving-u1": {
+      "explain": "利用しない理由や希望を、利用者以外にも誘導せず尋ねる計画。"
+    },
+    "g5-data-solving-u2": {
+      "explain": "量は棒、全体の内訳は帯・円。目的や全体の数、回答方式も示す。"
+    },
+    "g5-data-solving-u3": {
+      "challenge": "利用者と非利用者の両方を対象に、利用しない理由や希望を誘導せず尋ねる。人数・割合に合うグラフと、結論の範囲・追加調査を説明。"
+    }
+  },
+  "g5-average": {
+    "g5-average-u1": {
+      "explain": "合計を変えず同じ量へ等分するから。0も一つの結果なら数える。"
+    },
+    "g5-average-u2": {
+      "explain": "12.2cm。小さな誤差をならせるが必ず真の値になるわけではない。"
+    },
+    "g5-average-u3": {
+      "challenge": "平均(12.1+12.3+12.2)÷3=12.2cm。小さな誤差をならすが真の値を保証せず、測り方も確認する。"
+    }
+  }
+}

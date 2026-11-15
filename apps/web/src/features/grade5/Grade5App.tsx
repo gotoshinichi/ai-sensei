@@ -24,7 +24,7 @@ export default function Grade5App() {
 
   return <>
     <GradeNavigation grade={5}/>
-    {route === 'math' ? <MathCurriculum/> : <div className="subject-theme"><main className="curriculum-page subject-home">
+    {(route === 'math' || route.startsWith('math/')) ? <MathCurriculum route={route}/> : <div className="subject-theme"><main className="curriculum-page subject-home">
       <p className="eyebrow">まなびのアトリエ ／ 小学5年生</p>
       {selected ? <>
         <a className="back-link" href="#home">← 科目を選ぶ</a>
@@ -35,12 +35,12 @@ export default function Grade5App() {
         </section>
       </> : <>
         <h1>新しい学びを、ここから。</h1>
-        <p className="subject-intro">小学5年生の学びの入口です。<br/>教材はただいま準備中です。</p>
+        <p className="subject-intro">小学5年生の学びの入口です。<br/>算数の単元から学びを始めよう。</p>
         <div className="subject-grid">{entries.map(({id, title, english, icon: Icon}) =>
           <a key={id} href={`#${id}`} className={`subject-card grade-card subject-${id}`}>
             <span className="subject-icon"><Icon size={36} aria-hidden="true"/></span>
-            <small>{english}</small><h2>{title}</h2><p>{id === 'math' ? '単元の一覧から、これからの学びを見てみよう。' : '小学5年生の教材を準備しています。'}</p>
-            <span className="subject-topics">{id === 'math' ? '単元メニュー · 教材準備中' : '準備中'}</span>
+            <small>{english}</small><h2>{title}</h2><p>{id === 'math' ? '図や式を使って、考え方を確かめよう。' : '小学5年生の教材を準備しています。'}</p>
+            <span className="subject-topics">{id === 'math' ? '読む · 操作 · 練習' : '準備中'}</span>
             <strong>{title}の入口へ <ArrowRight size={18} aria-hidden="true"/></strong>
           </a>)}</div>
       </>}

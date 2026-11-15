@@ -631,3 +631,20 @@
 .grade-coming-soon{padding:32px;background:white;border:1px solid #d5e3ce;border-radius:22px;color:#315b3d}
 .grade-navigation a:focus-visible,.grade-coming-soon a:focus-visible{outline:3px solid #39799c;outline-offset:4px}
 @media(max-width:540px){.grade-navigation{padding:14px;gap:10px;font-size:13px}.grade-coming-soon{padding:24px}}
+
+/* Grade 5 mathematics uses the common course shell and controls. */
+.g5-diagram { margin: 24px 0; padding: 16px; border: 1px solid #dbe5d5; border-radius: 16px; background: #fff; }
+.g5-diagram svg { display: block; width: 100%; max-width: 640px; height: auto; margin: auto; color: #315743; font-family: inherit; font-size: 14px; }
+.g5-diagram figcaption { margin-top: 12px; font-size: 14px; }
+.g5-slider { display: block; padding: 18px; border-radius: 12px; background: #edf4ee; }
+.g5-slider input { display: block; width: 100%; margin-top: 16px; accent-color: #315743; }
+.g5-example { padding: 20px; border-left: 4px solid #82b29a; background: #f4f8f2; }
+.g5-scene { display: flex; flex-wrap: wrap; gap: 14px; margin: 24px 0; }
+.g5-scene > div { flex: 1 1 150px; display: grid; gap: 10px; padding: 18px; border: 1px solid #9cb9a8; border-radius: 14px; background: white; }
+.g5-scene > div > span { border-radius: 50%; width: 30px; height: 30px; text-align: center; background: #315743; color: white; }
+.g5-scene figcaption { flex-basis: 100%; font-size: 14px; }
+@media (max-width: 600px) { .g5-diagram { padding: 6px; } .g5-example { padding: 14px; } }
+
+.g5-table-wrap { overflow-x: auto; margin-top: 18px; }
+.g5-table-wrap table { width: 100%; border-collapse: collapse; }
+.g5-table-wrap th, .g5-table-wrap td { padding: 8px; border: 1px solid #cadbce; text-align: center; }

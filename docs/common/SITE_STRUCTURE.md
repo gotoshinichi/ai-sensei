@@ -9,7 +9,7 @@
 | URL | 役割 |
 | --- | --- |
 | `/` | 小学5年生・小学6年生の入口 |
-| `/grade5` | 5年生の科目選択と算数単元メニュー。教材・理科・問題集は準備中 |
+| `/grade5` | 5年生の科目選択、算数21単元・63 Units。理科・問題集は準備中 |
 | `/grade6` | 従来の算数・理科・算数と理科の問題集 |
 
 学年ページの上部にはトップへ戻るリンクと別学年へのリンクを配置する。ページ間はNext.jsのLink、ページ内はハッシュとReactの状態で切り替える。
@@ -17,7 +17,9 @@
 | ページ内のURL | 表示 |
 | --- | --- |
 | `/grade5#home`、`/grade6#home` | その学年の科目選択 |
-| `/grade5#math` | 学習指導要領に基づく算数21単元と4分野のまとめ練習（教材準備中） |
+| `/grade5#math` | 学習指導要領に基づく算数21単元と4分野のまとめ練習 |
+| `/grade5#math/course/<topic>` | 小5算数のIntroductionとUnit（topicはg5-*） |
+| `/grade5#math/review/<A〜D>` | 小5算数の分野別まとめ |
 | `/grade5#science`、`/grade5#workbook` | 科目ごとの準備中画面 |
 | `/grade6#math`、`/grade6#science` | 既存の科目メニュー |
 | `/grade6#workbook` | 問題集一覧 |
@@ -40,7 +42,10 @@ apps/web/src/
 │  ├─ home/GradeSelection.tsx # 学年選択・旧ハッシュURLの引き継ぎ
 │  ├─ grade5/
 │  │  ├─ Grade5App.tsx      # 5年生SPA（科目選択とハッシュ制御）
-│  │  └─ MathCurriculum.tsx # 算数単元メニュー（教材準備中）
+│  │  ├─ MathCurriculum.tsx # 算数単元メニュー・ハッシュ分岐
+│  │  ├─ MathCourse.tsx     # 読む・操作・練習
+│  │  ├─ MathLab.tsx        # 図・条件変更
+│  │  └─ MathReview.tsx     # 分野別まとめ
 │  └─ grade6/
 │     ├─ Grade6App.tsx       # 既存統計画面を含む6年生SPA
 │     ├─ Grade6Home.tsx      # 科目選択・ハッシュ制御
@@ -53,7 +58,7 @@ apps/web/src/
 
 ルートファイルはページの入口に限定し、学年固有の画面制御と科目メニューを `features/gradeN/` に置く。既存の教材部品は `components/` に残して参照する。このフォルダにある教材がすべて学年共通という意味ではなく、現行の教材は6年生用である。5年生の教材を追加する際は `features/grade5/` に実装し、両学年に共通する部品だけを `components/` で共有する。
 
-教材JSONの正本は引き続き `content/courses/` と `content/workbooks/grade6-math-science/` に置く。APIも同じJSONを参照するため、今回の画面分離では教材ID・JSON・APIパスを変更しない。5年生用JSON、問題、AI先生はまだ作成していない。
+教材JSONの正本は引き続き `content/courses/` と `content/workbooks/grade6-math-science/` に置く。APIも同じJSONを参照するため、今回の画面分離では教材ID・JSON・APIパスを変更しない。5年生の算数は `content/courses/math-grade5/v1/courses.json` を画面とAPIで共有する。小5算数のAI先生はgrade5/mathとして独立した範囲で提供する。
 
 ## 認証と状態
 

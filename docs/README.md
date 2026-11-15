@@ -29,7 +29,7 @@ docs/
 - [学習指導要領の原典資料](references/curriculum/elementary/README.md)：全科目共通の本文と算数編解説。いずれも小学1〜6年共通。
 
 - [サイト構造](common/SITE_STRUCTURE.md)：学年選択トップ、5年生・6年生のSPA、URLと実装フォルダ。
-- [小学5年生の案内](curriculum/grade5/README.md)：算数の単元メニューを実装、教材は準備中。
+- [小学5年生の案内](curriculum/grade5/README.md)：算数21単元・63 Units・分野別まとめを実装。
 
 - [算数と理科の問題集](workbook/README.md)：問題構成、単元リンク、短いAI評価、教材の追加手順。
 - [全体計画](../PROJECT_PLAN.md)：現在の範囲と進め方。

@@ -36,12 +36,12 @@ with sync_playwright() as p:
         if subject == '算数':
             expect(page.get_by_role('heading', name='学びたい単元を選ぼう')).to_be_visible()
             expect(page.locator('.curriculum-items button')).to_have_count(25)
-            expect(page.locator('.curriculum-items button:enabled')).to_have_count(0)
+            expect(page.locator('.curriculum-items button:enabled')).to_have_count(25)
             for domain in ('A 数と計算', 'B 図形', 'C 変化と関係', 'D データの活用'):
                 expect(page.get_by_role('heading', name=domain, exact=True)).to_be_visible()
-            expect(page.get_by_role('button', name='数量の関係を表す式 教材準備中', exact=True)).to_be_disabled()
-            expect(page.get_by_role('button', name='速さ 教材準備中', exact=True)).to_be_disabled()
-            expect(page.get_by_role('button', name='データを集めて問題を解決しよう 教材準備中', exact=True)).to_be_disabled()
+            expect(page.get_by_role('button', name='数量の関係を表す式 Introduction ＋ 3ユニット →', exact=True)).to_be_enabled()
+            expect(page.get_by_role('button', name='速さ Introduction ＋ 3ユニット →', exact=True)).to_be_enabled()
+            expect(page.get_by_role('button', name='データを集めて問題を解決しよう Introduction ＋ 3ユニット →', exact=True)).to_be_enabled()
             expect(page.get_by_text('番号は教科書の単元番号です。')).to_have_count(0)
             expect(page.get_by_role('heading', name='学びを広げる・ふりかえる')).to_have_count(0)
             page.reload()

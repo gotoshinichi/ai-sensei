@@ -1,0 +1,103 @@
+"""Exercise every grade 5 Unit, grading, labs, review and teacher scope using mocked APIs."""
+import json
+import os
+from pathlib import Path
+from playwright.sync_api import sync_playwright, expect
+BASE=os.environ.get('GRADE_TEST_URL','http://127.0.0.1:3102').rstrip('/')
+COURSES=json.loads(Path('content/courses/math-grade5/v1/courses.json').read_text(encoding='utf-8'))
+with sync_playwright() as p:
+    browser=p.chromium.launch(headless=True,channel=os.environ.get('PLAYWRIGHT_CHANNEL') or None)
+    page=browser.new_page(viewport={'width':1280,'height':900})
+    errors=[];sent=[]
+    page.on('pageerror',lambda e:errors.append(str(e)))
+    def api(route):
+        url=route.request.url
+        if url.endswith('/auth/me'):data={'enabled':True,'authenticated':True,'email':'test@example.invalid'}
+        elif url.endswith('/health'):data={'mode':'mock','chat_ready':True,'audio_ready':False}
+        elif url.endswith('/writing-feedback'):
+            sent.append(route.request.post_data_json)
+            route.fulfill(status=503,content_type='application/json',body=json.dumps({'detail':'テスト用：接続できません。'}));return
+        elif url.endswith('/chat'):
+            sent.append(route.request.post_data_json)
+            data={'answer':'テスト用のヒントです。','conversation_id':'12345678-1234-4234-8234-123456789abc','response_id':'test-response'}
+        else:
+            if route.request.method=='POST':sent.append(route.request.post_data_json)
+            data={'conversation_id':'12345678-1234-4234-8234-123456789abc'}
+        route.fulfill(status=200,content_type='application/json',body=json.dumps(data))
+    page.route('**/api/**',api)
+    for c in COURSES:
+        page.goto(BASE+'/grade5#math/course/'+c['topic'])
+        expect(page.get_by_role('heading',name=c['introduction']['title'],exact=True)).to_be_visible()
+        expect(page.locator('.course-sidebar-brand')).to_contain_text('小学5年生')
+        expect(page.locator('.unit-card')).to_have_count(len(c['units']))
+        for i,u in enumerate(c['units']):
+            page.locator('.course-unit-link').nth(i+1).click()
+            expect(page.get_by_role('heading',level=1)).to_have_text(u['title'])
+            expect(page.locator('.g5-diagram svg')).to_be_visible()
+            page.get_by_role('button',name='さわってみよう →',exact=True).click()
+            expect(page.get_by_role('heading',name='条件を変えて確かめよう')).to_be_visible()
+            slider=page.get_by_role('slider')
+            for val in [u['lab']['min'],u['lab']['max']]:
+                slider.fill(str(val))
+                assert 'NaN' not in page.locator('main').inner_text()
+                assert 'Infinity' not in page.locator('main').inner_text()
+            page.get_by_role('button',name='練習問題へ →',exact=True).click()
+            expect(page.locator('.fraction-quiz')).to_have_count(3)
+            page.get_by_role('button',name='答え合わせ',exact=True).click()
+            expect(page.get_by_text('未回答があります。',exact=True)).to_have_count(3)
+            for q in u['questions']:
+                group=page.locator('input[name="'+q['id']+'"]')
+                group.nth(q['options'].index(q['answer'])).check()
+                if q.get('expression'):
+                    page.locator('input[name="'+q['id']+'-expression"]').nth(q['expressionOptions'].index(q['expression'])).check()
+            page.get_by_role('button',name='答え合わせ',exact=True).click()
+            expect(page.get_by_text('正解！',exact=True)).to_have_count(3)
+            page.get_by_role('button',name='もう一度解く',exact=True).click()
+            expect(page.locator('.fraction-quiz input:checked')).to_have_count(0)
+        print('PASS course',c['topic'],flush=True)
+    # Failed explicit writing submission retains the text and sends only the allowed fields.
+    page.locator('.word-question textarea').first.fill('同じ時間あたりの長さで比べます。')
+    page.get_by_role('button',name='説明を送ってAI添削を見る').first.click()
+    expect(page.locator('.word-question [role=alert]')).to_contain_text('接続できません')
+    expect(page.locator('.word-question textarea').first).to_have_value('同じ時間あたりの長さで比べます。')
+    assert sent[-1]['grade_id']=='grade5' and 'history' not in sent[-1]
+    page.get_by_role('button',name='先生に聞く',exact=False).click()
+    page.get_by_role('button',name='ヒントをください',exact=True).click()
+    expect(page.get_by_text('テスト用のヒントです。',exact=True)).to_be_visible()
+    assert sent[-1]['grade_id']=='grade5' and sent[-1]['stage']=='assessment'
+    assert not any(key in sent[-1] for key in ('answers','values','rubric','history'))
+    page.get_by_role('button',name='チャットを閉じる').click()
+    for domain in 'ABCD':
+        page.goto(BASE+'/grade5#math/review/'+domain)
+        expect(page.get_by_role('heading',name='まとめの練習問題',exact=True)).to_be_visible()
+        page.locator('.unit-card').first.click()
+        count=page.locator('.fraction-quiz').count()
+        assert 0<count<=10
+        page.get_by_role('button',name='答え合わせ',exact=True).click()
+        page.get_by_role('button',name=f'間違い・未回答の{count}問を解き直す',exact=True).click()
+        expect(page.locator('.fraction-quiz')).to_have_count(count)
+        page.get_by_role('button',name='セット全体に戻る',exact=True).click()
+        first=page.locator('.fraction-quiz input').first
+        first.check();selected=first.get_attribute('name')
+        if page.get_by_role('button',name='次のセットへ →',exact=True).count():
+            page.get_by_role('button',name='次のセットへ →',exact=True).click()
+            page.get_by_role('button',name='← 前のセット',exact=True).click()
+            expect(page.locator('input[name="'+selected+'"]:checked')).to_have_count(1)
+        page.get_by_role('combobox').select_option(label=COURSES[next(i for i,c in enumerate(COURSES) if c['domain'].startswith(domain))]['title'])
+        page.locator('.unit-card').first.click()
+        expect(page.locator('.fraction-quiz')).to_have_count(3)
+    # Mobile navigation and diagrams, including long text and geometry extremes.
+    page.set_viewport_size({'width':390,'height':844})
+    for topic in ['g5-decimals','g5-congruence','g5-area','g5-prisms','g5-graphs','g5-average']:
+        page.goto(BASE+'/grade5#math/course/'+topic)
+        page.get_by_role('button',name='ユニット一覧を開く',exact=True).click()
+        page.locator('.course-unit-link').nth(3).click()
+        assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'),topic
+        page.get_by_role('button',name='さわってみよう →',exact=True).click()
+        slider=page.get_by_role('slider');slider.fill(slider.get_attribute('max'))
+        assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'),topic
+        page.evaluate('window.scrollTo(0, 0)')
+        page.screenshot(path=f'.local/{topic}-mobile.png',full_page=True)
+    assert not errors,errors
+    browser.close()
+    print('PASS: 21 courses, 63 Units, labs, marking, retry, reviews, teacher scope, mobile')

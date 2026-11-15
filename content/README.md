@@ -19,3 +19,9 @@ A・B・Cの10単元は `courses/science-grade6-<topic>/v1/course.json` に配�
 [理科の教材構成](../docs/curriculum/grade6/science/LESSON_FORMAT.md)に従い、表示は「読んでみよう（操作・観察を含む）→より深く学ぼう→練習問題」。単元の `lessonFormat` と各Unitの `furtherReading` を画面とAIで共有する。「より深く学ぼう」のAI stageは内部互換のため `reference` を維持する。
 
 公開の練習問題は画面で答え合わせし、質問対応のAI文脈から `questions` や正答・記述例などを除外する。答案・操作値は自動送信しない。まとめ問題は `reviews/science-grade6.json` の各domain A・B・C。[理科資料一覧](../docs/curriculum/grade6/science/README.md)と[まとめ練習仕様](../docs/curriculum/grade6/science/DOMAIN_REVIEW.md)を参照する。
+
+## 小学5年生算数
+
+`courses/math-grade5/v1/courses.json` に21単元・63 Units、練習189問、分野まとめ63問を配置する。Introduction・本文・例題・操作仕様・問題は画面とPython APIで共有する。記述課題の本文は公開JSON、評価観点は `server-only/assessments/math-grade5/v1/writing.json` に分離する。
+
+topicは`g5-*`、学年・科目は`grade5`／`math`。`app/ai/grade5_math.py`と公開先生カタログで許可された組だけを選ぶ。質問用文脈は問題・答案・評価観点を除外する。詳しくは[小5教材仕様](../docs/curriculum/grade5/math/LESSON_FORMAT.md)を参照。

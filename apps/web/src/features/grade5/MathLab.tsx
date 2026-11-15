@@ -1,0 +1,74 @@
+'use client';
+import {useId, useState} from 'react';
+import CalculationSteps from '@/components/CalculationSteps';
+import {FractionText} from '@/components/FractionVisuals';
+import {formatNumber as f, labResult, type Grade5Lab} from './mathContent';
+
+const ink='#315743', green='#82b29a', pale='#e8f1e9', gold='#e7b65b';
+const points=(n:number,cx:number,cy:number,r:number,start=-Math.PI/2)=>Array.from({length:n},(_,i)=>[cx+r*Math.cos(start+i*2*Math.PI/n),cy+r*Math.sin(start+i*2*Math.PI/n)]);
+const path=(ps:number[][])=>ps.map(p=>p.join(',')).join(' ');
+function Bar({x=40,y=60,width=380,ratio,label}:{x?:number;y?:number;width?:number;ratio:number;label:string}) {
+ return <g><text x={x} y={y-12}>{label}</text><rect x={x} y={y} width={width} height={30} fill={pale} stroke={ink}/><rect x={x} y={y} width={width*Math.max(0,Math.min(1,ratio))} height={30} fill={green}/></g>;
+}
+function FractionStrip({numerator,denominator,y,label}:{numerator:number;denominator:number;y:number;label:string}) {
+ const wholes=Math.max(1,Math.ceil(numerator/denominator)),w=360/wholes;
+ return <g><text x="35" y={y-12}>{label}</text>{Array.from({length:denominator*wholes},(_,i)=><rect key={i} x={35+i*w/denominator} y={y} width={w/denominator} height={32} fill={i<numerator?green:'white'} stroke={ink} strokeWidth={i%denominator===0?2:0.7}/>)}{Array.from({length:wholes},(_,i)=><text key={i} x={35+(i+0.5)*w} y={y+53} textAnchor="middle">1つ分</text>)}</g>;
+}
+function Pie({ratio}:{ratio:number}) {
+ const x=350,y=205,r=55,angle=ratio*2*Math.PI;
+ return <g><circle cx={x} cy={y} r={r} fill={pale} stroke={ink}/>{ratio>=1?<circle cx={x} cy={y} r={r} fill={green}/>:ratio>0&&<path d={`M ${x} ${y} L ${x} ${y-r} A ${r} ${r} 0 ${ratio>0.5?1:0} 1 ${x+r*Math.sin(angle)} ${y-r*Math.cos(angle)} Z`} fill={green}/>}<text x={x} y={y+r+22} textAnchor="middle">円全体で100％</text></g>;
+}
+/** Pure figure: static reading and interactive observation share geometry, never controls. */
+export function MathDiagram({lab,n}:{lab:Grade5Lab;n:number}) {
+ const {kind,a,b}=lab;
+ const result=labResult(lab,n);
+ let drawing;
+ if(kind==='parity') drawing=<g>{Array.from({length:n},(_,i)=><g key={i}><circle cx={55+Math.floor(i/2)%6*65} cy={65+(i%2)*32+Math.floor(i/12)*90} r="12" fill={i===n-1&&n%2?gold:green} stroke={ink}/>{i%2===0&&i+1<n&&<rect x={37+Math.floor(i/2)%6*65} y={45+Math.floor(i/12)*90} width="36" height="70" rx="10" fill="none" stroke={ink}/>}</g>)}<text x="35" y="270">2個ずつの組。黄色は余った1個です。</text></g>;
+ else if(kind==='place') {
+  const value=f(a*10**n),[whole,decimal='']=value.split('.'),digits=(whole.padStart(5,' ') + decimal.padEnd(4,' ')).split('');
+  drawing=<g><text x="30" y="40">もとの数 {a} → {value}</text>{['万','千','百','十','一','1/10','1/100','1/1000','1/10000'].map((label,i)=><g key={label}><rect x={20+i*50} y="90" width="50" height="100" fill={i<5?pale:'white'} stroke={ink}/><text x={45+i*50} y="115" fontSize="11" textAnchor="middle">{label}</text><text x={45+i*50} y="160" fontSize="24" textAnchor="middle">{digits[i]}</text></g>)}<text x="270" y="167" fontSize="24" textAnchor="middle">.</text><text x="30" y="240">左隣の位は10倍。右隣の位は1/10。</text></g>;
+ }
+ else if(['fraction','decimal-fraction','equivalent','compare','fraction-add','fraction-subtract'].includes(kind)) {
+  if(kind==='fraction')drawing=<><FractionStrip numerator={a} denominator={n} y={70} label={`${a}/${n}：同じ全体を${n}等分した${a}個分`}/><text x="35" y="210">1つ分の大きさを固定して、区切りを見ます。</text></>;
+  else if(kind==='decimal-fraction')drawing=<FractionStrip numerator={n} denominator={10} y={90} label={`${f(n/10)} と ${n}/10 は同じ量`}/>;
+  else if(kind==='equivalent')drawing=<><FractionStrip numerator={a} denominator={b} y={65} label={`${a}/${b}`}/><FractionStrip numerator={a*n} denominator={b*n} y={180} label={`${a*n}/${b*n}：選んだ面積は同じ`}/></>;
+  else if(kind==='compare')drawing=<><FractionStrip numerator={n*4} denominator={12} y={65} label={`${n}/3 を12等分で表す`}/><FractionStrip numerator={9} denominator={12} y={180} label="3/4 を12等分で表す"/></>;
+  else if(kind==='fraction-add')drawing=<><FractionStrip numerator={n*4} denominator={12} y={55} label={`${n}/3 は ${n*4}/12`}/><FractionStrip numerator={n*4+3} denominator={12} y={170} label="1/4（3/12）を加えた量"/></>;
+  else drawing=<><FractionStrip numerator={9} denominator={12} y={65} label="もとの3/4（9/12）"/><FractionStrip numerator={9-n*2} denominator={12} y={180} label={`${n}/6（${n*2}/12）を取り去った残り`}/></>;
+ }
+ else if(kind==='congruence') drawing=<><g transform="translate(50,100)"><polygon points="0,90 120,90 0,0" fill={pale} stroke={ink}/><text x="-18" y="108">A</text><text x="124" y="105">B</text><text x="-15" y="-8">C</text><text x="40" y="115">4cm</text><text x="-5" y="46" textAnchor="end">3cm</text><text x="55" y="30">5cm</text></g><g transform={`translate(340,150) rotate(${n}) translate(-40,-30)`}><polygon points="0,90 120,90 0,0" fill={green} stroke={ink}/><text x="-18" y="108">D</text><text x="124" y="105">E</text><text x="-15" y="-8">F</text></g><text x="30" y="280">動かしても辺の長さ・角の大きさは変わりません。</text></>;
+ else if(kind==='triangle-angles') {
+  const scale=250/(Math.sin(n*Math.PI/180)+Math.sin(a*Math.PI/180)),height=scale*Math.sin(n*Math.PI/180)*Math.sin(a*Math.PI/180);
+  const base=height/Math.tan(n*Math.PI/180)+height/Math.tan(a*Math.PI/180),x=100+height/Math.tan(n*Math.PI/180);
+  drawing=<><polygon points={`100,240 ${100+base},240 ${x},${240-height}`} fill={pale} stroke={ink}/><text x="75" y="265">A {n}°</text><text x={100+base} y="265">B {a}°</text><text x={x} y={225-height} textAnchor="middle">C {180-n-a}°</text></>;
+ }
+ else if(kind==='polygon-angles'||kind==='polygon') {const ps=points(n,240,150,100);drawing=<><polygon points={path(ps)} fill={pale} stroke={ink}/>{kind==='polygon'?<><circle cx="240" cy="150" r="100" fill="none" stroke={ink} strokeDasharray="4 4"/>{ps.map((p,i)=><line key={i} x1="240" y1="150" x2={p[0]} y2={p[1]} stroke={green}/>)}<circle cx="240" cy="150" r="4" fill={ink}/><text x="240" y="280" textAnchor="middle">中心の周りを等分：{f(360/n)}度ずつ（表示は概数の場合あり）</text></>:ps.slice(2,-1).map((p,i)=><line key={i} x1={ps[0][0]} y1={ps[0][1]} x2={p[0]} y2={p[1]} stroke={ink} strokeDasharray="5 4"/>)}</>;}
+ else if(kind==='circle') {const r=n*3;drawing=<><circle cx="240" cy="145" r={r} fill={pale} stroke={ink} strokeWidth="3"/><line x1={240-r} y1="145" x2={240+r} y2="145" stroke={ink}/><circle cx="240" cy="145" r="3" fill={ink}/><text x="240" y="135" textAnchor="middle">直径 {n}cm</text><text x="240" y="280" textAnchor="middle">外側を一周：円周 約{f(n*3.14)}cm</text></>;}
+ else if(kind==='prism') {const top=points(n,230,85,75),bottom=top.map(([x,y])=>[x,y+120]);drawing=<><polygon points={path(bottom)} fill={pale} stroke={ink} strokeDasharray="5 4"/>{top.map((p,i)=><line key={i} x1={p[0]} y1={p[1]} x2={bottom[i][0]} y2={bottom[i][1]} stroke={ink}/>)}<polygon points={path(top)} fill={green} stroke={ink}/><text x="340" y="80">底面</text><text x="340" y="170">側面</text><text x="35" y="285">角柱の見取図（奥行きは模式的に表しています）</text></>;}
+ else if(kind==='prism-net') {const side=42,r=side/(2*Math.sin(Math.PI/n)),apothem=r*Math.cos(Math.PI/n),ps=points(n,90,125-apothem,r,Math.PI/2-Math.PI/n);drawing=<>{Array.from({length:n},(_,i)=><rect key={i} x={69+i*side} y="125" width={side} height="85" fill={pale} stroke={ink}/>)}<polygon points={path(ps)} fill={green} stroke={ink}/><polygon points={path(ps.map(([x,y])=>[x,335-y]))} fill={green} stroke={ink}/><text x="345" y="90">底面</text><text x="345" y="170">側面</text></>;}
+ else if(kind.startsWith('area-')) {
+  const h=n*20,base=a*25,top=b*25,x=85,y=250;
+  drawing=kind==='area-trapezoid'?<><polygon points={`${x},${y} ${x+top},${y} ${x+top-30},${y-h} ${x+top-30-base},${y-h}`} fill={pale} stroke={ink}/><line x1={x+top-30} x2={x+top-30} y1={y} y2={y-h} stroke={ink} strokeDasharray="4 4"/><text x={x+top-20} y={y-h/2}>{n}m</text><text x={x+top/2} y={y+25} textAnchor="middle">下底 {b}m</text><text x={x+top-30-base/2} y={y-h-12} textAnchor="middle">上底 {a}m</text></>:<><polygon points={`${x},${y} ${x+base},${y} ${x+base+40},${y-h} ${x+40},${y-h}`} fill={kind==='area-triangle'?'none':pale} stroke={ink} strokeDasharray={kind==='area-triangle'?'5 4':undefined}/>{kind==='area-triangle'&&<polygon points={`${x},${y} ${x+base},${y} ${x+40},${y-h}`} fill={green} stroke={ink}/>}<line x1={x+40} x2={x+40} y1={y} y2={y-h} stroke={ink} strokeDasharray="4 4"/><path d={`M ${x+40} ${y-12} h 12 v 12`} fill="none" stroke={ink}/><text x={x+45} y={y-h/2}>高さ {n}cm</text><text x={x+base/2} y={y+25} textAnchor="middle">底辺 {a}cm</text></>;
+ }
+ else if(kind==='volume') {const h=Math.min(155,n*12),x=120,y=240,w=160,d=65;drawing=<><polygon points={`${x},${y} ${x+w},${y} ${x+w+d},${y-45} ${x+d},${y-45}`} fill="white" stroke={ink}/><polygon points={`${x},${y} ${x+w},${y} ${x+w},${y-h} ${x},${y-h}`} fill={pale} stroke={ink}/><polygon points={`${x+w},${y} ${x+w+d},${y-45} ${x+w+d},${y-45-h} ${x+w},${y-h}`} fill={green} stroke={ink}/><polygon points={`${x},${y-h} ${x+w},${y-h} ${x+w+d},${y-45-h} ${x+d},${y-45-h}`} fill={pale} stroke={ink}/><text x={x+w/2} y={y+25}>{a}cm</text><text x={x+w+d+5} y={y-15}>{b}cm</text><text x={x-65} y={y-h/2}>{n}cm</text><text x="30" y="25">縦・横・高さ（見取図は縮尺を統一していません）</text></>;}
+ else if(['graph','percent','discount','graph-compare'].includes(kind)) {
+  const ratio=kind==='discount'||kind==='graph-compare'?n/100:n/a;
+  drawing=kind==='graph-compare'?<><Bar ratio={0.4} label="A組 全体20人：40％" y={70}/><Bar ratio={ratio} label={`B組 全体30人：${n}％`} y={170}/><text x="40" y="260">同じ長さの帯がそれぞれの全体（100％）。</text></>:<><Bar ratio={ratio} label={kind==='discount'?`定価${a}円の${n}％が値引き`:`全体${a}人のうち${n}人（${f(ratio*100)}％）`} y={70}/><text x="40" y="125">0％</text><text x="380" y="125">100％</text><Pie ratio={ratio}/><text x="40" y="190">緑：対象の部分</text><text x="40" y="220">薄緑：残りの部分</text></>;
+ }
+ else if(kind==='mean') {const vals=[a,b,n],max=Math.max(...vals,1),avg=(a+b+n)/3,scale=150/max;drawing=<>{vals.map((v,i)=><g key={i}><rect x={65+i*115} y={230-v*scale} width="65" height={v*scale} fill={green}/><text x={97+i*115} y="255" textAnchor="middle">{i+1}回目</text><text x={97+i*115} y={220-v*scale} textAnchor="middle">{f(v)}</text></g>)}<line x1="40" x2="420" y1={230-avg*scale} y2={230-avg*scale} stroke={ink} strokeDasharray="5 4"/><text x="35" y="30">点線：ならした高さ（平均 約{f(avg)}{lab.unit}）</text><line x1="40" x2="420" y1="230" y2="230" stroke={ink}/><text x="22" y="235">0</text></>;}
+ else if(kind==='survey')drawing=<><rect x="40" y="70" width="180" height="100" fill={green} stroke={ink}/><rect x="250" y="70" width="180" height="100" fill={n?pale:'white'} stroke={ink} strokeDasharray={n?undefined:'5 4'}/><text x="130" y="115" textAnchor="middle">利用する人</text><text x="340" y="115" textAnchor="middle">利用しない人</text><text x="130" y="150" textAnchor="middle">調査に含める</text><text x="340" y="150" textAnchor="middle">{n?'調査に含める':'調査から抜ける'}</text><text x="35" y="230">調べる相手によって、分かる範囲が変わります。</text></>;
+ else if(kind==='survey-chart')drawing=<><text x="35" y="35">練習用の架空データ：10、20、30</text>{n===2?<><Bar ratio={1/6} label="最初の項目10は全体60の約16.7％" y={100}/><Pie ratio={1/6}/></>:<><line x1="70" x2="410" y1="240" y2="240" stroke={ink}/><line x1="70" x2="70" y1="60" y2="240" stroke={ink}/>{[0,10,20,30].map(v=><text key={v} x="60" y={244-v*5} textAnchor="end">{v}</text>)}{[10,20,30].map((v,i)=><g key={i}>{n===0?<rect x={100+i*100} y={240-v*5} width="50" height={v*5} fill={green}/>:<circle cx={125+i*100} cy={240-v*5} r="5" fill={ink}/>}<text x={125+i*100} y="265" textAnchor="middle">{n===0?['物語','科学','歴史'][i]:`${i+4}月`}</text></g>)}{n===1&&<polyline points="125,190 225,140 325,90" fill="none" stroke={ink} strokeWidth="3"/>}<text x="80" y="65">{n===0?'人数（人）':'冊数（冊）'}</text></>}</>;
+ else if(kind==='multiples'||kind==='divisors')drawing=<>{[a,b].map((v,j)=><g key={j}><text x="25" y={55+j*110}>{v}{kind==='multiples'?'の倍数':'を分ける'}</text>{Array.from({length:kind==='multiples'?n:Math.floor(v/n)},(_,i)=><g key={i}><rect x={25+(i%9)*47} y={70+j*110+Math.floor(i/9)*32} width="42" height="28" fill={pale} stroke={ink}/><text x={46+(i%9)*47} y={90+j*110+Math.floor(i/9)*32} textAnchor="middle">{kind==='multiples'?v*(i+1):n}</text></g>)}</g>)}</>;
+ else {
+  const value=['relation','proportion'].includes(kind)?a*n+(kind==='relation'?b:0):kind==='multiply'?a*n:kind==='distance'?a*n:kind==='remainder'?Math.floor((n+1e-9)/a)*a:kind==='divide'?a/n:['density','speed'].includes(kind)?a/n:n;
+  const base=kind==='remainder'?n:a,max=Math.max(base,value,1);
+  const labels=kind==='density'?['全体の人数','1面積単位あたりの人数']:kind==='speed'?['進んだ道のり（m）','1分あたりの道のり（m）']:kind==='remainder'?['全体の長さ（m）','切り取った長さ（m）']:kind==='divide'?['全体の量','一つ分で数えた個数（単位が違います）']:['もとになる量','計算で求めた量'];
+  drawing=kind==='divide'?<><text x="35" y="70">全体：{a}</text><text x="35" y="120">一つ分：{f(n)}</text><text x="35" y="170">何個分：{f(value)}（概数の場合あり）</text><text x="35" y="240">全体を一つ分の大きさで数えます。</text></>:<><Bar ratio={base/max} label={`${labels[0]}：${f(base)}`} y={70}/><Bar ratio={value/max} label={`${labels[1]}：${f(value)}`} y={180}/><text x="35" y="270">同じ目盛りで大きさを比べています。</text></>;
+ }
+ return <figure className="g5-diagram"><svg viewBox="0 0 480 310" role="img" aria-label={result.detail}>{drawing}</svg><figcaption><FractionText text={result.detail}/></figcaption>{['relation','proportion'].includes(kind)&&<div className="g5-table-wrap"><table><caption>二つの量の対応表</caption><thead><tr><th scope="row">{kind==='proportion'?'段数':'□に入れる数'}</th>{[...new Set([1,2,3,4,5,n])].sort((x,y)=>x-y).map(v=><th key={v} scope="col">{v}</th>)}</tr></thead><tbody><tr><th scope="row">{kind==='proportion'?'高さ（cm）':'△の値'}</th>{[...new Set([1,2,3,4,5,n])].sort((x,y)=>x-y).map(v=><td key={v}>{a*v+(kind==='relation'?b:0)}</td>)}</tr></tbody></table></div>}</figure>;
+}
+export default function MathLab({lab}:{lab:Grade5Lab}) {
+ const [n,setN]=useState(lab.initial),id=useId(),result=labResult(lab,n);
+ const displayed=lab.kind==='place'?(n===0?'そのまま':`${n<0?'左':'右'}へ${Math.abs(n)}けた`):`${f(n)}${lab.unit}`;
+ return <section><h2>条件を変えて確かめよう</h2><p>{lab.task}</p><p>まず結果を予想してから動かし、変わったところと変わらないところを説明してみよう。</p><label className="g5-slider" htmlFor={id}>{lab.kind==='place'?'小数点を動かす向きとけた数':lab.label}：<strong>{displayed}</strong><input id={id} type="range" min={lab.min} max={lab.max} step={lab.step} value={n} aria-valuetext={displayed} onChange={e=>setN(Number(e.target.value))}/></label><MathDiagram lab={lab} n={n}/><div aria-live="polite">{result.formula&&<CalculationSteps text={result.formula}/>}<p><FractionText text={result.detail}/></p></div><button type="button" className="secondary" onClick={()=>setN(lab.initial)}>最初の条件に戻す</button></section>;
+}

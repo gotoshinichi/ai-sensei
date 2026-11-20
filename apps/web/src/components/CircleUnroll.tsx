@@ -1,4 +1,5 @@
-"use client";
+'use client';
+import ContentParagraph from '@/components/ContentText';
 import {useEffect,useState} from 'react';
 import CalculationSteps from './CalculationSteps';
 import {RING_RADIUS,RING_CENTER,TRIANGLE_TOP,ringProgress,ringPath} from '../lib/circleUnroll';
@@ -43,7 +44,7 @@ export default function CircleUnroll(){
  <label>輪の細かさ<select value={count} onChange={e=>{setCount(Number(e.target.value));jump(0)}}>{[16,32,64].map(n=><option key={n} value={n}>{n}本の輪</option>)}</select></label>
  <CircleUnrollPicture progress={progress} count={count}/>
  <label>アニメーションの進み具合：{Math.round(progress*100)}%<input type="range" min="0" max="1000" step="1" value={Math.round(progress*1000)} onChange={e=>jump(Number(e.target.value)/1000)} aria-valuetext={`${Math.round(progress*100)}パーセント`}/></label>
- <p>スライダーを動かすと、途中で止めたり、前に戻したりできます。{reduced&&'端末の「動きを減らす」設定に合わせ、自動再生は行いません。'}</p>
+ <ContentParagraph>スライダーを動かすと、途中で止めたり、前に戻したりできます。{reduced&&'端末の「動きを減らす」設定に合わせ、自動再生は行いません。'}</ContentParagraph>
  <div className="reading-takeaway"><p>一番外側の帯の長さは、円周に近づきます。輪の幅を全部積み重ねた高さは、円の半径です。</p><p>図の点線は目指す三角形です。有限の太さの輪では端が階段状になります。十分に細くした輪を帯として考えると、底辺が円周、高さが半径の三角形に近づきます。</p></div>
  <div className="formula-panel"><p>三角形の面積「底辺×高さ÷2」を使います。</p><CalculationSteps text={'円の面積 ＝ (半径 × 2 × 3.14) × 半径 ÷ 2\n＝ 半径 × 半径 × 3.14'}/><p>2をかけて2でわる部分が打ち消し合います。長方形に並べたときと同じ公式になりました。</p></div>
  <p className="source-note">輪をほどく動きは、十分に細い輪を帯とみなす説明用のアニメーションです。太い輪をそのまま変形できるという意味ではありません。</p>

@@ -1,4 +1,6 @@
 'use client';
+import ContentParagraph from '@/components/ContentText';
+
 
 import { useEffect, useRef, useState } from 'react';
 import { encodeWave } from '@/lib/voice';
@@ -157,10 +159,10 @@ export default function VoiceControls({ scope, ready, disabled, responseId, ensu
       <button type="button" disabled={!ready || disabled || !!status || !responseId} onClick={() => void speak()}>最新の回答を読み上げる</button>
       {status && <button type="button" onClick={cancel}>{status === '読み上げ中' ? '読み上げを止める' : '取り消す'}</button>}
     </div>
-    <p role="status">{status || '録音は最大60秒。文字になった質問を確認してから送信できます。'}</p>
+    <ContentParagraph role="status">{status || '録音は最大60秒。文字になった質問を確認してから送信できます。'}</ContentParagraph>
     {!supported && <p>この環境では録音を利用できません。文字で質問できます。</p>}
     {!ready && <p>音声はAI接続時に利用できます。</p>}
-    {error && <p className="error" role="alert">{error}</p>}
+    {error && <ContentParagraph className="error" role="alert">{error}</ContentParagraph>}
     <small>録音は文字にするためOpenAIへ送ります。読み上げはAIの合成音声です。</small>
   </div>;
 }

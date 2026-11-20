@@ -32,7 +32,7 @@ test('scaling course contains thirty checked questions, all stages and a C geome
  const data=load(path.resolve(__dirname,'../../../content/courses/math-grade6-scaling/v1/course.json'));
  const {default:Lesson,ScalingIntro}=load(path.join(root,'components/ScalingLesson.tsx'));
  const Course=load(path.join(root,'components/NumberCourses.tsx')).default;
- const Menu=load(path.join(root,'components/MathCurriculum.tsx')).default;
+ const Menu=load(path.join(root,'features/grade6/MathCurriculum.tsx')).default;
  const expected=[['辺A′B′','90','6 cm、8 cm、10 cm','拡大図ではない','対応する角の大きさ','縮図'],['3','15','4','4','1.5','3'],['8','6','横も縦も同じ倍率にする','90','1.5','10'],['100','3','5','10','図の長さ：実際の長さ','2'],['40','30','3','16','1：250','40 mを4000 cmに直し、500でわる']];
  assert.equal(data.units.length,5);
  data.units.forEach((u,i)=>{
@@ -244,13 +244,13 @@ test('four choices contain one correct value and no equivalent duplicates',()=>{
  }
 });
 
-test('calculation layout separates three conversion rows and stacks later transformations',()=>{
+test('calculation layout separates sentences and keeps each equality chain on one row',()=>{
  const Steps=load(path.join(root,'components/CalculationSteps.tsx')).default;
  const conversion=renderToStaticMarkup(React.createElement(Steps,{inlineChain:true,text:'1 ÷ 10 = 1/10 = 0.1。1 ÷ 100 = 1/100 = 0.01。0.75 = 75/100 = 3/4。'}));
  assert.equal((conversion.match(/class="calculation-row"/g)||[]).length,3);
  assert.ok(!conversion.includes('。'));assert.ok(conversion.includes('aria-label="4分の3"'));
  const vertical=renderToStaticMarkup(React.createElement(Steps,{text:'0.5 + 1/3 = 1/2 + 1/3 = 5/6'}));
- assert.equal((vertical.match(/class="calculation-row"/g)||[]).length,3);
+ assert.equal((vertical.match(/class="calculation-row"/g)||[]).length,1);
  assert.equal((vertical.match(/＝/g)||[]).length,2);
 });
 
@@ -297,7 +297,7 @@ test('proportion course renders its introduction, diagrams and thirty-three uniq
   u.questions.forEach((q,j)=>{assert.equal(q.answer,expected[i][j]);assert.equal(new Set(q.options).size,4);assert.equal(q.options.filter(v=>v===q.answer).length,1);});
   for(const interactive of [false,true]){const figure=renderToStaticMarkup(React.createElement(u.mode==='ratio-scale'?load(path.join(root,'components/RatioScaleLesson.tsx')).default:Visuals,{mode:u.mode,interactive}));assert.ok(figure.includes('<table'));assert.ok(!figure.includes('NaN'));assert.ok(!figure.includes('Infinity'));assert.equal(figure.includes('type="range"'),interactive);}
  });
- const Menu=load(path.join(root,'components/MathCurriculum.tsx')).default;
+ const Menu=load(path.join(root,'features/grade6/MathCurriculum.tsx')).default;
  const menu=renderToStaticMarkup(React.createElement(Menu,{statistics:null,onBack:()=>{}}));
  assert.ok(menu.indexOf('B 変化と関係')<menu.indexOf('C 図形'));
 });
@@ -317,7 +317,7 @@ test('ratio course precedes proportion and covers equivalent ratios, reference q
  for(const interactive of [false,true]){const html=renderToStaticMarkup(React.createElement(u.mode==='ratio-scale'?load(path.join(root,'components/RatioScaleLesson.tsx')).default:Visuals,{mode:u.mode,interactive}));assert.ok(!html.includes('NaN'));assert.ok(!html.includes('Infinity'));assert.equal(html.includes('type="range"'),interactive);}
  });
  const percent=renderToStaticMarkup(React.createElement(Visuals,{mode:'ratio-percent'}));assert.ok(percent.includes('25'));assert.ok(percent.includes('20'));assert.ok(percent.includes('水の量'));assert.ok(percent.includes('全体'));
- const Menu=load(path.join(root,'components/MathCurriculum.tsx')).default;
+ const Menu=load(path.join(root,'features/grade6/MathCurriculum.tsx')).default;
  const menu=renderToStaticMarkup(React.createElement(Menu,{statistics:null,onBack:()=>{}}));assert.ok(menu.indexOf('<strong>比</strong>')<menu.indexOf('<strong>比例と反比例</strong>'));
 });
 
@@ -499,7 +499,7 @@ test('domain reviews cover all topics, split into complete sets and retry only m
  for(let i=2;i<=5;i++){assert.ok(Math.abs(number(c[16+(i-2)*2].answer)-i*i*3.14)<1e-10);assert.ok(Math.abs(number(c[24+(i-2)*2+1].answer)-12.56*i)<1e-10);}
  const d=reviewDomains[3].questions;
  for(let i=1;i<=4;i++){assert.equal(number(d[(i-1)*4].answer),i+2);assert.equal(number(d[(i-1)*4+1].answer),i+2.5);const q=d[(i-1)*4+3];assert.equal(number(q.answer),[2,3,2,1][i-1]);assert.equal(q.chart.bins.reduce((a,b)=>a+b,0),8);}
- const Menu=load(path.join(root,'components/MathCurriculum.tsx')).default;
+ const Menu=load(path.join(root,'features/grade6/MathCurriculum.tsx')).default;
  const menu=renderToStaticMarkup(React.createElement(Menu,{statistics:null,onBack:()=>{}}));for(const title of reviewDomains.map(d=>d.title))assert.ok(menu.includes(title+' まとめの練習問題'));
 });
 test('polygon bounds enclose pi and Fourier waves agree with the Basel partial sums',()=>{
@@ -605,7 +605,7 @@ test('word problems provide fifty checked equations, worked steps and geometry d
 
  });
  const intro=renderToStaticMarkup(React.createElement(WordProblemsIntro));assert.ok(intro.includes('100'));assert.ok(intro.includes('20人'));assert.ok(!intro.includes('答え'));
- const menu=renderToStaticMarkup(React.createElement(load(path.join(root,'components/MathCurriculum.tsx')).default,{statistics:null,onBack:()=>{}}));
+ const menu=renderToStaticMarkup(React.createElement(load(path.join(root,'features/grade6/MathCurriculum.tsx')).default,{statistics:null,onBack:()=>{}}));
  assert.ok(menu.indexOf('等式の性質：天秤で考えよう')<menu.indexOf('文章をそのまま式であらわそう'));
  const courseHtml=renderToStaticMarkup(React.createElement(load(path.join(root,'components/NumberCourses.tsx')).default,{topic:'wordproblems'}));assert.ok(courseHtml.includes('Unit 5'));assert.ok(courseHtml.includes('先生に'));
 });

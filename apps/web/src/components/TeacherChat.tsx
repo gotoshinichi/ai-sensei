@@ -1,4 +1,6 @@
 'use client';
+import ContentParagraph, {ContentLabel} from '@/components/ContentText';
+
 
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Send, Sparkles, X, RotateCcw } from 'lucide-react';
@@ -116,9 +118,9 @@ function Chat({open, onOpen, onClose, unit, title, stage, values, leveled, topic
     <div className="chat-context">✧ この単元の教材と、ここでの会話をもとに答えます。</div>
     <div className="chat-messages" aria-live="polite">
       <div className="message assistant">こんにちは！ どんなことが気になった？<small>AIもまちがえることがあります。教材と比べながら考えよう。</small></div>
-      {current.messages.map((m,i) => <div className={'message '+m.role} key={m.responseId || i}>{m.text}</div>)}
+      {current.messages.map((m,i) => <div className={'message '+m.role} key={m.responseId || i}>{m.role==='assistant'?<ContentParagraph>{m.text}</ContentParagraph>:m.text}</div>)}
       {busy && <div className="message assistant">処理しています…</div>}
-      {error && <p className="error" role="alert">{error}<button type="button" onClick={() => void checkConnection()}>接続を確認</button></p>}
+      {error && <ContentParagraph className="error" role="alert">{error}<button type="button" onClick={() => void checkConnection()}>接続を確認</button></ContentParagraph>}
       <div ref={end}/>
     </div>
     <div className="suggestions">{suggestions.map(q => <button disabled={busy || voiceBusy || !health?.chat_ready} key={q} onClick={() => void ask(q)}>{q}</button>)}</div>

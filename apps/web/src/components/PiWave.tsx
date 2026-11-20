@@ -1,4 +1,6 @@
 'use client';
+import ContentParagraph from '@/components/ContentText';
+
 import {useEffect,useMemo,useState} from 'react';
 import MathFraction from './MathFraction';
 import {baselSum,sawWave} from '../lib/piExploration';
@@ -21,10 +23,10 @@ export default function PiWave(){
  <label>足し合わせる波の数<select value={terms} onChange={e=>setTerms(Number(e.target.value))}>{[1,2,5,10,20,50].map(n=><option value={n} key={n}>{n}個</option>)}</select></label>
  <svg viewBox="0 0 640 305" role="img" aria-label={`${terms}個の波の和。のこぎり形の波に近づくが、両端では振動が残る。`}><line x1="55" x2="595" y1="155" y2="155" stroke="#b0c2b7"/><path d={`M55 ${155-34*Math.PI} L595 ${155+34*Math.PI}`} stroke="#a36530" strokeWidth="2" strokeDasharray="6 4" fill="none"/><polyline points={sumPath} fill="none" stroke="#397a5c" strokeWidth="2"/><circle cx={55+540*phase} cy={155-34*sawWave(t,terms)} r="5" fill="#a36530"/><text x="18" y="52">π</text><text x="18" y="160">0</text><text x="8" y="266">−π</text><text x="55" y="294" textAnchor="middle">0</text><text x="325" y="294" textAnchor="middle">π</text><text x="595" y="294" textAnchor="middle">2π</text></svg>
  <p>数を増やすと途中の部分は直線に近づきます。両端のジャンプの近くには振動が残り、端そのものでは0になります。有限個の波で完全に一致するわけではありません。</p>
- <div className="formula-panel"><p>バーゼル問題は、この和をどこまでも足すと何になるか、という問題です。</p><div className="pi-equation"><span>1 ＋</span><MathFraction n="1" d="2²"/><span>＋</span><MathFraction n="1" d="3²"/><span>＋ … ＝</span><MathFraction n="π²" d="6"/></div><p>今は{terms}個まで：和は約{sum.toFixed(6)}。6倍して平方根を取ると約{Math.sqrt(6*sum).toFixed(6)}です。</p><p>足す項を増やすと、この値は下からπに近づきます。平方根とは、同じ数を2回かけると元の数になる、0以上の数です。</p></div>
+ <div className="formula-panel"><p>バーゼル問題は、この和をどこまでも足すと何になるか、という問題です。</p><div className="pi-equation"><span>1 ＋</span><MathFraction n="1" d="2²"/><span>＋</span><MathFraction n="1" d="3²"/><span>＋ … ＝</span><MathFraction n="π²" d="6"/></div><ContentParagraph>今は{terms}個まで：和は約{sum.toFixed(6)}。6倍して平方根を取ると約{Math.sqrt(6*sum).toFixed(6)}です。</ContentParagraph><p>足す項を増やすと、この値は下からπに近づきます。平方根とは、同じ数を2回かけると元の数になる、0以上の数です。</p></div>
  <details><summary>どうして「波」からこの和になるの？（さらに発展）</summary><p>高さを2乗し、1周分で平均した値を考えます。違う回数で振動する波どうしのかけ算は、1周分で平均すると0になります。この性質により、重ねた波の「高さの2乗の平均」は、各波のものを足して求められます。</p><p>n番目の波の振れ幅は2/nなので、その値は2/n²です。一方、茶色の波は高さがπから−πまで直線的に変わり、2乗の平均はπ²/3になります。無限に波を重ねた場合を数学的に調べると、次の等式が得られます（パーセバルの等式）。</p><div className="pi-equation"><MathFraction n="π²" d="3"/><span>＝ 2 ×（1 ＋</span><MathFraction n="1" d="2²"/><span>＋</span><MathFraction n="1" d="3²"/><span>＋ …）</span></div><p>両辺を2でわると、バーゼル問題の答えπ²/6になります。アニメーションは関係を見るための図です。厳密な証明には積分・フーリエ級数など、小学校より先で学ぶ数学を使います。</p></details>
- <p>この和を使う方法は、近づく速さがゆっくりです。100項なら約{Math.sqrt(6*baselSum(100)).toFixed(6)}、1000項なら約{Math.sqrt(6*baselSum(1000)).toFixed(6)}になります。ここでいう項とは、足し算に入れる一つ一つの分数です。</p>
- <p className="source-note">参考：<a href="https://math.mit.edu/classes/18.085/summer2014/pset/pset7_sol.pdf" target="_blank" rel="noreferrer">MIT：のこぎり波とパーセバルの等式</a>、<a href="https://math.iit.edu/~fass/Notes461_Ch3Print.pdf" target="_blank" rel="noreferrer">IIT：Fourier Series</a>。図とアニメーションは本教材で作成しています。</p>
+ <ContentParagraph>この和を使う方法は、近づく速さがゆっくりです。100項なら約{Math.sqrt(6*baselSum(100)).toFixed(6)}、1000項なら約{Math.sqrt(6*baselSum(1000)).toFixed(6)}になります。ここでいう項とは、足し算に入れる一つ一つの分数です。</ContentParagraph>
+ <ContentParagraph className="source-note">参考：<a href="https://math.mit.edu/classes/18.085/summer2014/pset/pset7_sol.pdf" target="_blank" rel="noreferrer">MIT：のこぎり波とパーセバルの等式</a>、<a href="https://math.iit.edu/~fass/Notes461_Ch3Print.pdf" target="_blank" rel="noreferrer">IIT：Fourier Series</a>。図とアニメーションは本教材で作成しています。</ContentParagraph>
  </section>;
 }
 

@@ -1,3 +1,4 @@
+import ContentParagraph, {ContentLabel} from '@/components/ContentText';
 import {useId} from 'react';
 import course from '../../../../content/courses/science-grade6-electricity/v1/course.json';
 
@@ -44,8 +45,8 @@ export function StreetScene({dark=false,person=false,on=false}:{dark?:boolean;pe
 export function ReadingElectricity({id}:{id:string}) {
  if(id==='generate')return <figure className="combustion-visual"><figcaption>電気に変える前のエネルギーに注目</figcaption><div className="combustion-pair"><GeneratorPicture active/><GeneratorPicture solar active/></div><p>運動や光から電気をつくり、回路でつないだ道具へ供給します。</p></figure>;
  if(id==='store')return <figure className="combustion-visual"><figcaption>充電と放電は、エネルギーの移動先が違う</figcaption><EnergyFlow steps={['充電：発電機 → コンデンサー','ためた状態：発電を止めてもエネルギーが残る','放電：コンデンサー → 明かり']}/><EnergyMeter value={80} label="蓄えたエネルギーの例"/></figure>;
- if(id==='convert')return <div className="electric-device-grid">{course.devices.map(d=><figure className="combustion-visual" key={d.id}><figcaption>電気 → {d.output}</figcaption><ElectricDevice kind={d.id} on/><p>{d.name}：{d.example}</p><p>{d.note}</p></figure>)}</div>;
- if(id==='efficient')return <figure className="combustion-visual"><figcaption>同じ100から始め、同じ5段階の後を比べる</figcaption><div className="combustion-pair"><EnergyMeter value={50} label="豆電球の残量"/><EnergyMeter value={80} label="LEDの残量"/></div><p>豆電球：100 − 10 × 5 ＝ 50 ／ LED：100 − 4 × 5 ＝ 80</p><p className="source-note">{course.models.comparison.note}</p></figure>;
+ if(id==='convert')return <div className="electric-device-grid">{course.devices.map(d=><figure className="combustion-visual" key={d.id}><figcaption>電気 → <ContentLabel>{d.output}</ContentLabel></figcaption><ElectricDevice kind={d.id} on/><ContentParagraph>{d.name}：{d.example}</ContentParagraph><ContentParagraph>{d.note}</ContentParagraph></figure>)}</div>;
+ if(id==='efficient')return <figure className="combustion-visual"><figcaption>同じ100から始め、同じ5段階の後を比べる</figcaption><div className="combustion-pair"><EnergyMeter value={50} label="豆電球の残量"/><EnergyMeter value={80} label="LEDの残量"/></div><p>豆電球：100 − 10 × 5 ＝ 50 ／ LED：100 − 4 × 5 ＝ 80</p><ContentParagraph className="source-note">{course.models.comparison.note}</ContentParagraph></figure>;
  if(id==='control')return <figure className="combustion-visual"><figcaption>情報を調べる → 条件を判断 → 動かす</figcaption><EnergyFlow steps={['明るさセンサー・人を調べるセンサー','暗い、かつ、人がいる？','はい：点灯 ／ いいえ：消灯','またセンサーの情報を調べる']}/></figure>;
  return <figure className="combustion-visual"><figcaption>発電・蓄電・変換・制御をつなげる</figcaption><EnergyFlow steps={['昼：光電池で電気をつくる','蓄電装置にため、夜へ','夜：蓄えた電気をLEDで光に変える','センサーとプログラムで点灯条件を決める']}/><p>ためた量が足りることと、必要な明るさが得られることも確かめます。</p></figure>;
 }

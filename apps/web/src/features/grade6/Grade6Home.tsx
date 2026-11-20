@@ -1,4 +1,6 @@
 'use client';
+import ContentParagraph from '@/components/ContentText';
+
 import {scrollToPageTop} from '@/lib/scrollToPageTop';
 
 import {useEffect, useState, type ReactNode} from 'react';
@@ -34,23 +36,23 @@ export default function Grade6Home({statistics}:{statistics:ReactNode}){
   {subject==='math'?<MathCurriculum key={route} statistics={statistics} initialTopic={directMath?directMath[1]:isLesson?topic:''} initialUnit={directMath?Number(directMath[2]||0):0} onBack={()=>choose(null)}/>:subject==='science'?<ScienceCurriculum key={route} initialTopic={isLesson?topic:null} onBack={()=>choose(null)}/>:!isWorkbook&&<div className="subject-theme"><main className="curriculum-page subject-home">
   <p className="eyebrow">まなびのアトリエ ／ 小学6年生</p>
   <h1>今日は、どんな発見をしよう？</h1>
-  <p className="subject-intro">数のふしぎも、自然のふしぎも。<br/>気になる科目から、学びをはじめよう。</p>
+  <ContentParagraph className="subject-intro">数のふしぎも、自然のふしぎも。<br/>気になる科目から、学びをはじめよう。</ContentParagraph>
   <div className="subject-grid">
    <button className="subject-card subject-math" onClick={()=>choose('math')}>
     <span className="subject-icon"><Calculator size={36} aria-hidden="true"/></span><small>MATHEMATICS</small>
-    <h2>算数</h2><p>数や形の関係を見つけて、<br/>「なぜ？」を筋道立てて考えよう。</p>
+    <h2>算数</h2><ContentParagraph compact>数や形の関係を見つけて、<br/>「なぜ？」を筋道立てて考えよう。</ContentParagraph>
     <span className="subject-topics">数と計算 · 図形 · 変化と関係 · データの活用</span>
     <strong>算数の単元を選ぶ <ArrowRight size={18} aria-hidden="true"/></strong>
    </button>
    <button className="subject-card subject-science" onClick={()=>choose('science')}>
     <span className="subject-icon"><FlaskConical size={36} aria-hidden="true"/></span><small>SCIENCE</small>
-    <h2>理科</h2><p>自然や身近なものを見つめて、<br/>予想と確かめる力を育てよう。</p>
+    <h2>理科</h2><ContentParagraph compact>自然や身近なものを見つめて、<br/>予想と確かめる力を育てよう。</ContentParagraph>
     <span className="subject-topics">物質とエネルギー · 生命 · 地球と宇宙</span>
     <strong>理科の単元を選ぶ <ArrowRight size={18} aria-hidden="true"/></strong>
    </button>
    <button className="subject-card subject-workbook" onClick={()=>choose('workbook')}>
     <span className="subject-icon"><BookOpen size={36} aria-hidden="true"/></span><small>MATH × SCIENCE</small>
-    <h2>算数と理科の問題集</h2><p>長い文章から手がかりを見つけ、<br/>ふたつの教科の知識で解き明かそう。</p>
+    <h2>算数と理科の問題集</h2><ContentParagraph compact>長い文章から手がかりを見つけ、<br/>ふたつの教科の知識で解き明かそう。</ContentParagraph>
     <span className="subject-topics">小6の知識を活用 · 長文8題 · <span aria-hidden="true">🌶️</span> 4段階の難易度 · 単元リンク付き</span>
     <strong>問題集に挑戦する <ArrowRight size={18} aria-hidden="true"/></strong>
    </button>

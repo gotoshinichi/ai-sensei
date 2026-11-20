@@ -27,6 +27,8 @@ docs/
 
 ## まず読む資料
 
+- [教材JSONのMarkdown記法](common/CONTENT_MARKDOWN.md)：太字・リンク・箇条書きの書き方と共通表示。
+
 - [学習体験の全体ポリシー](common/LEARNING_POLICY.md)：思考を促す教材・デザイン、豊かな参考情報と探究の導線、自分で理解を確かめる体験。全学年・全科目の制作と改訂の判断基準。
 
 - [学習指導要領の原典資料](references/curriculum/elementary/README.md)：全科目共通の本文と算数編解説。いずれも小学1〜6年共通。

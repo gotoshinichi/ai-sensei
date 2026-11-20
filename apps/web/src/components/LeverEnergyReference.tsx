@@ -1,9 +1,11 @@
 'use client';
+import ContentParagraph, {ContentLabel} from '@/components/ContentText';
+
 import {useState} from 'react';
 import course from '../../../../content/courses/science-grade6-lever/v1/course.json';
 const data=course.energyReference;
 
-export function EnergyConservationLaw(){return <div className="reading-takeaway lever-energy-law"><h3>{data.conservationTitle}</h3><p><strong>{data.conservationEquation}</strong></p><p>{data.conservationNote}</p><h4>理想的なてこでの仕事の関係</h4><p><strong>手がした仕事 ＝ 荷物にした仕事</strong></p><p><strong>{data.workEquation}</strong></p><p>{data.workCondition}</p></div>}
+export function EnergyConservationLaw(){return <div className="reading-takeaway lever-energy-law"><h3><ContentLabel>{data.conservationTitle}</ContentLabel></h3><ContentParagraph><strong><ContentLabel>{data.conservationEquation}</ContentLabel></strong></ContentParagraph><ContentParagraph>{data.conservationNote}</ContentParagraph><h4>理想的なてこでの仕事の関係</h4><ContentParagraph><strong>手がした仕事 ＝ 荷物にした仕事</strong></ContentParagraph><ContentParagraph><strong><ContentLabel>{data.workEquation}</ContentLabel></strong></ContentParagraph><ContentParagraph>{data.workCondition}</ContentParagraph></div>}
 
 function WorkDerivation(){return <section className="lever-work-derivation">
  <h3>エネルギー保存から、X × A ＝ Y × B を導こう</h3>
@@ -25,9 +27,9 @@ function WorkDerivation(){return <section className="lever-work-derivation">
  <text x="260" y="322">青：円弧に沿った移動</text>
  <text x="260" y="350">橙：上下の移動（重さの仕事に使う）</text>
  </g></svg><p className="source-note">点線は動かす前の水平な棒。Zは回転角です。図はY＝2Xの例で、左右は同じ角度だけ回ります。</p></figure>
- {data.derivation.map((s,i)=><section key={s.title}><h4>{s.title}</h4><p>{s.text}</p>
- {i===3&&<div className="reading-takeaway"><p>A × (X × k) ＝ B × (Y × k)</p><p>↓ 両辺を、共通の k で割る</p><p><strong>X × A ＝ Y × B</strong></p></div>}
- {i===5&&<div className="reading-takeaway"><p>(Z / 360) × 2πX × A</p><p>＝ (Z / 360) × 2πY × B</p><p>↓ 共通の (Z / 360) × 2π で割る</p><p><strong>X × A ＝ Y × B</strong></p><p>円弧に沿って力を加えるモデルでの式</p></div>}</section>)}
+ {data.derivation.map((s,i)=><section key={s.title}><h4><ContentLabel>{s.title}</ContentLabel></h4><ContentParagraph>{s.text}</ContentParagraph>
+ {i===3&&<div className="reading-takeaway"><p>A × (X × k) ＝ B × (Y × k)</p><p>↓ 両辺を、共通の k で割る</p><ContentParagraph><strong>X × A ＝ Y × B</strong></ContentParagraph></div>}
+ {i===5&&<div className="reading-takeaway"><p>(Z / 360) × 2πX × A</p><p>＝ (Z / 360) × 2πY × B</p><p>↓ 共通の (Z / 360) × 2π で割る</p><ContentParagraph><strong>X × A ＝ Y × B</strong></ContentParagraph><p>円弧に沿って力を加えるモデルでの式</p></div>}</section>)}
  </section>}
 
 export default function LeverEnergyReference(){
@@ -38,7 +40,7 @@ export default function LeverEnergyReference(){
  const height=progress/1000, distance=height*ratio, work=6*height;
  return <section className="lever-energy-reference">
   <WorkDerivation/>
-  <h3>{data.leverTitle}</h3><p>{data.leverText}</p>
+  <h3><ContentLabel>{data.leverTitle}</ContentLabel></h3><ContentParagraph>{data.leverText}</ContentParagraph>
   <figure className="combustion-visual lever-work"><figcaption>同じ荷物を、同じ高さまで上げる</figcaption>
    <div className="button-row">{[1,2,3].map(n=><button type="button" key={n} className={ratio===n?'primary':'secondary'} aria-pressed={ratio===n} onClick={()=>setRatio(n)}>力点までの距離：{n}倍</button>)}</div>
    <svg viewBox="0 0 440 290" role="img" aria-label={`荷物は${height.toFixed(2)}m上がり、手は${distance.toFixed(2)}m下がる。押す力は${6/ratio}N。`}>
@@ -57,12 +59,12 @@ export default function LeverEnergyReference(){
     <text x="220" y="278" textAnchor="middle" fontSize="16">点線：動かす前の棒</text>
    </svg>
    <label className="combustion-time">持ち上げる高さ：{height.toFixed(2)}m<input type="range" min="0" max="100" step="10" value={progress} aria-label="持ち上げる高さ" onChange={e=>setProgress(Number(e.target.value))}/></label>
-   <div className="lever-calculation" role="status"><p>手がする仕事：{6/ratio}N × {distance.toFixed(2)}m ＝ {work.toFixed(2)}J</p><p>荷物にする仕事：6N × {height.toFixed(2)}m ＝ {work.toFixed(2)}J</p><strong>小さな力 × 長い移動距離 ＝ 大きな力 × 短い移動距離</strong></div>
-   <p className="source-note">{data.leverNote}</p>
+   <div className="lever-calculation" role="status"><ContentParagraph>手がする仕事：{6/ratio}N × {distance.toFixed(2)}m ＝ {work.toFixed(2)}J</ContentParagraph><ContentParagraph>荷物にする仕事：6N × {height.toFixed(2)}m ＝ {work.toFixed(2)}J</ContentParagraph><strong>小さな力 × 長い移動距離 ＝ 大きな力 × 短い移動距離</strong></div>
+   <ContentParagraph className="source-note">{data.leverNote}</ContentParagraph>
   </figure>
-  <p>{data.leverRule}</p>
-  <h3>{data.realTitle}</h3><p>{data.realText}</p>
+  <ContentParagraph>{data.leverRule}</ContentParagraph>
+  <h3><ContentLabel>{data.realTitle}</ContentLabel></h3><ContentParagraph>{data.realText}</ContentParagraph>
   <p className="reading-takeaway">ゆっくり動かす実物では、入れた仕事 ＝ 荷物などにする仕事 ＋ 熱や音などに変わるエネルギー。</p>
-  <p className="source-note">参考資料：{data.sources.map((s,i)=><span key={s.url}>{i?' ／ ':''}<a href={s.url} target="_blank" rel="noreferrer">{s.title}</a></span>)}</p>
+  <ContentParagraph className="source-note">参考資料：{data.sources.map((s,i)=><span key={s.url}>{i?' ／ ':''}<a href={s.url} target="_blank" rel="noreferrer"><ContentLabel links={false}>{s.title}</ContentLabel></a></span>)}</ContentParagraph>
  </section>;
 }

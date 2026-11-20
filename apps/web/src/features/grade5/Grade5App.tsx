@@ -1,4 +1,6 @@
 'use client';
+import ContentParagraph, {ContentLabel} from '@/components/ContentText';
+
 
 import {useEffect, useState} from 'react';
 import {ArrowRight, BookOpen, Calculator, FlaskConical} from 'lucide-react';
@@ -28,18 +30,18 @@ export default function Grade5App() {
       <p className="eyebrow">まなびのアトリエ ／ 小学5年生</p>
       {selected ? <>
         <a className="back-link" href="#home">← 科目を選ぶ</a>
-        <h1>{selected.title}</h1>
+        <h1><ContentLabel>{selected.title}</ContentLabel></h1>
         <section className="grade-coming-soon"><selected.icon size={36} aria-hidden="true"/>
           <h2>ただいま準備中です</h2>
-          <p>小学5年生の{selected.title}を、これから用意していきます。<br/>公開まで、楽しみに待っていてね。</p>
+          <ContentParagraph>小学5年生の{selected.title}を、これから用意していきます。<br/>公開まで、楽しみに待っていてね。</ContentParagraph>
         </section>
       </> : <>
         <h1>新しい学びを、ここから。</h1>
-        <p className="subject-intro">小学5年生の学びの入口です。<br/>算数の単元から学びを始めよう。</p>
+        <ContentParagraph className="subject-intro">小学5年生の学びの入口です。<br/>算数の単元から学びを始めよう。</ContentParagraph>
         <div className="subject-grid">{entries.map(({id, title, english, icon: Icon}) =>
           <a key={id} href={`#${id}`} className={`subject-card grade-card subject-${id}`}>
             <span className="subject-icon"><Icon size={36} aria-hidden="true"/></span>
-            <small>{english}</small><h2>{title}</h2><p>{id === 'math' ? '図や式を使って、考え方を確かめよう。' : '小学5年生の教材を準備しています。'}</p>
+            <small>{english}</small><h2>{title}</h2><ContentParagraph compact>{id === 'math' ? '図や式を使って、考え方を確かめよう。' : '小学5年生の教材を準備しています。'}</ContentParagraph>
             <span className="subject-topics">{id === 'math' ? '読む · 操作 · 練習' : '準備中'}</span>
             <strong>{title}の入口へ <ArrowRight size={18} aria-hidden="true"/></strong>
           </a>)}</div>

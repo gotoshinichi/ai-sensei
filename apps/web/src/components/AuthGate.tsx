@@ -1,4 +1,6 @@
 'use client';
+import ContentParagraph from '@/components/ContentText';
+
 import { useEffect, useState } from 'react';
 
 type Identity = { enabled: boolean; authenticated: boolean; email: string | null; expires_at?: number | null };
@@ -61,8 +63,8 @@ export default function AuthGate({children}:{children:React.ReactNode}) {
   </>;
   return <main className="login-screen"><section className="login-card">
     <span className="login-mark" aria-hidden="true">✧</span><p className="eyebrow">まなびのアトリエ</p>
-    <h1>「なるほど！」への<br/>入り口。</h1><p>身近な数のひみつを、AI先生といっしょに。<br/>登録されたGoogleアカウントでログインしてください。</p>
-    {error && <p className="error" role="alert">{error}</p>}
+    <h1>「なるほど！」への<br/>入り口。</h1><ContentParagraph>身近な数のひみつを、AI先生といっしょに。<br/>登録されたGoogleアカウントでログインしてください。</ContentParagraph>
+    {error && <ContentParagraph className="error" role="alert">{error}</ContentParagraph>}
     {!identity ? <><p>接続を確認しています…</p>{error && <button className="primary" onClick={()=>window.location.reload()}>再読み込み</button>}</> : <a className="primary login-link" href="/api/auth/login">Googleでログイン</a>}
     <small>限定公開の体験版です。学習の進みぐあいはまだ保存されません。</small>
   </section></main>;

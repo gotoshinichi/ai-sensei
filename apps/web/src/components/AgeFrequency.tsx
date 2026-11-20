@@ -1,4 +1,6 @@
 'use client';
+import ContentParagraph, {ContentLabel} from '@/components/ContentText';
+
 import {useId, useState} from 'react';
 import JapanPopulation from './JapanPopulation';
 import course from '../../../../content/courses/math-statistics-upper-elementary/v1/course.json';
@@ -36,7 +38,7 @@ export default function AgeFrequency({histogram=false,exercise=false}:{histogram
   const displayed=sorted?[...dataset.values].sort((a,b)=>a-b):dataset.values;
   return <section className="age-frequency">
     <h2>{exercise?'40人の年齢から、度数分布表を作ろう':'例：町の年齢を整理しよう'}</h2>
-    <p><b>{dataset.title}</b> ／ 区間の幅：10歳 ／ 全8区間</p><p className="muted">{dataset.description}</p>
+    <ContentParagraph><b><ContentLabel>{dataset.title}</ContentLabel></b> ／ 区間の幅：10歳 ／ 全8区間</ContentParagraph><ContentParagraph className="muted">{dataset.description}</ContentParagraph>
     <div className="age-data"><h3>もとのデータ（歳）</h3><p>1つの数字が1人。同じ数字も省略しないで数えてね。</p><button className="secondary" onClick={()=>setSorted(!sorted)}>{sorted?'もとの順番に戻す':'小さい順に並べる'}</button>
       <ol className="age-values" aria-label="40人の年齢">{displayed.map((n,i)=><li key={i}><small>{i+1}人目</small><b>{n}</b></li>)}</ol>
     </div>
@@ -46,7 +48,7 @@ export default function AgeFrequency({histogram=false,exercise=false}:{histogram
       {starts.map((_,i)=><tr key={i}><th scope="row">{label(i)}</th><td>{exercise?<input type="number" min="0" max="40" step="1" inputMode="numeric" aria-label={`${label(i)}の度数`} aria-invalid={checked&&!correct[i]} value={answers[i]} onChange={e=>{setAnswers(a=>a.map((v,j)=>j===i?e.target.value:v));setChecked(false);setShowSolution(false);}}/>:counts[i]}</td>{exercise&&<td>{checked?(correct[i]?'✓ 正解':!answers[i]?'未入力':!valid[i]?'0〜40の整数':'もう一度数えよう'):'—'}</td>}</tr>)}
     </tbody><tfoot><tr><th scope="row">合計</th><td>{exercise?(valid.every(Boolean)?answers.reduce((s,v)=>s+Number(v),0)+'人':'入力中'):dataset.values.length+'人'}</td>{exercise&&<td>目標：40人</td>}</tr></tfoot></table>
     {exercise&&<><div className="button-row"><button className="primary" onClick={()=>setChecked(true)}>答え合わせ</button><button className="secondary" onClick={()=>{setAnswers(starts.map(()=>''));setChecked(false);setShowSolution(false);}}>入力をリセット</button>{checked&&!allCorrect&&<button className="secondary" onClick={()=>setShowSolution(true)}>解答例を見る</button>}</div>
-      <div aria-live="polite">{checked&&<p className={allCorrect?'reading-takeaway':'chart-note'}>{allCorrect?'8区間すべて正解！ 合計40人を、重なりなく分けられました。':`${correct.filter(Boolean).length} / 8区間が正解です。各区間の境目と、同じ年齢の人数を確かめよう。`}</p>}</div>
+      <div aria-live="polite">{checked&&<ContentParagraph className={allCorrect?'reading-takeaway':'chart-note'}>{allCorrect?'8区間すべて正解！ 合計40人を、重なりなく分けられました。':`${correct.filter(Boolean).length} / 8区間が正解です。各区間の境目と、同じ年齢の人数を確かめよう。`}</ContentParagraph>}</div>
       <p className="source-note">練習の答え合わせです。正式な成績には保存されません。画面を切り替えると入力はリセットされます。</p>
     </>}
     {exercise&&showSolution&&!allCorrect&&<div className="reading-takeaway"><b>正しい度数と、区間に入る年齢</b><ul>{counts.map((n,i)=><li key={i}>{label(i)}：<b>{n}人</b>（{dataset.values.filter(v=>v>=starts[i]&&v<dataset.boundaries[i+1]).sort((a,b)=>a-b).join('、')}歳）</li>)}</ul></div>}

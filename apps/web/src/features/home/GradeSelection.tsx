@@ -1,4 +1,6 @@
 'use client';
+import ContentParagraph from '@/components/ContentText';
+
 
 import {useEffect} from 'react';
 import Link from 'next/link';
@@ -21,7 +23,7 @@ export default function GradeSelection() {
   return <div className="subject-theme"><main className="curriculum-page subject-home">
     <p className="eyebrow">まなびのアトリエ</p>
     <h1>「なるほど！」を、見つけよう。</h1>
-    <p className="subject-intro">算数も、理科も、自分のペースで。<br/>学びたい学年を選んでね。</p>
+    <ContentParagraph className="subject-intro">算数も、理科も、自分のペースで。<br/>学びたい学年を選んでね。</ContentParagraph>
     <div className="subject-grid">
       {[5, 6].map(grade => <Link key={grade} href={`/grade${grade}`} className={`subject-card grade-card ${grade === 5 ? 'subject-math' : 'subject-science'}`}>
         <span className="subject-icon">{grade === 5 ? <Sparkles size={36} aria-hidden="true"/> : <BookOpen size={36} aria-hidden="true"/>}</span>

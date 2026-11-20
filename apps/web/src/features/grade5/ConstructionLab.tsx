@@ -1,4 +1,6 @@
 'use client';
+import ContentParagraph from '@/components/ContentText';
+
 import {useEffect,useState} from 'react';
 import {Sector} from './GeometryFigures';
 const names=['三つの辺','二辺とその間の角','一辺とその両端の角'];
@@ -25,7 +27,7 @@ export default function ConstructionLab(){
  const instructions=[['ABを5cmで引く','Aから4cmのコンパスの弧をかく','Bから3cmの弧をかき、交点Cを結ぶ','同じ三辺で作った見本に重ねる'],['ABを5cmで引く','Aで60度の半直線を引く','Aから4cmの点Cを取りBと結ぶ','同じ二辺とその間の角の見本に重ねる'],['ABを5cmで引く','Aで60度の半直線を引く','Bで45度の半直線を引き、交点Cを結ぶ','同じ一辺と両端の角の見本に重ねる']];
  return <section data-construction-method={method}><h2>条件を変えて確かめよう</h2><p>方法を選び、作図を一手ずつ進めましょう。定規・分度器・コンパスでも同じ順に試せます。</p>
   <div className="button-row">{names.map((name,i)=><button type="button" className="secondary" aria-pressed={method===i} key={name} onClick={()=>{setMethod(i);setStep(0);setPlaying(false);}}>{name}</button>)}</div>
-  <ConstructionPicture method={method} step={step}/><p aria-live="polite" data-construction-step={step}>{step===0?'準備：与えられた条件を確かめる':`${step}. ${instructions[method][step-1]}`}</p>
+  <ConstructionPicture method={method} step={step}/><ContentParagraph aria-live="polite" data-construction-step={step}>{step===0?'準備：与えられた条件を確かめる':`${step}. ${instructions[method][step-1]}`}</ContentParagraph>
   <div className="button-row"><button type="button" className="secondary" disabled={step>=4} onClick={()=>{setPlaying(false);setStep(v=>v+1);}}>次の作図手順</button><button type="button" className="secondary" onClick={()=>{setStep(0);setPlaying(true);}}>作図を自動再生</button><button type="button" className="secondary" onClick={()=>setPlaying(false)} disabled={!playing}>一時停止</button><button type="button" className="secondary" onClick={()=>{setStep(0);setPlaying(false);}}>作図を最初に戻す</button></div>
   <p>条件が同じならCの位置が決まり、形と大きさが同じになります。三辺で決める場合、辺の反対側の交点でも裏返すと同じ三角形です。</p>
  </section>;

@@ -1,4 +1,6 @@
 'use client';
+import ContentParagraph from '@/components/ContentText';
+
 import {useState} from 'react';
 
 export default function ScissorsDiagram({interactive=false}:{interactive?:boolean}) {
@@ -25,7 +27,7 @@ export default function ScissorsDiagram({interactive=false}:{interactive?:boolea
    <text x="75" y="240" textAnchor="middle" fontSize="17">刃</text>
   </svg>
   {interactive&&<div className="button-row">{[true,false].map(v=><button type="button" key={String(v)} className={near===v?'primary':'secondary'} aria-pressed={near===v} onClick={()=>setNear(v)}>{v?'ねじに近い所で切る':'刃先の方で切る'}</button>)}</div>}
-  <p role={interactive?'status':undefined}>{near?'ねじに近い所では、支点から作用点までの距離が短くなり、同じ手の力でも大きな力を紙に伝えられます。':'刃先の方では、支点から作用点までの距離が長くなり、同じ手の力で紙に伝わる力は小さくなります。'}</p>
+  <ContentParagraph role={interactive?'status':undefined}>{near?'ねじに近い所では、支点から作用点までの距離が短くなり、同じ手の力でも大きな力を紙に伝えられます。':'刃先の方では、支点から作用点までの距離が長くなり、同じ手の力で紙に伝わる力は小さくなります。'}</ContentParagraph>
   <p className="source-note">紙と刃の位置関係を示す模式図です。二つの持ち手を近づけると、二枚の刃が閉じて紙を切ります。</p>
  </figure>;
 }

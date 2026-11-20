@@ -1,4 +1,6 @@
 'use client';
+import ContentParagraph, {ContentLabel} from '@/components/ContentText';
+
 import {useId, useState} from 'react';
 import CalculationSteps from '@/components/CalculationSteps';
 import {FractionText} from '@/components/FractionVisuals';
@@ -112,26 +114,26 @@ export default function MathLab({lab}:{lab:Grade5Lab}) {
  const isPlace=lab.kind==='place-step'||lab.kind==='place';
  const displayed=isPlace?(n===0?'もとの数（1倍）':`${n<0?'1/':''}${10**Math.abs(n)}倍（小数点は${n<0?'左':'右'}へ${Math.abs(n)}つ）`):`${f(n)}${lab.unit}`;
  return <section>
-  <h2>条件を変えて確かめよう</h2><p>{lab.task}</p>
+  <h2>条件を変えて確かめよう</h2><ContentParagraph>{lab.task}</ContentParagraph>
   <p>まず結果を予想してから動かし、変わったところと変わらないところを説明してみよう。</p>
   {isPlace?<div className="g5-place-controls">
-   <p aria-live="polite" data-place-exponent={n}>もとの数{lab.a}に対する倍率：<strong>{displayed}</strong></p>
+   <ContentParagraph aria-live="polite" data-place-exponent={n}>もとの数{lab.a}に対する倍率：<strong>{displayed}</strong></ContentParagraph>
    <p>1回押すと、今の数の小数点が一つ動きます。</p>
    <div className="button-row">
     <button type="button" className="secondary" disabled={n<=lab.min} onClick={()=>setN(v=>Math.max(lab.min,v-1))}>← 左へ一つ（×1/10）</button>
     <button type="button" className="secondary" disabled={n>=lab.max} onClick={()=>setN(v=>Math.min(lab.max,v+1))}>右へ一つ（×10） →</button>
    </div>
   </div>:lab.kind==='multiply'?<div className="g5-multiply-controls">
-   <p aria-live="polite" data-multiply-control={f(n)}>かける数：<strong>{f(n)}</strong>（{f(n)}個分）</p>
+   <ContentParagraph aria-live="polite" data-multiply-control={f(n)}>かける数：<strong>{f(n)}</strong>（{f(n)}個分）</ContentParagraph>
    <div className="button-row"><button type="button" className="secondary" disabled={n<=lab.min} onClick={()=>setN(v=>Math.max(lab.min,Number((v-lab.step).toFixed(1))))}>0.1小さくする</button><button type="button" className="secondary" disabled={n>=lab.max} onClick={()=>setN(v=>Math.min(lab.max,Number((v+lab.step).toFixed(1))))}>0.1大きくする</button></div>
    <div className="button-row">{[0.2,1,1.5].map(v=><button type="button" className="secondary" key={v} aria-pressed={n===v} onClick={()=>setN(v)}>{v}個分にする</button>)}</div>
   </div>:stepped?<div className="g5-step-controls">
-   <p aria-live="polite" data-lab-step={f(n)} data-lab-step-size={lab.step}>現在の条件：{lab.kind==='remainder'?`${f(n)}m`:lab.kind==='division-meaning'?['10 ÷ 0.1','10 ÷ 1','10 ÷ 10'][n]:lab.kind==='reduction'?`公約数${[1,2,3,6][n]}`:lab.kind==='common-denominator'?`共通の分母${12*n}`:lab.kind==='division-method'?`例${n+1}`:`直径${n}cm`}</p>
+   <ContentParagraph aria-live="polite" data-lab-step={f(n)} data-lab-step-size={lab.step}>現在の条件：{lab.kind==='remainder'?`${f(n)}m`:lab.kind==='division-meaning'?['10 ÷ 0.1','10 ÷ 1','10 ÷ 10'][n]:lab.kind==='reduction'?`公約数${[1,2,3,6][n]}`:lab.kind==='common-denominator'?`共通の分母${12*n}`:lab.kind==='division-method'?`例${n+1}`:`直径${n}cm`}</ContentParagraph>
    <div className="button-row"><button type="button" className="secondary" disabled={n<=lab.min} onClick={()=>setN(v=>Math.max(lab.min,Number((v-lab.step).toFixed(6))))}>一つ戻す</button><button type="button" className="secondary" disabled={n>=lab.max} onClick={()=>setN(v=>Math.min(lab.max,Number((v+lab.step).toFixed(6))))}>一つ進める</button></div>
    {lab.kind==='division-meaning'&&<div className="button-row">{[0.1,1,10].map((d,i)=><button type="button" className="secondary" key={d} aria-pressed={n===i} onClick={()=>setN(i)}>{d}でわる</button>)}</div>}
    {lab.kind==='division-method'&&<label>計算例を選ぶ<select aria-label="計算例を選ぶ" value={n} onChange={e=>setN(Number(e.target.value))}>{['3.6 ÷ 0.6','24 ÷ 0.2','5.4 ÷ 2','3.6 ÷ 0.06','2.52 ÷ 0.6'].map((v,i)=><option key={v} value={i}>{v}</option>)}</select></label>}
-  </div>:<label className="g5-slider" htmlFor={id}>{lab.label}：<strong>{displayed}</strong><input id={id} type="range" min={lab.min} max={lab.max} step={lab.step} value={n} aria-valuetext={displayed} onChange={e=>setN(Number(e.target.value))}/></label>}
-  {lab.kind==='division-method'?<DivisionMethod index={n} interactive/>:lab.kind==='remainder'?<RemainderFigure length={n} interactive/>:<MathDiagram lab={lab} n={n}/>}<div aria-live="polite">{result.formula&&<CalculationSteps text={result.formula}/>}<p><FractionText text={result.detail}/></p></div>
+  </div>:<label className="g5-slider" htmlFor={id}><ContentLabel>{lab.label}</ContentLabel>：<strong>{displayed}</strong><input id={id} type="range" min={lab.min} max={lab.max} step={lab.step} value={n} aria-valuetext={displayed} onChange={e=>setN(Number(e.target.value))}/></label>}
+  {lab.kind==='division-method'?<DivisionMethod index={n} interactive/>:lab.kind==='remainder'?<RemainderFigure length={n} interactive/>:<MathDiagram lab={lab} n={n}/>}<div aria-live="polite">{result.formula&&<CalculationSteps text={result.formula}/>}<ContentParagraph math>{result.detail}</ContentParagraph></div>
   <button type="button" className="secondary" onClick={()=>setN(lab.initial)}>最初の条件に戻す</button>
  </section>;
 }

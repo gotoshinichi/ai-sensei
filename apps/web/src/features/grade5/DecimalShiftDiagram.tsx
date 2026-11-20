@@ -1,3 +1,4 @@
+import ContentParagraph from '@/components/ContentText';
 import {formatNumber, type Grade5Lab} from './mathContent';
 
 /** Keep 3, 2, 4 in the same columns so only the decimal-point position changes. */
@@ -34,6 +35,6 @@ export function DecimalShiftReading({lab}:{lab:Grade5Lab}) {
   <p>3は百の位から千の位へ、2は十の位から百の位へ、4は一の位から十の位へ移り、どの数字も表す大きさが10倍になります。一の位を0で補うので3240です。</p>
   <h3>1/10倍：小数点は左へ一つ</h3><DecimalShiftDiagram lab={lab} n={-1}/>
   <p>3は百の位から十の位へ、2は十の位から一の位へ、4は一の位から1/10の位へ移ります。4が表す大きさは0.4になるので、答えは32.4です。</p>
-  <p><strong>10倍は右へ一つ、1/10倍は左へ一つ。</strong>数字の順番は変えません。10倍した数はもとより大きく、1/10倍した数はもとより小さくなります。</p>
+  <ContentParagraph><strong>10倍は右へ一つ、1/10倍は左へ一つ。</strong>数字の順番は変えません。10倍した数はもとより大きく、1/10倍した数はもとより小さくなります。</ContentParagraph>
  </section>;
 }

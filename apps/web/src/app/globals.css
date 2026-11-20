@@ -667,3 +667,17 @@
 .g5-example + .g5-example { margin-top: 20px; }
 .g5-construction-copy { transition: transform .9s ease, opacity .9s ease; }
 @media (prefers-reduced-motion: reduce) { .g5-construction-copy { transition: none; } }
+
+/* Shared Markdown prose: preserve soft line breaks and native list semantics. */
+.content-markdown{margin:1em 0;overflow-wrap:anywhere;white-space:normal}
+.content-markdown>p{white-space:pre-line;margin:0 0 1em}
+.content-markdown> :first-child{margin-top:0}
+.content-markdown> :last-child{margin-bottom:0}
+.content-markdown ul,.content-markdown ol{display:block;padding-left:1.6em;margin:.8em 0}
+.content-markdown ul{list-style:disc outside}
+.content-markdown ol{list-style:decimal outside}
+.content-markdown li{display:list-item;margin:.35em 0;white-space:pre-line}
+.content-markdown li>p{margin:.35em 0}
+.content-markdown a{color:#236784;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
+.content-markdown a:focus-visible{outline:3px solid #39799c;outline-offset:3px}
+.message>.content-markdown,.message>p{margin:0}

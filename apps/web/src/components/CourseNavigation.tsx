@@ -1,4 +1,6 @@
 'use client';
+import {ContentLabel} from '@/components/ContentText';
+
 import {scrollToPageTop} from '../lib/scrollToPageTop';
 import {useState} from 'react';
 
@@ -12,7 +14,7 @@ export default function CourseNavigation({title,items,selected,onSelect,subject=
    <nav id="course-unit-links" className={open?'is-open':''} aria-label={`${title}のユニット`}>
     {items.map((item,i)=><button key={item.label} disabled={item.disabled} className={'course-unit-link '+(selected===i?'is-current':'')} aria-current={selected===i?'page':undefined} onClick={()=>{onSelect(i);setOpen(false);scrollToPageTop()}}>
       <span className="course-unit-number">{item.label==='Home'?'⌂':item.label==='Introduction'?'✧':item.label.replace('Unit ','').padStart(2,'0')}</span>
-      <span><small>{item.label}</small><strong>{item.title}</strong></span>
+      <span><small><ContentLabel links={false}>{item.label}</ContentLabel></small><strong><ContentLabel links={false}>{item.title}</ContentLabel></strong></span>
     </button>)}
    </nav>
    <p className="course-sidebar-note">きみのペースで、少しずつ。</p>

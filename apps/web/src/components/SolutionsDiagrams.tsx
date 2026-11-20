@@ -1,3 +1,4 @@
+import ContentParagraph, {ContentLabel} from '@/components/ContentText';
 import type {ReactNode} from 'react';
 import course from '../../../../content/courses/science-grade6-solutions/v1/course.json';
 
@@ -9,7 +10,7 @@ export function DissolvedDiagram() {
   {[0,1,2].map(row=><g key={row}><text x="15" y={112+row*75} fontSize="16" fill="#254e62">{['上','真ん中','下'][row]}</text>{Array.from({length:8},(_,i)=><g key={i}><circle cx={108+(i%4)*67} cy={90+Math.floor(i/4)*32+row*75} r="7" fill="#92bfce"/><text x={128+(i%4)*67} y={97+Math.floor(i/4)*32+row*75} fontSize="17" fill={i%2?'#6c5687':'#9e601c'}>{i%2?'−':'＋'}</text></g>)}{row<2&&<path d={`M85 ${145+row*75} H355`} stroke="#9abcc9" strokeDasharray="4 5"/>}</g>)}
   <text x="220" y="335" textAnchor="middle" fontSize="17" fill="#254e62">どの高さにも、溶けた食塩の成分がある</text>
  </svg><div className="solutions-particle-key"><span>● 水分子</span><span>＋ ナトリウムイオン</span><span>− 塩化物イオン</span></div>
- <p>{course.definitionNote}</p><p className="source-note">目には見えない小さな単位を、記号で大きく表しています。実際は動いており、図のように整列していません。色・個数・大きさ・水との比率は実物どおりではありません。食塩水は、見た目には透明です。</p></figure>;
+ <ContentParagraph>{course.definitionNote}</ContentParagraph><p className="source-note">目には見えない小さな単位を、記号で大きく表しています。実際は動いており、図のように整列していません。色・個数・大きさ・水との比率は実物どおりではありません。食塩水は、見た目には透明です。</p></figure>;
 }
 
 export function GasThroughLiquid({progress=100,running=false,sourceLabel='炭酸水から集めた気体',liquidLabel='石灰水',cloudyResult=true}:{progress?:number;running?:boolean;sourceLabel?:string;liquidLabel?:string;cloudyResult?:boolean}) {
@@ -38,7 +39,7 @@ export function GasThroughLiquid({progress=100,running=false,sourceLabel='炭酸
 
 export function MetalReaction({progress=100,controls}:{progress?:number;controls?:ReactNode}) {
  const dissolved=Math.floor(progress*6/100),reacting=progress>0&&progress<100;
- return <figure className="combustion-visual solutions-reaction"><figcaption>金属片はどこへ行った？</figcaption><div className="solutions-reaction-equation"><strong>{course.reaction.words}</strong><p>{course.reaction.explanation}</p></div>
+ return <figure className="combustion-visual solutions-reaction"><figcaption>金属片はどこへ行った？</figcaption><div className="solutions-reaction-equation"><strong><ContentLabel>{course.reaction.words}</ContentLabel></strong><ContentParagraph>{course.reaction.explanation}</ContentParagraph></div>
  <p>アルミニウム全部と反応できるより多くの塩酸を使った例です。</p>
  <div className="combustion-pair"><div><h3>目に見える様子</h3><svg viewBox="0 0 300 290" role="img" aria-label={`金属片が小さくなる観察図。進みぐあい${progress}。液は透明。`}>
  <rect x="40" y="90" width="220" height="150" fill="#dceff5"/><path d="M35 60 V235 Q35 250 50 250 H250 Q265 250 265 235 V60" fill="none" stroke="#668e9f" strokeWidth="4"/>
@@ -48,9 +49,9 @@ export function MetalReaction({progress=100,controls}:{progress?:number;controls
  <div><h3>成分を拡大したイメージ</h3><svg viewBox="0 0 300 290" role="img" aria-label={`アルミニウムを表す6個の記号のうち${dissolved}個が液中のイオン、${6-dissolved}個が金属。成分は消えない。`}>
  <rect x="20" y="45" width="260" height="205" rx="12" fill="#e4f2f7" stroke="#668e9f" strokeDasharray="5 5"/>
  {Array.from({length:6},(_,i)=>{const ion=i<dissolved,x=ion?65+(i%3)*85:100+(i%3)*50,y=ion?95+Math.floor(i/3)*70:205+Math.floor(i/3)*23;return <g key={i} className={ion?'solutions-al-ion':'solutions-al-metal'}><circle cx={x} cy={y} r={ion?24:11} fill={ion?'#fff1d5':'#83949e'}/><text x={x} y={y+5} textAnchor="middle" fontSize={ion?17:11} fill="#473a29">{ion?'Al³⁺':'Al'}</text></g>})}
- <text x="150" y="278" textAnchor="middle" fontSize="16" fill="#254e62">{dissolved===0?'金属としてまとまっている':dissolved===6?'液の中に広がって残っている':'金属から、液中のイオンへ'}</text></svg><p>灰色のAl：金属の中のアルミニウム<br/>橙色のAl³⁺：水に溶けたアルミニウムイオン</p></div></div>
- {controls}<p className="reading-takeaway">{progress===0?'これから化学反応で、物質の性質と存在のしかたが変わります。':'反応前の水よう液は塩酸がはいっています。反応後の水よう液には塩化アルミニウムと未反応の塩酸が残ります。'}</p>
- <details><summary>参考：化学反応式</summary><p className="solutions-chemical-formula">{course.reaction.formula}</p><p>(s)は固体、(aq)は水に溶けた状態、(g)は気体です。</p></details><p className="source-note">{course.reaction.note}</p></figure>;
+ <text x="150" y="278" textAnchor="middle" fontSize="16" fill="#254e62">{dissolved===0?'金属としてまとまっている':dissolved===6?'液の中に広がって残っている':'金属から、液中のイオンへ'}</text></svg><ContentParagraph>灰色のAl：金属の中のアルミニウム<br/>橙色のAl³⁺：水に溶けたアルミニウムイオン</ContentParagraph></div></div>
+ {controls}<ContentParagraph className="reading-takeaway">{progress===0?'これから化学反応で、物質の性質と存在のしかたが変わります。':'反応前の水よう液は塩酸がはいっています。反応後の水よう液には塩化アルミニウムと未反応の塩酸が残ります。'}</ContentParagraph>
+ <details><summary>参考：化学反応式</summary><ContentParagraph className="solutions-chemical-formula">{course.reaction.formula}</ContentParagraph><p>(s)は固体、(aq)は水に溶けた状態、(g)は気体です。</p></details><ContentParagraph className="source-note">{course.reaction.note}</ContentParagraph></figure>;
 }
 
 export function PHGuide() {

@@ -1,4 +1,6 @@
 'use client';
+import ContentParagraph, {ContentLabel} from '@/components/ContentText';
+
 import {scrollToPageTop} from '@/lib/scrollToPageTop';
 
 import {useState} from 'react';
@@ -42,9 +44,9 @@ export default function ScienceCurriculum({onBack,initialTopic=null}:{onBack:()=
   {current&&<CourseNavigation key={current.id} subject="理科" title={current.title} selected={0} onSelect={()=>select(current.id)} items={[{label:'Introduction',title:'この単元で学ぶこと'},...Array.from({length:8},(_,i)=>({label:`Unit ${i+1}`,title:'教材準備中',disabled:true}))]}/>}
   <main className="curriculum-page science-page">
    {current?<section className="science-detail">
-    <p className="eyebrow">{current.group} ／ 単元の案内</p><h1>{current.title}</h1>
-    <p className="science-question">{current.question}</p>
-    <h2>この単元で目指すこと</h2><p>{current.goal}</p>
+    <ContentParagraph className="eyebrow">{current.group} ／ 単元の案内</ContentParagraph><h1><ContentLabel>{current.title}</ContentLabel></h1>
+    <ContentParagraph className="science-question">{current.question}</ContentParagraph>
+    <h2>この単元で目指すこと</h2><ContentParagraph>{current.goal}</ContentParagraph>
     <h2>学びのキーワード</h2><ul className="science-keywords">{current.keywords.map(k=><li key={k}>{k}</li>)}</ul>
     <div className="science-preparing"><strong>Unit 1〜8 の授業は準備中です</strong><p>授業・練習問題・確認問題は、これから順に追加します。</p></div>
     <button className="secondary" onClick={()=>select(null)}>ほかの単元を見てみよう</button>
@@ -52,10 +54,10 @@ export default function ScienceCurriculum({onBack,initialTopic=null}:{onBack:()=
     <p className="eyebrow">小学6年生 · 理科</p><h1>自然の「なぜ？」を、見つけよう。</h1>
     <p>観察して、予想して、確かめる。身近なふしぎから、世界のしくみを探ろう。</p>
     <div className="science-banner"><FlaskConical size={32} aria-hidden="true"/><div><strong>学びたい単元を選ぼう</strong><p>A「物質とエネルギー」・B「生命」・C「地球と宇宙」の10単元を、図を操作しながら学べます。</p></div><span>10の単元</span></div>
-    {['A 物質とエネルギー','B 生命','C 地球と宇宙'].map(group=><section key={group}><h2>{group}</h2><div className="science-topic-grid">{topics.filter(t=>t.group===group).map(t=><button className="science-topic" key={t.id} onClick={()=>select(t.id)}><span className="science-status">{t.id==='combustion'?'授業公開中 · 5 Units':(t.id==='solutions'||t.id==='electricity')?'授業公開中 · 6 Units':t.id==='moon'?'授業公開中 · 3 Units':t.id==='lever'||t.id in {...lifeCourses,...earthSpaceCourses}?'授業公開中 · 4 Units':'単元の案内'}</span><h3>{t.title}</h3><p>{t.question}</p><strong>学ぶことを見る <ArrowRight size={15} aria-hidden="true"/></strong></button>)}{scienceReviewDomains.filter(d=>d.title===group).map(d=><button key={d.id} type="button" className="science-topic domain-review-card" onClick={()=>select(`review-${d.id}`)}><span className="science-status">全{d.questions.length}問 · {new Set(d.questions.map(q=>q.topic)).size}単元の復習</span><h3>{d.title} まとめの練習問題</h3><p>10問ずつ、単元別にも。間違えた問題を解き直そう。</p><strong>練習を始める <ArrowRight size={15} aria-hidden="true"/></strong></button>)}</div></section>)}
+    {['A 物質とエネルギー','B 生命','C 地球と宇宙'].map(group=><section key={group}><h2>{group}</h2><div className="science-topic-grid">{topics.filter(t=>t.group===group).map(t=><button className="science-topic" key={t.id} onClick={()=>select(t.id)}><span className="science-status">{t.id==='combustion'?'授業公開中 · 5 Units':(t.id==='solutions'||t.id==='electricity')?'授業公開中 · 6 Units':t.id==='moon'?'授業公開中 · 3 Units':t.id==='lever'||t.id in {...lifeCourses,...earthSpaceCourses}?'授業公開中 · 4 Units':'単元の案内'}</span><h3><ContentLabel links={false}>{t.title}</ContentLabel></h3><ContentParagraph compact>{t.question}</ContentParagraph><strong>学ぶことを見る <ArrowRight size={15} aria-hidden="true"/></strong></button>)}{scienceReviewDomains.filter(d=>d.title===group).map(d=><button key={d.id} type="button" className="science-topic domain-review-card" onClick={()=>select(`review-${d.id}`)}><span className="science-status">全{d.questions.length}問 · {new Set(d.questions.map(q=>q.topic)).size}単元の復習</span><h3><ContentLabel links={false}>{d.title}</ContentLabel> まとめの練習問題</h3><p>10問ずつ、単元別にも。間違えた問題を解き直そう。</p><strong>練習を始める <ArrowRight size={15} aria-hidden="true"/></strong></button>)}</div></section>)}
    </>}
    <p className="science-teacher-note">公開中の理科の授業から、理科のAI先生に質問できます。</p>
-   <p className="science-source">単元構成の参考：<a href={source} target="_blank" rel="noreferrer">Wikibooks「小学校理科／参考書6学年」</a>。掲載項目をこのサービス向けに整理し、問いと目標は独自に作成しています。</p>
+   <ContentParagraph className="science-source">単元構成の参考：<a href={source} target="_blank" rel="noreferrer">Wikibooks「小学校理科／参考書6学年」</a>。掲載項目をこのサービス向けに整理し、問いと目標は独自に作成しています。</ContentParagraph>
   </main></div>
  </div>;
 }

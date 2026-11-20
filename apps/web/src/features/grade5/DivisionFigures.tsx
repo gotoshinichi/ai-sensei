@@ -1,4 +1,6 @@
 'use client';
+import ContentParagraph from '@/components/ContentText';
+
 import {useEffect,useState} from 'react';
 import CalculationSteps from '@/components/CalculationSteps';
 import {divisionCases,divisionPlan,formatNumber as f} from './mathContent';
@@ -20,7 +22,7 @@ export function DivisionMethod({index,interactive=false}:{index:number;interacti
  return <section className="g5-division-method">
   <figure className="g5-diagram"><svg viewBox="0 0 480 170" role="img" aria-label={`${a}と${b}を同じ倍率で大きくしても、何個分かは変わらない`}><text x="25" y="35" fontSize="22">{a} ÷ {b}</text><text x="25" y="78">わられる数とわる数を、両方とも10倍</text><text x="25" y="122" fontSize="22">{plan.length>1?`${plan[1][0]} ÷ ${plan[1][1]}`:'わる数はすでに整数 → そのままわる'}</text><text x="25" y="157">「何個入るか」は変わりません。</text></svg></figure>
   <ol>{plan.slice(0,limit+1).map(([x,y],i)=><li key={i}><strong>{i===0?'もとの式':'両方をさらに10倍'}：</strong>{x} ÷ {y} — {Number.isInteger(y)?'わる数が整数になりました。':'わる数に小数部分があるので、まだ続けます。'}</li>)}</ol>
-  {limit>=plan.length-1?<><CalculationSteps text={`${plan.at(-1)![0]} ÷ ${plan.at(-1)![1]} = ${f(a/b)}`}/><p>わる数が整数になったところで止めて計算します。商は{f(a/b)}です。{b===2?'5.4は0.1が54個分。54÷2=27なので、0.1が27個分の2.7です。':''}</p></>:<p>両方の数を同じ倍率で動かしましょう。</p>}
+  {limit>=plan.length-1?<><CalculationSteps text={`${plan.at(-1)![0]} ÷ ${plan.at(-1)![1]} = ${f(a/b)}`}/><ContentParagraph>わる数が整数になったところで止めて計算します。商は{f(a/b)}です。{b===2?'5.4は0.1が54個分。54÷2=27なので、0.1が27個分の2.7です。':''}</ContentParagraph></>:<p>両方の数を同じ倍率で動かしましょう。</p>}
   {interactive&&<div className="button-row"><button type="button" className="secondary" disabled={shown>=plan.length-1} onClick={()=>setShown(v=>v+1)}>両方を10倍する</button><button type="button" className="secondary" onClick={()=>setShown(0)}>計算手順を最初に戻す</button></div>}
  </section>;
 }

@@ -1,3 +1,4 @@
+import {ContentLabel} from '@/components/ContentText';
 import {formatNumber as f, multiplicationPlan, type Grade5Lab} from './mathContent';
 export default function DecimalMultiplyDiagram({lab,n}:{lab:Grade5Lab;n:number}) {
  const count=Math.round(n*10),p=multiplicationPlan(lab.a,n);
@@ -12,10 +13,10 @@ export default function DecimalMultiplyDiagram({lab,n}:{lab:Grade5Lab;n:number})
    <text x="40" y="246" textAnchor="middle">0</text><text x="240" y="246" textAnchor="middle">1個分</text><text x="440" y="246" textAnchor="middle">2個分</text>
    <text x="25" y="286" fontSize="18">色のついた部分：0.1個分が{count}個</text>
   </svg>
-  <figcaption>上下で同じ長さが同じ量を表します。{f(n)}個分は、1個分{lab.a}より{n<1?'少ない':n>1?'多い':'増えも減りもしない'}量です。</figcaption>
+  <figcaption>上下で同じ長さが同じ量を表します。{f(n)}個分は、1個分<ContentLabel>{lab.a}</ContentLabel>より{n<1?'少ない':n>1?'多い':'増えも減りもしない'}量です。</figcaption>
   <ol className="g5-multiply-steps">
-   <li>整数に直す：{lab.a} → {p.left}（{p.leftScale}倍）、{f(n)} → {p.right}（{p.rightScale}倍）。</li>
-   <li>整数のかけ算：{p.left} × {p.right} ＝ {p.product}。</li>
+   <li>整数に直す：<ContentLabel>{lab.a}</ContentLabel> → <ContentLabel>{p.left}</ContentLabel>（<ContentLabel>{p.leftScale}</ContentLabel>倍）、{f(n)} → <ContentLabel>{p.right}</ContentLabel>（<ContentLabel>{p.rightScale}</ContentLabel>倍）。</li>
+   <li>整数のかけ算：<ContentLabel>{p.left}</ContentLabel> × <ContentLabel>{p.right}</ContentLabel> ＝ <ContentLabel>{p.product}</ContentLabel>。</li>
    <li>{p.scale>1?`${p.scale}倍した分を戻す：${p.product} × 1/${p.scale} ＝ ${p.answer}。`:`そのまま答えは${p.answer}。`}</li>
   </ol>
  </figure>;

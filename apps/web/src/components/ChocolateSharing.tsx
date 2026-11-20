@@ -1,4 +1,6 @@
 'use client';
+import ContentParagraph from '@/components/ContentText';
+
 import {useEffect,useState} from 'react';
 import MathFraction,{Equation,FractionResult} from './MathFraction';
 
@@ -25,6 +27,6 @@ export default function ChocolateSharing({interactive=false}:{interactive?:boole
  {interactive&&<><div className="fraction-presets">{[2,3,4].map(n=><button type="button" className="secondary" key={n} aria-pressed={run>0&&parts===n} onClick={()=>start(n)}>{n}等分する</button>)}<button type="button" className="secondary" onClick={()=>{setRun(0);setStage(0)}}>最初の3/4枚に戻す</button></div><p>同じボタンを押すと、もう一度動きを見られます。</p></>}
  {!interactive&&<h3>2等分すると、1枚は8マス。1人分を3マス取り出す</h3>}
  <ChocolateSharingPicture parts={parts} stage={interactive?stage:2}/>
- <div aria-live="polite">{interactive&&stage===0?<p>青い枠の3つがもとの量です。何等分するか選ぼう。</p>:<><p>1枚を{4*parts}マスに区切ると、もとの量は青い枠の{3*parts}マスです。それを{parts}等分した1つ分は3マスです。{stage===1?'これから、その3マスを下へ取り出します。':'下の金色の枠で囲った3マスが、取り出した1つ分です。青い枠の点線部分は、取り出した場所です。'}</p><Equation><MathFraction n={3} d={4}/><span>÷ {parts} ＝</span><MathFraction n={3} d={4}/><span>×</span><MathFraction n={1} d={parts}/><span>＝</span><MathFraction n={3} d={4*parts}/><span>枚</span></Equation>{parts===3&&<p>約分すると <FractionResult n={3} d={4*parts}/> 枚です。</p>}</>}</div>
+ <div aria-live="polite">{interactive&&stage===0?<p>青い枠の3つがもとの量です。何等分するか選ぼう。</p>:<><ContentParagraph>1枚を{4*parts}マスに区切ると、もとの量は青い枠の{3*parts}マスです。それを{parts}等分した1つ分は3マスです。{stage===1?'これから、その3マスを下へ取り出します。':'下の金色の枠で囲った3マスが、取り出した1つ分です。青い枠の点線部分は、取り出した場所です。'}</ContentParagraph><Equation><MathFraction n={3} d={4}/><span>÷ {parts} ＝</span><MathFraction n={3} d={4}/><span>×</span><MathFraction n={1} d={parts}/><span>＝</span><MathFraction n={3} d={4*parts}/><span>枚</span></Equation>{parts===3&&<ContentParagraph>約分すると <FractionResult n={3} d={4*parts}/> 枚です。</ContentParagraph>}</>}</div>
  </section>;
 }

@@ -1,9 +1,11 @@
+import ContentParagraph from '@/components/ContentText';
 import type {ReactNode} from 'react';
+import {ContentInline} from './ContentText';
 import MathText from './MathText';
 import MathFraction,{FractionResult} from './MathFraction';
 
 export function FractionText({text}:{text:string}){
- return <>{text.split(/(\d+\/\d+)/g).map((part,i)=>{const match=part.match(/^(\d+)\/(\d+)$/);return match?<MathFraction key={i} n={match[1]} d={match[2]}/>:<MathText key={i} text={part}/>;})}</>;
+ return <ContentInline text={text} math/>;
 }
 export function VisualBox({title,children}:{title:string;children:ReactNode}){
  return <figure className="fraction-area"><figcaption>{title}</figcaption>{children}</figure>;
@@ -12,8 +14,8 @@ export function AreaModel({a,b,c,d}:{a:number;b:number;c:number;d:number}){
  return <VisualBox title="板チョコ1枚を基準にする">
   <div className="area-grid chocolate-grid" style={{gridTemplateColumns:`repeat(${b},1fr)`}} role="img" aria-label={`全体${b*d}マス、もとの量${a*d}マス、取った量${a*c}マス`}>
    {Array.from({length:b*d},(_,i)=><span aria-hidden="true" key={i} className={i%b<a?(Math.floor(i/b)<c?'area-taken':'area-original'):'area-outside'}/>)}</div>
-  <p className="area-legend chocolate-legend"><span><i className="area-original"/>茶色全体：もとの量</span><span><i className="area-taken"/>濃い茶色：取った量</span><span><i className="area-outside"/>薄い色：もとの量に含めない部分</span></p>
-  <p>全体は{b}×{d}＝{b*d}マス。濃い茶色は{a}×{c}＝{a*c}マス。1マスが <MathFraction n={1} d={b*d}/> 枚なので、取った量は <MathFraction n={a*c} d={b*d}/> 枚です。</p>
+  <ContentParagraph className="area-legend chocolate-legend"><span><i className="area-original"/>茶色全体：もとの量</span><span><i className="area-taken"/>濃い茶色：取った量</span><span><i className="area-outside"/>薄い色：もとの量に含めない部分</span></ContentParagraph>
+  <ContentParagraph>全体は{b}×{d}＝{b*d}マス。濃い茶色は{a}×{c}＝{a*c}マス。1マスが <MathFraction n={1} d={b*d}/> 枚なので、取った量は <MathFraction n={a*c} d={b*d}/> 枚です。</ContentParagraph>
  </VisualBox>;
 }
 export function ChocolateModel({parts,taken}:{parts:number;taken:number}){
@@ -25,17 +27,17 @@ const gcd=(a:number,b:number):number=>b?gcd(b,a%b):a;
 export function DivisionModel({a,b,c,d}:{a:number;b:number;c:number;d:number}){
  const denominator=b*d/gcd(b,d),total=a*denominator/b,size=c*denominator/d;
  return <VisualBox title="同じ大きさのマスで、何杯分か数える">
-  <p>1マスは <MathFraction n={1} d={denominator}/> L。上下のマスは同じ量です。</p>
-  <p>ジュース全体：<FractionResult n={a} d={b}/> L（{total}マス）</p>
+  <ContentParagraph>1マスは <MathFraction n={1} d={denominator}/> L。上下のマスは同じ量です。</ContentParagraph>
+  <ContentParagraph>ジュース全体：<FractionResult n={a} d={b}/> L（{total}マス）</ContentParagraph>
   <div className="division-cells" role="img" aria-label={`全体${total}マスを${size}マスずつに区切った図`}>{Array.from({length:total},(_,i)=><span aria-hidden="true" key={i} style={{background:Math.floor(i/size)%2?'#8baecc':'#6c9c7a',marginRight:(i+1)%size===0?8:0}}/>)}</div>
-  <p>コップ1杯：<FractionResult n={c} d={d}/> L（{size}マス）</p><div className="division-cells" aria-hidden="true">{Array.from({length:size},(_,i)=><span key={i}/>)}</div>
-  <p>色の区切り1つが1杯分。{total}÷{size}＝<FractionResult n={total} d={size}/> 杯分です。{total%size!==0&&<>満杯が{Math.floor(total/size)}杯、残りはコップ <FractionResult n={total%size} d={size}/> 杯分です。</>}</p>
+  <ContentParagraph>コップ1杯：<FractionResult n={c} d={d}/> L（{size}マス）</ContentParagraph><div className="division-cells" aria-hidden="true">{Array.from({length:size},(_,i)=><span key={i}/>)}</div>
+  <ContentParagraph>色の区切り1つが1杯分。{total}÷{size}＝<FractionResult n={total} d={size}/> 杯分です。{total%size!==0&&<>満杯が{Math.floor(total/size)}杯、残りはコップ <FractionResult n={total%size} d={size}/> 杯分です。</>}</ContentParagraph>
  </VisualBox>;
 }
 export function SharingModel({n,d,people,divided=true}:{n:number;d:number;people:number;divided?:boolean}){
  const width=360,total=width*n/d,share=total/people;
  return <VisualBox title="まず全体の量を見て、同じ量ずつ分けよう">
-  <p>もとの量は <FractionResult n={n} d={d}/> L。黒い外枠はいつも1 Lで、色のついた部分が分けるジュースです。</p>
+  <ContentParagraph>もとの量は <FractionResult n={n} d={d}/> L。黒い外枠はいつも1 Lで、色のついた部分が分けるジュースです。</ContentParagraph>
   <svg viewBox={`0 0 520 ${divided?230+people*70:170}`} role="img" aria-label={`1 Lの枠のうち${d}分の${n} Lに色をつけた図。${divided?`${people}人に等しく分け、1人分は${d*people}分の${n} L。各人の枠も1 L。`:'まだ分けていません。'}`} style={{display:'block',width:'100%',maxWidth:650,margin:'16px auto'}}>
    <text x="285" y="24" textAnchor="middle" fontSize="18">分ける前：{n}/{d} L</text>
    <rect x="105" y="45" width={width} height="60" fill="#f3eee5"/>
@@ -56,7 +58,7 @@ export function SharingModel({n,d,people,divided=true}:{n:number;d:number;people
     </g>)}
    </>}
   </svg>
-  {divided?<><p>1人分は <FractionResult n={n} d={d*people}/> Lです。人数分の色の部分を集めると、上のもとの量と同じ長さになります。</p><p>1 L全部を{people}等分するのではなく、もとの <FractionResult n={n} d={d}/> Lを{people}等分しています。</p></>:<p>まず色の部分の長さを比べてみよう。量を変えても、黒い外枠の1 Lの大きさは変わりません。</p>}
+  {divided?<><ContentParagraph>1人分は <FractionResult n={n} d={d*people}/> Lです。人数分の色の部分を集めると、上のもとの量と同じ長さになります。</ContentParagraph><ContentParagraph>1 L全部を{people}等分するのではなく、もとの <FractionResult n={n} d={d}/> Lを{people}等分しています。</ContentParagraph></>:<p>まず色の部分の長さを比べてみよう。量を変えても、黒い外枠の1 Lの大きさは変わりません。</p>}
  </VisualBox>;
 }
 export function ChallengePicture(){

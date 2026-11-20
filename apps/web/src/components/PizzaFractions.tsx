@@ -1,4 +1,6 @@
 'use client';
+import ContentParagraph from '@/components/ContentText';
+
 
 import {useState} from 'react';
 import MathFraction, {Equation} from './MathFraction';
@@ -7,7 +9,7 @@ export default function PizzaFractions(){
  const [pieces,setPieces]=useState(0);
  return <div className="pizza-discovery">
   <h2>ピザ1枚に、3分の1のピザは何切れ入る？</h2>
-  <p>同じ大きさのピザを3等分した1切れは、<MathFraction n={1} d={3}/> 枚です。1切れずつ置いて、1枚になるまで数えてみよう。</p>
+  <ContentParagraph>同じ大きさのピザを3等分した1切れは、<MathFraction n={1} d={3}/> 枚です。1切れずつ置いて、1枚になるまで数えてみよう。</ContentParagraph>
   <div className="pizza-workspace">
    <svg viewBox="0 0 240 240" role="img" aria-label={`3等分したピザのうち${pieces}切れを置いた図`}>
     <circle cx="120" cy="120" r="106" fill="#fcfaf5" stroke="#d9cebb" strokeWidth="2"/>
@@ -25,7 +27,7 @@ export default function PizzaFractions(){
     })}
    </svg>
    <div className="pizza-controls">
-    <p className="pizza-count" aria-live="polite">{pieces===3?'3切れで、ぴったり1枚！':`${pieces}切れ置いたよ。あと${3-pieces}切れ入るね。`}</p>
+    <ContentParagraph className="pizza-count" aria-live="polite">{pieces===3?'3切れで、ぴったり1枚！':`${pieces}切れ置いたよ。あと${3-pieces}切れ入るね。`}</ContentParagraph>
     <button className="primary" disabled={pieces===3} onClick={()=>setPieces(p=>Math.min(3,p+1))}>3分の1のピザを1切れ置く</button>
     <button className="secondary" onClick={()=>setPieces(0)}>はじめから試す</button>
    </div>
@@ -34,7 +36,7 @@ export default function PizzaFractions(){
    <div><h3>1切れの量 × 何切れ分 ＝ 全部の量</h3><Equation><MathFraction n={1} d={3}/><span>× 3 ＝ 1</span></Equation><p>3分の1枚が3切れで、1枚になります。</p></div>
    <div><h3>全部の量 ÷ 1切れの量 ＝ 何切れ分</h3><Equation><span>1 ÷</span><MathFraction n={1} d={3}/><span>＝ 3</span></Equation><p>1枚には、3分の1枚が3切れ入ります。答えの3は「3枚」ではなく「3切れ分」です。</p></div>
   </div>
-  <p>同じピザの図を、かけ算とわり算の両方で表せました。「3等分する」1 ÷ 3と、「3分の1枚が何切れ入るか」を求める1 ÷ <MathFraction n={1} d={3}/> は、たずねていることが違います。</p>
+  <ContentParagraph>同じピザの図を、かけ算とわり算の両方で表せました。「3等分する」1 ÷ 3と、「3分の1枚が何切れ入るか」を求める1 ÷ <MathFraction n={1} d={3}/> は、たずねていることが違います。</ContentParagraph>
   <p className="source-note">ここでは図で「何切れ分か」を考えよう。分数でわる計算のしくみはUnit 6で詳しく学びます。</p>
  </div>;
 }

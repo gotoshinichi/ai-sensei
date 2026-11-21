@@ -2,7 +2,7 @@
 import json
 import os
 from pathlib import Path
-course=json.loads(Path("content/courses/science-grade6-lever/v1/course.json").read_text(encoding="utf-8"))
+course=json.loads(Path("content/courses/science-grade6/science-grade6-lever/v1/course.json").read_text(encoding="utf-8"))
 from playwright.sync_api import sync_playwright, expect
 
 with sync_playwright() as p:

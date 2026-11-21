@@ -2,7 +2,7 @@
 import ContentParagraph, {ContentLabel} from '@/components/ContentText';
 
 import {useId, useState} from 'react';
-import course from '../../../../content/courses/math-statistics-upper-elementary/v1/course.json';
+import course from '../../../../content/courses/math-grade6/math-statistics-upper-elementary/v1/course.json';
 
 const data=course.datasets.japan_population;
 const percent=(n:number,total:number)=>100*n/total;

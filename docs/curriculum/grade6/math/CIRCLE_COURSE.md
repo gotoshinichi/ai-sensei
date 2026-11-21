@@ -15,7 +15,7 @@ C 図形の3番目の単元。Introductionの図は直径8 mの花だんと幅1 
 
 最後に内外の半径と引き算の理由を説明する記述問題を置き、既存のWritingPracticeでAI添削する。topic=circle、会話領域1100。サーバーがUnitと課題を選び、添削にチャット履歴や他単元の答案を渡さない。履修DB・進捗マークは追加しない。
 
-教材：`content/courses/math-grade6-circle/v1/course.json`
+教材：`content/courses/math-grade6/math-grade6-circle/v1/course.json`
 図と操作：`apps/web/src/components/CircleLesson.tsx`
 共通仕様：[教材画面の共通フォーマット](../../../common/LESSON_UI_FORMAT.md)
 

@@ -1,6 +1,6 @@
 import ContentParagraph, {ContentLabel} from '@/components/ContentText';
 import {useId} from 'react';
-import course from '../../../../content/courses/science-grade6-electricity/v1/course.json';
+import course from '../../../../content/courses/science-grade6/science-grade6-electricity/v1/course.json';
 
 function SolarScene({level,animate}:{level:number;animate:boolean}) {
  const skyId=useId();

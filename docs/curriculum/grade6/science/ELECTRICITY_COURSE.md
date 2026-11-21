@@ -53,7 +53,7 @@ Introduction＋6 Units。各Unitは読んでみよう（説明と操作を統合
 
 ## 実装・AI
 
-教材：`content/courses/science-grade6-electricity/v1/course.json`。
+教材：`content/courses/science-grade6/science-grade6-electricity/v1/course.json`。
 画面：`ElectricityCourse.tsx`、操作：`ElectricityLabs.tsx`、図：`ElectricityDiagrams.tsx`。
 公開範囲：`grade6 / science / electricity / v1`、Introduction（0）とUnit 1〜6。Unit 7以上を拒否し、会話は安定IDで単元・Unitを分離する。旧API番号帯は1900〜1906。
 共有JSONをAIにも渡すが、questionsと記述のexampleは除外。devicesのexampleは身近な道具の公開説明であり、解答例ではない。答案・操作値・メモは自動送信しない。履修・成績の保存は追加しない。

@@ -2,7 +2,7 @@
 import ContentParagraph, {ContentLabel} from '@/components/ContentText';
 
 import {useState} from 'react';
-import course from '../../../../content/courses/science-grade6-lever/v1/course.json';
+import course from '../../../../content/courses/science-grade6/science-grade6-lever/v1/course.json';
 const data=course.energyReference;
 
 export function EnergyConservationLaw(){return <div className="reading-takeaway lever-energy-law"><h3><ContentLabel>{data.conservationTitle}</ContentLabel></h3><ContentParagraph><strong><ContentLabel>{data.conservationEquation}</ContentLabel></strong></ContentParagraph><ContentParagraph>{data.conservationNote}</ContentParagraph><h4>理想的なてこでの仕事の関係</h4><ContentParagraph><strong>手がした仕事 ＝ 荷物にした仕事</strong></ContentParagraph><ContentParagraph><strong><ContentLabel>{data.workEquation}</ContentLabel></strong></ContentParagraph><ContentParagraph>{data.workCondition}</ContentParagraph></div>}

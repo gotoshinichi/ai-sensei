@@ -2,14 +2,14 @@
 import ContentParagraph, {ContentLabel} from '@/components/ContentText';
 
 import {useEffect,useState} from 'react';
-import plants from '../../../../content/courses/science-grade6-plants/v1/course.json';
-import body from '../../../../content/courses/science-grade6-body/v1/course.json';
-import ecosystem from '../../../../content/courses/science-grade6-ecosystem/v1/course.json';
-import earth from '../../../../content/courses/science-grade6-earth/v1/course.json';
-import moon from '../../../../content/courses/science-grade6-moon/v1/course.json';
+import plants from '../../../../content/courses/science-grade6/science-grade6-plants/v1/course.json';
+import body from '../../../../content/courses/science-grade6/science-grade6-body/v1/course.json';
+import ecosystem from '../../../../content/courses/science-grade6/science-grade6-ecosystem/v1/course.json';
+import earth from '../../../../content/courses/science-grade6/science-grade6-earth/v1/course.json';
+import moon from '../../../../content/courses/science-grade6/science-grade6-moon/v1/course.json';
 import EarthSpaceDeepDive from './EarthSpaceDeepDive';
 import EarthSpaceScene,{EarthGlyph,earthSpaceUnits} from './EarthSpaceIllustrations';
-import nature from '../../../../content/courses/science-grade6-nature/v1/course.json';
+import nature from '../../../../content/courses/science-grade6/science-grade6-nature/v1/course.json';
 import CourseNavigation from './CourseNavigation';
 import TeacherChat from './TeacherChat';
 import LifeScene,{LifeGlyph} from './LifeIllustrations';

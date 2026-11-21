@@ -1,7 +1,7 @@
 'use client';
 import ContentParagraph, {ContentLabel} from '@/components/ContentText';
 import {useState} from 'react';
-import course from '../../../../content/courses/science-grade6-electricity/v1/course.json';
+import course from '../../../../content/courses/science-grade6/science-grade6-electricity/v1/course.json';
 import CourseNavigation from './CourseNavigation';
 import ScienceFurtherReading from './ScienceFurtherReading';
 import TeacherChat from './TeacherChat';

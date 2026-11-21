@@ -9,7 +9,7 @@
 対象：小学校高学年向け「算数：データの見方と統計の基礎」  
 状態：UIプロトタイプを実装。下記は段階的に実現する設計仕様。
 
-実装状況（2026年10月17日）：Next.jsの画面、FastAPIの統計計算・Unit 1計算採点に加え、OpenAIを使ったAI先生を実装した。教材は`content/courses/math-statistics-upper-elementary/v1/course.json`を画面とAIで共有する。科目情報・現在地・直近6往復を踏まえ、ユーザー情報は未提供として扱う。詳細は[AI先生の設計](AI_TEACHER.md)、起動方法は[README](../../README.md)を参照。正式な記述採点・DBは未実装。合格・修了の確定ではなく「計算クリア」を表示する。
+実装状況（2026年10月17日）：Next.jsの画面、FastAPIの統計計算・Unit 1計算採点に加え、OpenAIを使ったAI先生を実装した。教材は`content/courses/math-grade6/math-statistics-upper-elementary/v1/course.json`を画面とAIで共有する。科目情報・現在地・直近6往復を踏まえ、ユーザー情報は未提供として扱う。詳細は[AI先生の設計](AI_TEACHER.md)、起動方法は[README](../../README.md)を参照。正式な記述採点・DBは未実装。合格・修了の確定ではなく「計算クリア」を表示する。
 
 2026年10月18日追記：Google認証・メール許可リスト・DBなしのRender限定公開用構成を実装した。現在の公開仕様と設定手順は[Render公開手順](../operations/RENDER_DEPLOY.md)を優先する。以下のローカル専用という記述は初期設計の記録。
 
@@ -254,9 +254,12 @@ ai-sensei/
 ├─ content/
 │  ├─ README.md
 │  ├─ courses/
-│  │  └─ math-statistics-upper-elementary/v1/
-│  │     ├─ intro/
-│  │     └─ unit-01/ ... unit-08/
+│  │  ├─ math-grade5/math-grade5/v1/courses.json
+│  │  ├─ math-grade6/
+│  │  │  ├─ math-grade6-circle/v1/course.json
+│  │  │  └─ math-statistics-upper-elementary/v1/
+│  │  ├─ science-grade5/       # 今後の教材配置先
+│  │  └─ science-grade6/science-grade6-<topic>/v1/course.json
 │  └─ server-only/
 │     ├─ assessments/math-statistics-upper-elementary/v1/
 │     └─ evaluation-fixtures/math-statistics-upper-elementary/v1/
@@ -333,6 +336,6 @@ Responses APIの`store=false`だけでZDRと同じになるわけではない。
 
 ### 分数教材v2への再構成（2026-10-21）
 
-分数はIntroduction＋6 Unitへ変更。統計は既存の8 Unitを維持する。分数の教材正本は `content/courses/math-grade6-fractions/v2/course.json`。メニューと前後移動は教材配列の長さを使う。AIも同じv2の構成・本文・現在の安定IDを参照し、旧版会話は流用しない（v1会話キー100台、v2会話キー300台）。入力のUnit番号はサーバー側で各教材の数に照らして検証する。
+分数はIntroduction＋6 Unitへ変更。統計は既存の8 Unitを維持する。分数の教材正本は `content/courses/math-grade6/math-grade6-fractions/v2/course.json`。メニューと前後移動は教材配列の長さを使う。AIも同じv2の構成・本文・現在の安定IDを参照し、旧版会話は流用しない（v1会話キー100台、v2会話キー300台）。入力のUnit番号はサーバー側で各教材の数に照らして検証する。
 
 Unit 1〜5は計算練習各10問。Unit 6は文章題6問で、式の演算と分数の数値を別々に判定する。未回答・入力不正を区別し、同値分数は正解。最終目標の正答は導入では表示しない。記述は自己振り返りのみ。既存の会話の分離・進捗DB未実装の方針を維持する。

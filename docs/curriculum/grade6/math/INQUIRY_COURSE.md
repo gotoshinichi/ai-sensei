@@ -18,7 +18,7 @@ Introductionでは、架空の学校のA組・B組各10人の昨日の放課後�
 
 ## データと解釈
 
-`content/courses/math-grade6-inquiry/v1/course.json` のdatasetを表とグラフの共通の元データとする。いずれも全員回答した設定の架空データで、実際の児童データは収集しない。
+`content/courses/math-grade6/math-grade6-inquiry/v1/course.json` のdatasetを表とグラフの共通の元データとする。いずれも全員回答した設定の架空データで、実際の児童データは収集しない。
 
 | 指標 | A組 | B組 |
 | --- | --- | --- |

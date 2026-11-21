@@ -60,7 +60,7 @@ with sync_playwright() as p:
     unit('polygons-circle',2);expect(page.locator('main:visible')).to_contain_text('3 ＜ 円周 ÷ 直径 ＜ 4')
 
     # Every added reference opens the named course/Unit directly.
-    courses=json.loads(Path('content/courses/math-grade5/v1/courses.json').read_text(encoding='utf-8'))
+    courses=json.loads(Path('content/courses/math-grade5/math-grade5/v1/courses.json').read_text(encoding='utf-8'))
     refs={r['href'] for c in courses for u in c['units'] for r in u['references']}
     expected={
         '/grade5#math/course/g5-integers/unit/3':'約数と公約数',

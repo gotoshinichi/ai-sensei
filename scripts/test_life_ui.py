@@ -22,7 +22,7 @@ with sync_playwright() as p:
     page.get_by_role('button',name='理科の単元を選ぶ',exact=False).click()
     topics=os.environ.get('SCIENCE_INQUIRY_TOPICS','plants,body,ecosystem,nature').split(',')
     for topic in topics:
-        course=json.loads(Path(f'content/courses/science-grade6-{topic}/v1/course.json').read_text(encoding='utf-8'))
+        course=json.loads(Path(f'content/courses/science-grade6/science-grade6-{topic}/v1/course.json').read_text(encoding='utf-8'))
         card=page.locator('.science-topic').filter(has_text=course['title'])
         expect(card).to_contain_text(f'{len(course["units"])} Units');card.click()
         expect(page.locator('.unit-card')).to_have_count(len(course['units']))

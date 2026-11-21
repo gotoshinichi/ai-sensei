@@ -8,6 +8,7 @@
 docs/
 ├─ common/                       # 学年・科目をまたぐ共通仕様
 │  ├─ LEARNING_POLICY.md          # 思考・探究・自分でわかる学習体験の全体方針
+│  ├─ CONTENT_STRUCTURE.md        # 教材JSONの学年・科目別配置
 │  ├─ CURRICULUM_FORMAT.md        # 教材の階層・Introduction・Unit・練習
 │  ├─ LESSON_UI_FORMAT.md         # 共通デザイン、図、ナビゲーション
 │  ├─ SITE_STRUCTURE.md           # URL・学年別SPA・フォルダ構成
@@ -26,6 +27,8 @@ docs/
 ```
 
 ## まず読む資料
+
+- [教材ファイルの共通配置ルール](common/CONTENT_STRUCTURE.md)：学年・科目 → 教材パッケージ → 版のフォルダ構成。
 
 - [教材JSONのMarkdown記法](common/CONTENT_MARKDOWN.md)：太字・リンク・箇条書きの書き方と共通表示。
 

@@ -7,7 +7,7 @@ import {useState} from 'react';
 import PizzaFractions from './PizzaFractions';
 import FractionDrill from './FractionDrill';
 import MathFraction, {Equation,FractionResult} from './MathFraction';
-import course from '../../../../content/courses/math-grade6-fractions/v1/course.json';
+import course from '../../../../content/courses/math-grade6/math-grade6-fractions/v1/course.json';
 
 const presets=[
  {label:'6の3分の1',values:[6,1,1,3]},

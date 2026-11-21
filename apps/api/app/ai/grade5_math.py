@@ -5,7 +5,7 @@ from app.core.config import ROOT
 
 @lru_cache(maxsize=1)
 def grade5_catalog():
-    courses = json.loads((ROOT / 'content/courses/math-grade5/v1/courses.json').read_text(encoding='utf-8'))
+    courses = json.loads((ROOT / 'content/courses/math-grade5/math-grade5/v1/courses.json').read_text(encoding='utf-8'))
     return {c['topic']: c for c in courses}
 
 GRADE5_TOPICS = frozenset(grade5_catalog()) | {'g5-curriculum'}

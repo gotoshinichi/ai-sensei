@@ -9,7 +9,7 @@ A「分数のかけ算・わり算」はIntroductionと6Unit（v2）を用意。
 
 ## 旧版の記録（v1。現在の構成は末尾のv2を参照）
 
-教材正本：`content/courses/math-grade6-fractions/v1/course.json`（版1.0.0）。各Unitに安定ID、目標、本文、式、注意点、操作例、確認問題、正答、説明を持つ。
+教材正本：`content/courses/math-grade6/math-grade6-fractions/v1/course.json`（版1.0.0）。各Unitに安定ID、目標、本文、式、注意点、操作例、確認問題、正答、説明を持つ。
 
 1. 分数と何倍：分数×整数
 2. 分数をかける意味：部分の量
@@ -59,7 +59,7 @@ Unit 1の冒頭には、1/3枚のピザを3切れ置くと1枚になる操作図
 
 ## 現在の分数教材：Introduction＋6 Unit（v2.0.0）
 
-正本：`content/courses/math-grade6-fractions/v2/course.json`。旧版v1は履歴として保持し、画面とAIはv2を参照する。
+正本：`content/courses/math-grade6/math-grade6-fractions/v2/course.json`。旧版v1は履歴として保持し、画面とAIはv2を参照する。
 
 1. 分数をかけるって、どういうこと？：ピザを集める・もとの量の一部分を取る。
 2. 図から見つける、かけ算のしくみ：面積図と分子・分母の積を結び付ける。

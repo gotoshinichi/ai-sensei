@@ -7,7 +7,7 @@ import {useState} from 'react';
 import MathFraction,{Equation,FractionResult} from './MathFraction';
 import FractionDrill from './FractionDrill';
 import {unitTwoDrill} from '@/lib/fractionDrill';
-import course from '../../../../content/courses/math-grade6-fractions/v1/course.json';
+import course from '../../../../content/courses/math-grade6/math-grade6-fractions/v1/course.json';
 
 function PizzaArea({values}:{values:number[]}){
  const [a,b,c,d]=values;

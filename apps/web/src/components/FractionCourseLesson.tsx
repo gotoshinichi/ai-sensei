@@ -5,7 +5,7 @@ import {scrollToPageTop} from '../lib/scrollToPageTop';
 import {useState} from 'react';
 import ChocolateSharing from './ChocolateSharing';
 import {EquivalentChocolate,DivisionReading,DivisionPractice} from './FractionDivisionMeaning';
-import course from '../../../../content/courses/math-grade6-fractions/v2/course.json';
+import course from '../../../../content/courses/math-grade6/math-grade6-fractions/v2/course.json';
 import MathFraction,{Equation,FractionResult} from './MathFraction';
 import {AreaModel,ChallengePicture,DivisionModel,FractionText,ChocolateModel,SharingModel,VisualBox} from './FractionVisuals';
 import FractionDrill from './FractionDrill';

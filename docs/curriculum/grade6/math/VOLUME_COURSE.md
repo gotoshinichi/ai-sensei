@@ -14,6 +14,6 @@ C 図形の4番目の単元。円の面積の後に学ぶ。Introductionは、�
 
 最終Unitの最後に「水を移した後の深さの求め方を説明する」記述問題を追加。半径5 cm、体積942 cm³、移した先の底面積150 cm²、深さ6.28 cm、あふれない理由をサーバー側の評価観点に持つ。本人が送信したときだけ既存のAI添削へ渡す。別の先生の会話・他の生徒の情報・過去答案は参照せず、成績として保存しない。topic=volume、会話領域1200。現在の操作値はAIに自動送信しない。
 
-教材：`content/courses/math-grade6-volume/v1/course.json`
+教材：`content/courses/math-grade6/math-grade6-volume/v1/course.json`
 図と操作：`apps/web/src/components/VolumeLesson.tsx`
 参照：[教材画面の共通フォーマット](../../../common/LESSON_UI_FORMAT.md)

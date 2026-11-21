@@ -1,5 +1,5 @@
 import ContentParagraph, {ContentLabel} from '@/components/ContentText';
-import course from '../../../../content/courses/science-grade6-combustion/v1/course.json';
+import course from '../../../../content/courses/science-grade6/science-grade6-combustion/v1/course.json';
 
 function JarState({after=false}:{after?:boolean}) {
  return <svg viewBox="0 0 340 300" role="img" aria-label={after?'消火後：酸素は減って残る。二酸化炭素と水が増え、ろうは減る。ちっ素はほぼ変わらない。':'燃焼前：酸素、ちっ素、少しの二酸化炭素、水蒸気がある。'}>

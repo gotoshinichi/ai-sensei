@@ -32,7 +32,7 @@ Introductionでは100個のケーキから失敗分を除き、20人に4個ず�
 
 ## AIと実装
 
-教材は `content/courses/math-grade6-wordproblems/v1/course.json`、例題表示と図は `apps/web/src/components/WordProblemsLesson.tsx`。既存のNumberCoursesへ登録し、topicは`wordproblems`。AI先生にはサーバーが選んだ教材と現在地を渡し、練習の問題・正解・記述課題は通常のチャット用教材から除外する。
+教材は `content/courses/math-grade6/math-grade6-wordproblems/v1/course.json`、例題表示と図は `apps/web/src/components/WordProblemsLesson.tsx`。既存のNumberCoursesへ登録し、topicは`wordproblems`。AI先生にはサーバーが選んだ教材と現在地を渡し、練習の問題・正解・記述課題は通常のチャット用教材から除外する。
 
 記述問題はUnit5のケーキ問題。送信操作で本人の提出文と教材の評価観点のみを既存のwriting-feedback APIへ渡す。正しい別解・同値の式も認める。チャット履歴や他の生徒の情報は渡さず、DBへ保存しない。APIキー未設定やmockモードでは架空の添削を表示しない。
 

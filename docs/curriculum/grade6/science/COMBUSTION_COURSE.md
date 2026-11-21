@@ -26,7 +26,7 @@
 
 ## 物の燃え方と空気（2026年10月31日）
 
-公開教材：`content/courses/science-grade6-combustion/v1/course.json`。
+公開教材：`content/courses/science-grade6/science-grade6-combustion/v1/course.json`。
 画面：`apps/web/src/components/CombustionCourse.tsx`。
 
 位置づけ：物質とエネルギーの入口として、予想→条件をそろえた比較→観察→考察を学ぶ。

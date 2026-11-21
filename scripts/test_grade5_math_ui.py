@@ -4,7 +4,7 @@ import os
 from pathlib import Path
 from playwright.sync_api import sync_playwright, expect
 BASE=os.environ.get('GRADE_TEST_URL','http://127.0.0.1:3102').rstrip('/')
-COURSES=json.loads(Path('content/courses/math-grade5/v1/courses.json').read_text(encoding='utf-8'))
+COURSES=json.loads(Path('content/courses/math-grade5/math-grade5/v1/courses.json').read_text(encoding='utf-8'))
 def set_lab_value(page,value):
     state=page.locator('[data-place-exponent]')
     multiply=page.locator('[data-multiply-control]')

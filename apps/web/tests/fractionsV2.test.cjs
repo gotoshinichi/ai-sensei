@@ -26,10 +26,10 @@ function load(filename){
 }
 const {courseDrills,wordQuestions,gradeWordStep}=load(path.join(root,'lib/fractionsV2.ts'));
 const {gradeDrill}=load(path.join(root,'lib/fractionDrill.ts'));
-const course=load(path.resolve(__dirname,'../../../content/courses/math-grade6-fractions/v2/course.json'));
+const course=load(path.resolve(__dirname,'../../../content/courses/math-grade6/math-grade6-fractions/v2/course.json'));
 
 test('scaling course contains thirty checked questions, all stages and a C geometry entry',()=>{
- const data=load(path.resolve(__dirname,'../../../content/courses/math-grade6-scaling/v1/course.json'));
+ const data=load(path.resolve(__dirname,'../../../content/courses/math-grade6/math-grade6-scaling/v1/course.json'));
  const {default:Lesson,ScalingIntro}=load(path.join(root,'components/ScalingLesson.tsx'));
  const Course=load(path.join(root,'components/NumberCourses.tsx')).default;
  const Menu=load(path.join(root,'features/grade6/MathCurriculum.tsx')).default;
@@ -150,7 +150,7 @@ test('balance operations preserve solutions and allow addition, subtraction, mul
 });
 
 test('equations course exposes six lessons, diagrams, choices and a hidden introduction solution',()=>{
- const data=load(path.resolve(__dirname,'../../../content/courses/math-grade6-equations/v1/course.json'));
+ const data=load(path.resolve(__dirname,'../../../content/courses/math-grade6/math-grade6-equations/v1/course.json'));
  const Lesson=load(path.join(root,'components/BalanceLesson.tsx')).default;
  const Course=load(path.join(root,'components/NumberCourses.tsx')).default;
  assert.equal(data.units.length,6);
@@ -226,7 +226,7 @@ test('new number courses expose four units and accept equivalent numeric answers
  for(const topic of ['mixed','expressions']){
   const html=renderToStaticMarkup(React.createElement(Course,{topic}));
   assert.ok(html.includes('Unit 4'));assert.ok(!html.includes('Unit 5'));
-  const data=load(path.resolve(__dirname,`../../../content/courses/math-grade6-${topic}/v1/course.json`));
+  const data=load(path.resolve(__dirname,`../../../content/courses/math-grade6/math-grade6-${topic}/v1/course.json`));
   assert.equal(data.units.length,4);
   for(const u of data.units){assert.equal(u.questions.length,6);for(const q of u.questions){if(q.options){assert.equal(q.options.length,4);assert.equal(new Set(q.options).size,4);assert.equal(q.options.filter(v=>v===q.answer).length,1);}else assert.notEqual(numericAnswer(q.answer),null);assert.ok(q.explanation.length>0);}}
  }
@@ -274,7 +274,7 @@ test('shipping example keeps y on the first line and units outside equations',()
   assert.ok(!html.includes('→'));
   for(const row of html.matchAll(/class="calculation-row">(.*?)<\/span><\/span>/g))assert.ok(!row[1].includes('円'));
  }
- const data=load(path.resolve(__dirname,'../../../content/courses/math-grade6-expressions/v1/course.json'));
+ const data=load(path.resolve(__dirname,'../../../content/courses/math-grade6/math-grade6-expressions/v1/course.json'));
  data.units[3].questions.forEach((q,i)=>{
   assert.equal(q.expressionOptions.length,4);assert.equal(new Set(q.expressionOptions).size,4);
   assert.equal(q.expressionOptions.filter(x=>x===q.expression).length,1);
@@ -286,7 +286,7 @@ test('shipping example keeps y on the first line and units outside equations',()
 test('proportion course renders its introduction, diagrams and thirty-three unique four-choice questions',()=>{
  const Course=load(path.join(root,'components/NumberCourses.tsx')).default;
  const Visuals=load(path.join(root,'components/ProportionVisuals.tsx')).default;
- const data=load(path.resolve(__dirname,'../../../content/courses/math-grade6-proportion/v1/course.json'));
+ const data=load(path.resolve(__dirname,'../../../content/courses/math-grade6/math-grade6-proportion/v1/course.json'));
  const html=renderToStaticMarkup(React.createElement(Course,{topic:'proportion'}));
  assert.ok(html.includes('Unit 5'));assert.ok(html.includes('集まる水は？'));assert.ok(!html.includes('1人分は4'));
  assert.equal(data.units.length,5);
@@ -305,7 +305,7 @@ test('proportion course renders its introduction, diagrams and thirty-three uniq
 test('ratio course precedes proportion and covers equivalent ratios, reference quantities and cross products',()=>{
  const Course=load(path.join(root,'components/NumberCourses.tsx')).default;
  const Visuals=load(path.join(root,'components/RatioVisuals.tsx')).default;
- const data=load(path.resolve(__dirname,'../../../content/courses/math-grade6-ratio/v1/course.json'));
+ const data=load(path.resolve(__dirname,'../../../content/courses/math-grade6/math-grade6-ratio/v1/course.json'));
  const intro=renderToStaticMarkup(React.createElement(Course,{topic:'ratio'}));
  assert.ok(intro.includes('Unit 6'));assert.ok(intro.includes('シロップ3つ分'));assert.ok(!intro.includes('360'));
  const expected=[['2：4','3対5','5：3','6','100：50','左と右が何の量を表すか'],['1：2','6：10','3：2','2：3','等しくない','シロップ6杯と水12杯'],['1/2','1/3','3/4','比の値がどちらも1/2だから','3/2','何をもとにする量とするか'],['25','20','50%','1：3','150','60'],['3','6','2','20','150','10を5でわるので15も5でわる'],['4と1','4','15 × 2 = 10 × x','360','240','3×9と4×6が違うので等しくない']];
@@ -335,7 +335,7 @@ test('unrolled ring centerlines retain circumference and end at triangle rows',(
 });
 
 test('estimation lessons distinguish approximate shapes, rounding and area bounds',()=>{
- const data=load(path.resolve(__dirname,'../../../content/courses/math-grade6-estimation/v1/course.json'));
+ const data=load(path.resolve(__dirname,'../../../content/courses/math-grade6/math-grade6-estimation/v1/course.json'));
  const {default:Lesson,roundTo,pondPoints}=load(path.join(root,'components/EstimationLesson.tsx'));
  const Course=load(path.join(root,'components/NumberCourses.tsx')).default;
  for(const [n,p,result] of [[248,10,250],[248,100,200],[345,10,350],[149,100,100],[150,100,200],[19.6,1,20],[29.7,1,30]])assert.equal(roundTo(n,p),result);
@@ -350,7 +350,7 @@ test('estimation lessons distinguish approximate shapes, rounding and area bound
 });
 
 test('volume lessons check base area, height, capacity and conserved water volume',()=>{
- const data=load(path.resolve(__dirname,'../../../content/courses/math-grade6-volume/v1/course.json'));
+ const data=load(path.resolve(__dirname,'../../../content/courses/math-grade6/math-grade6-volume/v1/course.json'));
  const {default:Lesson,PrismPicture,CylinderPicture,volumeValue}=load(path.join(root,'components/VolumeLesson.tsx'));
  const Course=load(path.join(root,'components/NumberCourses.tsx')).default;
  const expected=[['1辺1 cmの立方体1個分','6','24','40','2つの底面の間の垂直な距離','底面積 × 高さ'],['三角柱','6','30','36','(4 × 3 ÷ 2) × 5','2'],['円','4','12.56','37.68','141.3','4 × 4 × 3.14 × 2'],['1','1','1.5','2000','容器の内側の寸法','1'],['942','150','6.28','6','200 cm³あふれる','水の体積']];
@@ -365,7 +365,7 @@ test('volume lessons check base area, height, capacity and conserved water volum
 });
 
 test('circle curriculum has checked answers, diagrams and a final explanation task',()=>{
- const data=load(path.resolve(__dirname,'../../../content/courses/math-grade6-circle/v1/course.json'));
+ const data=load(path.resolve(__dirname,'../../../content/courses/math-grade6/math-grade6-circle/v1/course.json'));
  const {default:Lesson,circleArea,CirclePieces}=load(path.join(root,'components/CircleLesson.tsx'));
  const Course=load(path.join(root,'components/NumberCourses.tsx')).default;
  const expected=[['面積','8','6','cm²','どの向きでも等しい','1辺1 cmの正方形の広さ'],['4','半径','3より大きく4より小さい','せまくなる','3.14はπの近似値','10π cm'],['3.14','12.56','28.26','50.24','78.5','113.04','153.86','200.96','78.5','153.86','254.34','314'],['12.56','28.26','50.24','78.5','3 × 3 × 3.14','78.5 m²'],['4','9','1/4','9','円周は2倍、面積は4倍','1/4'],['5','50.24','28.26','56.52','15.7','大きい円の面積から花だんの面積を引く','57','13.76','56.52','18.24']];
@@ -397,7 +397,7 @@ test('symmetry transforms distinguish reflection from half-turns',()=>{
 });
 
 test('symmetry lessons render diagrams and thirty unambiguous questions',()=>{
- const data=load(path.resolve(__dirname,'../../../content/courses/math-grade6-symmetry/v1/course.json'));
+ const data=load(path.resolve(__dirname,'../../../content/courses/math-grade6/math-grade6-symmetry/v1/course.json'));
  const Lesson=load(path.join(root,'components/SymmetryLesson.tsx')).default;
  const Course=load(path.join(root,'components/NumberCourses.tsx')).default;
  const expected=[['線対称','対称の軸','4','2','重ならない','軸で折って重なるか調べる'],['右2マス','90','3','もとの点','同じ高さで、軸の反対側に同じ距離を取る','4'],['180','対称の中心','2本の対角線が交わる点','右下の頂点','中心のまわりに180°回す','ある'],['右2マス、下1マス','対称の中心','4','5','左3マス、下2マス','もとのO'],['線対称でも点対称でもある','2','点対称だが線対称ではない','点対称ではない','示した軸で折ると、対応する点と辺が重なる','結ぶ線が中心を通り、中心までの距離が等しい']];
@@ -413,14 +413,14 @@ test('symmetry lessons render diagrams and thirty unambiguous questions',()=>{
 test('final writing activities are available for scaling, proportion and symmetry',()=>{
  const Writing=load(path.join(root,'components/WritingPractice.tsx')).default;
  for(const topic of ['scaling','proportion','symmetry']){
-  const data=load(path.resolve(__dirname,`../../../content/courses/math-grade6-${topic}/v1/course.json`));
+  const data=load(path.resolve(__dirname,`../../../content/courses/math-grade6/math-grade6-${topic}/v1/course.json`));
   const tasks=data.units[4].writingTasks;assert.equal(tasks.length,1);assert.ok(tasks[0].rubric);
   const html=renderToStaticMarkup(React.createElement(Writing,{topic,unit:5,tasks}));assert.ok(html.includes('説明を送ってAI添削を見る'));assert.ok(html.includes('<textarea'));
  }
 });
 
 test('ratio writing prompts, illustrations and whole-share fractions are available',()=>{
- const data=load(path.resolve(__dirname,'../../../content/courses/math-grade6-ratio/v1/course.json'));
+ const data=load(path.resolve(__dirname,'../../../content/courses/math-grade6/math-grade6-ratio/v1/course.json'));
  const Writing=load(path.join(root,'components/WritingPractice.tsx')).default;
  const {default:Pictures,WholeRatioPicture}=load(path.join(root,'components/RatioReadingPictures.tsx'));
  const Visuals=load(path.join(root,'components/RatioVisuals.tsx')).default;
@@ -434,7 +434,7 @@ test('ratio writing prompts, illustrations and whole-share fractions are availab
  const whole=renderToStaticMarkup(React.createElement(WholeRatioPicture));assert.ok(whole.includes('6分の4'));assert.ok(whole.includes('水400 mL'));assert.ok(whole.includes('シロップ200 mL'));
 });
 test('statistical inquiry keeps bins, medians and conclusions consistent',()=>{
- const data=load(path.resolve(__dirname,'../../../content/courses/math-grade6-inquiry/v1/course.json'));
+ const data=load(path.resolve(__dirname,'../../../content/courses/math-grade6/math-grade6-inquiry/v1/course.json'));
  const {default:Lesson,summarizeReading}=load(path.join(root,'components/InquiryLesson.tsx'));
  assert.deepEqual(summarizeReading(data.dataset.A),{sum:150,mean:15,median:15,bins:[2,4,3,1,0,0,0]});
  assert.deepEqual(summarizeReading(data.dataset.B),{sum:150,mean:15,median:10,bins:[4,3,2,0,0,0,1]});
@@ -458,7 +458,7 @@ test('statistical inquiry keeps bins, medians and conclusions consistent',()=>{
  assert.ok(writing.includes('<textarea'));assert.ok(writing.includes('説明を送ってAI添削を見る'));
 });
 test('probability counts ordered and unordered outcomes and checks every answer',()=>{
- const data=load(path.resolve(__dirname,'../../../content/courses/math-grade6-probability/v1/course.json'));
+ const data=load(path.resolve(__dirname,'../../../content/courses/math-grade6/math-grade6-probability/v1/course.json'));
  const {default:Lesson,arrangements,pairs,matchingCards}=load(path.join(root,'components/ProbabilityLesson.tsx'));
  assert.deepEqual(arrangements(['A','B','C'],3).map(p=>p.join('')),['ABC','ACB','BAC','BCA','CAB','CBA']);
  assert.deepEqual(pairs(['A','B','C','D']).map(p=>p.join('')),['AB','AC','AD','BC','BD','CD']);
@@ -573,7 +573,7 @@ test('fraction division diagrams preserve the dividend and distinguish partial g
 });
 
 test('word problems provide fifty checked equations, worked steps and geometry diagrams',()=>{
- const data=load(path.resolve(__dirname,'../../../content/courses/math-grade6-wordproblems/v1/course.json'));
+ const data=load(path.resolve(__dirname,'../../../content/courses/math-grade6/math-grade6-wordproblems/v1/course.json'));
  const {default:Lesson,WordProblemsIntro,wordProblemValue}=load(path.join(root,'components/WordProblemsLesson.tsx'));
  const expected=[[23,32,18,15,18,25,30,50,42,50],[5,7,6,8,7,24,40,36,35,54],[20,10,8,10,6,12,15,10,18,12],[10,18,25,20,35,7,9,12,8,10],[5,4,6,3,20,6,6,10,24,10]];
  const value=(s,x)=>{const expression=s.replaceAll('x',String(x)).replaceAll('−','-').replaceAll('×','*').replaceAll('÷','/');assert.match(expression,/^[\d\s.+*/()\-]+$/);return Function(`return (${expression})`)();};
@@ -614,7 +614,7 @@ test('word problems skip the lab but keep assessment stage 2 for the teacher',()
  const {lessonStages}=load(path.join(root,'components/NumberCourses.tsx'));
  assert.deepEqual(lessonStages('wordproblems'),[{id:0,label:'読んでみよう'},{id:2,label:'練習問題'}]);
  assert.equal(lessonStages('equations').length,3);
- const data=load(path.resolve(__dirname,'../../../content/courses/math-grade6-wordproblems/v1/course.json'));
+ const data=load(path.resolve(__dirname,'../../../content/courses/math-grade6/math-grade6-wordproblems/v1/course.json'));
  const first=data.units[0].examples[0];
  assert.equal(first.story,'ある数に12をたすと35です。ある数はなんでしょう？');
  assert.deepEqual(first.translations.map(r=>r.expression),['x','x + 12','x + 12 = 35']);
@@ -622,7 +622,7 @@ test('word problems skip the lab but keep assessment stage 2 for the teacher',()
 });
 
 test('word problems express division as multiplication by a stacked reciprocal',()=>{
- const data=load(path.resolve(__dirname,'../../../content/courses/math-grade6-wordproblems/v1/course.json'));
+ const data=load(path.resolve(__dirname,'../../../content/courses/math-grade6/math-grade6-wordproblems/v1/course.json'));
  const Lesson=load(path.join(root,'components/WordProblemsLesson.tsx')).default;
  assert.ok(!JSON.stringify(data).includes('÷'));
  assert.equal(data.units[1].questions[5].expression,'x × 1/6 = 4');

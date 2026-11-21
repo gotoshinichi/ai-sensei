@@ -1,6 +1,6 @@
 import ContentParagraph, {ContentLabel} from '@/components/ContentText';
 import type {ReactNode} from 'react';
-import course from '../../../../content/courses/science-grade6-solutions/v1/course.json';
+import course from '../../../../content/courses/science-grade6/science-grade6-solutions/v1/course.json';
 
 export function DissolvedDiagram() {
  return <figure className="combustion-visual solutions-dissolved"><figcaption>水よう液の中では、溶けた物が全体に広がっている</figcaption>

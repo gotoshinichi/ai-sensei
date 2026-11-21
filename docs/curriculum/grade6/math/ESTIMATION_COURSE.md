@@ -14,6 +14,6 @@ Introductionと5 Unit、各Unit4択6問（計30問）。図・式・正誤・理
 
 topic=estimation、会話領域1300。サーバー側で課題を選び、他の単元・生徒・先生の会話を参照しない。添削は明示的な提出のみ。DB・進捗マークは追加しない。
 
-教材：`content/courses/math-grade6-estimation/v1/course.json`
+教材：`content/courses/math-grade6/math-grade6-estimation/v1/course.json`
 図と操作：`apps/web/src/components/EstimationLesson.tsx`
 参照：[教材画面の共通フォーマット](../../../common/LESSON_UI_FORMAT.md)

@@ -67,7 +67,7 @@ npm run buildはWebの型チェックと本番ビルドです。DBは未実装�
 
 - [全体計画](PROJECT_PLAN.md)
 - [システム設計](docs/common/SYSTEM_DESIGN.md)
-- apps/web/：画面とAPI中継。公開教材はcontent/courses/math-statistics-upper-elementary/v1/course.jsonをAIと共有。
+- apps/web/：画面とAPI中継。公開教材はcontent/courses/math-grade6/math-statistics-upper-elementary/v1/course.jsonをAIと共有。
 - apps/api/：Python APIと計算テスト。
 - content/：後続段階で教材ファイルを分離するための配置先。
 - scripts/dev.mjs：WebとAPIを同時起動。

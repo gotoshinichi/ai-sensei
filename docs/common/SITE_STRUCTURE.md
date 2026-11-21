@@ -31,6 +31,8 @@
 
 ## フォルダ構成
 
+教材ファイルは `content/courses/` の下を `math-grade5/`・`math-grade6/`・`science-grade5/`・`science-grade6/` に分け、その下へ既存の教材パッケージと版を配置する。詳細は[教材ファイルの共通配置ルール](CONTENT_STRUCTURE.md)を参照。
+
 ```text
 apps/web/src/
 ├─ app/
@@ -59,7 +61,7 @@ apps/web/src/
 
 ルートファイルはページの入口に限定し、学年固有の画面制御と科目メニューを `features/gradeN/` に置く。既存の教材部品は `components/` に残して参照する。このフォルダにある教材がすべて学年共通という意味ではなく、現行の教材は6年生用である。5年生の教材を追加する際は `features/grade5/` に実装し、両学年に共通する部品だけを `components/` で共有する。
 
-教材JSONの正本は引き続き `content/courses/` と `content/workbooks/grade6-math-science/` に置く。APIも同じJSONを参照するため、今回の画面分離では教材ID・JSON・APIパスを変更しない。5年生の算数は `content/courses/math-grade5/v1/courses.json` を画面とAPIで共有する。小5算数のAI先生はgrade5/mathとして独立した範囲で提供する。
+教材JSONの正本は引き続き `content/courses/` と `content/workbooks/grade6-math-science/` に置く。APIも同じJSONを参照するため、今回の画面分離では教材ID・JSON・APIパスを変更しない。5年生の算数は `content/courses/math-grade5/math-grade5/v1/courses.json` を画面とAPIで共有する。小5算数のAI先生はgrade5/mathとして独立した範囲で提供する。
 
 ## 認証と状態
 

@@ -45,7 +45,7 @@
 
 | ファイル | 役割 |
 | --- | --- |
-| `content/courses/math-grade5/v1/courses.json` | 21単元の公開教材。`topic`、版、学年、領域、内容番号、Introduction、Unit、練習と分野まとめ |
+| `content/courses/math-grade5/math-grade5/v1/courses.json` | 21単元の公開教材。`topic`、版、学年、領域、内容番号、Introduction、Unit、練習と分野まとめ |
 | `content/server-only/assessments/math-grade5/v1/writing.json` | topic／安定したUnit ID／課題IDで引く記述評価観点。ブラウザーへインポートしない |
 | `apps/web/src/features/grade5/MathCurriculum.tsx` | 学習メニューと単元・まとめのハッシュ分岐 |
 | `MathCourse.tsx`、`MathQuiz.tsx` | 共通のCourseNavigation・AnswerChoices・WritingPracticeを使う学習画面 |

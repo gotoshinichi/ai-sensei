@@ -31,7 +31,7 @@
 
 OpenAI Responses APIをPythonサーバーから呼び出す。既存のルート`.env`の`OPENAI_API_KEY`をサーバーだけで読み込み、未指定のモデルは`gpt-4.1-mini`とする。これは成人の開発者が応答品質を試すための初期モデルであり、児童向け公開時のモデル選定は改めて評価する。`OPENAI_MODEL_CHAT`で変更できる。
 
-指導方針は`apps/api/app/ai/prompts/teacher-v3.md`に置く。画面とAIの共通教材は`content/courses/math-statistics-upper-elementary/v1/course.json`。教材の目的・範囲・全Unitの流れを修正すると、両方に反映できる。Python側は教材をキャッシュするため、変更後はサーバーを再起動する。
+指導方針は`apps/api/app/ai/prompts/teacher-v3.md`に置く。画面とAIの共通教材は`content/courses/math-grade6/math-statistics-upper-elementary/v1/course.json`。教材の目的・範囲・全Unitの流れを修正すると、両方に反映できる。Python側は教材をキャッシュするため、変更後はサーバーを再起動する。
 
 ## 毎回AIに渡す情報
 

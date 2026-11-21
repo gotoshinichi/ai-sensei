@@ -30,7 +30,7 @@
 
 ## 実装・AI
 
-正本は `content/courses/science-grade6-{earth,moon}/v1/course.json`。既存Bの `LifeCourse.tsx` の共通画面を再利用し、CのSVGは `EarthSpaceIllustrations.tsx`、`MoonExperiments.tsx`、`EarthSpaceDeepDive.tsx` に分ける。時間経過を扱う図は選択ボタンから直接再生し、停止・スライダー・リセットを提供。strata・fossils・moon-evidenceは静止図の選択で、進行操作を置かない。再生中の選び直しは新条件の先頭へ戻る。減らす設定では最終図を表示。画面を離れたらタイマー・答案・操作を破棄する。
+正本は `content/courses/science-grade6/science-grade6-{earth,moon}/v1/course.json`。既存Bの `LifeCourse.tsx` の共通画面を再利用し、CのSVGは `EarthSpaceIllustrations.tsx`、`MoonExperiments.tsx`、`EarthSpaceDeepDive.tsx` に分ける。時間経過を扱う図は選択ボタンから直接再生し、停止・スライダー・リセットを提供。strata・fossils・moon-evidenceは静止図の選択で、進行操作を置かない。再生中の選び直しは新条件の先頭へ戻る。減らす設定では最終図を表示。画面を離れたらタイマー・答案・操作を破棄する。
 
 AIはgrade6/science/earthのUnit 0〜4、moonのUnit 0〜3のみ許可。旧番号の領域はearth=2400台、moon=2500台。月の新Unit3は旧Unit4の2504を維持し、削除したmoon-modelの会話を引き継がない。公開本文と同じJSONを参照し、questions・答案・操作値を送らない。履修・成績の保存を追加しない。
 

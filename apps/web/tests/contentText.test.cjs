@@ -52,7 +52,7 @@ test('card labels avoid nested links and block lists', () => {
 });
 
 test('grade 5 unit prose and science references use the shared block renderer', () => {
-  const course = structuredClone(require('../../../content/courses/math-grade5/v1/courses.json')[0]);
+  const course = structuredClone(require('../../../content/courses/math-grade5/math-grade5/v1/courses.json')[0]);
   course.units[0].text = '**手がかり**\n\n- 1/2を比べる\n- [算数へ](/grade5#math)';
   const MathCourse = require('../src/features/grade5/MathCourse.tsx').default;
   const html = renderToStaticMarkup(React.createElement(MathCourse, {course, initialUnit: 1}));

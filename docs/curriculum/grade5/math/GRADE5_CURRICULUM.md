@@ -65,7 +65,7 @@ Aは8単元、Bは6単元、Cは4単元、Dは3単元。各分野末のサイト
 
 - 各Unit：読む（説明・例題・静止図）→さわる（条件変更）→練習（選択問題・記述）。
 - 63 Units、Unit内の選択問題189問、分野別まとめ問題63問、記述課題63題。最終Unitの記述はIntroductionの問いに戻る。
-- 正本は `content/courses/math-grade5/v1/courses.json`。画面とAI先生が同じ公開教材を参照し、記述評価観点はサーバー専用ファイルへ分離する。
+- 正本は `content/courses/math-grade5/math-grade5/v1/courses.json`。画面とAI先生が同じ公開教材を参照し、記述評価観点はサーバー専用ファイルへ分離する。
 - 単元へは `/grade5#math/course/<topic>`、分野別まとめへは `/grade5#math/review/A`〜`D`。Unit・段階はReactの状態で切り替える。
 - 小6の共通UI部品を使用し、ナビゲーションに学年指定を追加した。小6の領域分類や既存教材本文は変更していない。
 - 実装・教材追加・検証の詳細は[教材仕様](LESSON_FORMAT.md)、[教材検証記録](VERIFICATION.md)を参照。

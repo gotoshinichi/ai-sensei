@@ -16,7 +16,7 @@ C 図形の2番目の単元。Introductionでは公園のマーク候補（正�
 
 Unit 3・Unit 5は、読む／操作の両方で、もとの図ABCDを上、操作後の図A′B′C′D′を下に分ける。両図は同じ座標・縮尺で表示し、操作後の図には全頂点のプライム記号を付ける。三角形はABCとA′B′C′。操作前はもとの図だけを表示し、ボタン操作で下に結果を表示する。
 
-教材：`content/courses/math-grade6-symmetry/v1/course.json`
+教材：`content/courses/math-grade6/math-grade6-symmetry/v1/course.json`
 図：`SymmetryLesson.tsx`、座標変換：`lib/symmetry.ts`
 AI先生：topic=symmetry、会話領域1000。他単元の会話IDを受け付けない。添削は教材・課題・提出文だけを使用し、チャット履歴を渡さない。DB保存・進捗マークは未実装。
 

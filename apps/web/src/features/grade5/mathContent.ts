@@ -1,4 +1,4 @@
-import raw from '../../../../../content/courses/math-grade5/v1/courses.json';
+import raw from '../../../../../content/courses/math-grade5/math-grade5/v1/courses.json';
 export type Grade5Course = typeof raw[number];
 export type Grade5Unit = Grade5Course['units'][number];
 export type Grade5Lab = Grade5Unit['lab'];

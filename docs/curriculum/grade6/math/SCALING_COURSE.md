@@ -14,7 +14,7 @@ C 図形の最初の単元。比・比例を学んだ後に進む。Introduction
 三角形は共通の目盛りで比較し、方眼1マスを1 cmとする。画面上の物理的な長さを定規で測らない旨を記載する。面積の倍率と長さの倍率は混同させない。
 単元の最後の問題は横8 cm・縦6 cmの公園と実際15 mの小道。実際の横40 m・縦30 m、小道は図で3 cmとなり、逆の計算で確かめる。
 
-教材：`content/courses/math-grade6-scaling/v1/course.json`
+教材：`content/courses/math-grade6/math-grade6-scaling/v1/course.json`
 画面：`ScalingLesson.tsx`、単元への接続：`NumberCourses.tsx`、`MathCurriculum.tsx`
 AI先生：topic=scaling、会話領域900。サーバーの教材からUnit範囲と現在地を検証し、他の単元の会話IDを受け付けない。答案や操作値は自動送信しない。
 DB保存・進捗マークはまだ追加しない。

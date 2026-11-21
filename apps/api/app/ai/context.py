@@ -9,7 +9,7 @@ PROMPT_VERSION = 'teacher-v3'
 
 @lru_cache(maxsize=1)
 def course_context():
-    path = ROOT / 'content/courses/math-statistics-upper-elementary/v1/course.json'
+    path = ROOT / 'content/courses/math-grade6/math-statistics-upper-elementary/v1/course.json'
     return json.loads(path.read_text(encoding='utf-8'))
 
 def learner_context():
@@ -71,14 +71,14 @@ def build_instructions(unit: int, stage: str, values: list[float] | None, levele
 
 @lru_cache(maxsize=1)
 def fraction_course_context():
-    return json.loads((ROOT / 'content/courses/math-grade6-fractions/v2/course.json').read_text(encoding='utf-8'))
+    return json.loads((ROOT / 'content/courses/math-grade6/math-grade6-fractions/v2/course.json').read_text(encoding='utf-8'))
 
 
 @lru_cache(maxsize=13)
 def number_course_context(topic):
     if topic not in ('mixed', 'expressions', 'proportion', 'ratio', 'equations', 'scaling', 'symmetry', 'circle', 'volume', 'estimation', 'inquiry', 'probability', 'wordproblems'):
         raise ValueError('Unknown topic')
-    return json.loads((ROOT / f'content/courses/math-grade6-{topic}/v1/course.json').read_text(encoding='utf-8'))
+    return json.loads((ROOT / f'content/courses/math-grade6/math-grade6-{topic}/v1/course.json').read_text(encoding='utf-8'))
 
 
 def build_math_instructions(topic: str, unit: int, stage: str):
@@ -101,7 +101,7 @@ def build_math_instructions(topic: str, unit: int, stage: str):
 def science_course_context(topic='combustion'):
     if topic not in ('combustion', 'solutions', 'lever', 'electricity', 'plants', 'body', 'ecosystem', 'nature', 'earth', 'moon'):
         raise ValueError('Unknown science topic')
-    return json.loads((ROOT / f'content/courses/science-grade6-{topic}/v1/course.json').read_text(encoding='utf-8'))
+    return json.loads((ROOT / f'content/courses/science-grade6/science-grade6-{topic}/v1/course.json').read_text(encoding='utf-8'))
 
 
 def build_science_instructions(unit: int, stage: str, topic: str = 'combustion'):

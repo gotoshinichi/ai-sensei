@@ -2,7 +2,7 @@
 import ContentParagraph, {ContentLabel} from '@/components/ContentText';
 
 import {useState} from 'react';
-import course from '../../../../content/courses/science-grade6-lever/v1/course.json';
+import course from '../../../../content/courses/science-grade6/science-grade6-lever/v1/course.json';
 import ScissorsDiagram from './ScissorsDiagram';
 import LeverEnergyReference from './LeverEnergyReference';
 const data=course.mechanismReferences;

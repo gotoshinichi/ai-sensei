@@ -24,7 +24,7 @@ Introduction＋5ユニット。各Unitは説明、操作、4択6問（Unit 2の�
 
 ## 実装
 
-教材：content/courses/math-grade6-proportion/v1/course.json
+教材：content/courses/math-grade6/math-grade6-proportion/v1/course.json
 画面：NumberCourses.tsx、ProportionVisuals.tsx、ProportionSlope.tsx、ConstantAreaRectangle.tsx
 AI：topic=proportion、会話領域600。Unit範囲は教材数から検証する。教材本文を共有するが、練習問題の正解一覧・答案・操作値はAIに送らない。
 永続化・履修完了マークは追加していない。

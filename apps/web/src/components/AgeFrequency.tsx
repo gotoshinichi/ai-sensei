@@ -3,7 +3,7 @@ import ContentParagraph, {ContentLabel} from '@/components/ContentText';
 
 import {useId, useState} from 'react';
 import JapanPopulation from './JapanPopulation';
-import course from '../../../../content/courses/math-statistics-upper-elementary/v1/course.json';
+import course from '../../../../content/courses/math-grade6/math-statistics-upper-elementary/v1/course.json';
 
 const dataset=course.datasets.town_ages;
 const starts=dataset.boundaries.slice(0,-1);

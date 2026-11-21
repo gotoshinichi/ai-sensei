@@ -53,7 +53,7 @@
 
 ## 実装・AI
 
-教材は `content/courses/science-grade6-solutions/v1/course.json`、画面は `apps/web/src/components/SolutionsCourse.tsx`。画面とAIで本文・参考欄・観察資料を共有する。
+教材は `content/courses/science-grade6/science-grade6-solutions/v1/course.json`、画面は `apps/web/src/components/SolutionsCourse.tsx`。画面とAIで本文・参考欄・観察資料を共有する。
 
 公開スコープは `grade6 / science / solutions / v1`、Introduction＋6 Units。燃焼と同じ科目担当の中で、単元・Unitごとの会話を分離する。旧燃焼の既定引数とスコープは維持し、未公開の理科単元は拒否する。
 

@@ -19,7 +19,7 @@ Introductionと6つのUnitを用意し、縦メニュー・読む／操作／4�
 20操作を上限とし、安全な整数範囲を超えた場合はエラーを表示して直前の式を保持する。
 負数も計算できるが、図は式のつり合いを示すもので、負の重さの物体を示すものではないことを明記する。
 
-教材：`content/courses/math-grade6-equations/v1/course.json`
+教材：`content/courses/math-grade6/math-grade6-equations/v1/course.json`
 画面：`BalanceLesson.tsx`、計算：`lib/balance.ts`
 AI先生：topic=equations、会話領域800。現在地はサーバーの教材で照合する。操作値・答案は自動送信しない。
 履修DB・進捗マーク・永続保存は追加しない。

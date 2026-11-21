@@ -16,7 +16,7 @@ Introduction＋7ユニットに分け、各Unitは読む・操作・4択と説�
 例は同じ大きさのカップによるシロップと水。混ぜる前の量の合計を扱う。図の1マスの幅を固定し、1組と複数組の量の違いも示す。
 操作は正の量に限定し、0での除算は行わない。百分率が100%を超える場合や分数になる場合も、もとにする量を明記する。
 
-教材：content/courses/math-grade6-ratio/v1/course.json
+教材：content/courses/math-grade6/math-grade6-ratio/v1/course.json
 画面：NumberCourses.tsx、RatioVisuals.tsx
 AI：topic=ratio、会話領域700。他の単元の会話領域と分離し、教材からUnitの上限を検証する。チャットへ練習問題の正解一覧・答案・操作値は送信しない。説明問題は本人が送信ボタンを押したときだけ、専用の添削APIへ送る。DB保存・履修マークは追加していない。
 

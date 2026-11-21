@@ -7,7 +7,7 @@ import CourseNavigation from './CourseNavigation';
 import FractionCourseLesson from './FractionCourseLesson';
 import MathFraction from './MathFraction';
 import {ChallengePicture,FractionText} from './FractionVisuals';
-import course from '../../../../content/courses/math-grade6-fractions/v2/course.json';
+import course from '../../../../content/courses/math-grade6/math-grade6-fractions/v2/course.json';
 
 export default function Fractions({initialUnit=0}:{initialUnit?:number}){
  const [unit,setUnitRaw]=useState(initialUnit>=1&&initialUnit<=course.units.length?initialUnit-1:-1),[stage,setStage]=useState(0),[chat,setChat]=useState(false);

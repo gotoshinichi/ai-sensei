@@ -4,7 +4,7 @@ import os
 from pathlib import Path
 from playwright.sync_api import sync_playwright, expect
 
-course=json.loads(Path('content/courses/science-grade6-solutions/v1/course.json').read_text(encoding='utf-8'))
+course=json.loads(Path('content/courses/science-grade6/science-grade6-solutions/v1/course.json').read_text(encoding='utf-8'))
 with sync_playwright() as p:
     browser=p.chromium.launch(headless=True)
     page=browser.new_page(viewport={'width':1280,'height':900})

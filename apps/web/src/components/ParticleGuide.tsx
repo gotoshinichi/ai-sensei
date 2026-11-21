@@ -1,7 +1,7 @@
 'use client';
 import ContentParagraph, {ContentLabel} from '@/components/ContentText';
 import {useState} from 'react';
-import course from '../../../../content/courses/science-grade6-solutions/v1/course.json';
+import course from '../../../../content/courses/science-grade6/science-grade6-solutions/v1/course.json';
 function WaterMolecule({x,y,scale=1}:{x:number;y:number;scale?:number}) {
  return <g transform={`translate(${x} ${y}) scale(${scale})`}><path d="M-28 22 L0 0 L28 22" stroke="#7896a5" strokeWidth="9"/><circle cx="0" cy="0" r="23" fill="#c97662"/><text x="0" y="7" textAnchor="middle" fill="white" fontSize="20">O</text>{[-28,28].map(h=><g key={h}><circle cx={h} cy="22" r="15" fill="#6aa6bd"/><text x={h} y="28" textAnchor="middle" fill="white" fontSize="16">H</text></g>)}</g>;
 }

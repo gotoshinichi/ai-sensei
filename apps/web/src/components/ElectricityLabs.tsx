@@ -1,7 +1,7 @@
 'use client';
 import ContentParagraph from '@/components/ContentText';
 import {useEffect,useRef,useState} from 'react';
-import course from '../../../../content/courses/science-grade6-electricity/v1/course.json';
+import course from '../../../../content/courses/science-grade6/science-grade6-electricity/v1/course.json';
 import {ElectricDevice,EnergyMeter,GeneratorPicture,EnergyFlow,StreetScene} from './ElectricityDiagrams';
 
 function GenerationLab() {

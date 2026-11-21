@@ -1,7 +1,7 @@
 'use client';
 import ContentParagraph, {ContentLabel} from '@/components/ContentText';
 
-import course from '../../../../content/courses/math-grade6-wordproblems/v1/course.json';
+import course from '../../../../content/courses/math-grade6/math-grade6-wordproblems/v1/course.json';
 import CalculationSteps from './CalculationSteps';
 import {FractionText,VisualBox} from './FractionVisuals';
 

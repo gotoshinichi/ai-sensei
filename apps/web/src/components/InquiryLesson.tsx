@@ -1,7 +1,7 @@
 'use client';
 import ContentParagraph from '@/components/ContentText';
 import {useState} from 'react';
-import course from '../../../../content/courses/math-grade6-inquiry/v1/course.json';
+import course from '../../../../content/courses/math-grade6/math-grade6-inquiry/v1/course.json';
 import CalculationSteps from './CalculationSteps';
 
 export const readingData=course.dataset;

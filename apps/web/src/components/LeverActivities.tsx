@@ -1,7 +1,7 @@
 'use client';
 import ContentParagraph from '@/components/ContentText';
 import {useState} from 'react';
-import course from '../../../../content/courses/science-grade6-lever/v1/course.json';
+import course from '../../../../content/courses/science-grade6/science-grade6-lever/v1/course.json';
 import {BalanceSketch} from './LeverQuestionFigure';
 const points=[{name:'支点',text:'棒を支え、棒が回る中心になる場所です。',x:220,y:150},{name:'力点',text:'手などで力を加える場所です。図では右側を下へ押します。',x:370,y:145},{name:'作用点',text:'棒が荷物に力をはたらかせる場所です。図では左の荷物を持ち上げます。',x:110,y:145}];
 export function LeverPoints({interactive=false}:{interactive?:boolean}) {

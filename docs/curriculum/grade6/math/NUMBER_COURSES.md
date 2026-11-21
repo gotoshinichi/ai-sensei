@@ -6,7 +6,7 @@
 各Unitは説明、操作図、6問の練習問題。全48問に計算の説明を用意した。
 最終Unitでは導入の文章題を回収する。分数は上下に組んで表示し、解答は4択で選ぶ。各問の正解・計算過程を表示する。
 
-教材はcontent/courses/math-grade6-mixed/v1とmath-grade6-expressions/v1のJSON。
+教材はcontent/courses/math-grade6/math-grade6-mixed/v1とmath-grade6-expressions/v1のJSON。
 共通画面はNumberCourses.tsx。画面を追加・修正するときは[教材画面の共通フォーマット](../../../common/LESSON_UI_FORMAT.md)を参照する。縦メニュー・トップへの戻り・AI先生を既存画面に合わせる。
 AIへは科目全体と現在Unitを渡し、練習問題・答案・操作値は渡さない。サーバー側でtopicを限定し、Unit数を検証する。
 会話領域はmixed=400、expressions=500で既存単元から分離する。生徒間・担当間の会話共有は追加しない。

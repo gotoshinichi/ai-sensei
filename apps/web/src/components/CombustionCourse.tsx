@@ -3,7 +3,7 @@ import ContentParagraph, {ContentLabel} from '@/components/ContentText';
 
 
 import {useEffect, useState} from 'react';
-import course from '../../../../content/courses/science-grade6-combustion/v1/course.json';
+import course from '../../../../content/courses/science-grade6/science-grade6-combustion/v1/course.json';
 import {ClosedJarReference,CarbonMonoxideReference,AirflowReference} from './CombustionReferences';
 import CourseNavigation from './CourseNavigation';
 import ScienceFurtherReading from './ScienceFurtherReading';

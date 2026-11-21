@@ -33,7 +33,7 @@
 
 ## 実装・教材の正本
 
-`content/courses/science-grade6-{plants,body,ecosystem,nature}/v1/course.json` を画面とAIが共有。本文、操作の条件と結果、発展説明、図のラベル、注意、出典、問題を保持する。
+`content/courses/science-grade6/science-grade6-{plants,body,ecosystem,nature}/v1/course.json` を画面とAIが共有。本文、操作の条件と結果、発展説明、図のラベル、注意、出典、問題を保持する。
 
 画面は `LifeCourse.tsx`、SVGは `LifeIllustrations.tsx`。単元一覧・カード・前後ボタン・より深く学ぼうへの遷移は既存共有CSSとCourseNavigationを使う。操作・答案・記述は画面内の一時状態のみ。Unitや段階を離れるとアニメーションを停止し、答案を破棄する。画面を開いただけでは自動再生せず、選択または開始ボタンで再生する。外部画像の読み込みは行わない。図は色以外の文・ラベルでも説明する。
 

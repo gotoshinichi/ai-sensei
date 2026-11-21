@@ -123,7 +123,7 @@ class AudioTests(unittest.TestCase):
                 self.assertEqual(response.status_code,401)
 
     def test_chat_reset_during_generation_does_not_commit(self):
-        def generate(*args):
+        def generate(*args, **kwargs):
             self.store.reset(self.owner)
             return '遅れた回答'
         with patch.object(teacher,'generate',side_effect=generate), patch.object(teacher,'settings',SimpleNamespace(mode='openai',api_key='fake',model='fake')):

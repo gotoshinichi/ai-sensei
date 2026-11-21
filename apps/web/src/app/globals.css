@@ -681,3 +681,27 @@
 .content-markdown a{color:#236784;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
 .content-markdown a:focus-visible{outline:3px solid #39799c;outline-offset:3px}
 .message>.content-markdown,.message>p{margin:0}
+/* Bounded, responsive diagrams in the teacher's answer. */
+.chat-illustration { margin: 12px 0; padding: 12px; border: 1px solid #b9d2df; border-radius: 12px; background: #f6fbff; color: #183e57; overflow-wrap: anywhere; }
+.chat-illustration figcaption { font-weight: 700; margin-bottom: 8px; }
+.chat-illustration svg { display: block; width: 100%; height: auto; }
+.chat-illustration p, .chat-illustration small { font-size: 12px; }
+.chat-bars, .chat-steps { padding: 0; margin: 0; list-style: none; }
+.chat-bars li { margin: 8px 0; }
+.chat-bar-track { height: 16px; border-left: 2px solid #183e57; background: #e5edf2; }
+.chat-bar-track > div { height: 100%; background: #286b98; }
+.chat-steps li { display: flex; flex-direction: column; align-items: center; text-align: center; }
+.chat-steps span { padding: 6px 10px; background: #e5edf2; border: 1px solid #b9d2df; border-radius: 8px; width: 100%; }
+.chat-references { border-top: 1px solid #b9d2df; margin-top: 12px; padding-top: 10px; overflow-wrap: anywhere; }
+.chat-references ul { padding-left: 18px; }
+.chat-references a { color: #185d83; text-decoration: underline; }
+.chat-references small { display: block; }
+.chat-panel { height: min(820px, 94dvh); overflow-y: auto; }
+.chat-panel > :not(.chat-messages) { flex-shrink: 0; }
+.chat-panel .chat-messages { min-height: 140px; }
+.chat-panel .chat-form textarea { min-height: 52px; height: 52px; max-height: 100px; }
+@media (max-width: 720px) {
+  .chat-panel .voice-controls { font-size: 11px; padding: 6px 12px; }
+  .chat-panel .voice-controls p { margin: 3px 0; }
+  .chat-panel .chat-header { padding: 10px 14px; }
+}

@@ -44,7 +44,7 @@ docs/
 - [共通カリキュラム構成](common/CURRICULUM_FORMAT.md)：新しい科目・単元を作る際の共通ルール。
 - [教材画面の共通フォーマット](common/LESSON_UI_FORMAT.md)：共通デザイン、図、画面遷移、練習問題。
 - [システム設計](common/SYSTEM_DESIGN.md)：情報分離方針の正本。
-- [AI先生](common/AI_TEACHER.md)：科目担当、文字・音声、一時履歴、受入条件。
+- [AI先生](common/AI_TEACHER.md)：科目担当、文字・音声、一時履歴、簡単な図解、公式Web参考情報、受入条件。
 - [小学6年生算数の資料一覧](curriculum/grade6/math/README.md)：各単元の設計。
 - [Render公開手順](operations/RENDER_DEPLOY.md)、[Node.jsセキュリティ更新](operations/NODE_SECURITY.md)。
 - [プロトタイプ検証記録](verification/PROTOTYPE_STATUS.md)、[AI評価記録](verification/teacher-evaluation.json)。検証日・対象版の記録であり、現在の品質保証ではない。

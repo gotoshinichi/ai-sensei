@@ -59,12 +59,12 @@ function inlineChildren(children: ReactNode, links = true): ReactNode {
 }
 
 /** A paragraph for ordinary text; a block container when Markdown needs lists/paragraphs. */
-export default function ContentParagraph({children, math = false, compact = false, className, ...props}: HTMLAttributes<HTMLElement> & {math?: boolean; compact?: boolean}) {
+export default function ContentParagraph({children, math = false, compact = false, links = true, className, ...props}: HTMLAttributes<HTMLElement> & {math?: boolean; compact?: boolean; links?: boolean}) {
   if (compact) return <p className={className} {...props}>{typeof children === 'string' ? <ContentInline text={children} math={math} links={false}/> : inlineChildren(children, false)}</p>;
   if (typeof children !== 'string') return <p className={className} {...props}>{inlineChildren(children)}</p>;
   if (!hasMarkdown(children)) return <p className={className} {...props}>{math ? mathNodes(children) : children}</p>;
   return <div className={['content-markdown', className].filter(Boolean).join(' ')} {...props}>
-    <Markdown allowedElements={blockElements} unwrapDisallowed urlTransform={contentUrl}
+    <Markdown allowedElements={links ? blockElements : blockElements.filter(tag => tag !== 'a')} unwrapDisallowed urlTransform={contentUrl}
       components={components(math, false)}>{children}</Markdown>
   </div>;
 }

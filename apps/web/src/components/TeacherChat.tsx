@@ -5,8 +5,10 @@ import ContentParagraph, {ContentLabel} from '@/components/ContentText';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Send, Sparkles, X, RotateCcw } from 'lucide-react';
 import VoiceControls from './VoiceControls';
+import ChatIllustration, {type ChatDiagram} from './ChatIllustration';
 
-type Message = { role: 'user' | 'assistant'; text: string; responseId?: string };
+type Message = { role: 'user' | 'assistant'; text: string; responseId?: string; diagrams?: ChatDiagram[];
+  references?: {url: string; title: string; publisher: string}[]; searchStatus?: string };
 type Conversation = { id?: string; messages: Message[] };
 type Health = { mode: 'openai' | 'mock'; chat_ready: boolean; audio_ready: boolean };
 type Props = {
@@ -93,7 +95,7 @@ function Chat({open, onOpen, onClose, unit, title, stage, values, leveled, topic
         const reply = await post('chat', {...scope, stage, message:question.trim(), conversation_id:id, request_id:crypto.randomUUID(),
           ...(topic === 'statistics' && stage === 'practice' && unit !== 6 && unit !== 7 ? {values, leveled} : {})}, abort.signal);
         if (n !== generation.current) return;
-        setConversations(c => ({...c, [unit]:{id:reply.conversation_id, messages:[...(c[unit]?.messages || []).slice(-10), {role:'user',text:question.trim()}, {role:'assistant',text:reply.answer,responseId:reply.response_id}]}}));
+        setConversations(c => ({...c, [unit]:{id:reply.conversation_id, messages:[...(c[unit]?.messages || []).slice(-10), {role:'user',text:question.trim()}, {role:'assistant',text:reply.answer,responseId:reply.response_id,diagrams:reply.diagrams,references:reply.references,searchStatus:reply.search_status}]}}));
         setInput('');
       } finally { clearTimeout(deadline); }
     } catch (e) {
@@ -115,10 +117,18 @@ function Chat({open, onOpen, onClose, unit, title, stage, values, leveled, topic
   if (!open) return <button className="chat-fab" onClick={onOpen}><Sparkles size={19}/> 先生に聞く <span>{health?.mode === 'mock' ? 'DEMO' : 'AI'}</span></button>;
   return <section className="chat-panel" aria-label="先生とのチャット">
     <div className="chat-header"><span className="teacher-symbol"><Sparkles size={20}/></span><div><b>いっしょに考えるAI先生</b><small>{health?.mode === 'mock' ? 'デモ応答' : 'OpenAI'} · {label}</small></div><button className="icon-button" aria-label="チャットを閉じる" onClick={onClose}><X size={20}/></button></div>
-    <div className="chat-context">✧ この単元の教材と、ここでの会話をもとに答えます。</div>
+    <div className="chat-context">✧ この単元の教材と、ここでの会話をもとに答えます。必要に応じて図や公式の参考ページを添えます。</div>
     <div className="chat-messages" aria-live="polite">
       <div className="message assistant">こんにちは！ どんなことが気になった？<small>AIもまちがえることがあります。教材と比べながら考えよう。</small></div>
-      {current.messages.map((m,i) => <div className={'message '+m.role} key={m.responseId || i}>{m.role==='assistant'?<ContentParagraph>{m.text}</ContentParagraph>:m.text}</div>)}
+      {current.messages.map((m,i) => <div className={'message '+m.role} key={m.responseId || i}>{m.role==='assistant'?<>
+        <ContentParagraph links={false}>{m.text}</ContentParagraph>
+        {m.diagrams?.slice(0,2).map((d,j) => <ChatIllustration key={j} diagram={d}/>)}
+        {!!m.references?.length && <aside className="chat-references" aria-label="公式の参考情報"><b>もっと知りたいときに</b><ul>
+          {m.references.slice(0,3).map(ref => <li key={ref.url}><a href={ref.url} target="_blank" rel="noopener noreferrer">{ref.title}</a><small>{ref.publisher}</small></li>)}
+        </ul></aside>}
+        {m.searchStatus === 'no_sources' && <small>この学習に合う公式の参考ページを確認できませんでした。</small>}
+        {m.searchStatus === 'unavailable' && <small>参考ページの検索ができませんでした。教材をもとにした説明を表示しています。</small>}
+      </>:m.text}</div>)}
       {busy && <div className="message assistant">処理しています…</div>}
       {error && <ContentParagraph className="error" role="alert">{error}<button type="button" onClick={() => void checkConnection()}>接続を確認</button></ContentParagraph>}
       <div ref={end}/>

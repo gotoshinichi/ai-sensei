@@ -12,6 +12,7 @@ from pydantic import BaseModel, ConfigDict, Field, FiniteFloat, field_validator,
 from app.ai.context import science_course_context, build_science_instructions, PROMPT_VERSION, build_instructions, course_context, build_math_instructions, fraction_course_context, number_course_context
 from app.ai.grade5_math import GRADE5_TOPICS, grade5_course, grade5_catalog, build_grade5_instructions, grade5_writing_task
 from app.ai.provider import generate
+from app.ai.chat_media import ChatResult
 from app.core.config import settings
 from app.repositories.conversations import store, MAX_TURNS
 
@@ -77,6 +78,22 @@ class ScopeRequest(BaseModel):
         if self.topic == 'circle':
             unit = 6 if unit == 2 else unit - 1 if unit >= 3 else unit
         return unit + {'statistics': 0, 'fractions': 300, 'curriculum': 200, 'mixed': 400, 'expressions': 500, 'proportion': 600, 'ratio': 700, 'equations': 800, 'scaling': 900, 'symmetry': 1000, 'circle': 1100, 'volume': 1200, 'estimation': 1300, 'inquiry': 1400, 'probability': 1500, 'combustion': 1600, 'solutions': 1700, 'lever': 1800, 'electricity': 1900, 'plants': 2000, 'body': 2100, 'ecosystem': 2200, 'nature': 2300, 'earth': 2400, 'moon': 2500, 'wordproblems': 2600}[self.topic]
+
+    def public_search_query(self):
+        if self.grade_id == 'grade5':
+            course = grade5_course(self.topic)
+        elif self.subject_id == 'science':
+            course = science_course_context(self.topic)
+        elif self.topic == 'statistics':
+            course = course_context()
+        elif self.topic in ('fractions', 'curriculum'):
+            course = fraction_course_context()
+        else:
+            course = number_course_context(self.topic)
+        title = course['title']
+        if self.unit:
+            title += ' ' + course['units'][self.unit if self.topic == 'statistics' else self.unit - 1]['title']
+        return '小学生向け 学習 解説 ' + title
 
 class Question(ScopeRequest):
     message: str = Field(min_length=1, max_length=500)
@@ -174,13 +191,17 @@ def chat(body: Question, request: Request, response: Response):
                     raise HTTPException(429, '会話を新しくしてください。')
                 conversation.operations.add(operation)
         instructions = build_grade5_instructions(body.topic, body.unit, body.stage) if body.grade_id == 'grade5' else build_instructions(body.unit, body.stage, body.values, body.leveled) if body.topic == 'statistics' else build_science_instructions(body.unit, body.stage, body.topic) if body.topic in ('combustion', 'solutions', 'lever', 'electricity', 'plants', 'body', 'ecosystem', 'nature', 'earth', 'moon') else build_math_instructions(body.topic, body.unit, body.stage)
-        answer = generate(instructions, conversation.history[-12:], body.message)
+        result = generate(instructions, conversation.history[-12:], body.message, chat=True,
+                          public_query=body.public_search_query(),
+                          search_allowed=body.stage != 'assessment' and body.topic not in ('curriculum', 'g5-curriculum'))
+        result = result if isinstance(result, ChatResult) else ChatResult(result)
+        answer = result.answer
         ensure_owner_active(request, owner)
         with store.lock:
             store.assert_live(identifier, conversation)
             response_id = str(uuid4())
-            conversation.history = [*conversation.history[-10:], {'role': 'user', 'content': body.message}, {'role': 'assistant', 'content': answer}]
-            conversation.answers[response_id] = answer
+            conversation.history = [*conversation.history[-10:], {'role': 'user', 'content': body.message}, {'role': 'assistant', 'content': result.history_text()}]
+            conversation.answers[response_id] = result.spoken_text()
             while len(conversation.answers) > 6:
                 del conversation.answers[next(iter(conversation.answers))]
             conversation.turns += 1
@@ -202,7 +223,9 @@ def chat(body: Question, request: Request, response: Response):
             slots.release()
         conversation.lock.release()
     set_owner(response, owner)
-    return {'answer': answer, 'response_id': response_id, 'conversation_id': identifier, 'mode': settings.mode,
+    return {'answer': answer, 'diagrams': result.diagrams, 'references': result.references,
+            'search_status': result.search_status,
+            'response_id': response_id, 'conversation_id': identifier, 'mode': settings.mode,
             'model': settings.model if settings.mode == 'openai' else None,
             'prompt_version': PROMPT_VERSION, 'course_version': body.scope()[3],
             'context_label': '科目全体' if body.stage == 'overview' else ('Introduction' if body.unit == 0 else f'Unit {body.unit}'),

@@ -633,3 +633,16 @@ test('word problems express division as multiplication by a stacked reciprocal',
   assert.ok(html.includes('class="math-fraction"'));assert.ok(html.includes('逆数'));assert.ok(!html.includes('÷'));
  }
 });
+
+test('line symmetry drawing offers discrete position buttons and point symmetry retains rotation controls',()=>{
+ const Lesson=load(path.join(root,'components/SymmetryLesson.tsx')).default;
+ const line=renderToStaticMarkup(React.createElement(Lesson,{mode:'symmetry-line-draw',interactive:true}));
+ assert.ok(!line.includes('type="range"'));
+ for(const direction of ['左','上'])for(const n of direction==='左'?[1,2,3,4]:[1,2,3])assert.ok(line.includes(`${direction}に${n}マス`));
+ assert.equal((line.match(/aria-pressed="true"/g)||[]).length,2);
+ const point=renderToStaticMarkup(React.createElement(Lesson,{mode:'symmetry-point',interactive:true}));
+ assert.ok(point.includes('180°回して比べる'));
+ const Rotation=load(path.join(root,'components/SymmetryRotation.tsx')).default;
+ const moving=renderToStaticMarkup(React.createElement(Rotation,{kind:'rectangle',onComplete:()=>{}}));
+ assert.ok(moving.includes('symmetry-rotating-copy'));assert.ok(moving.includes('180°回転'));
+});

@@ -57,13 +57,13 @@ with sync_playwright() as p:
             for index in range(10):
                 title = page.locator('.science-topic:not(.domain-review-card) h3').nth(index).inner_text()
                 page.locator('.science-topic:not(.domain-review-card)').nth(index).click()
-                expect(page.get_by_role('heading', name=title, exact=True)).to_be_visible()
+                expect(page.get_by_role('heading', name=title, exact=True, level=1)).to_be_visible()
                 if index < 3:
                     expect(page.locator('.unit-card')).to_have_count(4)
                 else:
                     expect(page.get_by_text('この単元の教材は準備中です', exact=True)).to_be_visible()
                 page.reload()
-                expect(page.get_by_role('heading', name=title, exact=True)).to_be_visible()
+                expect(page.get_by_role('heading', name=title, exact=True, level=1)).to_be_visible()
                 page.go_back()
                 expect(page.locator('.science-topic:not(.domain-review-card)')).to_have_count(10)
         else:

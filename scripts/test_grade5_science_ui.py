@@ -44,6 +44,12 @@ with sync_playwright() as p:
     page.get_by_role('button',name='ミョウバン',exact=True).click()
     page.get_by_role('button',name='40℃',exact=True).click()
     expect(page.locator('.g5s-results')).to_contain_text('12 g')
+   if c['slug']=='dissolving' and n==4:
+    page.get_by_role('button',name='水を蒸発させる',exact=True).click()
+    # Every dissolved-component mark must remain within the drawn liquid.
+    assert page.locator('.g5s-figure .g5s-svg').nth(1).evaluate('svg => [...svg.querySelectorAll("circle")].every(c => Number(c.getAttribute("cy")) > 155 && Number(c.getAttribute("cy")) < 231)')
+    page.locator('.g5s-figure').first.screenshot(style='.chat-fab,.curriculum-return{visibility:hidden}',path='.local/g5-science/evaporation.png')
+    page.get_by_role('button',name='冷やす',exact=True).click()
    if c['slug']=='electromagnet' and n==2:
     page.get_by_role('button',name='スイッチを入れる',exact=True).click()
     expect(page.get_by_role('status')).to_contain_text('左端がN極')
@@ -56,15 +62,19 @@ with sync_playwright() as p:
    for width in (1280,390):
     page.set_viewport_size({'width':width,'height':900})
     assert page.evaluate('document.documentElement.scrollWidth<=window.innerWidth'),(c['slug'],n,width,'reading')
-    page.locator('.g5s-figure').first.screenshot(path=f'.local/g5-science/{c["slug"]}-{n}-reading-{width}.png')
+    page.locator('.g5s-figure').first.screenshot(style=".chat-fab,.curriculum-return{visibility:hidden}",path=f'.local/g5-science/{c["slug"]}-{n}-reading-{width}.png')
    page.get_by_role('button',name='より深く学ぼうへ →',exact=True).click()
    expect(page.locator('.science-reference-page')).to_be_visible()
    page.wait_for_function('window.scrollY < 50')
    for width in (1280,390):
     page.set_viewport_size({'width':width,'height':900})
     assert page.evaluate('document.documentElement.scrollWidth<=window.innerWidth'),(c['slug'],n,width,'reference')
-    page.locator('.g5s-figure').first.screenshot(path=f'.local/g5-science/{c["slug"]}-{n}-reference-{width}.png')
+    page.locator('.g5s-figure').first.screenshot(style=".chat-fab,.curriculum-return{visibility:hidden}",path=f'.local/g5-science/{c["slug"]}-{n}-reference-{width}.png')
    if n==1:
+    page.evaluate('window.scrollTo(0,0)')
+    page.screenshot(path=f'.local/g5-science/{c["slug"]}-reference-page-390.png',full_page=True)
+    fab=page.locator('.chat-fab svg').bounding_box()
+    assert fab and fab['width']<=24 and fab['height']<=24, fab
     page.get_by_role('button',name='先生に聞く',exact=False).click()
     page.get_by_role('textbox',name='先生への質問',exact=False).fill('この図の条件のそろえ方を教えてください。')
     page.get_by_role('button',name='質問を送る',exact=True).click()

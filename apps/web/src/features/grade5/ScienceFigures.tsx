@@ -11,15 +11,15 @@ function Arrow({x1,y1,x2,y2,color='#22758b'}:{x1:number;y1:number;x2:number;y2:n
  const angle=Math.atan2(y2-y1,x2-x1)*180/Math.PI;
  return <g stroke={color} fill={color}><path d={`M${x1} ${y1} L${x2} ${y2}`} strokeWidth="3"/><path d="M0 0 L-9 -4 L-9 4 Z" transform={`translate(${x2} ${y2}) rotate(${angle})`}/></g>;
 }
-export function Beaker({label='水よう液',particles=false,solid=false,level=130,scale}:{label?:string;particles?:boolean;solid?:boolean;level?:number;scale?:string}) {
+export function Beaker({label='水よう液',particles=false,solid=false,level=130,scale,particleCount=18}:{label?:string;particles?:boolean;solid?:boolean;level?:number;scale?:string;particleCount?:number}) {
  return <Drawing title={`${label}${scale?`。はかりは${scale}`:''}${solid?'。底に固体がある':''}`}>
   <text x="180" y="32" textAnchor="middle">{label}</text>
   <path d={`M100 ${235-level} H260 V235 H100Z`} fill="#c3e6ee"/>
   <ellipse cx="180" cy={235-level} rx="80" ry="8" fill="#a4d7e5"/>
-  {particles&&Array.from({length:18},(_,i)=><circle key={i} cx={115+(i%6)*26} cy={140+Math.floor(i/6)*30} r="4" fill="#b55b31"/>)}
+  {particles&&Array.from({length:particleCount},(_,i)=><circle key={i} cx={115+(i%6)*26} cy={235-level+20+Math.floor(i/6)*(level-48)/Math.max(1,Math.ceil(particleCount/6)-1)} r="4" fill="#b55b31"/>)}
   {solid&&Array.from({length:8},(_,i)=><path key={i} d={`M${120+i*16} 231 l7 -9 l8 9Z`} fill="#d99a54" stroke="#a46827"/>)}
   <path d="M90 70 L100 80 V235 Q180 247 260 235 V80 L270 70" fill="none" stroke="#456879" strokeWidth="4"/>
-  {[100,125,150,175,200].map(y=><path key={y} d={`M240 ${y}h16`} stroke="#456879" strokeWidth="2"/>)}
+  {scale&&<><rect x="87" y="64" width="186" height="12" rx="4" fill="#829aa6"/><text x="180" y="56" textAnchor="middle" fontSize="14">ふたをした同じ容器</text></>}{[100,125,150,175,200].map(y=><path key={y} d={`M240 ${y}h16`} stroke="#456879" strokeWidth="2"/>)}
   {scale?<><rect x="75" y="250" width="210" height="39" rx="9" fill="#31576a"/><rect x="115" y="257" width="130" height="25" rx="3" fill="#ebf6e0"/><text x="180" y="276" textAnchor="middle">{scale}</text></>:<text x="180" y="277" textAnchor="middle" fontSize="15">{particles?'丸印はとけた成分の模式図':'実際の大きさ・形とは異なる模式図'}</text>}
  </Drawing>;
 }
@@ -32,11 +32,11 @@ export function DissolvingLab({mode}:{mode:string}) {
  const [mixed,setMixed]=useState(false),[amount,setAmount]=useState(10),[water,setWater]=useState(50),[temp,setTemp]=useState(20),[material,setMaterial]=useState('salt'),[method,setMethod]=useState('cool');
  const capacity=dissolvedCapacity(material,water,temp),dissolved=Math.min(amount,capacity),remaining=Math.max(0,amount-capacity);
  if(mode==='mass')return <figure className="g5s-figure"><figcaption>水100 g ＋ 食塩10 g ／ 容器は50 g</figcaption><div className="g5s-pair"><Beaker label={mixed?'混ぜた後：透明な食塩水':'混ぜる前：食塩の粒が見える'} solid={!mixed} scale="160 g"/><div><p>ふたをして、こぼれ・蒸発・出入りを防いだ比較です。はかりの値には容器50 gも含まれます。</p><button type="button" className="primary" onClick={()=>setMixed(!mixed)}>{mixed?'混ぜる前に戻す':'混ぜた後を見る'}</button><p role="status">{mixed?'粒は見えなくなったけれど、全体は160 gのまま。液だけなら160−50＝110 gです。':'水と食塩と容器を合わせて160 g。混ぜた後も同じだろうか？'}</p></div></div></figure>;
- if(mode==='recover')return <figure className="g5s-figure"><figcaption>取り出す方法と、液の中に残る物</figcaption><Options label="方法を選ぶ" value={method} onChange={setMethod} values={[{value:'cool',label:'冷やす'},{value:'evaporate',label:'水を蒸発させる'},{value:'filter',label:'ろ過する'}]}/><div className="g5s-pair"><Beaker label={method==='cool'?'40℃：ミョウバンがとけた液':'食塩がとけた液'} particles/><div>{method==='filter'?<FilterFigure/>:<Beaker label={method==='cool'?'20℃：結晶が出てくる':'水を減らす：食塩が出てくる'} particles solid level={method==='cool'?130:80}/>}</div></div><p role="status">{method==='cool'?'水50 gにミョウバン12 gがとけている学習用モデル。20℃では6 gまでとけるので、6 gが結晶になります。実物の結晶化には時間もかかります。':method==='evaporate'?'水だけが水蒸気として外へ出るため、水の量が減ります。とけていられる限度を超えた食塩が固体として出ます。':'ろ紙に残るのはとけていない固体。とけている食塩は水と通り抜けるので、ろ過した液も食塩水です。'}</p><p className="source-note">固体や成分を見やすく示した模式図。加熱やろ過は先生・大人と行います。</p></figure>;
+ if(mode==='recover')return <figure className="g5s-figure"><figcaption>取り出す方法と、液の中に残る物</figcaption><Options label="方法を選ぶ" value={method} onChange={setMethod} values={[{value:'cool',label:'冷やす'},{value:'evaporate',label:'水を蒸発させる'},{value:'filter',label:'ろ過する'}]}/><div className="g5s-pair"><Beaker label={method==='cool'?'40℃：ミョウバンがとけた液':'食塩がとけた液'} particles/><div>{method==='filter'?<FilterFigure/>:<Beaker label={method==='cool'?'20℃：結晶が出てくる':'水を減らす：食塩が出てくる'} particles particleCount={9} solid level={method==='cool'?130:80}/>}</div></div><p role="status">{method==='cool'?'水50 gにミョウバン12 gがとけている学習用モデル。20℃では6 gまでとけるので、6 gが結晶になります。実物の結晶化には時間もかかります。':method==='evaporate'?'水だけが水蒸気として外へ出るため、水の量が減ります。とけていられる限度を超えた食塩が固体として出ます。':'ろ紙に残るのはとけていない固体。とけている食塩は水と通り抜けるので、ろ過した液も食塩水です。'}</p><p className="source-note">固体や成分を見やすく示した模式図。加熱やろ過は先生・大人と行います。</p></figure>;
  return <figure className="g5s-figure"><figcaption>{mode==='limit'?'とけた量と、とけ残りを分けよう':'条件を一つずつ変えて比較しよう'}</figcaption>
  {mode==='conditions'&&<><Options label="物の種類" value={material} onChange={setMaterial} values={[{value:'salt',label:'食塩'},{value:'alum',label:'ミョウバン'}]}/><Options label="水の重さ" value={String(water)} onChange={v=>setWater(Number(v))} values={numericOptions([50,100],' g')}/><Options label="水の温度" value={String(temp)} onChange={v=>setTemp(Number(v))} values={numericOptions([20,40],'℃')}/></>}
  <Options label="加える物の重さ" value={String(amount)} onChange={v=>setAmount(Number(v))} values={numericOptions([10,20,25,40],' g')}/>
- <div className="g5s-pair"><Beaker label={`${material==='salt'?'食塩':'ミョウバン'} ／ 水${water} g・${temp}℃`} solid={remaining>0}/><div aria-live="polite"><dl className="g5s-results"><dt>この条件でとける限度</dt><dd>{capacity} g</dd><dt>とけた量</dt><dd>{dissolved} g</dd><dt>とけ残り</dt><dd>{remaining} g</dd></dl><p>加えた{amount} g ＝ とけた{dissolved} g ＋ 残った{remaining} g</p></div></div>
+ <div className="g5s-pair"><Beaker label={`${material==='salt'?'食塩':'ミョウバン'} ／ 水${water} g・${temp}℃`} solid={remaining>0} level={water===50?90:150}/><div aria-live="polite"><dl className="g5s-results"><dt>この条件でとける限度</dt><dd>{capacity} g</dd><dt>とけた量</dt><dd>{dissolved} g</dd><dt>とけ残り</dt><dd>{remaining} g</dd></dl><p>加えた{amount} g ＝ とけた{dissolved} g ＋ 残った{remaining} g</p></div></div>
  {mode==='conditions'&&<div className="g5s-table"><table><caption>とける量の限度：丸めた学習用モデル（実測値ではありません）</caption><thead><tr><th>物</th><th>水</th><th>20℃</th><th>40℃</th></tr></thead><tbody>{['salt','alum'].flatMap(m=>[50,100].map(w=><tr key={m+w}><th>{m==='salt'?'食塩':'ミョウバン'}</th><td>{w} g</td><td>{dissolvedCapacity(m,w,20)} g</td><td>{dissolvedCapacity(m,w,40)} g</td></tr>))}</tbody></table></div>}
  <p className="source-note">数値は傾向を比較するための学習用モデルです。実測値や実験の調製手順ではありません。十分に混ぜた後を示します。</p></figure>;
 }
@@ -63,11 +63,13 @@ export function PendulumLab({mode}:{mode:string}){
  <p className="source-note">小さなふれはばの近似モデル。摩擦・空気抵抗を省き、重さや角度による微小な差は表示していません。図の長さは見やすく調整しており、縮尺どおりではありません。自動再生はせず、画面を離れると停止します。</p></figure>
 }
 function CoilDrawing({on,reverse=false,turns=50,current=0.2}:{on:boolean;reverse?:boolean;turns?:number;current?:number}){
+ const drawnTurns=turns===50?8:14, pitch=144/drawnTurns;
+ const winding="M105 175"+Array.from({length:drawnTurns},(_,i)=>{const x=105+i*pitch;return ` C${x-9} 175 ${x-9} 100 ${x+pitch/2} 100 C${x+pitch+8} 100 ${x+pitch+8} 175 ${x+pitch} 175`}).join("")+" L260 175";
  return <Drawing title={`電磁石の回路。${on?'通電中':'電流なし'}${on?`、左端${reverse?'S':'N'}極、右端${reverse?'N':'S'}極`:''}`}>
  <text x="180" y="28" textAnchor="middle">{on?'閉じた回路：電流が流れる':'開いた回路：電流が止まる'}</text>
- <path d="M100 140H50V250H130M230 250H310V140H260" stroke="#b76b34" strokeWidth="4" fill="none"/>
+ <path d="M105 175H50V250H130M230 250H310V175H260" stroke="#b76b34" strokeWidth="4" fill="none"/>
  <rect x="92" y="112" width="176" height="50" rx="7" fill="#9eafbc" stroke="#536e80" strokeWidth="2"/>
- {Array.from({length:turns===50?8:14},(_,i)=><ellipse key={i} cx={112+i*(turns===50?19:10.5)} cy="137" rx="9" ry="39" fill="none" stroke="#b76b34" strokeWidth="4"/>)}
+ <path d={winding} fill="none" stroke="#b76b34" strokeWidth="3"/>
  <text x="180" y="88" textAnchor="middle">コイル {turns}回巻き</text><text x="180" y="194" textAnchor="middle">中に鉄心</text>
  <rect x="130" y="230" width="100" height="40" rx="5" fill="#f2cd77" stroke="#8a723e" strokeWidth="2"/><text x="144" y="257">{reverse?'−':'＋'}</text><text x="200" y="257">{reverse?'＋':'−'}</text>
  <rect x="300" y="193" width="20" height="31" fill="#f2f8fc"/><path d={on?'M310 193V224':'M310 193L332 218'} stroke="#31576a" strokeWidth="4"/><circle cx="310" cy="224" r="4" fill="#31576a"/>

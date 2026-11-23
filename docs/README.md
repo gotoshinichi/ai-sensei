@@ -14,9 +14,9 @@ docs/
 │  ├─ SITE_STRUCTURE.md           # URL・学年別SPA・フォルダ構成
 │  ├─ SYSTEM_DESIGN.md            # システム設計・情報分離の正本
 │  └─ AI_TEACHER.md               # AI先生、文字・音声、一時会話
-├─ references/curriculum/elementary/ # 小学1〜6年の原典（common/全科目・math/算数）
+├─ references/curriculum/elementary/ # 小学1〜6年の原典（common/全科目・math/算数・science/理科）
 ├─ curriculum/
-│  ├─ grade5/                    # 5年生の算数メニュー・準備状況
+│  ├─ grade5/                    # 5年生の算数教材・理科単元メニュー
 │  └─ grade6/
 │     ├─ math/                   # 算数のLESSON_FORMAT.mdと各単元
 │     └─ science/                # 理科のLESSON_FORMAT.mdと各単元
@@ -34,7 +34,7 @@ docs/
 
 - [学習体験の全体ポリシー](common/LEARNING_POLICY.md)：思考を促す教材・デザイン、豊かな参考情報と探究の導線、自分で理解を確かめる体験。全学年・全科目の制作と改訂の判断基準。
 
-- [学習指導要領の原典資料](references/curriculum/elementary/README.md)：全科目共通の本文と算数編解説。いずれも小学1〜6年共通。
+- [学習指導要領の原典資料](references/curriculum/elementary/README.md)：全科目共通の本文と算数編・理科編解説。いずれも小学1〜6年共通。
 
 - [サイト構造](common/SITE_STRUCTURE.md)：学年選択トップ、5年生・6年生のSPA、URLと実装フォルダ。
 - [小学5年生の案内](curriculum/grade5/README.md)：算数21単元・63 Units・分野別まとめを実装。
@@ -51,6 +51,8 @@ docs/
 - [Render公開手順](operations/RENDER_DEPLOY.md)、[Node.jsセキュリティ更新](operations/NODE_SECURITY.md)。
 - [プロトタイプ検証記録](verification/PROTOTYPE_STATUS.md)、[AI評価記録](verification/teacher-evaluation.json)。検証日・対象版の記録であり、現在の品質保証ではない。
 - [廃止済みの旧計画](history/PROJECT_PLAN_2026-10-17.md)：現行要件として使用しない。
+
+- [小学5年生理科の構成](curriculum/grade5/science/README.md)：３分野・10単元の案内と原典との対応。教材は準備中。
 
 - [小学6年生理科の構成](curriculum/grade6/science/README.md)：A 物質とエネルギー・B 生命・C 地球と宇宙の単元一覧。
 - [B生命の教材](curriculum/grade6/science/LIFE_COURSES.md)：4単元・16 Units、本文と操作を統合、図解の発展学習、まとめ練習40問。

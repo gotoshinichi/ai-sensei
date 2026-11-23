@@ -7,6 +7,7 @@ import {ArrowRight, BookOpen, Calculator, FlaskConical} from 'lucide-react';
 import GradeNavigation from '@/components/GradeNavigation';
 import {scrollToPageTop} from '@/lib/scrollToPageTop';
 import MathCurriculum from './MathCurriculum';
+import ScienceCurriculum from './ScienceCurriculum';
 
 const entries = [
   {id: 'math', title: '算数', english: 'MATHEMATICS', icon: Calculator},
@@ -26,7 +27,7 @@ export default function Grade5App() {
 
   return <>
     <GradeNavigation grade={5}/>
-    {(route === 'math' || route.startsWith('math/')) ? <MathCurriculum route={route}/> : <div className="subject-theme"><main className="curriculum-page subject-home">
+    {(route === 'math' || route.startsWith('math/')) ? <MathCurriculum route={route}/> : (route === 'science' || route.startsWith('science/')) ? <ScienceCurriculum route={route}/> : <div className="subject-theme"><main className="curriculum-page subject-home">
       <p className="eyebrow">まなびのアトリエ ／ 小学5年生</p>
       {selected ? <>
         <a className="back-link" href="#home">← 科目を選ぶ</a>
@@ -41,8 +42,8 @@ export default function Grade5App() {
         <div className="subject-grid">{entries.map(({id, title, english, icon: Icon}) =>
           <a key={id} href={`#${id}`} className={`subject-card grade-card subject-${id}`}>
             <span className="subject-icon"><Icon size={36} aria-hidden="true"/></span>
-            <small>{english}</small><h2>{title}</h2><ContentParagraph compact>{id === 'math' ? '図や式を使って、考え方を確かめよう。' : '小学5年生の教材を準備しています。'}</ContentParagraph>
-            <span className="subject-topics">{id === 'math' ? '読む · 操作 · 練習' : '準備中'}</span>
+            <small>{english}</small><h2>{title}</h2><ContentParagraph compact>{id === 'math' ? '図や式を使って、考え方を確かめよう。' : id === 'science' ? '自然のふしぎを調べる、10単元の案内です。' : '小学5年生の教材を準備しています。'}</ContentParagraph>
+            <span className="subject-topics">{id === 'math' ? '読む · 操作 · 練習' : id === 'science' ? '物質とエネルギー · 生命 · 地球と宇宙' : '準備中'}</span>
             <strong>{title}の入口へ <ArrowRight size={18} aria-hidden="true"/></strong>
           </a>)}</div>
       </>}

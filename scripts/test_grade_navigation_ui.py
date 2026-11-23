@@ -50,6 +50,19 @@ with sync_playwright() as p:
             expect(page.locator('.grade-card')).to_have_count(3)
             page.go_back()
             expect(page.locator('.curriculum-items button')).to_have_count(25)
+        elif subject == '理科':
+            expect(page.locator('.science-topic')).to_have_count(10)
+            for domain in ('A 物質とエネルギー', 'B 生命', 'C 地球と宇宙'):
+                expect(page.get_by_role('heading', name=domain, exact=True)).to_be_visible()
+            for index in range(10):
+                title = page.locator('.science-topic h3').nth(index).inner_text()
+                page.locator('.science-topic').nth(index).click()
+                expect(page.get_by_role('heading', name=title, exact=True)).to_be_visible()
+                expect(page.get_by_text('この単元の教材は準備中です', exact=True)).to_be_visible()
+                page.reload()
+                expect(page.get_by_role('heading', name=title, exact=True)).to_be_visible()
+                page.go_back()
+                expect(page.locator('.science-topic')).to_have_count(10)
         else:
             expect(page.get_by_role('heading', name=subject, exact=True)).to_be_visible()
             expect(page.get_by_role('heading', name='ただいま準備中です')).to_be_visible()
@@ -77,9 +90,12 @@ with sync_playwright() as p:
     page.get_by_role('link', name='← トップページ').click()
     expect(page).to_have_url(BASE + '/')
     Path('.local').mkdir(exist_ok=True)
+    page.goto(BASE + '/grade5#science/course/unknown')
+    expect(page.get_by_role('status')).to_have_text('その単元は見つかりませんでした。下の一覧から選んでください。')
+    expect(page.locator('.science-topic')).to_have_count(10)
     for width in (1280, 390):
         page.set_viewport_size({'width': width, 'height': 900})
-        for path, name in [('/', 'home'), ('/grade5', 'grade5'), ('/grade5#math', 'grade5-math'), ('/grade6', 'grade6')]:
+        for path, name in [('/', 'home'), ('/grade5', 'grade5'), ('/grade5#math', 'grade5-math'), ('/grade5#science', 'grade5-science'), ('/grade5#science/course/running-water', 'grade5-science-detail'), ('/grade6', 'grade6')]:
             page.goto(BASE + path)
             expect(page.get_by_role('heading', level=1).first).to_be_visible()
             assert page.evaluate('document.documentElement.scrollWidth <= window.innerWidth'), path

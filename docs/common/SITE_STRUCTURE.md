@@ -9,7 +9,7 @@
 | URL | 役割 |
 | --- | --- |
 | `/` | 小学5年生・小学6年生の入口 |
-| `/grade5` | 5年生の科目選択、算数21単元・63 Units。理科・問題集は準備中 |
+| `/grade5` | 5年生の科目選択、算数21単元・63 Units。理科10単元の案内、問題集は準備中 |
 | `/grade6` | 従来の算数・理科・算数と理科の問題集 |
 
 学年ページの上部にはトップへ戻るリンクと別学年へのリンクを配置する。ページ間はNext.jsのLink、ページ内はハッシュとReactの状態で切り替える。
@@ -20,7 +20,9 @@
 | `/grade5#math` | 学習指導要領に基づく算数21単元と4分野のまとめ練習 |
 | `/grade5#math/course/<topic>`、`/grade5#math/course/<topic>/unit/<番号>` | 小5算数のIntroductionとUnit（topicはg5-*） |
 | `/grade5#math/review/<A〜D>` | 小5算数の分野別まとめ |
-| `/grade5#science`、`/grade5#workbook` | 科目ごとの準備中画面 |
+| `/grade5#science` | 理科３分野・10単元のメニュー（教材準備中） |
+| `/grade5#science/course/<id>` | 小５理科の単元案内（問い・目標・キーワード） |
+| `/grade5#workbook` | 問題集の準備中画面 |
 | `/grade6#math/course/<topic>/unit/<番号>` | 参考教材からの直接リンク（fractions・circle・expressions・equations・wordproblems） |
 | `/grade6#math`、`/grade6#science` | 既存の科目メニュー |
 | `/grade6#workbook` | 問題集一覧 |
@@ -45,6 +47,8 @@ apps/web/src/
 │  ├─ home/GradeSelection.tsx # 学年選択・旧ハッシュURLの引き継ぎ
 │  ├─ grade5/
 │  │  ├─ Grade5App.tsx      # 5年生SPA（科目選択とハッシュ制御）
+│  │  ├─ ScienceCurriculum.tsx # 理科メニュー・単元案内
+│  │  ├─ scienceTopics.ts  # 理科の単元定義（教材本文なし）
 │  │  ├─ MathCurriculum.tsx # 算数単元メニュー・ハッシュ分岐
 │  │  ├─ MathCourse.tsx     # 読む・操作・練習
 │  │  ├─ MathLab.tsx        # 図・条件変更

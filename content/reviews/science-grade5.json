@@ -1,0 +1,487 @@
+{
+  "grade": 5,
+  "subject": "science",
+  "domain": "A 物質とエネルギー",
+  "questions": [
+    {
+      "id": "g5-science-dissolving-review-1",
+      "topic": "g5-science-dissolving",
+      "slug": "dissolving",
+      "unit": 1,
+      "unitId": "dissolving-mass",
+      "category": "物のとけ方",
+      "prompt": "水80 gに食塩8 gをすべてとかしました。出入りがないときの液だけの重さは？ 選んでください。",
+      "choices": [
+        "80 g",
+        "88 g",
+        "72 g"
+      ],
+      "answer": 1,
+      "explanation": "見えなくなった食塩8 gも含め、80＋8＝88 gです。"
+    },
+    {
+      "id": "g5-science-dissolving-review-2",
+      "topic": "g5-science-dissolving",
+      "slug": "dissolving",
+      "unit": 1,
+      "unitId": "dissolving-mass",
+      "category": "物のとけ方",
+      "prompt": "容器40 g、水60 g、食塩6 gを合わせて測ります。とかした後、出入りがないときのはかりの値は？ 選んでください。",
+      "choices": [
+        "66 g",
+        "100 g",
+        "106 g"
+      ],
+      "answer": 2,
+      "explanation": "容器を含むので40＋60＋6＝106 gです。"
+    },
+    {
+      "id": "g5-science-dissolving-review-3",
+      "topic": "g5-science-dissolving",
+      "slug": "dissolving",
+      "unit": 1,
+      "unitId": "dissolving-mass",
+      "category": "物のとけ方",
+      "prompt": "十分に混ぜた透明な食塩水の上・下から同じ量を取りました。とけた食塩の割合は？ 選んでください。",
+      "choices": [
+        "同じ",
+        "下だけ多い",
+        "上だけ多い"
+      ],
+      "answer": 0,
+      "explanation": "十分にとけて混ざった水よう液では、成分が均一に広がります。"
+    },
+    {
+      "id": "g5-science-dissolving-review-4",
+      "topic": "g5-science-dissolving",
+      "slug": "dissolving",
+      "unit": 2,
+      "unitId": "dissolving-limit",
+      "category": "物のとけ方",
+      "prompt": "限度が18 gのモデルで、食塩22 gを入れました。とけ残りは？ 選んでください。",
+      "choices": [
+        "18 g",
+        "4 g",
+        "22 g"
+      ],
+      "answer": 1,
+      "explanation": "加えた22 gからとけた18 gを引くと4 gです。"
+    },
+    {
+      "id": "g5-science-dissolving-review-5",
+      "topic": "g5-science-dissolving",
+      "slug": "dissolving",
+      "unit": 2,
+      "unitId": "dissolving-limit",
+      "category": "物のとけ方",
+      "prompt": "「混ぜると早くとけた」から言えることは？ 選んでください。",
+      "choices": [
+        "とける限度がなくなった",
+        "重さが消えた",
+        "とける速さが変わった"
+      ],
+      "answer": 2,
+      "explanation": "速さと最後にとける限度は区別します。"
+    },
+    {
+      "id": "g5-science-dissolving-review-6",
+      "topic": "g5-science-dissolving",
+      "slug": "dissolving",
+      "unit": 3,
+      "unitId": "dissolving-conditions",
+      "category": "物のとけ方",
+      "prompt": "温度の影響を調べるのに適した比較は？ 選んでください。",
+      "choices": [
+        "同じ物・同じ水の量で20℃と40℃",
+        "別の物・別の水の量で20℃と40℃",
+        "水の量と温度を同時に変える"
+      ],
+      "answer": 0,
+      "explanation": "温度だけを変えると、その影響を考えられます。"
+    },
+    {
+      "id": "g5-science-dissolving-review-7",
+      "topic": "g5-science-dissolving",
+      "slug": "dissolving",
+      "unit": 3,
+      "unitId": "dissolving-conditions",
+      "category": "物のとけ方",
+      "prompt": "水50 gで6 gまでとけるモデルです。同じ温度で水100 gでは？ 選んでください。",
+      "choices": [
+        "3 g",
+        "12 g",
+        "6 g"
+      ],
+      "answer": 1,
+      "explanation": "同じ物・温度なら、水が２倍で限度も２倍です。"
+    },
+    {
+      "id": "g5-science-dissolving-review-8",
+      "topic": "g5-science-dissolving",
+      "slug": "dissolving",
+      "unit": 3,
+      "unitId": "dissolving-conditions",
+      "category": "物のとけ方",
+      "prompt": "食塩とミョウバンの温度による変化について正しい説明は？ 選んでください。",
+      "choices": [
+        "どちらも同じだけ変わる",
+        "食塩だけ無限にとける",
+        "変化の大きさが違う"
+      ],
+      "answer": 2,
+      "explanation": "物の種類によって、温度によるとける量の変化は異なります。"
+    },
+    {
+      "id": "g5-science-dissolving-review-9",
+      "topic": "g5-science-dissolving",
+      "slug": "dissolving",
+      "unit": 4,
+      "unitId": "dissolving-recover",
+      "category": "物のとけ方",
+      "prompt": "冷やして出た結晶を液から集めたいときに使う方法は？ 選んでください。",
+      "choices": [
+        "ろ過",
+        "水を足す",
+        "さらに温めてとかす"
+      ],
+      "answer": 0,
+      "explanation": "とけていない固体となった結晶は、ろ紙で液と分けられます。"
+    },
+    {
+      "id": "g5-science-dissolving-review-10",
+      "topic": "g5-science-dissolving",
+      "slug": "dissolving",
+      "unit": 4,
+      "unitId": "dissolving-recover",
+      "category": "物のとけ方",
+      "prompt": "食塩が見えなくなっても存在する証拠として適切なのは？ 選んでください。",
+      "choices": [
+        "透明であることだけ",
+        "水を蒸発させると食塩が残ること",
+        "液が動くことだけ"
+      ],
+      "answer": 1,
+      "explanation": "取り出す実験は、食塩が液の中にあったことを示す証拠になります。"
+    },
+    {
+      "id": "g5-science-pendulum-review-1",
+      "topic": "g5-science-pendulum",
+      "slug": "pendulum",
+      "unit": 1,
+      "unitId": "pendulum-measure",
+      "category": "ふりこの運動",
+      "prompt": "ふりこが片端から反対の端まで動きました。これは何往復？ 選んでください。",
+      "choices": [
+        "半往復",
+        "１往復",
+        "２往復"
+      ],
+      "answer": 0,
+      "explanation": "元の端へ戻って１往復です。"
+    },
+    {
+      "id": "g5-science-pendulum-review-2",
+      "topic": "g5-science-pendulum",
+      "slug": "pendulum",
+      "unit": 1,
+      "unitId": "pendulum-measure",
+      "category": "ふりこの運動",
+      "prompt": "10往復の時間が15秒でした。１往復は？ 選んでください。",
+      "choices": [
+        "15秒",
+        "1.5秒",
+        "150秒"
+      ],
+      "answer": 1,
+      "explanation": "15÷10＝1.5秒です。"
+    },
+    {
+      "id": "g5-science-pendulum-review-3",
+      "topic": "g5-science-pendulum",
+      "slug": "pendulum",
+      "unit": 1,
+      "unitId": "pendulum-measure",
+      "category": "ふりこの運動",
+      "prompt": "10往復の時間が14秒、15秒、16秒でした。平均の１往復は？ 選んでください。",
+      "choices": [
+        "15秒",
+        "５秒",
+        "1.5秒"
+      ],
+      "answer": 2,
+      "explanation": "平均15秒が10往復分なので、15÷10＝1.5秒です。"
+    },
+    {
+      "id": "g5-science-pendulum-review-4",
+      "topic": "g5-science-pendulum",
+      "slug": "pendulum",
+      "unit": 2,
+      "unitId": "pendulum-length",
+      "category": "ふりこの運動",
+      "prompt": "長さを調べるのに適した比較は？ 選んでください。",
+      "choices": [
+        "同じ重さ・ふれはばで25 cmと50 cm",
+        "重さも長さも２倍",
+        "ふれはばも長さも２倍"
+      ],
+      "answer": 0,
+      "explanation": "長さ以外をそろえます。"
+    },
+    {
+      "id": "g5-science-pendulum-review-5",
+      "topic": "g5-science-pendulum",
+      "slug": "pendulum",
+      "unit": 2,
+      "unitId": "pendulum-length",
+      "category": "ふりこの運動",
+      "prompt": "同じ小さなふれはばで、長いふりこほど１往復は？ 選んでください。",
+      "choices": [
+        "短い時間になる",
+        "長い時間になる",
+        "重さだけで決まる"
+      ],
+      "answer": 1,
+      "explanation": "長さが長いと往復の時間も長くなります。"
+    },
+    {
+      "id": "g5-science-pendulum-review-6",
+      "topic": "g5-science-pendulum",
+      "slug": "pendulum",
+      "unit": 2,
+      "unitId": "pendulum-length",
+      "category": "ふりこの運動",
+      "prompt": "糸の長さが同じで、大きさの違うおもりを付けました。何を確認する？ 選んでください。",
+      "choices": [
+        "糸の色だけ",
+        "台の色だけ",
+        "支点からおもりの中心までの長さ"
+      ],
+      "answer": 2,
+      "explanation": "中心の位置が違えば、ふりこの長さも変わります。"
+    },
+    {
+      "id": "g5-science-pendulum-review-7",
+      "topic": "g5-science-pendulum",
+      "slug": "pendulum",
+      "unit": 3,
+      "unitId": "pendulum-fair-test",
+      "category": "ふりこの運動",
+      "prompt": "重さも長さも変えたら１往復が遅くなりました。この結果だけで言えることは？ 選んでください。",
+      "choices": [
+        "重さだけが原因とは決められない",
+        "重さだけが原因だ",
+        "長さは関係ない"
+      ],
+      "answer": 0,
+      "explanation": "複数の条件が変わると原因を分けられません。"
+    },
+    {
+      "id": "g5-science-pendulum-review-8",
+      "topic": "g5-science-pendulum",
+      "slug": "pendulum",
+      "unit": 3,
+      "unitId": "pendulum-fair-test",
+      "category": "ふりこの運動",
+      "prompt": "同じ長さと小さなふれはばで、重さだけ増やすと時間は？ 選んでください。",
+      "choices": [
+        "必ず２倍",
+        "ほぼ同じ",
+        "必ず半分"
+      ],
+      "answer": 1,
+      "explanation": "重さだけの変更では１往復の時間はほぼ変わりません。"
+    },
+    {
+      "id": "g5-science-pendulum-review-9",
+      "topic": "g5-science-pendulum",
+      "slug": "pendulum",
+      "unit": 3,
+      "unitId": "pendulum-fair-test",
+      "category": "ふりこの運動",
+      "prompt": "１回だけ0.1秒の違いが出ました。次にすることは？ 選んでください。",
+      "choices": [
+        "すぐ規則を決める",
+        "条件を全部変える",
+        "同じ条件で繰り返し測る"
+      ],
+      "answer": 2,
+      "explanation": "測定のばらつきと、規則的な違いを見分けます。"
+    },
+    {
+      "id": "g5-science-pendulum-review-10",
+      "topic": "g5-science-pendulum",
+      "slug": "pendulum",
+      "unit": 4,
+      "unitId": "pendulum-rhythm",
+      "category": "ふりこの運動",
+      "prompt": "ふりこのリズムを速くする設計は？ 選んでください。",
+      "choices": [
+        "長さを短くする",
+        "長さを長くする",
+        "重さだけ増やす"
+      ],
+      "answer": 0,
+      "explanation": "短いふりこほど１往復する時間が短くなります。"
+    },
+    {
+      "id": "g5-science-electromagnet-review-1",
+      "topic": "g5-science-electromagnet",
+      "slug": "electromagnet",
+      "unit": 1,
+      "unitId": "electromagnet-circuit",
+      "category": "電流がつくる磁力",
+      "prompt": "鉄心のあるコイルの回路を閉じるとどうなる？ 選んでください。",
+      "choices": [
+        "すべての物を引く",
+        "鉄を引き付ける",
+        "鉄心がなくなる"
+      ],
+      "answer": 1,
+      "explanation": "電流が流れると鉄心が磁化します。"
+    },
+    {
+      "id": "g5-science-electromagnet-review-2",
+      "topic": "g5-science-electromagnet",
+      "slug": "electromagnet",
+      "unit": 1,
+      "unitId": "electromagnet-circuit",
+      "category": "電流がつくる磁力",
+      "prompt": "電流を切った後にする観察は？ 選んでください。",
+      "choices": [
+        "必ず磁力ゼロと決める",
+        "乾電池を短絡させる",
+        "クリップが離れるか確かめる"
+      ],
+      "answer": 2,
+      "explanation": "実物では鉄心に磁力が残る場合もあります。"
+    },
+    {
+      "id": "g5-science-electromagnet-review-3",
+      "topic": "g5-science-electromagnet",
+      "slug": "electromagnet",
+      "unit": 2,
+      "unitId": "electromagnet-poles",
+      "category": "電流がつくる磁力",
+      "prompt": "同じ巻き方で電流を逆にすると？ 選んでください。",
+      "choices": [
+        "N極とS極が入れ替わる",
+        "両端がN極になる",
+        "鉄を絶対に引かなくなる"
+      ],
+      "answer": 0,
+      "explanation": "極は逆になりますが、鉄を引く性質はあります。"
+    },
+    {
+      "id": "g5-science-electromagnet-review-4",
+      "topic": "g5-science-electromagnet",
+      "slug": "electromagnet",
+      "unit": 2,
+      "unitId": "electromagnet-poles",
+      "category": "電流がつくる磁力",
+      "prompt": "クリップだけでは極を区別できない理由は？ 選んでください。",
+      "choices": [
+        "クリップに色がないから",
+        "両極とも鉄を引き付けるから",
+        "電磁石に極がないから"
+      ],
+      "answer": 1,
+      "explanation": "極の区別には方位磁針などを使います。"
+    },
+    {
+      "id": "g5-science-electromagnet-review-5",
+      "topic": "g5-science-electromagnet",
+      "slug": "electromagnet",
+      "unit": 2,
+      "unitId": "electromagnet-poles",
+      "category": "電流がつくる磁力",
+      "prompt": "電磁石のS極の近くでは、方位磁針のN極は？ 選んでください。",
+      "choices": [
+        "必ず上を向く",
+        "必ず反対を向く",
+        "S極へ向く"
+      ],
+      "answer": 2,
+      "explanation": "異なる極同士は引き合います。"
+    },
+    {
+      "id": "g5-science-electromagnet-review-6",
+      "topic": "g5-science-electromagnet",
+      "slug": "electromagnet",
+      "unit": 3,
+      "unitId": "electromagnet-strength",
+      "category": "電流がつくる磁力",
+      "prompt": "電流の強さだけを調べるとき、そろえるのは？ 選んでください。",
+      "choices": [
+        "鉄心・巻数・クリップの種類と試し方",
+        "電流の大きさだけ",
+        "何もそろえなくてよい"
+      ],
+      "answer": 0,
+      "explanation": "変えるのは電流だけです。"
+    },
+    {
+      "id": "g5-science-electromagnet-review-7",
+      "topic": "g5-science-electromagnet",
+      "slug": "electromagnet",
+      "unit": 3,
+      "unitId": "electromagnet-strength",
+      "category": "電流がつくる磁力",
+      "prompt": "電流を同じにして、巻数を50回から100回にすると？ 選んでください。",
+      "choices": [
+        "極が必ず逆になる",
+        "磁力が強くなる",
+        "磁力がなくなる"
+      ],
+      "answer": 1,
+      "explanation": "電流をそろえれば巻数が多い方が強くなります。"
+    },
+    {
+      "id": "g5-science-electromagnet-review-8",
+      "topic": "g5-science-electromagnet",
+      "slug": "electromagnet",
+      "unit": 3,
+      "unitId": "electromagnet-strength",
+      "category": "電流がつくる磁力",
+      "prompt": "同じ乾電池で巻数を増やす実験で、電流も確認する理由は？ 選んでください。",
+      "choices": [
+        "重さをなくすため",
+        "鉄心が光るため",
+        "導線が長くなって電流が変わる場合があるため"
+      ],
+      "answer": 2,
+      "explanation": "巻数の効果だけを比べるには、電流もそろえる必要があります。"
+    },
+    {
+      "id": "g5-science-electromagnet-review-9",
+      "topic": "g5-science-electromagnet",
+      "slug": "electromagnet",
+      "unit": 4,
+      "unitId": "electromagnet-crane",
+      "category": "電流がつくる磁力",
+      "prompt": "電磁石を使うよさは？ 選んでください。",
+      "choices": [
+        "電流の入・切でつけ外しを変えられる",
+        "すべての金属を引く",
+        "電源が絶対いらない"
+      ],
+      "answer": 0,
+      "explanation": "スイッチで磁力の大きさを変えられます。"
+    },
+    {
+      "id": "g5-science-electromagnet-review-10",
+      "topic": "g5-science-electromagnet",
+      "slug": "electromagnet",
+      "unit": 4,
+      "unitId": "electromagnet-crane",
+      "category": "電流がつくる磁力",
+      "prompt": "クレーンを試している間の安全な扱いは？ 選んでください。",
+      "choices": [
+        "使わないときも通電し続ける",
+        "使わないときは切り、熱くならないか注意する",
+        "乾電池の両極を導線だけでつなぐ"
+      ],
+      "answer": 1,
+      "explanation": "短絡や長時間の通電を避け、先生・大人と行います。"
+    }
+  ]
+}

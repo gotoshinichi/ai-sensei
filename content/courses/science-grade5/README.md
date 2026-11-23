@@ -1,7 +1,9 @@
 # 小学5年生の理科教材
 
-今後の教材配置先。３分野・10単元のメニューと単元案内を作成済み。教材本文・Unit・問題・公開教材JSONはまだ配置していない。
+A「物質とエネルギー」の３単元を公開。各４ Units、本文・操作の説明・より深く学ぼう・練習12問・自己確認記述を含む。B・Cはメニューと単元案内のみ。
 
-単元一覧と原典との対応は[小５理科の設計資料](../../../docs/curriculum/grade5/science/README.md)を参照。メニュー専用定義は `apps/web/src/features/grade5/scienceTopics.ts` に置く。
+- `science-grade5-dissolving/v1/course.json`：物のとけ方
+- `science-grade5-pendulum/v1/course.json`：ふりこの運動
+- `science-grade5-electromagnet/v1/course.json`：電流がつくる磁力
 
-新しい教材は `science-grade5-<topic>/v1/course.json` のように、このフォルダの下へ教材パッケージと版を分けて配置する。[教材ファイルの共通配置ルール](../../../docs/common/CONTENT_STRUCTURE.md)を参照。
+[教材設計とモデルの範囲](../../../docs/curriculum/grade5/science/MATERIAL_ENERGY_COURSES.md)と[共通配置ルール](../../../docs/common/CONTENT_STRUCTURE.md)を参照。まとめ30問は `content/reviews/science-grade5.json`。画面とPython APIが同じJSONを読み、AI質問用文脈から問題・正答・自己確認記述の説明例を除外する。

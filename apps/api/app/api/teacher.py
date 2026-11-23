@@ -11,6 +11,7 @@ from pydantic import BaseModel, ConfigDict, Field, FiniteFloat, field_validator,
 
 from app.ai.context import science_course_context, build_science_instructions, PROMPT_VERSION, build_instructions, course_context, build_math_instructions, fraction_course_context, number_course_context
 from app.ai.grade5_math import GRADE5_TOPICS, grade5_course, grade5_catalog, build_grade5_instructions, grade5_writing_task
+from app.ai.grade5_science import GRADE5_SCIENCE_TOPICS, SLUGS, grade5_science_course, build_grade5_science_instructions
 from app.ai.provider import generate
 from app.ai.chat_media import ChatResult
 from app.repositories.chat_logs import get_writer, save_chat_event
@@ -24,7 +25,7 @@ calls: deque = deque()
 COOKIE = 'teacher_session'
 # Public teacher catalog: adding a grade/subject is an explicit publication change.
 # These are curriculum attributes, never the learner's enrolled grade or history.
-PUBLIC_TEACHERS = {('grade5', 'math'): GRADE5_TOPICS, ('grade6', 'math'): frozenset({
+PUBLIC_TEACHERS = {('grade5', 'science'): GRADE5_SCIENCE_TOPICS, ('grade5', 'math'): GRADE5_TOPICS, ('grade6', 'math'): frozenset({
     'statistics', 'fractions', 'curriculum', 'mixed', 'expressions', 'proportion',
     'ratio', 'equations', 'scaling', 'symmetry', 'circle', 'volume', 'estimation',
     'inquiry', 'probability', 'wordproblems',
@@ -43,7 +44,7 @@ class ScopeRequest(BaseModel):
         if self.topic not in PUBLIC_TEACHERS.get((self.grade_id, self.subject_id), frozenset()):
             raise ValueError('この学年・科目のAI先生は公開されていません。')
         if self.grade_id == 'grade5':
-            if self.unit > len(grade5_course(self.topic)['units']):
+            if self.unit > len((grade5_science_course(self.topic) if self.subject_id == 'science' else grade5_course(self.topic))['units']):
                 raise ValueError('この単元に存在するUnitを指定してください。')
             return self
         limit = len(fraction_course_context()['units']) if self.topic == 'fractions' else len(course_context()['units']) - 1
@@ -59,7 +60,7 @@ class ScopeRequest(BaseModel):
 
     def scope(self):
         if self.grade_id == 'grade5':
-            course = grade5_course(self.topic)
+            course = grade5_science_course(self.topic) if self.subject_id == 'science' else grade5_course(self.topic)
             unit_id = course['units'][self.unit-1]['id'] if self.unit else 'introduction'
             return (self.grade_id, self.subject_id, self.topic, course['version'], unit_id)
         course = science_course_context(self.topic) if self.topic in ('combustion', 'solutions', 'lever', 'electricity', 'plants', 'body', 'ecosystem', 'nature', 'earth', 'moon') else course_context() if self.topic == 'statistics' else fraction_course_context() if self.topic in ('fractions', 'curriculum') else number_course_context(self.topic)
@@ -67,6 +68,8 @@ class ScopeRequest(BaseModel):
         return (self.grade_id, self.subject_id, self.topic, course['version'], str(unit_id))
 
     def legacy_unit(self):
+        if self.grade_id == 'grade5' and self.subject_id == 'science':
+            return 8000 + SLUGS.index(self.topic.removeprefix('g5-science-')) * 100 + self.unit
         if self.grade_id == 'grade5':
             return 5000 + (['g5-curriculum', *grade5_catalog()].index(self.topic) * 100) + self.unit
         unit = self.unit
@@ -82,7 +85,7 @@ class ScopeRequest(BaseModel):
 
     def public_search_query(self):
         if self.grade_id == 'grade5':
-            course = grade5_course(self.topic)
+            course = grade5_science_course(self.topic) if self.subject_id == 'science' else grade5_course(self.topic)
         elif self.subject_id == 'science':
             course = science_course_context(self.topic)
         elif self.topic == 'statistics':
@@ -192,7 +195,7 @@ def chat(body: Question, request: Request, response: Response):
                 if len(conversation.operations) >= 128:
                     raise HTTPException(429, '会話を新しくしてください。')
                 conversation.operations.add(operation)
-        instructions = build_grade5_instructions(body.topic, body.unit, body.stage) if body.grade_id == 'grade5' else build_instructions(body.unit, body.stage, body.values, body.leveled) if body.topic == 'statistics' else build_science_instructions(body.unit, body.stage, body.topic) if body.topic in ('combustion', 'solutions', 'lever', 'electricity', 'plants', 'body', 'ecosystem', 'nature', 'earth', 'moon') else build_math_instructions(body.topic, body.unit, body.stage)
+        instructions = build_grade5_science_instructions(body.topic, body.unit, body.stage) if body.grade_id == 'grade5' and body.subject_id == 'science' else build_grade5_instructions(body.topic, body.unit, body.stage) if body.grade_id == 'grade5' else build_instructions(body.unit, body.stage, body.values, body.leveled) if body.topic == 'statistics' else build_science_instructions(body.unit, body.stage, body.topic) if body.topic in ('combustion', 'solutions', 'lever', 'electricity', 'plants', 'body', 'ecosystem', 'nature', 'earth', 'moon') else build_math_instructions(body.topic, body.unit, body.stage)
         result = generate(instructions, conversation.history[-12:], body.message, chat=True,
                           public_query=body.public_search_query(),
                           search_allowed=body.stage != 'assessment' and body.topic not in ('curriculum', 'g5-curriculum'))

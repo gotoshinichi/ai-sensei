@@ -23,7 +23,9 @@ content/courses/
 │     ├─ intro/             # 既存の配置枠
 │     └─ unit-01/… ～ unit-08/…
 ├─ science-grade5/
-│  └─ README.md  # 今後の教材配置先
+│  ├─ science-grade5-dissolving/v1/course.json
+│  ├─ science-grade5-pendulum/v1/course.json
+│  └─ science-grade5-electromagnet/v1/course.json
 └─ science-grade6/
    ├─ science-grade6-combustion/v1/course.json
    ├─ science-grade6-solutions/v1/course.json
@@ -35,7 +37,7 @@ content/courses/
 
 5年生算数は現在、複数単元を一つの `courses.json` にまとめている。そのため既存パッケージ名 `math-grade5` を残し、分類フォルダと同名の `math-grade5/math-grade5/v1/courses.json` に置く。今回、単元別のJSON分割は行わない。
 
-統計教材のパッケージ名 `math-statistics-upper-elementary` は互換性のため維持し、現在提供している6年生算数の分類 `math-grade6/` に置く。5年生理科は３分野・10単元のメニューと単元案内を作成済み。教材JSONや公開レジストリは未作成で、このフォルダは今後の教材配置先とする。
+統計教材のパッケージ名 `math-statistics-upper-elementary` は互換性のため維持し、現在提供している6年生算数の分類 `math-grade6/` に置く。5年生理科はA分野の３単元を単元別のJSONに配置し、画面とAPIで共有する。B・Cは単元案内のみで教材JSONは未作成。
 
 ## 読み込みと互換性
 

@@ -27,3 +27,7 @@ A・B・Cの10単元は `courses/science-grade6/science-grade6-<topic>/v1/course
 `courses/math-grade5/math-grade5/v1/courses.json` に21単元・63 Units、練習189問、分野まとめ63問を配置する。Introduction・本文・例題・操作仕様・問題は画面とPython APIで共有する。記述課題の本文は公開JSON、評価観点は `server-only/assessments/math-grade5/v1/writing.json` に分離する。
 
 topicは`g5-*`、学年・科目は`grade5`／`math`。`app/ai/grade5_math.py`と公開先生カタログで許可された組だけを選ぶ。質問用文脈は問題・答案・評価観点を除外する。詳しくは[小5教材仕様](../docs/curriculum/grade5/math/LESSON_FORMAT.md)を参照。
+
+## 小学5年生理科
+
+A分野３単元・12 Unitsを `courses/science-grade5/science-grade5-<topic>/v1/course.json` に配置する。topicは `dissolving` / `pendulum` / `electromagnet`。AI用topicは `g5-science-` 接頭辞を付け、`grade5/science` の許可された組のみ選択する。各Unitの本文・図の観察説明・`furtherReading` を画面とAPIで共有し、`questions`・`writing` はAI質問用文脈から除外する。まとめ30問は `reviews/science-grade5.json`。[教材設計](../docs/curriculum/grade5/science/MATERIAL_ENERGY_COURSES.md)を参照。

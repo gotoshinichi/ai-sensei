@@ -1,0 +1,22 @@
+.g5s-figure {margin: 1.8rem 0; padding: clamp(1rem,3vw,1.8rem); border:1px solid #c9dfe9; border-radius:20px; background:#f8fbfd;}
+.g5s-figure figcaption {font-weight:700; margin-bottom:1rem; color:#24596d;}
+.g5s-pair {display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1.4rem; align-items:center; margin:1.2rem 0;}
+.g5s-svg {display:block;width:100%;max-width:500px;height:auto;margin:1rem auto;font-family:inherit;font-size:18px;fill:#25495d;}
+.g5s-options {border:0;padding:0;margin:1rem 0;min-width:0;}
+.g5s-options legend {font-weight:700; margin-bottom:.5rem;}
+.g5s-results {display:grid; grid-template-columns:1fr auto;gap:.6rem;margin:1rem 0;}
+.g5s-results dd {font-size:1.35rem;font-weight:700;margin:0;}
+.g5s-table {overflow-x:auto;margin:1rem 0;}
+.g5s-table table {border-collapse:collapse;width:100%;font-size:.95rem;}
+.g5s-table th,.g5s-table td {padding:.7rem;border:1px solid #c9dfe9;text-align:left;}
+.g5s-table th {background:#e8f3f7;}
+.g5s-table caption {text-align:left;line-height:1.7;margin-bottom:.6rem;}
+.g5s-course .science-reference-page section {margin:2rem 0;}
+.g5s-course .science-reference-page h3 {color:#246879;}
+.g5s-course textarea {width:100%;max-width:100%;min-height:140px;box-sizing:border-box;padding:1rem;font:inherit;border:1px solid #b5cdd8;border-radius:12px;}
+.g5s-course .combustion-question label {display:flex;gap:.6rem;align-items:baseline;line-height:1.8;}
+.g5s-course .combustion-question legend {line-height:1.8;}
+.g5s-course .button-row {flex-wrap:wrap;}
+.g5s-course button:disabled {opacity:.5;cursor:not-allowed;}
+.g5s-course .reading-takeaway {line-height:1.9;}
+@media(max-width:720px) {.g5s-pair {grid-template-columns:1fr;}.g5s-figure {padding:1rem;margin:1.4rem 0;}.g5s-table th,.g5s-table td {padding:.45rem;}.g5s-course .steps {flex-wrap:wrap;}.g5s-svg {font-size:18px;}}

@@ -42,7 +42,7 @@ export default function Grade5App() {
         <div className="subject-grid">{entries.map(({id, title, english, icon: Icon}) =>
           <a key={id} href={`#${id}`} className={`subject-card grade-card subject-${id}`}>
             <span className="subject-icon"><Icon size={36} aria-hidden="true"/></span>
-            <small>{english}</small><h2>{title}</h2><ContentParagraph compact>{id === 'math' ? '図や式を使って、考え方を確かめよう。' : id === 'science' ? '自然のふしぎを調べる、10単元の案内です。' : '小学5年生の教材を準備しています。'}</ContentParagraph>
+            <small>{english}</small><h2>{title}</h2><ContentParagraph compact>{id === 'math' ? '図や式を使って、考え方を確かめよう。' : id === 'science' ? '物のとけ方・ふりこ・電磁石を、図で確かめよう。' : '小学5年生の教材を準備しています。'}</ContentParagraph>
             <span className="subject-topics">{id === 'math' ? '読む · 操作 · 練習' : id === 'science' ? '物質とエネルギー · 生命 · 地球と宇宙' : '準備中'}</span>
             <strong>{title}の入口へ <ArrowRight size={18} aria-hidden="true"/></strong>
           </a>)}</div>

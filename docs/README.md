@@ -52,7 +52,7 @@ docs/
 - [プロトタイプ検証記録](verification/PROTOTYPE_STATUS.md)、[AI評価記録](verification/teacher-evaluation.json)。検証日・対象版の記録であり、現在の品質保証ではない。
 - [廃止済みの旧計画](history/PROJECT_PLAN_2026-10-17.md)：現行要件として使用しない。
 
-- [小学5年生理科の構成](curriculum/grade5/science/README.md)：３分野・10単元の案内と原典との対応。教材は準備中。
+- [小学5年生理科の構成](curriculum/grade5/science/README.md)：３分野・10単元と原典との対応。A分野は３単元・12 Unitsを公開し、B・Cは教材準備中。
 
 - [小学6年生理科の構成](curriculum/grade6/science/README.md)：A 物質とエネルギー・B 生命・C 地球と宇宙の単元一覧。
 - [B生命の教材](curriculum/grade6/science/LIFE_COURSES.md)：4単元・16 Units、本文と操作を統合、図解の発展学習、まとめ練習40問。

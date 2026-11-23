@@ -2,7 +2,7 @@ services:
   - type: web
     name: ai-sensei
     runtime: docker
-    plan: starter
+    plan: free
     healthCheckPath: /api/ready
     envVars:
       - key: APP_ENV

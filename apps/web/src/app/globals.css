@@ -696,6 +696,9 @@
 .chat-references ul { padding-left: 18px; }
 .chat-references a { color: #185d83; text-decoration: underline; }
 .chat-references small { display: block; }
+.chat-log-notice { margin: 0 14px 10px; font-size: 11px; color: #42594c; }
+.chat-log-notice summary { cursor: pointer; }
+.chat-log-notice p { margin: 5px 0; }
 .chat-panel { height: min(820px, 94dvh); overflow-y: auto; }
 .chat-panel > :not(.chat-messages) { flex-shrink: 0; }
 .chat-panel .chat-messages { min-height: 140px; }

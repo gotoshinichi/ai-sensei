@@ -18,7 +18,7 @@ with sync_playwright() as p:
         if path.endswith('/auth/me'):
             data = {'enabled': False, 'authenticated': False}
         elif path.endswith('/health'):
-            data = {'mode': 'openai', 'chat_ready': True, 'audio_ready': False}
+            data = {'mode': 'openai', 'chat_ready': True, 'audio_ready': False, 'evaluation_logging': True}
         elif path.endswith('/chat/open'):
             data = {'conversation_id': '00000000-0000-4000-8000-000000000001'}
         elif path.endswith('/chat'):
@@ -54,6 +54,10 @@ with sync_playwright() as p:
     page.goto('http://127.0.0.1:3100/grade6')
     page.get_by_role('button', name='算数の単元を選ぶ', exact=False).click()
     page.get_by_role('button', name='先生に聞く', exact=False).click()
+    expect(page.locator('.chat-disclaimer')).to_contain_text('質問と回答を暗号化して保存します')
+    page.get_by_text('会話の保存について', exact=True).click()
+    expect(page.locator('.chat-log-notice')).to_contain_text('ログアウトでも消えません')
+    page.get_by_text('会話の保存について', exact=True).click()
     question = page.get_by_role('textbox', name='先生への質問（音声の認識結果も確認できます）')
     question.fill('3/4を図で教えて')
     page.get_by_role('button', name='質問を送る', exact=True).click()

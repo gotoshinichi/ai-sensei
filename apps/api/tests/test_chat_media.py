@@ -67,6 +67,14 @@ class ChatMediaTests(unittest.TestCase):
         self.assertEqual(params['max_tool_calls'], 1)
         self.assertEqual(result.search_status, 'found')
 
+    def test_shared_dialogue_policy_reaches_chat_model(self):
+        api, _ = self.run_generation(search=False)
+        instructions = api.responses.create.call_args.kwargs['instructions']
+        self.assertIn('学年を超える内容でも、質問にまずまっすぐ答える', instructions)
+        self.assertIn('独立した概念・理由の質問には直接答える', instructions)
+        self.assertIn('(-1)×1+(-1)×(-1)=0', instructions)
+        self.assertIn('会話の分離は守る', instructions)
+
     def test_no_search_for_assessment_or_no_need(self):
         for options in ({'allowed': False}, {'search': False}):
             api, result = self.run_generation(**options)

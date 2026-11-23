@@ -74,6 +74,10 @@ npm run buildはWebの型チェックと本番ビルドです。DBは未実装�
 
 .envはGit対象外です。既存ファイルは上書きせず、秘密値のない.env.exampleのみを共有します。ロックファイルはGit管理します。
 
+## 評価用チャットログ
+
+評価用のチャットログを残す場合は、[暗号化ログのGCS運用手順](docs/operations/CHAT_LOGS_GCS.md)を参照してください。`GCS_LOG_BUCKET_NAME`、`LOG_PUBLIC_KEY_PATH`、`LOG_KEY_ID`、`GOOGLE_APPLICATION_CREDENTIALS`を設定すると、確定した質問・回答を暗号化して保存します。無料Renderでの保存欠落の可能性と、会話リセットでは評価ログが削除されない点も説明しています。
+
 ## 音声会話
 
 `AI_MODE=openai` と既存の `OPENAI_API_KEY` を使用します。`.env`は自動変更しません。追加設定の例は `.env.example` にあります。

@@ -13,6 +13,7 @@ from app.ai.context import science_course_context, build_science_instructions, P
 from app.ai.grade5_math import GRADE5_TOPICS, grade5_course, grade5_catalog, build_grade5_instructions, grade5_writing_task
 from app.ai.provider import generate
 from app.ai.chat_media import ChatResult
+from app.repositories.chat_logs import get_writer, save_chat_event
 from app.core.config import settings
 from app.repositories.conversations import store, MAX_TURNS
 
@@ -148,6 +149,7 @@ def check_rate():
 def health(response: Response, request: Request):
     set_owner(response, owner_for(request))
     return {'status': 'ok', 'mode': settings.mode, 'model': settings.model if settings.mode == 'openai' else None,
+            'evaluation_logging': get_writer() is not None,
             'audio_ready': settings.mode == 'openai' and bool(settings.api_key),
             'chat_ready': settings.mode == 'mock' or bool(settings.api_key), 'prompt_version': PROMPT_VERSION}
 
@@ -206,6 +208,8 @@ def chat(body: Question, request: Request, response: Response):
                 del conversation.answers[next(iter(conversation.answers))]
             conversation.turns += 1
             conversation.updated = monotonic()
+        # Only committed, owner-validated exchanges. Network I/O never holds store.lock.
+        save_chat_event(body, result, conversation.evaluation_id, conversation.turns, instructions)
     except APITimeoutError:
         raise HTTPException(504, '回答に時間がかかっています。質問は保持されています。少し待って、もう一度送ってください。') from None
     except AuthenticationError:

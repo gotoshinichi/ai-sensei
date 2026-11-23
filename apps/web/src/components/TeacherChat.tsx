@@ -10,7 +10,7 @@ import ChatIllustration, {type ChatDiagram} from './ChatIllustration';
 type Message = { role: 'user' | 'assistant'; text: string; responseId?: string; diagrams?: ChatDiagram[];
   references?: {url: string; title: string; publisher: string}[]; searchStatus?: string };
 type Conversation = { id?: string; messages: Message[] };
-type Health = { mode: 'openai' | 'mock'; chat_ready: boolean; audio_ready: boolean };
+type Health = { mode: 'openai' | 'mock'; chat_ready: boolean; audio_ready: boolean; evaluation_logging?: boolean };
 type Props = {
   open: boolean; onOpen: () => void; onClose: () => void;
   unit: number; title: string; stage: 'overview' | 'reading' | 'reference' | 'practice' | 'assessment';
@@ -141,6 +141,11 @@ function Chat({open, onOpen, onClose, unit, title, stage, values, leveled, topic
     <small className="voice-count">{input.length}/500文字{input.length > 500 ? '：短くしてから送信してください。' : '：内容を確認して送信してください。'}</small>
     <VoiceControls key={`${unit}:${epoch}`} scope={scope} ready={!!health?.audio_ready} disabled={busy} responseId={current.messages.at(-1)?.responseId} ensureConversation={ensureConversation} onText={text => setInput(previous => previous ? previous+'\n'+text : text)} onBusy={setVoiceBusy}/>
     <div className="chat-bottom"><button className="text-button" onClick={() => void newConversation()}><RotateCcw size={11}/> 会話を新しくする</button><span>直近6往復を参考にします</span></div>
-    <p className="chat-disclaimer">名前や学校名は話したり入力したりしないでね。会話は一時的で、履修・成績の記録は作りません。</p>
+    <p className="chat-disclaimer">名前や学校名は話したり入力したりしないでね。履修・成績の記録は作りません。
+      {health?.evaluation_logging ? '説明をよくするため、質問と回答を暗号化して保存します。' : '会話は一時的にだけ保持します。'}</p>
+    {health?.evaluation_logging && <details className="chat-log-notice"><summary>会話の保存について</summary>
+      <p>学年・科目・単元・学習段階と質問・回答・図・参考情報を、運営者が説明の質を確かめるために保存します。アカウント情報や録音は保存しませんが、文章に書いた個人情報が残ることがあります。</p>
+      <p>評価用ログは「会話を新しくする」やログアウトでも消えません。保存期間と削除は運営者が管理し、閲覧できる担当者を限定します。</p>
+    </details>}
   </section>;
 }

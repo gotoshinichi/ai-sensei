@@ -32,3 +32,8 @@ opentelemetry-api==1.45.1
 
 # Bounded server-side audio output transport.
 websockets==15.0.1
+
+# GCS service-account authentication; upload uses the existing bounded httpx transport.
+google-auth==2.63.1
+pyasn1-modules==0.4.2
+pyasn1==0.6.5

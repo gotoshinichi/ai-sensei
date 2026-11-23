@@ -1,5 +1,6 @@
 """Bounded diagrams and official reference links; no generated HTML or images."""
 from dataclasses import dataclass, field
+from pathlib import Path
 from typing import Literal
 from urllib.parse import urlsplit
 import re
@@ -103,7 +104,7 @@ def extract_references(response):
 
 
 CHAT_FORMAT_INSTRUCTIONS = '''
-回答は指定されたJSON形式にする。answerは教材に基づく短い日本語の説明。
+回答は指定されたJSON形式にする。answerは教材を出発点に、質問に必要な発展内容も平易な日本語で説明する。学年を超えることを理由に避けない。
 外部URL・画像・HTML・図のコードをanswerに書かない。不確かな事実を断定しない。
 図が理解を助ける場合はdiagramsを1〜2個付ける。無理に図にしない。
 fraction: values=[分子,分母]、labels=[]。0以上1以下の分数、分母20以下の整数だけ。
@@ -118,8 +119,9 @@ captionは単位も含む短い説明で、図を見なくても意味がわか�
 
 
 def generate_chat(api, settings, instructions, history, question, public_query, search_allowed):
+    dialogue_policy = (Path(__file__).parent / 'prompts/learning-dialogue.md').read_text(encoding='utf-8')
     response = api.responses.create(
-        model=settings.model, instructions=instructions + CHAT_FORMAT_INSTRUCTIONS +
+        model=settings.model, instructions=instructions + '\n' + dialogue_policy + CHAT_FORMAT_INSTRUCTIONS +
         '\n参考検索の対象は次の公開教材名に限る。この対象が今回の回答に直接関係しない場合はsearch=false。\n' + public_query,
         input=[*history, {'role': 'user', 'content': question}], store=False,
         max_output_tokens=settings.max_output_tokens, timeout=min(settings.timeout, 30),

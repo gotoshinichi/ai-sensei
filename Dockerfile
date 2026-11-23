@@ -18,6 +18,7 @@ ENV PATH="/opt/venv/bin:$PATH" NODE_ENV=production NEXT_TELEMETRY_DISABLED=1 PYT
 COPY --from=web --chown=node:node /app /app
 COPY --chown=node:node apps/api ./apps/api
 COPY --chown=node:node scripts/start.mjs ./scripts/start.mjs
+COPY --chown=node:node scripts/check_chat_log_upload.py ./scripts/check_chat_log_upload.py
 USER node
 EXPOSE 10000
 CMD ["node", "scripts/start.mjs"]

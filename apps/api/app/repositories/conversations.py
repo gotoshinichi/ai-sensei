@@ -14,6 +14,7 @@ class Conversation:
     owner: str
     unit: int
     scope: tuple | None = None
+    evaluation_id: str = field(default_factory=lambda: str(uuid4()))
     revoked: Event = field(default_factory=Event)
     answers: dict = field(default_factory=dict)
     operations: set = field(default_factory=set)

@@ -11,7 +11,15 @@ from app.api.auth import router as auth_router, current_user
 from app.core.auth_config import auth_settings
 from starlette.middleware.sessions import SessionMiddleware
 from fastapi.responses import JSONResponse
-app = FastAPI(title='AI Sensei prototype')
+from contextlib import asynccontextmanager
+from app.repositories.chat_logs import get_writer
+
+@asynccontextmanager
+async def lifespan(app):
+    get_writer()  # Validate configured keys locally, without a network call or a plaintext fallback.
+    yield
+
+app = FastAPI(title='AI Sensei prototype', lifespan=lifespan)
 app.include_router(teacher_router)
 from app.api.workbook import router as workbook_router
 app.include_router(workbook_router)

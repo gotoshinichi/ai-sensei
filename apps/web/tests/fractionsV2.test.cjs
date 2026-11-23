@@ -388,9 +388,9 @@ test('symmetry transforms distinguish reflection from half-turns',()=>{
  const {shapes,reflect,halfTurn,overlaps}=load(path.join(root,'lib/symmetry.ts'));
  for(const [kind,s] of Object.entries(shapes)){
   assert.equal(overlaps(s.points,s.points.map(halfTurn)),s.pointSymmetric,kind);
-  for(const p of s.points){assert.deepEqual(halfTurn(halfTurn(p)),p);}
+  for(const p of s.points){halfTurn(halfTurn(p)).forEach((v,i)=>assert.ok(Math.abs(v-p[i])<1e-7));}
  }
- for(const [kind,axis,expected] of [['rectangle','vertical',true],['rectangle','diagonal',false],['square','diagonal',true],['parallelogram','vertical',false],['triangle','vertical',true]]){
+ for(const [kind,axis,expected] of [['rectangle','vertical',true],['rectangle','diagonal',false],['square','diagonal',true],['parallelogram','vertical',false],['triangle','vertical',true],['pentagon','vertical',true],['pentagon','horizontal',false],['hexagon','vertical',true],['hexagon','horizontal',true]]){
   assert.equal(overlaps(shapes[kind].points,shapes[kind].points.map(p=>reflect(p,axis))),expected);
  }
  assert.deepEqual(reflect([120,110]),[240,110]);assert.deepEqual(halfTurn([120,110]),[240,170]);
@@ -645,4 +645,18 @@ test('line symmetry drawing offers discrete position buttons and point symmetry 
  const Rotation=load(path.join(root,'components/SymmetryRotation.tsx')).default;
  const moving=renderToStaticMarkup(React.createElement(Rotation,{kind:'rectangle',onComplete:()=>{}}));
  assert.ok(moving.includes('symmetry-rotating-copy'));assert.ok(moving.includes('180°回転'));
+});
+
+
+test('regular pentagons and hexagons have equal sides and complete vertex labels',()=>{
+ const {shapes}=load(path.join(root,'lib/symmetry.ts'));
+ const {SymmetryShape}=load(path.join(root,'components/SymmetryLesson.tsx'));
+ for(const [kind,count] of [['pentagon',5],['hexagon',6]]){
+  const shape=shapes[kind];assert.equal(shape.points.length,count);assert.equal(shape.axes,count);
+  const lengths=shape.points.map(([x,y],i)=>Math.hypot(x-shape.points[(i+1)%count][0],y-shape.points[(i+1)%count][1]));
+  assert.ok(lengths.every(n=>Math.abs(n-lengths[0])<1e-7));
+  const html=renderToStaticMarkup(React.createElement(SymmetryShape,{kind,operation:'point',display:'separate'}));
+  for(const label of 'ABCDEF'.slice(0,count))assert.ok(html.includes(label+'′'));
+  assert.ok(!html.includes('undefined'));
+ }
 });

@@ -75,7 +75,8 @@
           "explanation": "通電し続けると発熱することがあります。使わないときは切ります。",
           "id": "electromagnet-circuit-q3"
         }
-      ]
+      ],
+      "writingTasks": []
     },
     {
       "id": "electromagnet-poles",
@@ -139,7 +140,8 @@
           "explanation": "N極同士は反発します。電磁石の磁力の影響が十分大きい場所で比べます。",
           "id": "electromagnet-poles-q3"
         }
-      ]
+      ],
+      "writingTasks": []
     },
     {
       "id": "electromagnet-strength",
@@ -203,7 +205,8 @@
           "explanation": "導線が長くなると電流が流れにくくなり、公平な比較に影響します。",
           "id": "electromagnet-strength-q3"
         }
-      ]
+      ],
+      "writingTasks": []
     },
     {
       "id": "electromagnet-crane",
@@ -267,18 +270,16 @@
           "explanation": "段階と条件を分けて調べると原因を考えられます。",
           "id": "electromagnet-crane-q3"
         }
+      ],
+      "writingTasks": [
+        {
+          "id": "introduction-challenge",
+          "title": "Introductionの問いに、文章で答えよう",
+          "prompt": "電磁石のクレーンで鉄のクリップを持ち上げ、別の場所で放したい。どんな仕組みが必要でしょう。持ち上げる力を強くする実験も考えよう。\n\n持ち上げる・運ぶ・放す仕組みと、強くする条件を一つ調べる実験を、変える条件・そろえる条件・観察することを含めて文章で説明してください。"
+        }
       ]
     }
   ],
-  "writing": {
-    "prompt": "クリップを運んで放す電磁石クレーンの仕組みと、強さを調べる公平な実験を説明しよう。",
-    "example": "スイッチを入れて鉄心を磁石のようにし、クリップを持ち上げて運びます。決めた場所で電流を切って放します。強さを調べるなら、同じ鉄心と巻数で電流だけを変え、同じクリップを同じ方法で持ち上げて比べます。",
-    "checks": [
-      "入れる・切ると磁力の関係を書いたか",
-      "鉄を運ぶことを示したか",
-      "変える条件とそろえる条件を説明したか"
-    ]
-  },
   "id": "science-grade5-electromagnet",
   "version": "1.0",
   "grade": 5,

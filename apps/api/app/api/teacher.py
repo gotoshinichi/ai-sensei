@@ -11,7 +11,7 @@ from pydantic import BaseModel, ConfigDict, Field, FiniteFloat, field_validator,
 
 from app.ai.context import science_course_context, build_science_instructions, PROMPT_VERSION, build_instructions, course_context, build_math_instructions, fraction_course_context, number_course_context
 from app.ai.grade5_math import GRADE5_TOPICS, grade5_course, grade5_catalog, build_grade5_instructions, grade5_writing_task
-from app.ai.grade5_science import GRADE5_SCIENCE_TOPICS, SLUGS, grade5_science_course, build_grade5_science_instructions
+from app.ai.grade5_science import GRADE5_SCIENCE_TOPICS, SLUGS, grade5_science_course, build_grade5_science_instructions, grade5_science_writing_task, science_writing_instructions
 from app.ai.provider import generate
 from app.ai.chat_media import ChatResult
 from app.repositories.chat_logs import get_writer, save_chat_event
@@ -256,6 +256,7 @@ def reset(body: ResetRequest, request: Request):
 
 class WritingSubmission(BaseModel):
     model_config = ConfigDict(extra='forbid')
+    subject_id: Literal['math', 'science'] = 'math'
     grade_id: str = 'grade6'
     topic: str = 'ratio'
     unit: int = Field(ge=1)
@@ -264,7 +265,11 @@ class WritingSubmission(BaseModel):
 
     @model_validator(mode='after')
     def validate_unit(self):
-        if self.grade_id == 'grade5':
+        if self.subject_id == 'science':
+            if self.grade_id != 'grade5' or self.topic not in GRADE5_SCIENCE_TOPICS:
+                raise ValueError('この学年・科目の記述課題を指定してください。')
+            course = grade5_science_course(self.topic)
+        elif self.grade_id == 'grade5':
             if self.topic not in GRADE5_TOPICS or self.topic == 'g5-curriculum':
                 raise ValueError('この学年の記述課題を指定してください。')
             course = grade5_course(self.topic)
@@ -310,12 +315,14 @@ def writing_instructions(unit, task, grade=6):
 
 @router.post('/writing-feedback')
 def writing_feedback(body: WritingSubmission):
-    course = grade5_course(body.topic) if body.grade_id == 'grade5' else number_course_context(body.topic)
+    course = grade5_science_course(body.topic) if body.subject_id == 'science' else grade5_course(body.topic) if body.grade_id == 'grade5' else number_course_context(body.topic)
     unit = course['units'][body.unit-1]
     task = next((t for t in unit.get('writingTasks', []) if t['id'] == body.task_id), None)
     if task is None:
         raise HTTPException(422, 'このUnitの説明問題を指定してください。')
-    if body.grade_id == 'grade5':
+    if body.subject_id == 'science':
+        task = grade5_science_writing_task(body.topic, unit, task)
+    elif body.grade_id == 'grade5':
         task = grade5_writing_task(body.topic, unit, task)
     if settings.mode == 'mock':
         raise HTTPException(503, 'デモモードでは説明文の添削はできません。AI_MODE=openaiを設定してください。')
@@ -326,7 +333,8 @@ def writing_feedback(body: WritingSubmission):
     try:
         check_rate()
         # No conversation, student profile, prior submissions or other teachers' data.
-        feedback = generate(writing_instructions(unit, task, grade=5 if body.grade_id == 'grade5' else 6), [], body.text)
+        instructions = science_writing_instructions(course, unit, task) if body.subject_id == 'science' else writing_instructions(unit, task, grade=5 if body.grade_id == 'grade5' else 6)
+        feedback = generate(instructions, [], body.text)
     except APITimeoutError:
         raise HTTPException(504, '添削に時間がかかっています。文章はそのまま残っています。もう一度試してください。') from None
     except AuthenticationError:

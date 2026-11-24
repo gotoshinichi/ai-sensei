@@ -20,3 +20,32 @@
 .g5s-course button:disabled {opacity:.5;cursor:not-allowed;}
 .g5s-course .reading-takeaway {line-height:1.9;}
 @media(max-width:720px) {.g5s-pair {grid-template-columns:1fr;}.g5s-figure {padding:1rem;margin:1.4rem 0;}.g5s-table th,.g5s-table td {padding:.45rem;}.g5s-course .steps {flex-wrap:wrap;}.g5s-svg {font-size:18px;}}
+/* Operation consoles: keep controls and the changing view together. */
+.g5s-lab {padding:16px;}
+.g5s-workbench {border:1px solid #d0e2eb;border-radius:14px;background:#fff;padding:12px;scroll-margin-top:130px;}
+.g5s-workbench .button-row {gap:8px;margin:8px 0;}
+.g5s-workbench button.primary,.g5s-workbench button.secondary {margin:0;padding:9px 14px;min-height:42px;}
+.g5s-workbench .g5s-svg {margin:8px auto;max-height:250px;}
+.g5s-workbench .g5s-pair {margin:6px 0;gap:8px;}
+.g5s-workbench p {margin:8px 0;font-size:14px;line-height:1.7;}
+.g5s-select-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;}
+.g5s-select {display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;min-width:0;}
+.g5s-select select {font:inherit;min-width:0;min-height:38px;padding:5px 8px;border:1px solid #aec7d3;border-radius:8px;background:white;color:#244c60;flex:1;}
+.g5s-results-inline {display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px;line-height:1.6;}
+.g5s-results-inline span:last-child {flex-basis:100%;}
+.g5s-electromagnet .g5s-workbench .g5s-svg {max-height:205px;}
+.g5s-workbench .g5s-options {margin:4px 0;}
+.g5s-workbench .g5s-options legend {font-size:14px;}
+@media(max-width:720px){
+ .g5s-lab {padding:10px;}
+ .g5s-workbench {padding:8px;}
+ .g5s-workbench .g5s-svg {max-height:218px;}
+ .g5s-electromagnet .g5s-workbench .g5s-svg {max-height:180px;}
+ .g5s-select-grid {gap:6px;}
+ .g5s-select-grid .g5s-select {flex-direction:column;align-items:stretch;gap:2px;}
+ .g5s-select select {min-height:36px;}
+ .g5s-workbench .g5s-pair {gap:2px;}
+ .g5s-crane-controls {grid-row:1;}
+ .g5s-crane-controls .button-row {display:grid;grid-template-columns:1fr 1fr;}
+ .g5s-workbench .g5s-motion {max-height:235px;}
+}

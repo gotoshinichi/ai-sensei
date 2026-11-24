@@ -9,7 +9,7 @@ bank=json.loads(Path('content/reviews/science-grade5.json').read_text(encoding='
 with sync_playwright() as p:
  browser=p.chromium.launch(headless=True,channel=os.environ.get('PLAYWRIGHT_CHANNEL') or None)
  page=browser.new_page(viewport={'width':1280,'height':900})
- errors=[];requests=[]
+ errors=[];requests=[];writing_attempts=set()
  page.on('pageerror',lambda e:errors.append(str(e)))
  def api(route):
   path=route.request.url
@@ -21,6 +21,11 @@ with sync_playwright() as p:
    assert body['topic'] in {c['topic'] for c in courses}
    for key in ('values','answers','questions','writing'): assert key not in body
    data={'conversation_id':'00000000-0000-4000-8000-000000000001','answer':'条件を一つずつ比べましょう。','response_id':'00000000-0000-4000-8000-000000000002'}
+   if path.endswith('/writing-feedback') and body['topic'] not in writing_attempts:
+    writing_attempts.add(body['topic'])
+    route.fulfill(status=503,content_type='application/json',body=json.dumps({'detail':'添削を取得できませんでした。もう一度試してください。'}))
+    return
+   if path.endswith('/writing-feedback'): data={'mode':'openai','feedback':'よく説明できた点：条件に着目しています。直すとよい点：理由も加えましょう。'}
   else: data={}
   route.fulfill(status=200,content_type='application/json',body=json.dumps(data))
  page.route('**/api/**',api)
@@ -38,18 +43,23 @@ with sync_playwright() as p:
     page.wait_for_timeout(180)
     page.get_by_role('button',name='一時停止',exact=True).click()
    if c['slug']=='dissolving' and n==2:
-    page.get_by_role('button',name='25 g',exact=True).click()
-    expect(page.locator('.g5s-results')).to_contain_text('7 g')
+    page.get_by_label('加える物の重さ',exact=False).select_option('25')
+    expect(page.locator('.g5s-results-inline')).to_contain_text('7 g')
    if c['slug']=='dissolving' and n==3:
-    page.get_by_role('button',name='ミョウバン',exact=True).click()
-    page.get_by_role('button',name='40℃',exact=True).click()
-    expect(page.locator('.g5s-results')).to_contain_text('12 g')
+    page.get_by_label('物の種類',exact=False).select_option('alum')
+    page.get_by_label('水の温度',exact=False).select_option('40')
+    expect(page.locator('.g5s-results-inline')).to_contain_text('12 g')
+    marker=page.locator('[data-selected-point]')
+    assert marker.get_attribute('cy')=='163'
+    page.get_by_label('水の重さ',exact=False).select_option('100')
+    assert marker.get_attribute('cy')=='115'
+    expect(page.locator('.g5s-results-inline')).to_contain_text('24 g')
    if c['slug']=='dissolving' and n==4:
-    page.get_by_role('button',name='水を蒸発させる',exact=True).click()
+    page.get_by_label('操作',exact=False).select_option('evaporate')
     # Every dissolved-component mark must remain within the drawn liquid.
     assert page.locator('.g5s-figure .g5s-svg').nth(1).evaluate('svg => [...svg.querySelectorAll("circle")].every(c => Number(c.getAttribute("cy")) > 155 && Number(c.getAttribute("cy")) < 231)')
     page.locator('.g5s-figure').first.screenshot(style='.chat-fab,.curriculum-return{visibility:hidden}',path='.local/g5-science/evaporation.png')
-    page.get_by_role('button',name='冷やす',exact=True).click()
+    page.get_by_label('操作',exact=False).select_option('cool')
    if c['slug']=='electromagnet' and n==2:
     page.get_by_role('button',name='スイッチを入れる',exact=True).click()
     expect(page.get_by_role('status')).to_contain_text('左端がN極')
@@ -59,9 +69,15 @@ with sync_playwright() as p:
     expect(page.get_by_role('button',name='右へ運ぶ',exact=True)).to_be_disabled()
     for name in ('持ち上げる','右へ運ぶ','切って放す'):page.get_by_role('button',name=name,exact=True).click()
     expect(page.get_by_role('status')).to_contain_text('箱に運べました')
-   for width in (1280,390):
-    page.set_viewport_size({'width':width,'height':900})
+   for width,height in ((1280,800),(390,844),(360,740)):
+    page.set_viewport_size({'width':width,'height':height})
     assert page.evaluate('document.documentElement.scrollWidth<=window.innerWidth'),(c['slug'],n,width,'reading')
+    bench=page.locator('.g5s-workbench')
+    box=bench.bounding_box()
+    assert box['height'] <= height-140,(c['slug'],n,width,box)
+    bench.evaluate('el => window.scrollTo(0, window.scrollY + el.getBoundingClientRect().top - 130)')
+    box=bench.bounding_box()
+    assert box['y'] >= 120 and box['y']+box['height'] <= height,(c['slug'],n,width,box)
     page.locator('.g5s-figure').first.screenshot(style=".chat-fab,.curriculum-return{visibility:hidden}",path=f'.local/g5-science/{c["slug"]}-{n}-reading-{width}.png')
    page.get_by_role('button',name='より深く学ぼうへ →',exact=True).click()
    expect(page.locator('.science-reference-page')).to_be_visible()
@@ -88,9 +104,16 @@ with sync_playwright() as p:
    page.get_by_role('button',name='答え合わせ',exact=True).click()
    expect(page.get_by_role('status')).to_contain_text('3問中 3問正解')
    if n==4:
-    page.locator('#g5s-writing').fill('条件をそろえて確かめます。')
-    page.get_by_role('button',name='説明例と見直すポイントを見る',exact=True).click()
-    expect(page.get_by_text(c['writing']['example'],exact=True)).to_be_visible()
+    expect(page.get_by_text(c['units'][-1]['writingTasks'][0]['prompt'],exact=True)).to_be_visible()
+    draft=page.locator('#writing-4-introduction-challenge')
+    draft.fill('条件をそろえて確かめます。')
+    page.get_by_role('button',name='説明を送ってAI添削を見る',exact=True).click()
+    expect(page.locator('.word-question [role=alert]')).to_contain_text('もう一度試してください')
+    expect(draft).to_have_value('条件をそろえて確かめます。')
+    page.get_by_role('button',name='説明を送ってAI添削を見る',exact=True).click()
+    expect(page.get_by_role('heading',name='AI先生からの添削')).to_be_visible()
+    assert requests[-1]=={'grade_id':'grade5','subject_id':'science','topic':c['topic'],'unit':4,'task_id':'introduction-challenge','text':'条件をそろえて確かめます。'}
+    expect(draft).to_have_value('条件をそろえて確かめます。')
    page.locator('.steps button').nth(0).click()
    page.locator('.steps button').nth(2).click()
    assert page.locator('input:checked').count()==0
@@ -120,4 +143,4 @@ with sync_playwright() as p:
   expect(page.get_by_role('status')).to_contain_text('その単元は見つかりませんでした')
  assert not errors,errors
  browser.close()
- print('PASS: 12 Units, diagrams at 1280/390, interactive models, all stages, grading, writing, review state, AI scope, invalid URLs')
+ print('PASS: 12 Units, compact controls and diagrams at 1280/390/360, interactive models, all stages, grading, AI writing retry, review state, AI scope, invalid URLs')

@@ -75,7 +75,8 @@
           "explanation": "合計30.0秒を３回で割り、10.0秒です。",
           "id": "pendulum-measure-q3"
         }
-      ]
+      ],
+      "writingTasks": []
     },
     {
       "id": "pendulum-length",
@@ -139,7 +140,8 @@
           "explanation": "ふりこが１往復する時間は長さに関係します。",
           "id": "pendulum-length-q3"
         }
-      ]
+      ],
+      "writingTasks": []
     },
     {
       "id": "pendulum-fair-test",
@@ -203,7 +205,8 @@
           "explanation": "極端に大きなふれはばを避けて調べます。",
           "id": "pendulum-fair-test-q3"
         }
-      ]
+      ],
+      "writingTasks": []
     },
     {
       "id": "pendulum-rhythm",
@@ -267,18 +270,16 @@
           "explanation": "条件を絞って調整と測定を繰り返すと、改善の理由が分かります。",
           "id": "pendulum-rhythm-q3"
         }
+      ],
+      "writingTasks": [
+        {
+          "id": "introduction-challenge",
+          "title": "Introductionの問いに、文章で答えよう",
+          "prompt": "重さ20 g・長さ25 cmのふりこを、今よりゆっくり１往復させたい。重さを増やす、長さを長くする、ふれはばを少し大きくする。どれを試し、どう比べますか？\n\nどの条件を変えるか、どの条件をそろえるか、何往復を何回測って比べるかを、理由とともに文章で説明してください。"
+        }
       ]
     }
   ],
-  "writing": {
-    "prompt": "導入のふりこを今よりゆっくり１往復させる方法と、公平に確かめる実験を説明しよう。",
-    "example": "長さを長くします。おもりの重さと小さなふれはばをそろえ、長さだけを変えた２本で10往復の時間を何回か測ります。平均を比べ、長い方が１往復の時間が長いことを確かめます。",
-    "checks": [
-      "支点から中心までの長さを変えたか",
-      "重さとふれはばをそろえたか",
-      "繰り返し測る方法を示したか"
-    ]
-  },
   "id": "science-grade5-pendulum",
   "version": "1.0",
   "grade": 5,

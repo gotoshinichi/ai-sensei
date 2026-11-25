@@ -2,6 +2,7 @@
 import {useEffect, useId, useState, type ReactNode} from 'react';
 import {dissolvedCapacity, pendulumPeriod} from './scienceContent';
 import './science.css';
+import RecoveryLab from './RecoveryLab';
 import {SolubilityGraph} from './SolubilityFigures';
 
 function Drawing({title,children}:{title:string;children:ReactNode}) {
@@ -29,10 +30,10 @@ function Options({label,values,value,onChange}:{label:string;values:{value:strin
 }
 
 export function DissolvingLab({mode}:{mode:string}) {
- const [mixed,setMixed]=useState(false),[amount,setAmount]=useState(10),[water,setWater]=useState(50),[temp,setTemp]=useState(20),[material,setMaterial]=useState('salt'),[method,setMethod]=useState('cool');
+ const [mixed,setMixed]=useState(false),[amount,setAmount]=useState(10),[water,setWater]=useState(50),[temp,setTemp]=useState(20),[material,setMaterial]=useState('salt');
  const capacity=dissolvedCapacity(material,water,temp),dissolved=Math.min(amount,capacity),remaining=Math.max(0,amount-capacity);
  if(mode==='mass')return <figure className="g5s-figure g5s-lab"><figcaption>水100 g ＋ 食塩10 g ／ 容器とふた50 g</figcaption><div className="g5s-workbench"><button type="button" className="primary" onClick={()=>setMixed(!mixed)}>{mixed?'混ぜる前に戻す':'混ぜた後を見る'}</button><Beaker label={mixed?'混ぜた後：食塩水':'混ぜる前：食塩と水'} solid={!mixed} scale="160 g"/><p role="status">{mixed?'外から何も加わらず、外へ何も出ていないので、全体は160 gのまま。液だけなら110 gです。':'ふたを含めた同じ容器の中で混ぜます。外との出入りはありません。'}</p></div><p>同じ容器・ふたごと測ることで、とかす前後で「比べる物」をそろえます。水が蒸発してもふた付き容器の中にとどまれば、測る全体からは出ていません。</p></figure>;
- if(mode==='recover')return <figure className="g5s-figure g5s-lab"><figcaption>取り出す操作と、液・固体の変化</figcaption><div className="g5s-workbench"><label className="g5s-select">操作<select value={method} onChange={e=>setMethod(e.target.value)}><option value="cool">冷やす</option><option value="evaporate">水を蒸発させる</option><option value="filter">ろ過する</option></select></label><div className="g5s-pair"><Beaker label={method==='cool'?'40℃：ミョウバンの液':'食塩がとけた液'} particles/>{method==='filter'?<FilterFigure/>:<Beaker label={method==='cool'?'20℃：結晶が出る':'水が減り、食塩が出る'} particles particleCount={9} solid level={method==='cool'?130:80}/>}</div><p role="status">{method==='cool'?'モデル：12 gとけていた液を冷やすと限度は6 g。余分な6 gが結晶になります。':method==='evaporate'?'水が外へ出ると、とける限度が下がります。食塩の成分は残り、結晶になります。':'とけた食塩は水とろ紙を通ります。ろ過だけでは食塩を集められません。'}</p></div><p className="source-note">固体や成分を見やすく示した模式図です。冷却の数値は水50 gの学習用モデル。加熱・ろ過は先生や大人と行います。</p></figure>;
+ if(mode==='recover')return <RecoveryLab/>;
  return <figure className="g5s-figure g5s-lab"><figcaption>{mode==='limit'?'とける限度と、飽和を確かめよう':'条件を選んで、グラフの二重丸を比べよう'}</figcaption><div className="g5s-workbench">
  <div className="g5s-select-grid">{mode==='conditions'&&<><label className="g5s-select">物の種類<select value={material} onChange={e=>setMaterial(e.target.value)}><option value="salt">食塩</option><option value="alum">ミョウバン</option></select></label><label className="g5s-select">水の重さ<select value={water} onChange={e=>setWater(Number(e.target.value))}><option value={50}>50 g</option><option value={100}>100 g</option></select></label><label className="g5s-select">水の温度<select value={temp} onChange={e=>setTemp(Number(e.target.value))}><option value={20}>20℃</option><option value={40}>40℃</option></select></label></>}
  <label className="g5s-select">加える物の重さ<select value={amount} onChange={e=>setAmount(Number(e.target.value))}>{[10,20,25,40].map(n=><option key={n} value={n}>{n} g</option>)}</select></label></div>

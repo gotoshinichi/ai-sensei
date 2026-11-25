@@ -55,11 +55,23 @@ with sync_playwright() as p:
     assert marker.get_attribute('cy')=='115'
     expect(page.locator('.g5s-results-inline')).to_contain_text('24 g')
    if c['slug']=='dissolving' and n==4:
-    page.get_by_label('操作',exact=False).select_option('evaporate')
-    # Every dissolved-component mark must remain within the drawn liquid.
-    assert page.locator('.g5s-figure .g5s-svg').nth(1).evaluate('svg => [...svg.querySelectorAll("circle")].every(c => Number(c.getAttribute("cy")) > 155 && Number(c.getAttribute("cy")) < 231)')
-    page.locator('.g5s-figure').first.screenshot(style='.chat-fab,.curriculum-return{visibility:hidden}',path='.local/g5-science/evaporation.png')
-    page.get_by_label('操作',exact=False).select_option('cool')
+    for method,quantity in (('cool',6),('evaporate',9)):
+     page.get_by_label('取り出す方法',exact=False).select_option(method)
+     expect(page.get_by_role('button',name='② ろ過する',exact=True)).to_be_disabled()
+     expect(page.locator('[data-recovery-stage]')).to_have_attribute('data-recovery-stage','0')
+     page.get_by_role('button',name='① 結晶を出す',exact=True).click()
+     expect(page.locator('[data-crystal]')).to_have_count(4)
+     expect(page.get_by_role('status')).to_contain_text(f'{quantity} gが結晶')
+     page.locator('.g5s-figure').first.screenshot(style='.chat-fab,.curriculum-return{visibility:hidden}',path=f'.local/g5-science/{method}-crystals.png')
+     page.get_by_role('button',name='② ろ過する',exact=True).click()
+     expect(page.locator('[data-filter-crystal]')).to_have_count(3)
+     expect(page.locator('[data-filtrate-solute]')).to_have_count(6)
+     expect(page.get_by_role('status')).to_contain_text(f'通った液にも{quantity} g')
+     page.locator('.g5s-figure').first.screenshot(style='.chat-fab,.curriculum-return{visibility:hidden}',path=f'.local/g5-science/{method}-filtered.png')
+    page.get_by_role('button',name='最初に戻す',exact=True).click()
+    expect(page.get_by_role('button',name='② ろ過する',exact=True)).to_be_disabled()
+    page.get_by_role('button',name='① 結晶を出す',exact=True).click()
+    page.get_by_role('button',name='② ろ過する',exact=True).click()
    if c['slug']=='electromagnet' and n==2:
     page.get_by_role('button',name='スイッチを入れる',exact=True).click()
     expect(page.get_by_role('status')).to_contain_text('左端がN極')
@@ -86,6 +98,13 @@ with sync_playwright() as p:
     page.set_viewport_size({'width':width,'height':900})
     assert page.evaluate('document.documentElement.scrollWidth<=window.innerWidth'),(c['slug'],n,width,'reference')
     page.locator('.g5s-figure').first.screenshot(style=".chat-fab,.curriculum-return{visibility:hidden}",path=f'.local/g5-science/{c["slug"]}-{n}-reference-{width}.png')
+    if c['slug']=='dissolving' and n==2:
+     expect(page.locator('[data-molecular]')).to_have_count(3)
+     assert '満員' not in page.locator('.science-reference-page').inner_text()
+     for kind in ('hydration','diffusion','insoluble'):
+      figure=page.locator(f'[data-molecular="{kind}"]')
+      assert figure.locator('svg').evaluate('svg => {const b=svg.getBoundingClientRect();return [...svg.querySelectorAll("text")].every(t => {const r=t.getBoundingClientRect();return r.left>=b.left-1 && r.right<=b.right+1 && r.top>=b.top-1 && r.bottom<=b.bottom+1})}'),kind
+      figure.screenshot(path=f'.local/g5-science/{kind}-{width}.png')
    if n==1:
     page.evaluate('window.scrollTo(0,0)')
     page.screenshot(path=f'.local/g5-science/{c["slug"]}-reference-page-390.png',full_page=True)

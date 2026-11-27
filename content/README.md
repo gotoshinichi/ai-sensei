@@ -30,4 +30,4 @@ topicは`g5-*`、学年・科目は`grade5`／`math`。`app/ai/grade5_math.py`�
 
 ## 小学5年生理科
 
-A分野３単元・12 Unitsを `courses/science-grade5/science-grade5-<topic>/v1/course.json` に配置する。topicは `dissolving` / `pendulum` / `electromagnet`。AI用topicは `g5-science-` 接頭辞を付け、`grade5/science` の許可された組のみ選択する。各Unitの本文・図の観察説明・`furtherReading` を画面とAPIで共有し、`questions`・`writingTasks` はAI質問用文脈から除外する。まとめ30問は `reviews/science-grade5.json`。[教材設計](../docs/curriculum/grade5/science/MATERIAL_ENERGY_COURSES.md)を参照。
+全10単元・40 Unitsを `courses/science-grade5/science-grade5-<topic>/v1/course.json` に配置する。topicは `dissolving` / `pendulum` / `electromagnet` / `germination` / `flowers` / `fish` / `human-birth` / `running-water` / `weather` / `typhoon`。AI用topicは `g5-science-` 接頭辞を付け、`grade5/science` の許可された組のみ選択する。本文と発展説明を画面とAPIで共有し、選択問題・記述課題・評価資料は通常のAI質問用文脈から除外する。分野まとめは `reviews/science-grade5.json`、`reviews/science-grade5-B.json`、`reviews/science-grade5-C.json` の計100問。評価観点は `server-only/assessments/science-grade5/v1/writing.json`。[全単元の設計](../docs/curriculum/grade5/science/README.md)を参照。

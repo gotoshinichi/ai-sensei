@@ -1,0 +1,487 @@
+{
+  "grade": 5,
+  "subject": "science",
+  "domain": "C 地球と宇宙",
+  "questions": [
+    {
+      "id": "g5-science-running-water-review-1",
+      "topic": "g5-science-running-water",
+      "slug": "running-water",
+      "unit": 1,
+      "unitId": "running-water-actions",
+      "category": "流れる水のはたらきと土地の変化",
+      "prompt": "岸が削られて土が下流へ動きました。二つの作用は？ 選んでください。",
+      "choices": [
+        "受粉と発芽",
+        "蒸発と磁化",
+        "侵食と運搬"
+      ],
+      "answer": 2,
+      "explanation": "削ることと運ぶことを分けて説明します。"
+    },
+    {
+      "id": "g5-science-running-water-review-2",
+      "topic": "g5-science-running-water",
+      "slug": "running-water",
+      "unit": 1,
+      "unitId": "running-water-actions",
+      "category": "流れる水のはたらきと土地の変化",
+      "prompt": "流れが緩い所に砂が広がりました。作用は？ 選んでください。",
+      "choices": [
+        "凝結",
+        "堆積",
+        "受精"
+      ],
+      "answer": 1,
+      "explanation": "運ばれた粒がたまることです。"
+    },
+    {
+      "id": "g5-science-running-water-review-3",
+      "topic": "g5-science-running-water",
+      "slug": "running-water",
+      "unit": 2,
+      "unitId": "running-water-compare",
+      "category": "流れる水のはたらきと土地の変化",
+      "prompt": "水量の比較で前の溝を残すと何が問題？ 選んでください。",
+      "choices": [
+        "地形の違いも結果に影響する",
+        "水量が必ず同じになる",
+        "比較が完全になる"
+      ],
+      "answer": 0,
+      "explanation": "初めの地形をそろえる必要があります。"
+    },
+    {
+      "id": "g5-science-running-water-review-4",
+      "topic": "g5-science-running-water",
+      "slug": "running-water",
+      "unit": 2,
+      "unitId": "running-water-compare",
+      "category": "流れる水のはたらきと土地の変化",
+      "prompt": "同じ距離を目印が短い時間で進みました。流れは？ 選んでください。",
+      "choices": [
+        "比較的遅い",
+        "速さは絶対に同じ",
+        "比較的速い"
+      ],
+      "answer": 2,
+      "explanation": "距離をそろえると短い時間の方が速いと判断できます。"
+    },
+    {
+      "id": "g5-science-running-water-review-5",
+      "topic": "g5-science-running-water",
+      "slug": "running-water",
+      "unit": 3,
+      "unitId": "running-water-stones",
+      "category": "流れる水のはたらきと土地の変化",
+      "prompt": "丸い石が多い理由の一つは？ 選んでください。",
+      "choices": [
+        "全て食塩のように溶けた",
+        "運搬中にぶつかり角が削れた",
+        "石が自分で丸くなろうとした"
+      ],
+      "answer": 1,
+      "explanation": "衝突や摩耗の働きを考えます。"
+    },
+    {
+      "id": "g5-science-running-water-review-6",
+      "topic": "g5-science-running-water",
+      "slug": "running-water",
+      "unit": 3,
+      "unitId": "running-water-stones",
+      "category": "流れる水のはたらきと土地の変化",
+      "prompt": "下流で角ばった石を見つけたら？ 選んでください。",
+      "choices": [
+        "近くや支流から来た可能性も調べる",
+        "記録を消す",
+        "上流下流の傾向は全くないと決める"
+      ],
+      "answer": 0,
+      "explanation": "傾向と例外を合わせて考えます。"
+    },
+    {
+      "id": "g5-science-running-water-review-7",
+      "topic": "g5-science-running-water",
+      "slug": "running-water",
+      "unit": 4,
+      "unitId": "running-water-flood",
+      "category": "流れる水のはたらきと土地の変化",
+      "prompt": "晴れている下流で急に増水しました。考えられる原因は？ 選んでください。",
+      "choices": [
+        "川は雨と関係しない",
+        "石が水になった",
+        "上流の雨が時間差で届いた"
+      ],
+      "answer": 2,
+      "explanation": "流域全体と時間差を考えます。"
+    },
+    {
+      "id": "g5-science-running-water-review-8",
+      "topic": "g5-science-running-water",
+      "slug": "running-water",
+      "unit": 4,
+      "unitId": "running-water-flood",
+      "category": "流れる水のはたらきと土地の変化",
+      "prompt": "護岸がある川の安全について適切なのは？ 選んでください。",
+      "choices": [
+        "護岸の上なら必ず観察できる",
+        "施設があっても増水時は近づかない",
+        "どんな雨でも絶対に安全"
+      ],
+      "answer": 1,
+      "explanation": "施設だけで全ての危険をなくせません。"
+    },
+    {
+      "id": "g5-science-running-water-review-9",
+      "topic": "g5-science-running-water",
+      "slug": "running-water",
+      "unit": 4,
+      "unitId": "running-water-flood",
+      "category": "流れる水のはたらきと土地の変化",
+      "prompt": "大雨前後の川を比べる安全な方法は？ 選んでください。",
+      "choices": [
+        "公的な映像や写真を比べる",
+        "増水中に岸へ行く",
+        "川に入って石を拾う"
+      ],
+      "answer": 0,
+      "explanation": "危険な現地観察を避けます。"
+    },
+    {
+      "id": "g5-science-running-water-review-10",
+      "topic": "g5-science-running-water",
+      "slug": "running-water",
+      "unit": 4,
+      "unitId": "running-water-flood",
+      "category": "流れる水のはたらきと土地の変化",
+      "prompt": "削られた土が下流に積もる説明は？ 選んでください。",
+      "choices": [
+        "土が一度消滅した",
+        "砂は雨から生まれた",
+        "場所を変えた同じ物の行方を追う"
+      ],
+      "answer": 2,
+      "explanation": "侵食・運搬・堆積を連続して捉えます。"
+    },
+    {
+      "id": "g5-science-weather-review-1",
+      "topic": "g5-science-weather",
+      "slug": "weather",
+      "unit": 1,
+      "unitId": "weather-observe",
+      "category": "天気の変化",
+      "prompt": "午前と午後で向きを変えて雲を撮りました。注意点は？ 選んでください。",
+      "choices": [
+        "必ず同じ雲",
+        "方位は不要",
+        "別の場所の雲を比べているかもしれない"
+      ],
+      "answer": 2,
+      "explanation": "観察の向きと時刻をそろえます。"
+    },
+    {
+      "id": "g5-science-weather-review-2",
+      "topic": "g5-science-weather",
+      "slug": "weather",
+      "unit": 1,
+      "unitId": "weather-observe",
+      "category": "天気の変化",
+      "prompt": "空が雲で覆われても雨が降りませんでした。これは？ 選んでください。",
+      "choices": [
+        "観察が必ず間違い",
+        "雲の量だけでは雨は決まらない",
+        "雲ではないと断定"
+      ],
+      "answer": 1,
+      "explanation": "粒の成長なども降雨に関係します。"
+    },
+    {
+      "id": "g5-science-weather-review-3",
+      "topic": "g5-science-weather",
+      "slug": "weather",
+      "unit": 2,
+      "unitId": "weather-clouds",
+      "category": "天気の変化",
+      "prompt": "白く見える雲と見えない水蒸気の違いは？ 選んでください。",
+      "choices": [
+        "雲は水滴や氷の粒の集まり",
+        "雲は気体だけ",
+        "水蒸気は大きい水滴"
+      ],
+      "answer": 0,
+      "explanation": "水の状態を区別します。"
+    },
+    {
+      "id": "g5-science-weather-review-4",
+      "topic": "g5-science-weather",
+      "slug": "weather",
+      "unit": 2,
+      "unitId": "weather-clouds",
+      "category": "天気の変化",
+      "prompt": "上昇する空気で雲ができる説明は？ 選んでください。",
+      "choices": [
+        "上へ行くほど必ず加熱される",
+        "空気が石になる",
+        "膨らんで冷え、粒ができる"
+      ],
+      "answer": 2,
+      "explanation": "上昇・膨張・冷却と凝結をつなぎます。"
+    },
+    {
+      "id": "g5-science-weather-review-5",
+      "topic": "g5-science-weather",
+      "slug": "weather",
+      "unit": 3,
+      "unitId": "weather-maps",
+      "category": "天気の変化",
+      "prompt": "西の雲が次の画像で東へ移りました。使う手がかりは？ 選んでください。",
+      "choices": [
+        "色の好み",
+        "時刻と位置の変化",
+        "画像の価格"
+      ],
+      "answer": 1,
+      "explanation": "時間と移動を結び付けます。"
+    },
+    {
+      "id": "g5-science-weather-review-6",
+      "topic": "g5-science-weather",
+      "slug": "weather",
+      "unit": 3,
+      "unitId": "weather-maps",
+      "category": "天気の変化",
+      "prompt": "衛星の雲画像だけで雨の強さを断定してよい？ 選んでください。",
+      "choices": [
+        "雨のレーダーなども合わせる",
+        "常に正確に断定できる",
+        "雨の情報は不要"
+      ],
+      "answer": 0,
+      "explanation": "雲の広がりと降水は異なる情報です。"
+    },
+    {
+      "id": "g5-science-weather-review-7",
+      "topic": "g5-science-weather",
+      "slug": "weather",
+      "unit": 4,
+      "unitId": "weather-forecast",
+      "category": "天気の変化",
+      "prompt": "雨の予想が外れ、雲が消えました。どう考える？ 選んでください。",
+      "choices": [
+        "記録を捨てる",
+        "予想は必ず正しかったとする",
+        "雲の消滅など条件の変化を調べる"
+      ],
+      "answer": 2,
+      "explanation": "結果と根拠の違いを次の考察へ生かします。"
+    },
+    {
+      "id": "g5-science-weather-review-8",
+      "topic": "g5-science-weather",
+      "slug": "weather",
+      "unit": 4,
+      "unitId": "weather-forecast",
+      "category": "天気の変化",
+      "prompt": "西から東への天気の変化は？ 選んでください。",
+      "choices": [
+        "一度も起こらない",
+        "多く見られる傾向で例外がある",
+        "全現象が必ずそうなる"
+      ],
+      "answer": 1,
+      "explanation": "台風などにはそのまま当てはまりません。"
+    },
+    {
+      "id": "g5-science-weather-review-9",
+      "topic": "g5-science-weather",
+      "slug": "weather",
+      "unit": 4,
+      "unitId": "weather-forecast",
+      "category": "天気の変化",
+      "prompt": "天気の予想に時刻の古い画像だけを使うと？ 選んでください。",
+      "choices": [
+        "現在の変化を見落とすことがある",
+        "常に最新よりよい",
+        "雲の位置は変わらない"
+      ],
+      "answer": 0,
+      "explanation": "新しい資料で更新します。"
+    },
+    {
+      "id": "g5-science-weather-review-10",
+      "topic": "g5-science-weather",
+      "slug": "weather",
+      "unit": 4,
+      "unitId": "weather-forecast",
+      "category": "天気の変化",
+      "prompt": "雷のときに雲の写真が必要なら？ 選んでください。",
+      "choices": [
+        "高い場所へ行く",
+        "金属の棒で向きを測る",
+        "外へ出ず安全な資料を使う"
+      ],
+      "answer": 2,
+      "explanation": "安全を優先して調査方法を変えます。"
+    },
+    {
+      "id": "g5-science-typhoon-review-1",
+      "topic": "g5-science-typhoon",
+      "slug": "typhoon",
+      "unit": 1,
+      "unitId": "typhoon-structure",
+      "category": "台風と天気の変化",
+      "prompt": "中心が離れているのに強い雨が降る理由は？ 選んでください。",
+      "choices": [
+        "台風は雨を伴わない",
+        "中心以外は必ず晴れ",
+        "湿った空気や雨の帯が広く影響する"
+      ],
+      "answer": 2,
+      "explanation": "中心位置と降雨範囲を区別します。"
+    },
+    {
+      "id": "g5-science-typhoon-review-2",
+      "topic": "g5-science-typhoon",
+      "slug": "typhoon",
+      "unit": 1,
+      "unitId": "typhoon-structure",
+      "category": "台風と天気の変化",
+      "prompt": "台風を支える海の役割は？ 選んでください。",
+      "choices": [
+        "花粉を運ぶ",
+        "水蒸気などを供給する",
+        "石をつくる"
+      ],
+      "answer": 1,
+      "explanation": "水蒸気が雲になるときの熱も関係します。"
+    },
+    {
+      "id": "g5-science-typhoon-review-3",
+      "topic": "g5-science-typhoon",
+      "slug": "typhoon",
+      "unit": 2,
+      "unitId": "typhoon-track",
+      "category": "台風と天気の変化",
+      "prompt": "６時間ごとの点が狭い間隔で並ぶ例は？ 選んでください。",
+      "choices": [
+        "移動が遅い",
+        "必ず急速に移動",
+        "時刻と無関係"
+      ],
+      "answer": 0,
+      "explanation": "同じ時間に進む距離で比較できます。"
+    },
+    {
+      "id": "g5-science-typhoon-review-4",
+      "topic": "g5-science-typhoon",
+      "slug": "typhoon",
+      "unit": 2,
+      "unitId": "typhoon-track",
+      "category": "台風と天気の変化",
+      "prompt": "前回と同じ進路だと決めてよい？ 選んでください。",
+      "choices": [
+        "全台風が同じ道を進む",
+        "地形の名前だけで決まる",
+        "周囲の風などが違うので決められない"
+      ],
+      "answer": 2,
+      "explanation": "台風ごとに周囲の条件や進路が違います。"
+    },
+    {
+      "id": "g5-science-typhoon-review-5",
+      "topic": "g5-science-typhoon",
+      "slug": "typhoon",
+      "unit": 3,
+      "unitId": "typhoon-rain",
+      "category": "台風と天気の変化",
+      "prompt": "長雨が終わっても川や斜面に注意する理由は？ 選んでください。",
+      "choices": [
+        "地面はすぐ完全に乾く",
+        "蓄えられた水の影響が残る",
+        "雨の記録が全部無効"
+      ],
+      "answer": 1,
+      "explanation": "雨の影響には時間差があります。"
+    },
+    {
+      "id": "g5-science-typhoon-review-6",
+      "topic": "g5-science-typhoon",
+      "slug": "typhoon",
+      "unit": 3,
+      "unitId": "typhoon-rain",
+      "category": "台風と天気の変化",
+      "prompt": "高潮と関係する作用は？ 選んでください。",
+      "choices": [
+        "低気圧と風による海面の上昇",
+        "砂糖が海に溶ける",
+        "月の色だけ"
+      ],
+      "answer": 0,
+      "explanation": "低い気圧と海水の吹き寄せなどが関係します。"
+    },
+    {
+      "id": "g5-science-typhoon-review-7",
+      "topic": "g5-science-typhoon",
+      "slug": "typhoon",
+      "unit": 4,
+      "unitId": "typhoon-prepare",
+      "category": "台風と天気の変化",
+      "prompt": "予報円が大きくなったときの読み方は？ 選んでください。",
+      "choices": [
+        "台風自体が同じだけ巨大化",
+        "円外は絶対に無風",
+        "中心の将来位置の不確かさが広い"
+      ],
+      "answer": 2,
+      "explanation": "予報円は台風の大きさではありません。"
+    },
+    {
+      "id": "g5-science-typhoon-review-8",
+      "topic": "g5-science-typhoon",
+      "slug": "typhoon",
+      "unit": 4,
+      "unitId": "typhoon-prepare",
+      "category": "台風と天気の変化",
+      "prompt": "町が予報円の外なら？ 選んでください。",
+      "choices": [
+        "必ず晴れる",
+        "雨風や地域の危険も調べる",
+        "全ての備えをやめる"
+      ],
+      "answer": 1,
+      "explanation": "円は中心の範囲で、影響範囲ではありません。"
+    },
+    {
+      "id": "g5-science-typhoon-review-9",
+      "topic": "g5-science-typhoon",
+      "slug": "typhoon",
+      "unit": 4,
+      "unitId": "typhoon-prepare",
+      "category": "台風と天気の変化",
+      "prompt": "避難先の確認に適した時期は？ 選んでください。",
+      "choices": [
+        "平常時から大人と確認",
+        "浸水してから初めて探す",
+        "強風の中で海を見てから"
+      ],
+      "answer": 0,
+      "explanation": "危険が高まる前に選択肢を確認します。"
+    },
+    {
+      "id": "g5-science-typhoon-review-10",
+      "topic": "g5-science-typhoon",
+      "slug": "typhoon",
+      "unit": 4,
+      "unitId": "typhoon-prepare",
+      "category": "台風と天気の変化",
+      "prompt": "この教材の台風図で実際の避難を判断してよい？ 選んでください。",
+      "choices": [
+        "架空図だけで決める",
+        "更新情報は見ない",
+        "最新の公的情報と地域情報を確認する"
+      ],
+      "answer": 2,
+      "explanation": "学習用モデルは現在の気象情報ではありません。"
+    }
+  ]
+}

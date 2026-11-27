@@ -1,0 +1,647 @@
+{
+  "grade": 5,
+  "subject": "science",
+  "domain": "B 生命",
+  "questions": [
+    {
+      "id": "g5-science-germination-review-1",
+      "topic": "g5-science-germination",
+      "slug": "germination",
+      "unit": 1,
+      "unitId": "germination-water",
+      "category": "植物の発芽と成長",
+      "prompt": "湿らせた種子だけ暖かい場所に置きました。比較の問題点は？ 選んでください。",
+      "choices": [
+        "種子が多すぎる",
+        "水の条件が同じ",
+        "水と温度の二つが変わっている"
+      ],
+      "answer": 2,
+      "explanation": "温度も変わると、水だけの影響を判断できません。"
+    },
+    {
+      "id": "g5-science-germination-review-2",
+      "topic": "g5-science-germination",
+      "slug": "germination",
+      "unit": 1,
+      "unitId": "germination-water",
+      "category": "植物の発芽と成長",
+      "prompt": "水あり５粒中４粒、水なし５粒中０粒が発芽しました。適切な考察は？ 選んでください。",
+      "choices": [
+        "どんな植物も絶対に同じ",
+        "この条件では水が発芽に関係する",
+        "水ありは全粒でないので水は不要"
+      ],
+      "answer": 1,
+      "explanation": "数を比較し、この実験で言える範囲を示します。"
+    },
+    {
+      "id": "g5-science-germination-review-3",
+      "topic": "g5-science-germination",
+      "slug": "germination",
+      "unit": 2,
+      "unitId": "germination-air",
+      "category": "植物の発芽と成長",
+      "prompt": "暖かく湿っていても種子に空気が届きにくいと？ 選んでください。",
+      "choices": [
+        "発芽が進みにくいことがある",
+        "必ず一番速く育つ",
+        "空気は無関係"
+      ],
+      "answer": 0,
+      "explanation": "発芽には呼吸に使う酸素も関係します。"
+    },
+    {
+      "id": "g5-science-germination-review-4",
+      "topic": "g5-science-germination",
+      "slug": "germination",
+      "unit": 2,
+      "unitId": "germination-air",
+      "category": "植物の発芽と成長",
+      "prompt": "暗い所でインゲンマメが発芽しました。言えることは？ 選んでください。",
+      "choices": [
+        "その後も日光は不要",
+        "全植物が光と無関係",
+        "この種子は日光がなくても発芽した"
+      ],
+      "answer": 2,
+      "explanation": "発芽の結果を成長や他の種類へ無条件に広げません。"
+    },
+    {
+      "id": "g5-science-germination-review-5",
+      "topic": "g5-science-germination",
+      "slug": "germination",
+      "unit": 3,
+      "unitId": "germination-reserve",
+      "category": "植物の発芽と成長",
+      "prompt": "同じヨウ素液で発芽後の子葉の色が弱まりました。考えられることは？ 選んでください。",
+      "choices": [
+        "養分が全て水に変わった",
+        "蓄えのでんぷんが利用された",
+        "種子に養分は初めからなかった"
+      ],
+      "answer": 1,
+      "explanation": "発芽前後の比較から蓄えの変化を考えます。"
+    },
+    {
+      "id": "g5-science-germination-review-6",
+      "topic": "g5-science-germination",
+      "slug": "germination",
+      "unit": 3,
+      "unitId": "germination-reserve",
+      "category": "植物の発芽と成長",
+      "prompt": "発芽に肥料を使わなかったのに根が伸びた理由は？ 選んでください。",
+      "choices": [
+        "種子内の養分を使った",
+        "養分なしで体ができた",
+        "容器が養分になった"
+      ],
+      "answer": 0,
+      "explanation": "外から肥料を与えないことと、養分を使わないことは違います。"
+    },
+    {
+      "id": "g5-science-germination-review-7",
+      "topic": "g5-science-germination",
+      "slug": "germination",
+      "unit": 4,
+      "unitId": "germination-growth",
+      "category": "植物の発芽と成長",
+      "prompt": "日光がない苗の高さだけ大きくなりました。次に比べたいものは？ 選んでください。",
+      "choices": [
+        "容器の価格",
+        "名前の長さ",
+        "葉の色や大きさと茎の太さ"
+      ],
+      "answer": 2,
+      "explanation": "細く伸びる場合もあるので育ち方を複数の特徴で捉えます。"
+    },
+    {
+      "id": "g5-science-germination-review-8",
+      "topic": "g5-science-germination",
+      "slug": "germination",
+      "unit": 4,
+      "unitId": "germination-growth",
+      "category": "植物の発芽と成長",
+      "prompt": "肥料の効果を調べるなら？ 選んでください。",
+      "choices": [
+        "異なる種類を別の場所に置く",
+        "同じ日光・水で肥料だけ変える",
+        "肥料と水を同時に変える"
+      ],
+      "answer": 1,
+      "explanation": "変える条件を肥料に絞ります。"
+    },
+    {
+      "id": "g5-science-germination-review-9",
+      "topic": "g5-science-germination",
+      "slug": "germination",
+      "unit": 4,
+      "unitId": "germination-growth",
+      "category": "植物の発芽と成長",
+      "prompt": "暗い所で肥料だけ増やせばよく育つでしょうか？ 選んでください。",
+      "choices": [
+        "肥料は日光の代わりにはならない",
+        "必ず日光より有効",
+        "水も不要になる"
+      ],
+      "answer": 0,
+      "explanation": "光で養分をつくることと肥料の役割は異なります。"
+    },
+    {
+      "id": "g5-science-germination-review-10",
+      "topic": "g5-science-germination",
+      "slug": "germination",
+      "unit": 4,
+      "unitId": "germination-growth",
+      "category": "植物の発芽と成長",
+      "prompt": "違いを確認した実験苗の扱いは？ 選んでください。",
+      "choices": [
+        "枯れるまで条件を悪くする",
+        "記録とともに全て捨てる",
+        "適した条件に戻して育てる"
+      ],
+      "answer": 2,
+      "explanation": "実験後も生命を尊重して世話を続けます。"
+    },
+    {
+      "id": "g5-science-flowers-review-1",
+      "topic": "g5-science-flowers",
+      "slug": "flowers",
+      "unit": 1,
+      "unitId": "flowers-parts",
+      "category": "花から実へ",
+      "prompt": "ヘチマの花のもとに膨らみが見えます。確かめたい部分は？ 選んでください。",
+      "choices": [
+        "根の先",
+        "種子の子葉",
+        "めしべのもと"
+      ],
+      "answer": 2,
+      "explanation": "めばなのめしべのもとが実になる部分です。"
+    },
+    {
+      "id": "g5-science-flowers-review-2",
+      "topic": "g5-science-flowers",
+      "slug": "flowers",
+      "unit": 1,
+      "unitId": "flowers-parts",
+      "category": "花から実へ",
+      "prompt": "アサガオにおしべとめしべが同じ花にありました。これは？ 選んでください。",
+      "choices": [
+        "全てヘチマと同じ",
+        "植物によるつくりの違い",
+        "観察が必ず間違い"
+      ],
+      "answer": 1,
+      "explanation": "一つの花に両方をもつ植物もあります。"
+    },
+    {
+      "id": "g5-science-flowers-review-3",
+      "topic": "g5-science-flowers",
+      "slug": "flowers",
+      "unit": 2,
+      "unitId": "flowers-pollination",
+      "category": "花から実へ",
+      "prompt": "花びらが落ちて、もとが大きくなりました。育ったのは？ 選んでください。",
+      "choices": [
+        "めしべのもと",
+        "花びらが付け替わった部分",
+        "おしべの先"
+      ],
+      "answer": 0,
+      "explanation": "実になる部分と花びらを区別します。"
+    },
+    {
+      "id": "g5-science-flowers-review-4",
+      "topic": "g5-science-flowers",
+      "slug": "flowers",
+      "unit": 2,
+      "unitId": "flowers-pollination",
+      "category": "花から実へ",
+      "prompt": "花粉を付けた直後に種子が見えません。適切なのは？ 選んでください。",
+      "choices": [
+        "すぐ失敗と決める",
+        "花粉が不要と断定",
+        "その後の成長を継続観察する"
+      ],
+      "answer": 2,
+      "explanation": "受粉の後にも受精や成長の過程があります。"
+    },
+    {
+      "id": "g5-science-flowers-review-5",
+      "topic": "g5-science-flowers",
+      "slug": "flowers",
+      "unit": 3,
+      "unitId": "flowers-test",
+      "category": "花から実へ",
+      "prompt": "開花してしばらくしてから袋をかけた花で実ができました。注意点は？ 選んでください。",
+      "choices": [
+        "絶対に受粉していない",
+        "すでに受粉した可能性がある",
+        "袋が実をつくった"
+      ],
+      "answer": 1,
+      "explanation": "開花前から条件を管理しないと、意図しない受粉を区別できません。"
+    },
+    {
+      "id": "g5-science-flowers-review-6",
+      "topic": "g5-science-flowers",
+      "slug": "flowers",
+      "unit": 3,
+      "unitId": "flowers-test",
+      "category": "花から実へ",
+      "prompt": "花粉を付けない方だけ袋をかけました。改善は？ 選んでください。",
+      "choices": [
+        "両方の花を同じように覆う",
+        "片方の水もなくす",
+        "種類も変える"
+      ],
+      "answer": 0,
+      "explanation": "袋の影響をそろえて受粉だけを比較します。"
+    },
+    {
+      "id": "g5-science-flowers-review-7",
+      "topic": "g5-science-flowers",
+      "slug": "flowers",
+      "unit": 4,
+      "unitId": "flowers-carriers",
+      "category": "花から実へ",
+      "prompt": "昆虫が蜜を求めて移った後、受粉しました。適切な説明は？ 選んでください。",
+      "choices": [
+        "昆虫が種子を直接つくった",
+        "花びらが花粉になった",
+        "昆虫の行動の結果、花粉が運ばれた"
+      ],
+      "answer": 2,
+      "explanation": "採食行動と受粉への効果を結び付けます。"
+    },
+    {
+      "id": "g5-science-flowers-review-8",
+      "topic": "g5-science-flowers",
+      "slug": "flowers",
+      "unit": 4,
+      "unitId": "flowers-carriers",
+      "category": "花から実へ",
+      "prompt": "目立たない花にも種子ができます。考えられることは？ 選んでください。",
+      "choices": [
+        "花粉がないと決まる",
+        "風などで花粉が運ばれることもある",
+        "受粉する植物は全て大きな花"
+      ],
+      "answer": 1,
+      "explanation": "花の見た目だけで受粉の方法を決めません。"
+    },
+    {
+      "id": "g5-science-flowers-review-9",
+      "topic": "g5-science-flowers",
+      "slug": "flowers",
+      "unit": 4,
+      "unitId": "flowers-carriers",
+      "category": "花から実へ",
+      "prompt": "花粉が飛ぶことと種子が飛ぶことの違いは？ 選んでください。",
+      "choices": [
+        "受粉前の移動と種子形成後の移動",
+        "全く同じ段階",
+        "どちらも根が伸びること"
+      ],
+      "answer": 0,
+      "explanation": "生命の過程の異なる段階です。"
+    },
+    {
+      "id": "g5-science-flowers-review-10",
+      "topic": "g5-science-flowers",
+      "slug": "flowers",
+      "unit": 4,
+      "unitId": "flowers-carriers",
+      "category": "花から実へ",
+      "prompt": "花粉を付けた花でも一つ実が育ちませんでした。結論は？ 選んでください。",
+      "choices": [
+        "受粉は全く無関係",
+        "記録から除く",
+        "複数の花と育つ条件も確認する"
+      ],
+      "answer": 2,
+      "explanation": "受粉後の条件や花の状態も関係するので、例外も含めて考察します。"
+    },
+    {
+      "id": "g5-science-fish-review-1",
+      "topic": "g5-science-fish",
+      "slug": "fish",
+      "unit": 1,
+      "unitId": "fish-parents",
+      "category": "魚のたんじょう",
+      "prompt": "大きいメダカを雄と決めました。追加したい観察は？ 選んでください。",
+      "choices": [
+        "水槽の色",
+        "泳ぐ場所だけ",
+        "背びれと尻びれの形"
+      ],
+      "answer": 2,
+      "explanation": "大きさは成長段階でも変わります。"
+    },
+    {
+      "id": "g5-science-fish-review-2",
+      "topic": "g5-science-fish",
+      "slug": "fish",
+      "unit": 1,
+      "unitId": "fish-parents",
+      "category": "魚のたんじょう",
+      "prompt": "卵を見つけた日だけで産卵日が不明です。記録には？ 選んでください。",
+      "choices": [
+        "時刻を作って書く",
+        "産卵日は不明と区別して書く",
+        "見つけた日を必ず産卵日とする"
+      ],
+      "answer": 1,
+      "explanation": "見つけた事実と推測を区別します。"
+    },
+    {
+      "id": "g5-science-fish-review-3",
+      "topic": "g5-science-fish",
+      "slug": "fish",
+      "unit": 2,
+      "unitId": "fish-egg",
+      "category": "魚のたんじょう",
+      "prompt": "同じ卵で目の形が次第にはっきりしました。何の根拠になる？ 選んでください。",
+      "choices": [
+        "時間とともに体が発達する",
+        "卵の中は変化しない",
+        "完成した体が最初からある"
+      ],
+      "answer": 0,
+      "explanation": "同じ卵の継続観察から成長を説明できます。"
+    },
+    {
+      "id": "g5-science-fish-review-4",
+      "topic": "g5-science-fish",
+      "slug": "fish",
+      "unit": 2,
+      "unitId": "fish-egg",
+      "category": "魚のたんじょう",
+      "prompt": "同じ日数でも水温の違う卵の形が異なりました。考え方は？ 選んでください。",
+      "choices": [
+        "必ず片方の記録がうそ",
+        "全て同じ日数でふ化する",
+        "日数だけでなく環境と段階も比較する"
+      ],
+      "answer": 2,
+      "explanation": "水温などで進み方が変わります。"
+    },
+    {
+      "id": "g5-science-fish-review-5",
+      "topic": "g5-science-fish",
+      "slug": "fish",
+      "unit": 3,
+      "unitId": "fish-yolk",
+      "category": "魚のたんじょう",
+      "prompt": "卵黄が小さくなり、体が大きくなりました。関係は？ 選んでください。",
+      "choices": [
+        "水だけが体になる",
+        "蓄えが体づくりなどに使われた",
+        "卵黄は初めからなかった"
+      ],
+      "answer": 1,
+      "explanation": "養分の変化と体の成長を対応させます。"
+    },
+    {
+      "id": "g5-science-fish-review-6",
+      "topic": "g5-science-fish",
+      "slug": "fish",
+      "unit": 3,
+      "unitId": "fish-yolk",
+      "category": "魚のたんじょう",
+      "prompt": "卵が外からえさを食べないことから、酸素も不要と言える？ 選んでください。",
+      "choices": [
+        "言えない。酸素のやり取りは必要",
+        "言える。完全に閉じている",
+        "酸素は種子だけに必要"
+      ],
+      "answer": 0,
+      "explanation": "えさの取り入れと気体の交換は別です。"
+    },
+    {
+      "id": "g5-science-fish-review-7",
+      "topic": "g5-science-fish",
+      "slug": "fish",
+      "unit": 4,
+      "unitId": "fish-hatch",
+      "category": "魚のたんじょう",
+      "prompt": "昨日は卵、今日は子魚でした。記録の仕方は？ 選んでください。",
+      "choices": [
+        "ふ化の瞬間を見たと書く",
+        "昨日の絵を消す",
+        "間にふ化したとし、瞬間は未観察と書く"
+      ],
+      "answer": 2,
+      "explanation": "観察した事実の範囲を守ります。"
+    },
+    {
+      "id": "g5-science-fish-review-8",
+      "topic": "g5-science-fish",
+      "slug": "fish",
+      "unit": 4,
+      "unitId": "fish-hatch",
+      "category": "魚のたんじょう",
+      "prompt": "子魚が親のえさを食べられません。考えられる理由は？ 選んでください。",
+      "choices": [
+        "必ず病気",
+        "口や体の大きさに合わない",
+        "どんなえさも不要"
+      ],
+      "answer": 1,
+      "explanation": "段階に合ったえさと環境を先生と確認します。"
+    },
+    {
+      "id": "g5-science-fish-review-9",
+      "topic": "g5-science-fish",
+      "slug": "fish",
+      "unit": 4,
+      "unitId": "fish-hatch",
+      "category": "魚のたんじょう",
+      "prompt": "顕微鏡で卵を見やすくするため強く押してよい？ 選んでください。",
+      "choices": [
+        "押さず短時間で観察する",
+        "押すほど必ず安全",
+        "乾かして固定する"
+      ],
+      "answer": 0,
+      "explanation": "卵を傷つけず育つ環境を保ちます。"
+    },
+    {
+      "id": "g5-science-fish-review-10",
+      "topic": "g5-science-fish",
+      "slug": "fish",
+      "unit": 4,
+      "unitId": "fish-hatch",
+      "category": "魚のたんじょう",
+      "prompt": "魚と植物の初期の育ち方の共通点は？ 選んでください。",
+      "choices": [
+        "同じ器官をもつ",
+        "光だけで全て育つ",
+        "蓄えた養分を使う"
+      ],
+      "answer": 2,
+      "explanation": "つくりが違っても、蓄えが成長を支えます。"
+    },
+    {
+      "id": "g5-science-human-birth-review-1",
+      "topic": "g5-science-human-birth",
+      "slug": "human-birth",
+      "unit": 1,
+      "unitId": "human-birth-plan",
+      "category": "人のたんじょう",
+      "prompt": "体の変化を調べる資料の組は？ 選んでください。",
+      "choices": [
+        "時期不明の一枚だけ",
+        "広告の大きさだけ",
+        "時期の分かる複数の図"
+      ],
+      "answer": 2,
+      "explanation": "時間順に比較できる資料を選びます。"
+    },
+    {
+      "id": "g5-science-human-birth-review-2",
+      "topic": "g5-science-human-birth",
+      "slug": "human-birth",
+      "unit": 1,
+      "unitId": "human-birth-plan",
+      "category": "人のたんじょう",
+      "prompt": "同じ紙面サイズの成長図は、実際の大きさも同じ？ 選んでください。",
+      "choices": [
+        "早い時期ほど実際に大きい",
+        "縮尺を確認しなければ分からない",
+        "必ず同じ"
+      ],
+      "answer": 1,
+      "explanation": "拡大率が違う可能性があります。"
+    },
+    {
+      "id": "g5-science-human-birth-review-3",
+      "topic": "g5-science-human-birth",
+      "slug": "human-birth",
+      "unit": 2,
+      "unitId": "human-birth-development",
+      "category": "人のたんじょう",
+      "prompt": "体の発達はどのように進む？ 選んでください。",
+      "choices": [
+        "細胞が増え役割の異なる部分ができる",
+        "一つの細胞が際限なく膨らむ",
+        "生まれるまで形は全くない"
+      ],
+      "answer": 0,
+      "explanation": "細胞の増加と体のつくりの発達を捉えます。"
+    },
+    {
+      "id": "g5-science-human-birth-review-4",
+      "topic": "g5-science-human-birth",
+      "slug": "human-birth",
+      "unit": 2,
+      "unitId": "human-birth-development",
+      "category": "人のたんじょう",
+      "prompt": "妊娠週数と受精からの日数を比べるには？ 選んでください。",
+      "choices": [
+        "同じ起点と決める",
+        "時期を無視する",
+        "数え始めの違いを確かめる"
+      ],
+      "answer": 2,
+      "explanation": "期間には起点と単位が必要です。"
+    },
+    {
+      "id": "g5-science-human-birth-review-5",
+      "topic": "g5-science-human-birth",
+      "slug": "human-birth",
+      "unit": 3,
+      "unitId": "human-birth-exchange",
+      "category": "人のたんじょう",
+      "prompt": "母体の胃から胎児の口へ直接食べ物が行く？ 選んでください。",
+      "choices": [
+        "養分を受け取らない",
+        "胎盤で受け取りへその緒の血管で運ぶ",
+        "そのまま行く"
+      ],
+      "answer": 1,
+      "explanation": "母体で吸収された養分が胎盤を通ります。"
+    },
+    {
+      "id": "g5-science-human-birth-review-6",
+      "topic": "g5-science-human-birth",
+      "slug": "human-birth",
+      "unit": 3,
+      "unitId": "human-birth-exchange",
+      "category": "人のたんじょう",
+      "prompt": "胎盤での母体と胎児の血液は？ 選んでください。",
+      "choices": [
+        "通常は分かれた流れの間で物質を交換",
+        "全部が同じ管で混ざる",
+        "どちらも流れない"
+      ],
+      "answer": 0,
+      "explanation": "血液の流れと物質の移動を区別します。"
+    },
+    {
+      "id": "g5-science-human-birth-review-7",
+      "topic": "g5-science-human-birth",
+      "slug": "human-birth",
+      "unit": 4,
+      "unitId": "human-birth-compare",
+      "category": "人のたんじょう",
+      "prompt": "メダカと人で違う観点は？ 選んでください。",
+      "choices": [
+        "どちらも体が発達すること",
+        "どちらも養分を使うこと",
+        "主な養分の受け取り方と育つ場所"
+      ],
+      "answer": 2,
+      "explanation": "魚の蓄えと、人の胎盤を介する受け取りを比較します。"
+    },
+    {
+      "id": "g5-science-human-birth-review-8",
+      "topic": "g5-science-human-birth",
+      "slug": "human-birth",
+      "unit": 4,
+      "unitId": "human-birth-compare",
+      "category": "人のたんじょう",
+      "prompt": "成長図の目安を個人に当てはめるときの注意は？ 選んでください。",
+      "choices": [
+        "一枚で全て判断できる",
+        "個人差があり図だけで健康判断しない",
+        "全員同じでなければ異常"
+      ],
+      "answer": 1,
+      "explanation": "学習用の目安と個人の健康を区別します。"
+    },
+    {
+      "id": "g5-science-human-birth-review-9",
+      "topic": "g5-science-human-birth",
+      "slug": "human-birth",
+      "unit": 4,
+      "unitId": "human-birth-compare",
+      "category": "人のたんじょう",
+      "prompt": "人の出生は成長の終わり？ 選んでください。",
+      "choices": [
+        "生まれた後も成長と世話が続く",
+        "体はもう変化しない",
+        "養分は不要になる"
+      ],
+      "answer": 0,
+      "explanation": "環境が変わっても成長は続きます。"
+    },
+    {
+      "id": "g5-science-human-birth-review-10",
+      "topic": "g5-science-human-birth",
+      "slug": "human-birth",
+      "unit": 4,
+      "unitId": "human-birth-compare",
+      "category": "人のたんじょう",
+      "prompt": "学習で家族の出産経験を話す必要は？ 選んでください。",
+      "choices": [
+        "全員必ず報告する",
+        "資料は使えない",
+        "公開資料で学べばよく、話す必要はない"
+      ],
+      "answer": 2,
+      "explanation": "個人の経験を求めず体の仕組みを学びます。"
+    }
+  ]
+}

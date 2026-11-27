@@ -30,7 +30,7 @@ class Grade5ScienceTests(unittest.TestCase):
                     for field in ('"questions"', '"answer"', '"writing"', '"writingTasks"', '"rubric"', '"checks"', '"example"'):
                         self.assertNotIn(field, text)
                     self.assertIn('furtherReading', text)
-            for wrong in ({'grade_id':'grade6'}, {'subject_id':'math'}, {'unit':5}, {'topic':'g5-science-fish'}):
+            for wrong in ({'grade_id':'grade6'}, {'subject_id':'math'}, {'unit':5}, {'topic':'g5-science-unknown'}):
                 with self.assertRaises(ValidationError):
                     ScopeRequest(**({'grade_id':'grade5','subject_id':'science','topic':topic,'unit':1}|wrong))
         with self.assertRaises(ValueError): grade5_science_course('../../secret')
@@ -45,14 +45,15 @@ class Grade5ScienceTests(unittest.TestCase):
             self.assertEqual(len(c['units']),4)
             for u in c['units']:
                 self.assertGreaterEqual(len(u['furtherReading']['sections']),3)
-                self.assertTrue(all(len(s['text'])>70 for s in u['furtherReading']['sections']))
+                self.assertTrue(all(len(s['text'])>70 and s.get('conclusion') and ('？' in s['title']) for s in u['furtherReading']['sections']),u['id'])
                 for q in u['questions']:
                     self.assertNotIn(q['id'], ids); ids.add(q['id'])
                     self.assertEqual(len(q['choices']), len(set(q['choices'])))
                     self.assertTrue(0 <= q['answer'] < len(q['choices']))
                     self.assertTrue(q['explanation'])
-        bank = json.loads((ROOT/'content/reviews/science-grade5.json').read_text(encoding='utf-8'))
-        self.assertEqual(len(bank['questions']),30)
+        banks = [json.loads((ROOT/f'content/reviews/{name}.json').read_text(encoding='utf-8')) for name in ('science-grade5','science-grade5-B','science-grade5-C')]
+        self.assertEqual([len(b['questions']) for b in banks],[30,40,30])
+        bank = {'questions': [q for b in banks for q in b['questions']]}
         for q in bank['questions']:
             c = grade5_science_course(q['topic'])
             self.assertEqual(q['unitId'],c['units'][q['unit']-1]['id'])
@@ -80,7 +81,7 @@ class ScienceWritingTests(unittest.TestCase):
             self.assertIn('理由も順に説明', instructions)
             self.assertEqual(history, [])
             self.assertEqual(text, body.text)
-            for changes in ({'grade_id':'grade6'}, {'subject_id':'math'}, {'unit':5}, {'topic':'g5-science-fish'}, {'rubric':{}}):
+            for changes in ({'grade_id':'grade6'}, {'subject_id':'math'}, {'unit':5}, {'topic':'g5-science-unknown'}, {'rubric':{}}):
                 with self.assertRaises(ValidationError): teacher.WritingSubmission(**(body.model_dump() | changes))
             for changes in ({'unit':1}, {'task_id':'unknown'}):
                 with self.assertRaises(HTTPException) as error: teacher.writing_feedback(teacher.WritingSubmission(**(body.model_dump() | changes)))

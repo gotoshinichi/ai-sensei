@@ -38,6 +38,14 @@ with sync_playwright() as p:
    expect(page.get_by_role('heading',name=u['title'],exact=True)).to_be_visible()
    expect(page.locator('.steps .current')).to_contain_text('読んでみよう')
    assert page.locator('.g5s-svg').count()>=1
+   if 'visual' in u:
+    for option_index,option in enumerate(u['visual']['options']):
+     page.get_by_label('観察する条件・段階',exact=False).select_option(str(option_index))
+     expect(page.get_by_role('status')).to_have_text(option['detail'])
+     svg=page.locator('.g5s-workbench svg')
+     outside=svg.evaluate('svg => {const b=svg.getBoundingClientRect();return [...svg.querySelectorAll("text")].filter(t => {const r=t.getBoundingClientRect();return r.left<b.left-1 || r.right>b.right+1 || r.top<b.top-1 || r.bottom>b.bottom+1}).map(t=>t.textContent)}')
+     assert not outside,(c['slug'],n,option_index,outside)
+    page.get_by_label('観察する条件・段階',exact=False).select_option('0')
    if c['slug']=='pendulum':
     page.get_by_role('button',name='再生',exact=True).click()
     page.wait_for_timeout(180)
@@ -93,6 +101,7 @@ with sync_playwright() as p:
     page.locator('.g5s-figure').first.screenshot(style=".chat-fab,.curriculum-return{visibility:hidden}",path=f'.local/g5-science/{c["slug"]}-{n}-reading-{width}.png')
    page.get_by_role('button',name='より深く学ぼうへ →',exact=True).click()
    expect(page.locator('.science-reference-page')).to_be_visible()
+   expect(page.get_by_text('問いへの答え',exact=True)).to_have_count(len(u['furtherReading']['sections']))
    page.wait_for_function('window.scrollY < 50')
    for width in (1280,390):
     page.set_viewport_size({'width':width,'height':900})
@@ -157,9 +166,28 @@ with sync_playwright() as p:
   if q['category']=='ふりこの運動':page.locator(f'input[name="{q["id"]}"]').nth(q['answer']).check()
  page.get_by_role('button',name='答え合わせ',exact=True).click()
  expect(page.get_by_role('status')).to_contain_text('10問中 10問正解')
- for route in ('science/course/dissolving/unit/99','science/course/fish/unit/1'):
+ for route in ('science/course/dissolving/unit/99','science/course/unknown/unit/1'):
   page.goto(BASE+'/grade5#'+route)
   expect(page.get_by_role('status')).to_contain_text('その単元は見つかりませんでした')
+ for domain,count in (('B',40),('C',30)):
+  review=json.loads(Path(f'content/reviews/science-grade5-{domain}.json').read_text(encoding='utf-8'))
+  page.goto(BASE+f'/grade5#science/review/{domain}')
+  expect(page.get_by_role('heading',name=review['domain']+' まとめの練習問題',exact=True)).to_be_visible()
+  expect(page.locator('.unit-card')).to_have_count(count//10)
+  page.locator('.unit-card').first.click()
+  visible={el.get_attribute('name') for el in page.locator('input[type=radio]').all()}
+  for q in review['questions']:
+   if q['id'] in visible:page.locator(f'input[name="{q["id"]}"]').nth(q['answer']).check()
+  page.get_by_role('button',name='答え合わせ',exact=True).click()
+  expect(page.get_by_role('status')).to_contain_text('10問中 10問正解')
+  for category in dict.fromkeys(q['category'] for q in review['questions']):
+   page.get_by_role('combobox').select_option(category)
+   expect(page.locator('.unit-card')).to_have_count(1)
+   page.locator('.unit-card').first.click()
+   for q in review['questions']:
+    if q['category']==category:page.locator(f'input[name="{q["id"]}"]').nth(q['answer']).check()
+   page.get_by_role('button',name='答え合わせ',exact=True).click()
+   expect(page.get_by_role('status')).to_contain_text('10問中 10問正解')
  assert not errors,errors
  browser.close()
- print('PASS: 12 Units, compact controls and diagrams at 1280/390/360, interactive models, all stages, grading, AI writing retry, review state, AI scope, invalid URLs')
+ print('PASS: 40 Units, 3 domain reviews, compact controls and diagrams at 1280/390/360, interactive models, all stages, grading, AI writing retry, review state, AI scope, invalid URLs')

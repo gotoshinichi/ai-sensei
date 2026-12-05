@@ -7,6 +7,11 @@ AI Sensei is a Japanese learning application for elementary school grades 5 and 
 ## System Architecture and Deployment
 
 ```mermaid
+
+---
+config:
+  theme: dark
+---
 flowchart TB
     subgraph DEV["Development Environment"]
         VS["Visual Studio Code"]
@@ -37,11 +42,11 @@ flowchart TB
     API <-->|Authentication| GOOGLE
     API <-->|AI Requests & Responses| AI
 
-    classDef dev fill:#f1f5f9,stroke:#64748b,color:#1e293b
-    classDef frontend fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
-    classDef backend fill:#dcfce7,stroke:#16a34a,color:#14532d
-    classDef storage fill:#fef3c7,stroke:#d97706,color:#78350f
-    classDef external fill:#f3e8ff,stroke:#9333ea,color:#581c87
+    classDef dev fill:#1e293b,stroke:#64748b,stroke-width:1.5px,color:#f1f5f9
+    classDef frontend fill:#172554,stroke:#3b82f6,stroke-width:1.5px,color:#eff6ff
+    classDef backend fill:#052e16,stroke:#22c55e,stroke-width:1.5px,color:#f0fdf4
+    classDef storage fill:#451a03,stroke:#f59e0b,stroke-width:1.5px,color:#fffbeb
+    classDef external fill:#2e1065,stroke:#a855f7,stroke-width:1.5px,color:#faf5ff
 
     class VS,GH,USER dev
     class WEB frontend
@@ -49,11 +54,11 @@ flowchart TB
     class CONTENT,MEMORY storage
     class GOOGLE,AI external
 
-    style RENDER fill:#f8fafc,stroke:#64748b,stroke-width:2px,color:#334155
-    style DOCKER fill:#ffffff,stroke:#94a3b8,stroke-dasharray:5 5,color:#334155
-    style DEV fill:#f8fafc,stroke:#94a3b8,color:#334155
-```
+    style DEV fill:#18202c,stroke:#475569,stroke-width:1.5px,color:#e2e8f0
+    style RENDER fill:#0f172a,stroke:#334155,stroke-width:2px,color:#f8fafc
+    style DOCKER fill:#1e293b,stroke:#64748b,stroke-width:1.5px,stroke-dasharray:6 4,color:#e2e8f0
 
+```
 
 ## Current scope
 

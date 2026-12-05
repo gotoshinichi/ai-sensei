@@ -4,6 +4,57 @@ AI Sensei is a Japanese learning application for elementary school grades 5 and 
 
 **Documentation language:** This root README is maintained in English. All other project documentation remains in Japanese.
 
+## System Architecture and Deployment
+
+```mermaid
+flowchart TB
+    subgraph DEV["Development Environment"]
+        VS["Visual Studio Code"]
+        GH["GitHub Repository"]
+        VS -->|Git push| GH
+    end
+
+    subgraph RENDER["Render Cloud Platform"]
+        subgraph DOCKER["Docker Container"]
+            WEB["Next.js / React<br/>TypeScript<br/>User Interface & API Proxy"]
+            API["FastAPI / Python<br/>Application Logic & Validation"]
+            CONTENT[("JSON Learning Content")]
+            MEMORY[("Temporary Session<br/>& Conversation Memory")]
+
+            WEB <-->|Internal API| API
+            WEB --> CONTENT
+            API --> CONTENT
+            API <--> MEMORY
+        end
+    end
+
+    USER["Student / Web Browser"]
+    GOOGLE["Google OAuth / OIDC<br/>Authentication"]
+    AI["OpenAI API<br/>Text, Diagrams & Voice"]
+
+    GH ==>|Build & Deploy| DOCKER
+    USER <-->|HTTPS| WEB
+    API <-->|Authentication| GOOGLE
+    API <-->|AI Requests & Responses| AI
+
+    classDef dev fill:#f1f5f9,stroke:#64748b,color:#1e293b
+    classDef frontend fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
+    classDef backend fill:#dcfce7,stroke:#16a34a,color:#14532d
+    classDef storage fill:#fef3c7,stroke:#d97706,color:#78350f
+    classDef external fill:#f3e8ff,stroke:#9333ea,color:#581c87
+
+    class VS,GH,USER dev
+    class WEB frontend
+    class API backend
+    class CONTENT,MEMORY storage
+    class GOOGLE,AI external
+
+    style RENDER fill:#f8fafc,stroke:#64748b,stroke-width:2px,color:#334155
+    style DOCKER fill:#ffffff,stroke:#94a3b8,stroke-dasharray:5 5,color:#334155
+    style DEV fill:#f8fafc,stroke:#94a3b8,color:#334155
+```
+
+
 ## Current scope
 
 - The home page provides grade selection. `/grade5` and `/grade6` each contain subject navigation and learning activities.
@@ -88,3 +139,5 @@ Follow the [Render deployment guide](docs/operations/RENDER_DEPLOY.md) for authe
 | `docs/verification/` | Test and evaluation records for their documented versions |
 
 Start with the [documentation index](docs/README.md). For project-wide work, consult the [site structure](docs/common/SITE_STRUCTURE.md), [system design](docs/common/SYSTEM_DESIGN.md), [content organization](docs/common/CONTENT_STRUCTURE.md), [curriculum format](docs/common/CURRICULUM_FORMAT.md), and [lesson UI format](docs/common/LESSON_UI_FORMAT.md). Keep shared specifications in `docs/common/` and lesson-specific details in the appropriate curriculum documents.
+
+

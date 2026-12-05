@@ -8,10 +8,6 @@ AI Sensei is a Japanese learning application for elementary school grades 5 and 
 
 ```mermaid
 
----
-config:
-  theme: dark
----
 flowchart TB
     subgraph DEV["Development Environment"]
         VS["Visual Studio Code"]

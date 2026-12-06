@@ -118,6 +118,8 @@ npm run build
 
 The build includes web type checking and a production build. Feature-specific browser checks and live AI evaluation procedures are documented in the relevant guides under `docs/`. Mock tests do not establish live AI or real-device voice quality.
 
+GitHub Actions runs web tests, API tests, a production web build, and a Docker build for pull requests targeting `main` and pushes to `main`. It does not deploy the application. See the [CI setup guide](docs/operations/CI.md) for GitHub permissions, required checks, and Render settings.
+
 ## Deployment
 
 Restricted deployment uses a single Render Docker web service with Google sign-in and an email allowlist. Next.js serves the public port, while the Python API listens inside the container. The deployment uses one instance and one Python worker because sessions and conversations are held in memory; restarting the service clears them.

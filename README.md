@@ -4,58 +4,6 @@ AI Sensei is a Japanese learning application for elementary school grades 5 and 
 
 **Documentation language:** This root README is maintained in English. All other project documentation remains in Japanese.
 
-## System Architecture and Deployment
-
-```mermaid
-
-flowchart TB
-    subgraph DEV["Development Environment"]
-        VS["Visual Studio Code"]
-        GH["GitHub Repository"]
-        VS -->|Git push| GH
-    end
-
-    subgraph RENDER["Render Cloud Platform"]
-        subgraph DOCKER["Docker Container"]
-            WEB["Next.js / React<br/>TypeScript<br/>User Interface & API Proxy"]
-            API["FastAPI / Python<br/>Application Logic & Validation"]
-            CONTENT[("JSON Learning Content")]
-            MEMORY[("Temporary Session<br/>& Conversation Memory")]
-
-            WEB <-->|Internal API| API
-            WEB --> CONTENT
-            API --> CONTENT
-            API <--> MEMORY
-        end
-    end
-
-    USER["Student / Web Browser"]
-    GOOGLE["Google OAuth / OIDC<br/>Authentication"]
-    AI["OpenAI API<br/>Text, Diagrams & Voice"]
-
-    GH ==>|Build & Deploy| DOCKER
-    USER <-->|HTTPS| WEB
-    API <-->|Authentication| GOOGLE
-    API <-->|AI Requests & Responses| AI
-
-    classDef dev fill:#1e293b,stroke:#64748b,stroke-width:1.5px,color:#f1f5f9
-    classDef frontend fill:#172554,stroke:#3b82f6,stroke-width:1.5px,color:#eff6ff
-    classDef backend fill:#052e16,stroke:#22c55e,stroke-width:1.5px,color:#f0fdf4
-    classDef storage fill:#451a03,stroke:#f59e0b,stroke-width:1.5px,color:#fffbeb
-    classDef external fill:#2e1065,stroke:#a855f7,stroke-width:1.5px,color:#faf5ff
-
-    class VS,GH,USER dev
-    class WEB frontend
-    class API backend
-    class CONTENT,MEMORY storage
-    class GOOGLE,AI external
-
-    style DEV fill:#18202c,stroke:#475569,stroke-width:1.5px,color:#e2e8f0
-    style RENDER fill:#0f172a,stroke:#334155,stroke-width:2px,color:#f8fafc
-    style DOCKER fill:#1e293b,stroke:#64748b,stroke-width:1.5px,stroke-dasharray:6 4,color:#e2e8f0
-
-```
-
 ## Current scope
 
 - The home page provides grade selection. `/grade5` and `/grade6` each contain subject navigation and learning activities.

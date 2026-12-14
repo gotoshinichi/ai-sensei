@@ -24,11 +24,12 @@ Run these commands in PowerShell from the repository root:
 npm ci --prefix apps/web
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r apps/api/requirements.txt
-$env:PYTHON = (Resolve-Path .\.venv\Scripts\python.exe).Path
 npm run dev
 ```
 
 Open [http://127.0.0.1:3000](http://127.0.0.1:3000). The web application runs on port 3000 and the Python API on port 8000. Stop both with Ctrl+C in the launching terminal. Set `PYTHON` to use a different Python executable.
+
+The root `npm run dev` command automatically uses `.local/node-<version>/node.exe` on Windows (or `bin/node` on Unix), where `<version>` comes from `.nvmrc`, when available. Otherwise, it validates the current Node.js runtime. It also uses the project `.venv` automatically unless `PYTHON` is explicitly set. Run `npm run dev -- --check` to verify these runtimes without starting servers. Build and deployment commands still require a supported Node.js on PATH.
 
 ### AI configuration
 

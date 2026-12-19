@@ -1,5 +1,7 @@
 # AI Sensei / Manabi no Atelier
 
+**Commercial use is prohibited.** See [LICENSE](LICENSE) for details.
+
 AI Sensei is a Japanese learning application for elementary school grades 5 and 6, covering mathematics and science. Lessons, interactive diagrams, practice exercises, and an AI teacher help learners explore questions, explain their reasoning, and build their own understanding. The [learning experience policy](docs/common/LEARNING_POLICY.md) guides content, interface, and AI support.
 
 **Documentation language:** This root README is maintained in English. All other project documentation remains in Japanese.
